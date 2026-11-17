@@ -10,7 +10,12 @@
   "name": "Nurhanif Shiddiq Agustian Alayyubi",
   "nameScript": "Alayyubi",
   "since": 2026,
-  "timeline": { "start": 2002, "end": 2067, "birthYear": 2002, "starMin": 3 },
+  "timeline": {
+    "start": 2002,
+    "end": 2067,
+    "birthYear": 2002,
+    "starMin": 3
+  },
   "aliases": [
     "Hans Ayyubi"
   ],
@@ -28,7 +33,7 @@
     "ja": "博識を志す、生涯の学び手。",
     "shk": "A learner all life long, to erudition sworn."
   },
-  "photo": "",
+  "photo": "/img/foto-featureProfile.jpg",
   "about": {
     "en": "Hans, also known as Nurhanif, is an educator and creative worker from Indonesia who completed a bachelor's degree at Universitas Muhammadiyah Bandung in 2025. For Hans, university was never merely a path to a job that matches a diploma. It was a process that reshaped a whole way of thinking, and writing the final thesis became one of the moments that most changed that outlook.\n\nToday Hans works as both a teacher and a school operator at a private school, teaching classes while handling educational administration such as Dapodik and the Program Indonesia Pintar (PIP). This dual role keeps Hans at home in two worlds at once: the classroom and data. Outside school, Hans is active as a freelancer and illustrator, working on projects from home. From the very start, Hans pictured a career built on independence, and the long-term ambition is to build a business of one's own.\n\nThree keywords sum Hans up: Teacher, Illustrator, and Learning Data Science & HR Analytics. The interest in data is more than talk. Hans practises Data Science and HR Analytics every week, with the aim of understanding people and organisations through numbers. This interest connects to the field Hans pursues most seriously as an intellectual matter: psychometrics. What draws Hans are the questions people rarely ask about personality tests: how valid and reliable a test is, how its norms are constructed, and how its validation methods are carried out.\n\nFrom there grew an interest in personality typology, from MBTI, Socionics, and the Enneagram to the Big Five. Yet Hans does not swallow these theories whole. Hans once carried out a gradual, critical literature review on the dynamics of the LIE–SEI relation in Socionics, separating the sources' claims from personal interpretation, tracing contradictions between references, and resisting hasty conclusions. To Hans, personality theory is a tool for interpretation, not an absolute truth about human beings.\n\nThat critical attitude carries into everyday life. Hans makes a habit of storing information first, comparing it with other sources, and then testing whether it holds up in real experience. Hans also follows Indonesian news every day, from politics and government performance to the economy, science, and environmental issues such as forest and land fires.\n\nIn terms of personality, Hans identifies as an ENTJ in MBTI, LIE in Socionics, and 3w4 in the Enneagram. The people around Hans know someone straightforward, quick to get to the heart of a matter and sparing with small talk. The appearance matches the character: minimalist, neat, and inclined toward calm colours.\n\nLooking ahead, Hans is aiming for a fully funded master's scholarship abroad, with Japan (especially Kyoto) and Edinburgh as the main destinations. The fields under consideration include an MBA, Human Resource Management, Data Science, Artificial Intelligence, and Computer Science. Every one of these choices reflects the common thread of the journey: a desire to understand people more clearly, with data as the foundation.",
     "id": "Hans, yang juga dikenal dengan nama Nurhanif, adalah seorang pendidik dan pekerja kreatif dari Indonesia. Ia menyelesaikan pendidikan sarjananya di Universitas Muhammadiyah Bandung pada tahun 2025. Bagi Hans, kuliah tidak sekadar jalan menuju pekerjaan yang sesuai dengan ijazah. Ia memandangnya sebagai proses yang membentuk ulang cara berpikir, dan pengalaman menyusun tugas akhir menjadi salah satu momen yang paling mengubah cara pandangnya.\n\nSaat ini Hans bekerja sebagai guru sekaligus operator sekolah di sebuah sekolah swasta. Di sana ia mengajar dan mengurus administrasi pendidikan seperti Dapodik dan Program Indonesia Pintar (PIP). Peran ganda ini membuatnya akrab dengan dua dunia sekaligus, yaitu ruang kelas dan data. Di luar sekolah, ia aktif sebagai freelancer dan ilustrator yang mengerjakan proyek-proyeknya dari rumah. Sejak awal, Hans memang membayangkan kariernya bertumpu pada kemandirian, dan cita-cita jangka panjangnya adalah membangun usaha sendiri.\n\nIa menggambarkan dirinya dengan tiga kata kunci: Teacher, Illustrator, dan Learning Data Science & HR Analytics. Ketertarikannya pada data bukan sekadar wacana. Hans rutin berlatih Data Science dan HR Analytics setiap pekan, dengan tujuan memahami manusia dan organisasi melalui angka. Minat ini bersambung dengan bidang yang paling ia tekuni secara intelektual, yaitu psikometri. Ia tertarik pada pertanyaan yang jarang ditanyakan orang tentang tes kepribadian: seberapa valid dan reliabel sebuah tes, bagaimana normanya disusun, dan bagaimana metode validasinya dijalankan.\n\nDari situ pula lahir ketertarikannya pada tipologi kepribadian, mulai dari MBTI, Socionics, dan Enneagram hingga Big Five. Namun Hans tidak menelan teori-teori ini begitu saja. Ia pernah melakukan kajian literatur yang bertahap dan kritis tentang dinamika relasi LIE–SEI dalam Socionics. Dalam kajian itu ia memisahkan klaim sumber dari tafsiran pribadinya, menelusuri kontradiksi antarreferensi, dan menahan diri untuk tidak menarik kesimpulan terburu-buru. Baginya, teori kepribadian adalah alat bantu menafsirkan, bukan kebenaran mutlak tentang manusia.\n\nSikap kritis itu ia bawa ke kesehariannya. Hans terbiasa menyimpan informasi terlebih dahulu, membandingkannya dengan sumber lain, lalu menguji kebenarannya dalam pengalaman nyata. Ia juga mengikuti perkembangan berita Indonesia setiap hari, mulai dari politik dan kinerja pemerintahan, ekonomi, sains, hingga isu lingkungan seperti kebakaran hutan dan lahan.\n\nDalam hal kepribadian, Hans mengidentifikasi dirinya sebagai ENTJ dalam MBTI, LIE dalam Socionics, dan 3w4 dalam Enneagram. Orang-orang di sekitarnya mengenalnya sebagai sosok yang lugas, langsung ke inti persoalan, dan tidak banyak berbasa-basi. Penampilannya sejalan dengan karakternya: minimalis, rapi, dan cenderung memilih warna-warna kalem.\n\nKe depan, Hans membidik beasiswa magister fully funded di luar negeri, dengan Jepang (terutama Kyoto) dan Edinburgh sebagai tujuan utamanya. Bidang yang ia pertimbangkan antara lain MBA, Manajemen Sumber Daya Manusia, Data Science, Kecerdasan Buatan, dan Ilmu Komputer. Semua pilihan itu mencerminkan benang merah perjalanannya: keinginan untuk memahami manusia secara lebih jernih, dengan data sebagai pijakannya.",
@@ -36,76 +41,23 @@
     "ja": "ハンス、またの名をヌルハニフは、インドネシアの教育者でありクリエイターである。2025年にムハマディヤ・バンドン大学で学士課程を修了した。ハンスにとって大学とは、学位に見合う職に就くための道にとどまらない。考え方そのものを形づくり直す過程であり、卒業論文に取り組んだ経験は、ものの見方を最も大きく変えた出来事の一つとなった。\n\n現在は私立学校で教師と学校オペレーターを兼務している。授業を受け持つかたわら、Dapodik やインドネシア・スマート・プログラム（PIP）といった教育事務も担う。この二つの役割により、教室とデータという二つの世界に日常的に触れている。学校の外では、フリーランスのイラストレーターとして自宅で制作に取り組む。キャリアは自立の上に築くものだと当初から考えており、長期的な目標は自らの事業を立ち上げることだ。\n\n自らを表す言葉として挙げるのは、Teacher、Illustrator、そして Learning Data Science & HR Analytics の三つである。データへの関心は口先だけのものではない。人と組織を数字から理解することを目指し、毎週データサイエンスとHRアナリティクスの演習を続けている。この関心は、知的に最も深く打ち込んでいる分野である心理測定学へとつながる。関心を寄せるのは、性格検査について人々があまり問わない問いだ。その検査はどれほど妥当で信頼できるのか。規準はどのように作られ、妥当性の検証はどのように行われているのか。\n\nそこから、MBTI、ソシオニクス、エニアグラム、さらにはビッグファイブに至る性格類型論への関心も生まれた。とはいえ、これらの理論を鵜呑みにはしない。ソシオニクスにおけるLIE–SEI関係の力学について、段階的かつ批判的な文献研究を行ったこともある。その研究では、情報源の主張と自分の解釈を区別し、文献間の矛盾をたどり、性急な結論を引き出さないよう努めた。性格理論は人を解釈するための道具であって、人間についての絶対的な真実ではない――それがハンスの考えである。\n\nその批判的な姿勢は日々の暮らしにも及ぶ。情報はまず手元に留め、他の情報源と照らし合わせ、実際の経験の中で真偽を確かめるのが習慣だ。インドネシアのニュースも毎日追っており、政治や政府の実績、経済、科学から、森林・土地火災のような環境問題まで幅広く目を通している。\n\n性格については、MBTIではENTJ、ソシオニクスではLIE、エニアグラムでは3w4と自認している。周囲の人々からは、率直で、すぐに本題に入り、無駄な社交辞令を好まない人物として知られている。装いも人柄に通じ、ミニマルで整っており、落ち着いた色合いを好む。\n\n今後は、海外の全額給付型奨学金による修士課程進学を目指しており、日本（とりわけ京都）とエディンバラを第一志望としている。検討している分野は、MBA、人的資源管理、データサイエンス、人工知能、コンピュータサイエンスなどだ。いずれの選択にも、この歩みを貫く一本の糸が通っている。データを足場に、人間をより澄んだ目で理解したいという願いである。",
     "shk": "Hans, whom some do call Nurhanif, is a teacher and a maker of creative works, born of Indonesia, who in the year 2025 did complete a bachelor's degree at Universitas Muhammadiyah Bandung. To Hans, the university was never a mere road unto such labour as befitteth a diploma; 'twas rather a forge wherein the very manner of thought was remade, and the writing of the final thesis proved among the hours that most did change that sight.\n\nHans now serveth as both teacher and school operator at a private school, there instructing pupils and keeping such records of learning as Dapodik and the Program Indonesia Pintar (PIP). This double office maketh Hans familiar with two realms at once: the schoolroom and the ledger of data. Beyond the school walls, Hans laboureth as freelancer and illustrator, working all from home. From the first, Hans hath pictured a calling founded upon independence, and the far ambition is to found an enterprise of one's own.\n\nThree words, saith Hans, do best describe the whole: Teacher, Illustrator, and Learning Data Science & HR Analytics. This love of data is no idle boast; each week doth Hans practise Data Science and HR Analytics, that people and their companies might be understood by number. This passion joineth to the field Hans most earnestly pursueth: psychometrics. Hans is drawn to questions seldom asked of personality tests: how valid and how reliable a test may be, how its norms are framed, and by what methods its validity is tried.\n\nThence sprang a fascination with the typologies of temperament, from MBTI, Socionics, and the Enneagram unto the Big Five. Yet Hans doth not swallow these theories whole. Once did Hans undertake a careful and critical survey of the writings upon the LIE–SEI relation in Socionics, parting the claims of the sources from private interpretation, tracing the contradictions betwixt references, and staying the hand from conclusions too hasty. To Hans, a theory of personality is a tool for interpretation, and no absolute truth concerning humankind.\n\nThat critical temper Hans beareth into every day. 'Tis Hans's custom first to lay information by, then weigh it 'gainst other sources, and at last to try its truth in the crucible of experience. Each day, too, Hans followeth the news of Indonesia: of politics and the deeds of government, of commerce and of science, unto such perils of the land as the burning of forest and field.\n\nOf temperament, Hans doth name the self ENTJ by MBTI, LIE by Socionics, and 3w4 by the Enneagram. Those near at hand know Hans as plain of speech, swift unto the heart of any matter, and sparing of idle courtesies. The outward show agreeth with the inward: spare, well-ordered, and given to colours of a quiet sort.\n\nHereafter, Hans doth aim at a scholarship, its costs borne entire, for a master's degree abroad, with Japan (and Kyoto above all) and Edinburgh foremost in the eye. The fields under weighing include an MBA, Human Resource Management, Data Science, Artificial Intelligence, and Computer Science. Each choice betrayeth the one thread that runneth through the journey: a longing to understand humankind more clearly, with data as the ground whereon to stand."
   },
-  "hobbies": [
-    {
-      "en": "Reading",
-      "id": "Membaca",
-      "fr": "Lecture",
-      "ja": "読書",
-      "shk": "The reading of books"
-    },
-    {
-      "en": "Writing",
-      "id": "Menulis",
-      "fr": "Écriture",
-      "ja": "執筆",
-      "shk": "The penning of words"
-    },
-    {
-      "en": "Photography",
-      "id": "Fotografi",
-      "fr": "Photographie",
-      "ja": "写真",
-      "shk": "Photography"
-    },
-    {
-      "en": "Listening to music",
-      "id": "Mendengarkan musik",
-      "fr": "Écouter de la musique",
-      "ja": "音楽鑑賞",
-      "shk": "Hearkening unto music"
-    }
-  ],
   "interests": [
     {
-      "en": "Technology",
-      "id": "Teknologi",
-      "fr": "Technologie",
-      "ja": "テクノロジー",
-      "shk": "The mechanical arts"
-    },
-    {
-      "en": "History",
-      "id": "Sejarah",
-      "fr": "Histoire",
-      "ja": "歴史",
-      "shk": "History"
-    },
-    {
-      "en": "Design",
-      "id": "Desain",
-      "fr": "Design",
-      "ja": "デザイン",
-      "shk": "Design"
-    },
-    {
-      "en": "Philosophy",
-      "id": "Filsafat",
-      "fr": "Philosophie",
-      "ja": "哲学",
-      "shk": "Philosophy"
-    }
-  ],
-  "learning": [
-    {
-      "title": "Data Science & HR Analytics",
+      "title": {
+        "en": "Data Science & HR Analytics",
+        "id": "Data Science & HR Analytics",
+        "fr": "Data Science & HR Analytics",
+        "ja": "データサイエンスとHRアナリティクス",
+        "shk": "Data Science & HR Analytics"
+      },
       "note": {
-        "en": "Structured practice every week.",
-        "id": "Latihan terstruktur setiap pekan.",
-        "fr": "Entraînement structuré chaque semaine.",
-        "ja": "毎週の体系的な演習。",
-        "shk": "Practice well-ordered, every week."
-      }
+        "en": "Turning people data into better decisions.",
+        "id": "Mengubah data tentang manusia menjadi keputusan yang lebih baik.",
+        "fr": "Transformer les données humaines en meilleures décisions.",
+        "ja": "人に関するデータを、より良い意思決定に生かす。",
+        "shk": "The turning of folk's records into wiser judgement."
+      },
+      "to": "/learning/data-science"
     },
     {
       "title": {
@@ -116,11 +68,126 @@
         "shk": "Psychometrics"
       },
       "note": {
-        "en": "Validity, reliability, and norms of personality tests.",
-        "id": "Validitas, reliabilitas, dan norma tes kepribadian.",
-        "fr": "Validité, fiabilité et normes des tests de personnalité.",
-        "ja": "性格検査の妥当性・信頼性・規準。",
-        "shk": "Of the validity, reliability, and norms of personality tests."
+        "en": "How tests are built, scored, normed and validated.",
+        "id": "Bagaimana tes disusun, diskor, dinormakan, dan divalidasi.",
+        "fr": "Comment les tests sont conçus, notés, étalonnés et validés.",
+        "ja": "検査はどう作られ、採点され、標準化され、妥当性を確かめられるのか。",
+        "shk": "How tests be built, scored, normed, and proven true."
+      }
+    },
+    {
+      "title": {
+        "en": "Personality Typology",
+        "id": "Tipologi Kepribadian",
+        "fr": "Typologie de la personnalité",
+        "ja": "性格類型論",
+        "shk": "The Typology of Temperaments"
+      },
+      "note": {
+        "en": "MBTI and Socionics, read with a critical eye.",
+        "id": "MBTI dan Socionics, dibaca dengan kritis.",
+        "fr": "MBTI et Socionique, lus d'un œil critique.",
+        "ja": "MBTIとソシオニクスを批判的な目で読む。",
+        "shk": "MBTI and Socionics, read with a doubting eye."
+      }
+    },
+    {
+      "title": {
+        "en": "Illustration & Visual Storytelling",
+        "id": "Ilustrasi & Penceritaan Visual",
+        "fr": "Illustration & narration visuelle",
+        "ja": "イラストとビジュアル・ストーリーテリング",
+        "shk": "Illustration & Pictured Tales"
+      },
+      "note": {
+        "en": "Drawing as a way to explain ideas.",
+        "id": "Menggambar sebagai cara menjelaskan gagasan.",
+        "fr": "Le dessin comme moyen d'expliquer les idées.",
+        "ja": "考えを説明する手段としての絵。",
+        "shk": "Drawing, as a means to make plain one's thoughts."
+      }
+    },
+    {
+      "title": {
+        "en": "Education & School Tech",
+        "id": "Pendidikan & Teknologi Sekolah",
+        "fr": "Éducation & technologies scolaires",
+        "ja": "教育とスクールテック",
+        "shk": "Schooling & the Engines of the School"
+      },
+      "note": {
+        "en": "Classrooms, school data systems and lab tools.",
+        "id": "Ruang kelas, sistem data sekolah, dan perangkat laboratorium.",
+        "fr": "Salles de classe, systèmes de données scolaires et outils de laboratoire.",
+        "ja": "教室、学校のデータシステム、実験用の道具。",
+        "shk": "Classrooms, the school's ledgers of data, and instruments of the laboratory."
+      }
+    },
+    {
+      "title": {
+        "en": "Fact-checking & Current Affairs",
+        "id": "Cek Fakta & Isu Terkini",
+        "fr": "Vérification des faits & actualité",
+        "ja": "ファクトチェックと時事",
+        "shk": "The Trying of Facts & Matters of the Day"
+      },
+      "note": {
+        "en": "Trade, environment, and AI’s real-world footprint.",
+        "id": "Perdagangan, lingkungan, dan jejak nyata AI di dunia.",
+        "fr": "Commerce, environnement et empreinte réelle de l'IA.",
+        "ja": "貿易、環境、そしてAIが現実の世界に残す足跡。",
+        "shk": "Trade, the natural world, and the true footprint of AI upon the earth."
+      }
+    }
+  ],
+  "learning": [
+    {
+      "title": {
+        "en": "Data Science & HR Analytics",
+        "id": "Data Science & HR Analytics",
+        "fr": "Data Science & HR Analytics",
+        "ja": "データサイエンスとHRアナリティクス",
+        "shk": "Data Science & HR Analytics"
+      },
+      "note": {
+        "en": "Weekly hands-on practice in Python (pandas), SQL, statistics, and simple predictive models, applied to HR metrics like turnover and attrition.",
+        "id": "Latihan praktik setiap pekan dengan Python (pandas), SQL, statistik, dan model prediktif sederhana, diterapkan pada metrik SDM seperti turnover dan attrition.",
+        "fr": "Pratique hebdomadaire de Python (pandas), SQL, statistiques et modèles prédictifs simples, appliqués à des indicateurs RH comme le turnover et l'attrition.",
+        "ja": "Python（pandas）、SQL、統計、簡単な予測モデルを毎週実践し、離職率などの人事指標に応用している。",
+        "shk": "Weekly practice, hands upon the work, in Python (pandas), SQL, statistics, and simple engines of prediction, applied unto the reckonings of HR, as turnover and attrition."
+      },
+      "to": "/learning/data-science"
+    },
+    {
+      "title": {
+        "en": "Psychometrics",
+        "id": "Psikometri",
+        "fr": "Psychométrie",
+        "ja": "心理測定学",
+        "shk": "Psychometrics"
+      },
+      "note": {
+        "en": "How tests are scored, normed, and validated, with a focus on the reliability and validity of personality instruments.",
+        "id": "Bagaimana tes diskor, dinormakan, dan divalidasi, dengan fokus pada reliabilitas dan validitas instrumen kepribadian.",
+        "fr": "Comment les tests sont notés, étalonnés et validés, en particulier la fidélité et la validité des instruments de personnalité.",
+        "ja": "検査の採点、標準化、妥当性の検証。特に性格検査の信頼性と妥当性に注目している。",
+        "shk": "How tests be scored, normed, and proven, with especial regard to the soundness and truth of instruments that measure temperament."
+      }
+    },
+    {
+      "title": {
+        "en": "Digital Illustration",
+        "id": "Ilustrasi Digital",
+        "fr": "Illustration numérique",
+        "ja": "デジタルイラスト",
+        "shk": "Illustration by Digital Means"
+      },
+      "note": {
+        "en": "Leveling up my 2D illustration and developing a semi-realistic digital painting style.",
+        "id": "Meningkatkan kemampuan ilustrasi 2D saya dan mengembangkan gaya lukis digital semi-realis.",
+        "fr": "Progresser en illustration 2D et développer un style de peinture numérique semi-réaliste.",
+        "ja": "2Dイラストの腕を磨き、セミリアルなデジタルペイントの画風を育てている。",
+        "shk": "The bettering of mine art in two dimensions, and the growing of a painting style half-true to life, by digital means."
       }
     }
   ],
@@ -143,6 +210,13 @@
     }
   ],
   "projects": {
+    "kicker": {
+      "en": "Dispatches from the Workshop",
+      "id": "Kabar dari Bengkel",
+      "fr": "Nouvelles de l'atelier",
+      "ja": "工房だより",
+      "shk": "Tidings from the Workshop"
+    },
     "updated": {
       "en": "November 2026",
       "id": "November 2026",
@@ -150,152 +224,220 @@
       "ja": "2026年11月",
       "shk": "November, 2026"
     },
-    "items": [
+    "sections": [
       {
         "title": {
-          "en": "Preparing for Graduate Study",
-          "id": "Persiapan Studi Magister",
-          "fr": "Préparation au master",
-          "ja": "大学院進学の準備",
-          "shk": "In Preparation for Graduate Study"
+          "en": "Personal Projects",
+          "id": "Proyek Pribadi",
+          "fr": "Projets personnels",
+          "ja": "個人プロジェクト",
+          "shk": "Works of Mine Own Hand"
         },
-        "body": {
-          "en": "Hans is preparing to pursue a master's degree through a fully funded scholarship abroad, with Japan (especially Kyoto) and Edinburgh as the main destinations. The fields under consideration include an MBA, Human Resource Management, Data Science, Artificial Intelligence, and Computer Science. Every week Hans tracks open scholarship opportunities so that requirements and deadlines can be prepared well in advance.",
-          "id": "Hans sedang mempersiapkan diri untuk melanjutkan studi magister melalui beasiswa fully funded di luar negeri, dengan Jepang (terutama Kyoto) dan Edinburgh sebagai tujuan utama. Bidang yang ia pertimbangkan meliputi MBA, Manajemen Sumber Daya Manusia, Data Science, Kecerdasan Buatan, dan Ilmu Komputer. Setiap pekan ia memantau peluang beasiswa yang terbuka agar bisa menyiapkan persyaratan dan tenggat jauh-jauh hari.",
-          "fr": "Hans se prépare à poursuivre un master grâce à une bourse entièrement financée à l'étranger, avec le Japon (surtout Kyoto) et Édimbourg comme destinations principales. Les domaines envisagés : MBA, gestion des ressources humaines, science des données, intelligence artificielle et informatique. Chaque semaine, Hans suit les appels à candidatures ouverts afin de préparer dossiers et échéances bien à l'avance.",
-          "ja": "ハンスは海外の全額給付型奨学金による修士課程進学に向けて準備を進めている。主な志望先は日本（特に京都）とエディンバラ。検討中の分野はMBA、人的資源管理、データサイエンス、人工知能、コンピュータサイエンスである。毎週、募集中の奨学金を確認し、応募要件と締め切りに早めに備えている。",
-          "shk": "Hans doth prepare to pursue a master's degree abroad by way of a scholarship fully funded, with Japan (and Kyoto above all) and Edinburgh as chief destinations. The fields under weighing are the MBA, Human Resource Management, Data Science, Artificial Intelligence, and Computer Science. Each week Hans keepeth watch upon such scholarships as stand open, that their requirements and deadlines be met well beforehand."
-        }
-      },
-      {
-        "title": {
-          "en": "Learning Data Science & HR Analytics",
-          "id": "Belajar Data Science & HR Analytics",
-          "fr": "Apprendre la Data Science & l'HR Analytics",
-          "ja": "データサイエンスとHRアナリティクスの学習",
-          "shk": "The Study of Data Science & HR Analytics"
-        },
-        "body": {
-          "en": "Hans is studying Data Science with a focus on HR Analytics: using data to understand the human dynamics within organisations. A structured practice routine every week sharpens these analytical skills step by step. This learning also lays the groundwork for the planned master's studies.",
-          "id": "Hans mendalami Data Science dengan fokus pada HR Analytics, yaitu pemanfaatan data untuk memahami dinamika manusia dalam organisasi. Ia menjalani latihan terstruktur setiap pekan untuk mengasah kemampuan analisisnya secara bertahap. Proses belajar ini juga menjadi bekal untuk rencana studi magisternya.",
-          "fr": "Hans approfondit la Data Science, avec un accent sur l'HR Analytics : l'usage des données pour comprendre la dynamique humaine au sein des organisations. Un entraînement structuré chaque semaine affûte progressivement ces compétences d'analyse. Cet apprentissage prépare aussi le terrain pour le projet de master.",
-          "ja": "ハンスはHRアナリティクス、すなわちデータを用いて組織における人間の動態を理解する分野に重点を置き、データサイエンスを学んでいる。毎週の体系的な演習を通じて、分析力を段階的に磨いている。この学びは、修士課程進学の計画に向けた土台でもある。",
-          "shk": "Hans studieth Data Science with an eye to HR Analytics: the use of data to understand the motions of people within their companies. Through practice well-ordered each week, these skills of analysis are sharpened by degrees. This learning doth likewise lay the ground for the master's study intended."
-        }
-      },
-      {
-        "title": {
-          "en": "Psychometrics & Personality Typology",
-          "id": "Kajian Psikometri & Tipologi Kepribadian",
-          "fr": "Psychométrie & typologie de la personnalité",
-          "ja": "心理測定学と性格類型論の研究",
-          "shk": "Of Psychometrics & the Typologies of Temperament"
-        },
-        "body": {
-          "en": "Hans studies psychometrics and personality typology with a critical approach. Current work includes:",
-          "id": "Hans menekuni psikometri dan tipologi kepribadian dengan pendekatan kritis. Saat ini ia mengerjakan beberapa hal:",
-          "fr": "Hans étudie la psychométrie et la typologie de la personnalité avec une approche critique. Travaux en cours :",
-          "ja": "ハンスは批判的な姿勢で心理測定学と性格類型論に取り組んでいる。現在の取り組みは次のとおり。",
-          "shk": "Hans pursueth psychometrics and the typologies of temperament with a critical eye. These labours are now in hand:"
-        },
-        "points": [
+        "groups": [
           {
             "title": {
-              "en": "A literature review of the LIE–SEI relation in Socionics.",
-              "id": "Kajian literatur relasi LIE–SEI dalam Socionics.",
-              "fr": "Une revue de littérature sur la relation LIE–SEI en Socionique.",
-              "ja": "ソシオニクスにおけるLIE–SEI関係の文献研究。",
-              "shk": "A survey of the writings upon the LIE–SEI relation in Socionics."
+              "en": "Creative Writing & Worldbuilding",
+              "id": "Penulisan Kreatif & Pembangunan Dunia",
+              "fr": "Écriture créative & création d'univers",
+              "ja": "創作と世界観づくり",
+              "shk": "Creative Writing & the Building of Worlds"
             },
-            "body": {
-              "en": "A step-by-step analysis that separates the sources' claims from personal interpretation, traces contradictions between references, and avoids hasty conclusions.",
-              "id": "Analisis bertahap yang memisahkan klaim sumber dari tafsiran pribadi, menelusuri kontradiksi antarreferensi, dan menghindari kesimpulan yang terburu-buru.",
-              "fr": "Une analyse progressive qui distingue les affirmations des sources des interprétations personnelles, retrace les contradictions entre références et évite les conclusions hâtives.",
-              "ja": "情報源の主張と個人的な解釈を切り分け、文献間の矛盾をたどり、性急な結論を避けながら段階的に分析している。",
-              "shk": "An analysis by degrees, that parteth the sources' claims from private interpretation, traceth contradictions betwixt references, and shunneth conclusions too hasty."
-            }
-          },
-          {
-            "title": {
-              "en": "A self-observation report on cognitive functions based on MBTI and Socionics.",
-              "id": "Laporan observasi mandiri tentang fungsi kognitif berdasarkan MBTI dan Socionics.",
-              "fr": "Un rapport d'auto-observation sur les fonctions cognitives selon le MBTI et la Socionique.",
-              "ja": "MBTIとソシオニクスに基づく認知機能の自己観察レポート。",
-              "shk": "A report of self-observation upon the cognitive functions, after MBTI and Socionics."
-            },
-            "body": {
-              "en": "Still in development, moving from a collection of theories toward a complete observational report.",
-              "id": "Laporan ini masih dikembangkan agar bergeser dari kumpulan teori menjadi laporan observasi yang utuh.",
-              "fr": "Encore en cours d'élaboration, pour passer d'un recueil de théories à un véritable rapport d'observation.",
-              "ja": "理論の寄せ集めから、まとまった観察レポートへと発展させている途中である。",
-              "shk": "Yet in the making, that it may grow from a mere gathering of theories into a report of observation whole and entire."
-            }
-          },
-          {
-            "title": {
-              "en": "Testing the consistency of personality test results.",
-              "id": "Uji konsistensi hasil tes kepribadian.",
-              "fr": "Un test de cohérence des résultats de tests de personnalité.",
-              "ja": "性格検査結果の一貫性の検証。",
-              "shk": "A trial of the constancy of personality test results."
-            },
-            "body": {
-              "en": "Hans compares results across several instruments and models, including a Big Five retest (IPIP-NEO-300) two months apart, to see how stable the results remain over time.",
-              "id": "Hans membandingkan hasil dari beberapa instrumen dan model, termasuk tes ulang Big Five (IPIP-NEO-300) dengan jeda dua bulan, untuk melihat seberapa stabil hasilnya dari waktu ke waktu.",
-              "fr": "Hans compare les résultats de plusieurs instruments et modèles, dont un nouveau passage du Big Five (IPIP-NEO-300) à deux mois d'intervalle, pour mesurer leur stabilité dans le temps.",
-              "ja": "複数の検査や理論モデルの結果を比較している。2か月の間隔を置いたビッグファイブ（IPIP-NEO-300）の再検査も含め、結果が時間を経てどれほど安定しているかを確かめている。",
-              "shk": "Hans compareth the results of divers instruments and models, a Big Five retest (IPIP-NEO-300) two months apart among them, to learn how steadfast those results remain as time doth pass."
-            }
+            "items": [
+              {
+                "title": "Ascendant",
+                "tagline": {
+                  "en": "Novel",
+                  "id": "Novel",
+                  "fr": "Roman",
+                  "ja": "小説",
+                  "shk": "A novel"
+                }
+              },
+              {
+                "title": "Days Before Us",
+                "tagline": {
+                  "en": "Novel",
+                  "id": "Novel",
+                  "fr": "Roman",
+                  "ja": "小説",
+                  "shk": "A novel"
+                }
+              },
+              {
+                "title": "Zahir Chronicles",
+                "tagline": {
+                  "en": "Fictional lore, made for fun with my circle",
+                  "id": "Lore fiksi, dibuat untuk bersenang-senang bersama lingkaran pertemanan saya",
+                  "fr": "Un univers de fiction, créé pour le plaisir avec mon cercle d'amis",
+                  "ja": "仲間内で楽しむために作った架空の伝承",
+                  "shk": "A fictive lore, wrought for merriment with mine own circle"
+                }
+              }
+            ]
           }
         ]
       },
       {
         "title": {
-          "en": "Education & School Administration",
-          "id": "Pendidikan & Administrasi Sekolah",
-          "fr": "Éducation & administration scolaire",
-          "ja": "教育と学校事務",
-          "shk": "Of Schooling & the Keeping of School Records"
+          "en": "Commercial Projects",
+          "id": "Proyek Komersial",
+          "fr": "Projets commerciaux",
+          "ja": "商業プロジェクト",
+          "shk": "Works for Commerce"
         },
-        "body": {
-          "en": "As both a teacher and a school operator, Hans manages educational administration such as Dapodik and the Program Indonesia Pintar (PIP), and keeps track of policy developments and updates to both systems every week.",
-          "id": "Sebagai guru sekaligus operator sekolah, Hans mengelola administrasi pendidikan seperti Dapodik dan Program Indonesia Pintar (PIP). Ia rutin memantau perkembangan kebijakan dan pembaruan kedua sistem tersebut setiap pekan.",
-          "fr": "Entre enseignement et administration scolaire, Hans gère notamment Dapodik et le Programme Indonesia Pintar (PIP), et suit chaque semaine l'évolution des politiques et les mises à jour de ces deux systèmes.",
-          "ja": "教師と学校オペレーターを兼務し、Dapodik（全国教育基本データ）やインドネシア・スマート・プログラム（PIP）などの教育事務を担当している。両制度の政策動向やシステム更新も毎週確認している。",
-          "shk": "As teacher and school operator both, Hans keepeth the records of learning, as Dapodik and the Program Indonesia Pintar (PIP), and each week watcheth for new decrees and amendments to both systems."
-        }
-      },
+        "org": "Alayyubi Group",
+        "groups": [
+          {
+            "title": {
+              "en": "Handcrafted Fashion",
+              "id": "Fesyen Jahitan Tangan",
+              "fr": "Mode cousue main",
+              "ja": "手縫いのファッション",
+              "shk": "Garments Sewn by Hand"
+            },
+            "items": [
+              {
+                "title": "ALYBE",
+                "tagline": {
+                  "en": "Hand-sewn fashion brand",
+                  "id": "Brand fesyen jahitan tangan",
+                  "fr": "Marque de mode cousue main",
+                  "ja": "手縫いのファッションブランド",
+                  "shk": "A house of garments sewn by hand"
+                }
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Art & Illustration",
+              "id": "Seni & Ilustrasi",
+              "fr": "Art & illustration",
+              "ja": "アートとイラスト",
+              "shk": "Art & Illustration"
+            },
+            "items": [
+              {
+                "title": "Art Flows ON",
+                "tagline": {
+                  "en": "Art & illustration project",
+                  "id": "Proyek seni & ilustrasi",
+                  "fr": "Projet d'art et d'illustration",
+                  "ja": "アートとイラストのプロジェクト",
+                  "shk": "A work of art & illustration"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "education": {
+    "kicker": {
+      "en": "From the Lecture Hall",
+      "id": "Dari Ruang Kuliah",
+      "fr": "Depuis l'amphithéâtre",
+      "ja": "講義室より",
+      "shk": "From the Hall of Learning"
+    },
+    "updated": {
+      "en": "November 2026",
+      "id": "November 2026",
+      "fr": "novembre 2026",
+      "ja": "2026年11月",
+      "shk": "November, 2026"
+    },
+    "sections": [
       {
         "title": {
-          "en": "Freelance & Illustration",
-          "id": "Freelance & Ilustrasi",
-          "fr": "Freelance & illustration",
-          "ja": "フリーランスとイラストレーション",
-          "shk": "Freelance Labours & Illustration"
+          "en": "Education History",
+          "id": "Riwayat Pendidikan",
+          "fr": "Parcours scolaire",
+          "ja": "学歴",
+          "shk": "A Record of Schooling"
         },
-        "body": {
-          "en": "Outside school, Hans takes on freelance and illustration projects from home. This independence forms the foundation of a long-term plan to build an independent business.",
-          "id": "Di luar sekolah, Hans mengerjakan proyek freelance dan ilustrasi dari rumah. Kemandirian ini menjadi fondasi rencana jangka panjangnya untuk membangun usaha sendiri.",
-          "fr": "En dehors de l'école, Hans mène des projets freelance et d'illustration depuis la maison. Cette indépendance constitue le socle d'un projet à long terme : créer sa propre entreprise.",
-          "ja": "学校の外では、自宅でフリーランスの仕事とイラスト制作に取り組んでいる。この自立した働き方が、いずれ自分の事業を築くという長期的な計画の土台となっている。",
-          "shk": "Beyond the school, Hans undertaketh freelance and illustrative works from home. This independence is the cornerstone of a long design: to found an enterprise of one's own."
-        }
-      },
+        "groups": [
+          {
+            "items": [
+              {
+                "title": "Universitas Muhammadiyah Bandung",
+                "tagline": {
+                  "en": "Bachelor's degree · 2025",
+                  "id": "Sarjana (S1) · 2025",
+                  "fr": "Licence · 2025",
+                  "ja": "学士 · 2025年",
+                  "shk": "Bachelor's degree · 2025"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "kicker": {
+      "en": "Employment Gazette",
+      "id": "Warta Pekerjaan",
+      "fr": "Gazette de l'emploi",
+      "ja": "勤務録",
+      "shk": "The Gazette of Employments"
+    },
+    "updated": {
+      "en": "November 2026",
+      "id": "November 2026",
+      "fr": "novembre 2026",
+      "ja": "2026年11月",
+      "shk": "November, 2026"
+    },
+    "sections": [
       {
         "title": {
-          "en": "Keeping Up with Current Affairs",
-          "id": "Literasi Isu Terkini",
-          "fr": "Veille sur l'actualité",
-          "ja": "時事への関心",
-          "shk": "Of Keeping Abreast of the Times"
+          "en": "Work Experience",
+          "id": "Pengalaman Kerja",
+          "fr": "Expérience professionnelle",
+          "ja": "職歴",
+          "shk": "Labours & Employments"
         },
-        "body": {
-          "en": "Hans follows developments in Indonesia every day, from politics and government performance to the economy and science, with particular attention to environmental issues such as forest and land fires.",
-          "id": "Hans mengikuti perkembangan Indonesia setiap hari, mulai dari politik dan kinerja pemerintahan, ekonomi, hingga sains. Ia juga menaruh perhatian khusus pada isu lingkungan seperti kebakaran hutan dan lahan.",
-          "fr": "Hans suit chaque jour l'actualité indonésienne, de la politique et de l'action gouvernementale à l'économie et aux sciences, avec une attention particulière aux questions environnementales comme les incendies de forêts et de terres.",
-          "ja": "インドネシアの動向を毎日追っている。政治や政府の実績、経済から科学まで幅広く、森林・土地火災といった環境問題には特に注意を払っている。",
-          "shk": "Each day Hans followeth the fortunes of Indonesia, from politics and the deeds of government to commerce and science, and giveth especial heed to the perils of the land, such as the burning of forest and field."
-        }
+        "groups": [
+          {
+            "items": [
+              {
+                "title": {
+                  "en": "Teacher & School Operator",
+                  "id": "Guru & Operator Sekolah",
+                  "fr": "Enseignement & gestion administrative scolaire",
+                  "ja": "教員・学校オペレーター",
+                  "shk": "Teacher & Keeper of the School's Records"
+                },
+                "tagline": {
+                  "en": "Private school · Present",
+                  "id": "Sekolah swasta · Sekarang",
+                  "fr": "École privée · Aujourd'hui",
+                  "ja": "私立学校 · 現在",
+                  "shk": "A private school · To this day"
+                }
+              },
+              {
+                "title": {
+                  "en": "Freelance Illustrator",
+                  "id": "Ilustrator Freelance",
+                  "fr": "Illustration en freelance",
+                  "ja": "フリーランスのイラストレーター",
+                  "shk": "Illustrator for Hire"
+                },
+                "tagline": {
+                  "en": "Self-employed · Remote",
+                  "id": "Mandiri · Jarak jauh",
+                  "fr": "À son compte · À distance",
+                  "ja": "個人事業 · リモート",
+                  "shk": "In one's own employ · From afar"
+                }
+              }
+            ]
+          }
+        ]
       }
     ]
   }

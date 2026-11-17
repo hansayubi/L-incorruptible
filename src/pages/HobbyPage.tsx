@@ -1,0 +1,472 @@
+import { Link, useParams } from "react-router";
+import { EntryBody } from "@/components/Dispatch";
+import { L, T } from "@/components/i18n/LangProvider";
+import { useLang } from "@/components/i18n/lang-context";
+import { getHobbies, getHobby, getLearningPage, getLearningPages } from "@/lib/content";
+import { toRoman } from "@/lib/format";
+import { DEFAULT_LANG, DICT, pick, type DictKey } from "@/lib/i18n";
+import { usePageTitle } from "@/lib/meta";
+import type { Hobby, HobbyEntry, HobbySection } from "@/lib/types";
+import NotFoundPage from "./NotFoundPage";
+
+// Halaman hobi (/hobbies/:slug, content/hobbies.json) & halaman belajar (/learning/:slug, content/learning.json).
+// Keduanya memakai kerangka TopicPage yang sama. Satu halaman bisa punya beberapa bagian.
+// layout "roadmap" → tahapan belajar berstatus + bar progres keseluruhan
+// layout "list"    → daftar bernomor Romawi (buku, tulisan, lagu); `expandable` → baris bisa diklik
+//                    untuk membuka penjelasan (gaya Catatan Edisi)
+// layout "gallery" → kisi foto berbingkai
+// Selama `entries` kosong, tampil `placeholders` baris/bingkai "Segera diisi".
+function EntryHead({ e }: { e: HobbyEntry }) {
+  return (
+    <div className="flex-1 min-w-0">
+      <p className="font-display font-bold text-lg sm:text-xl leading-snug group-open:text-brass">
+        <L v={e.title} />
+      </p>
+      {e.note && (
+        <p className="text-sm italic text-umber leading-snug mt-0.5">
+          <L v={e.note} />
+        </p>
+      )}
+    </div>
+  );
+}
+
+const NO = "w-14 sm:w-28 shrink-0 text-[0.68rem] uppercase tracking-[0.18em] text-brass";
+
+function ListLayout({ section }: { section: HobbySection }) {
+  const empty = section.entries.length === 0;
+  const rows = empty ? Array.from({ length: section.placeholders ?? 3 }) : section.entries;
+  return (
+    <ol>
+      {rows.map((_, i) => {
+        const e = section.entries[i];
+        if (e && section.expandable) {
+          return (
+            <li key={i} className="border-b border-fog">
+              <details className="edition group">
+                <summary className="flex items-start gap-3 sm:gap-5 py-3 px-1 cursor-pointer list-none select-none hover:bg-fog/25">
+                  <span className={`${NO} pt-1.5`}>No. {toRoman(i + 1)}</span>
+                  <EntryHead e={e} />
+                  <span
+                    aria-hidden
+                    className="shrink-0 pt-1 font-display text-xl leading-none text-umber transition-transform duration-200 group-open:rotate-90"
+                  >
+                    ›
+                  </span>
+                </summary>
+                <div className="pb-5 pl-1 sm:pl-[8.25rem] pr-1 sm:pr-10 max-w-[64rem]">
+                  <EntryBody body={e.body} points={e.points} />
+                </div>
+              </details>
+            </li>
+          );
+        }
+        return (
+          <li key={i} className="flex items-baseline gap-3 sm:gap-5 border-b border-fog py-3 px-1">
+            <span className={NO}>No. {toRoman(i + 1)}</span>
+            {e ? (
+              <EntryHead e={e} />
+            ) : (
+              <p className="flex-1 border-b border-dashed border-fog italic text-umber/70 text-sm pb-0.5">
+                <T k="hobby.soon" />
+              </p>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+const HATCH = {
+  backgroundColor: "var(--color-fog)",
+  backgroundImage:
+    "repeating-linear-gradient(135deg, rgb(31 30 24 / 0.07) 0 1px, transparent 1px 6px)," +
+    "radial-gradient(ellipse at center, transparent 45%, rgb(31 30 24 / 0.18))",
+};
+
+function GalleryLayout({ section }: { section: HobbySection }) {
+  const empty = section.entries.length === 0;
+  const frames = empty ? Array.from({ length: section.placeholders ?? 6 }) : section.entries;
+  return (
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {frames.map((_, i) => {
+        const e = section.entries[i];
+        return (
+          <figure key={i} className="break-inside-avoid">
+            <div className="border border-ink p-1 bg-paper">
+              {e?.src ? (
+                <img
+                  src={e.src}
+                  alt={pick(e.title, DEFAULT_LANG)}
+                  className="block w-full aspect-[4/3] object-cover"
+                  loading="lazy"
+                />
+              ) : (
+                <div
+                  aria-hidden
+                  className="aspect-[4/3] flex items-center justify-center"
+                  style={HATCH}
+                >
+                  <span className="kicker !text-umber"><T k="home.photo.placeholder" /></span>
+                </div>
+              )}
+            </div>
+            <figcaption className="rule-thin mt-1.5 pt-1 text-xs italic text-umber leading-snug">
+              <span className="not-italic text-brass">No. {toRoman(i + 1)}</span>
+              {e ? (
+                <>
+                  {" — "}
+                  <L v={e.title} />
+                  {e.note && (
+                    <>
+                      {", "}
+                      <L v={e.note} />
+                    </>
+                  )}
+                </>
+              ) : null}
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
+
+// Progress baca per buku = bab dibaca / jumlah bab. `read` kosong → "— / N bab" dengan bar kosong.
+function ReadingProgress({ read, total }: { read?: number; total: number }) {
+  const { lang } = useLang();
+  const t = DICT[lang];
+  const done = read != null ? Math.min(Math.max(read, 0), total) : null;
+  const pct = done != null ? Math.round((done / total) * 100) : 0;
+  return (
+    <div className="mt-2">
+      <div
+        role="progressbar"
+        aria-label={t["hobby.progress"]}
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={done ?? undefined}
+        className="h-1.5 bg-fog/60 border border-ink/20"
+      >
+        <div className="h-full bg-brass" style={{ width: `${pct}%` }} />
+      </div>
+      <p className="mt-1 flex justify-between text-[0.68rem] uppercase tracking-[0.12em] text-umber tabular-nums">
+        <span>
+          {done ?? "—"} / {total} {t["hobby.chapters"]}
+        </span>
+        {done != null && <span className={done === total ? "text-brass" : ""}>{done === total ? t["hobby.finished"] : `${pct}%`}</span>}
+      </p>
+    </div>
+  );
+}
+
+// Rak buku: sampul berbingkai + judul, subjudul, penulis, progress bab. Tanpa sampul → bingkai arsir berisi judul.
+function BooksLayout({ section }: { section: HobbySection }) {
+  return (
+    <ol className="grid gap-x-6 gap-y-8 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+      {section.entries.map((e, i) => (
+        <li key={i} className="flex">
+          <figure className="flex flex-col w-full">
+            <div className="border border-ink p-1 bg-paper shadow-[3px_3px_0_var(--color-fog)]">
+              {e.cover ? (
+                <img
+                  src={e.cover}
+                  alt={pick(e.title, DEFAULT_LANG)}
+                  // contain: sampul berbeda proporsi tidak terpotong (sisa ruang = kertas)
+                  className="block w-full aspect-[2/3] object-contain"
+                  loading="lazy"
+                />
+              ) : (
+                <div
+                  aria-hidden
+                  className="aspect-[2/3] flex flex-col items-center justify-center gap-2 px-3 text-center"
+                  style={HATCH}
+                >
+                  <span className="font-display font-bold text-lg leading-tight text-ink/80">
+                    <L v={e.title} />
+                  </span>
+                  <span className="kicker !text-umber !text-[0.6rem]"><T k="hobby.nocover" /></span>
+                </div>
+              )}
+            </div>
+            {/* flex-1 + progress mt-auto → bar sejajar di bawah, walau subjudul beda panjang */}
+            <figcaption className="rule-thin mt-2 pt-1.5 flex-1 flex flex-col">
+              <p className="text-[0.65rem] uppercase tracking-[0.18em] text-brass">No. {toRoman(i + 1)}</p>
+              <p className="font-display font-bold text-base sm:text-lg leading-snug mt-0.5">
+                <L v={e.title} />
+              </p>
+              {e.note && (
+                <p className="text-xs italic text-umber leading-snug mt-0.5">
+                  <L v={e.note} />
+                </p>
+              )}
+              {e.author && <p className="text-sm text-olive mt-1">{e.author}</p>}
+              {e.chapters ? (
+                <div className="mt-auto">
+                  <ReadingProgress read={e.chaptersRead} total={e.chapters} />
+                </div>
+              ) : null}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+// Tahapan belajar (roadmap): ringkasan progres di atas, lalu tiap tahap = baris bisa diklik dengan
+// penanda status (✓ selesai · ◐ sedang dipelajari · ○ direncanakan) yang tersambung garis vertikal.
+const STATUS_KEY = { done: "learning.done", progress: "learning.progress", planned: "learning.planned" } as const;
+
+function StatusMark({ status }: { status: NonNullable<HobbyEntry["status"]> }) {
+  if (status === "done") {
+    return (
+      <span className="grid place-items-center size-6 rounded-full bg-brass text-paper text-xs ring-4 ring-paper">✓</span>
+    );
+  }
+  if (status === "progress") {
+    return (
+      <span
+        className="block size-6 rounded-full border-2 border-brass ring-4 ring-paper"
+        style={{ background: "linear-gradient(90deg, var(--color-brass) 50%, var(--color-paper) 50%)" }}
+      />
+    );
+  }
+  return <span className="block size-6 rounded-full border-2 border-fog bg-paper ring-4 ring-paper" />;
+}
+
+/** Status tahap: dari checklist topik bila ada yang dicentang, selain itu dari `status` di JSON. */
+function stageStatus(e: HobbyEntry): NonNullable<HobbyEntry["status"]> {
+  const topics = e.topics ?? [];
+  const checked = topics.filter((tp) => tp.done).length;
+  if (topics.length > 0 && checked === topics.length) return "done";
+  if (checked > 0) return "progress";
+  return e.status ?? "planned";
+}
+
+// Checklist sub-topik tahap + sumber belajar yang direkomendasikan roadmap.sh.
+function TopicChecklist({ topics }: { topics: NonNullable<HobbyEntry["topics"]> }) {
+  const { lang } = useLang();
+  const t = DICT[lang];
+  return (
+    <ul className="mt-4 space-y-3">
+      {topics.map((tp, j) => (
+        <li key={j} className="flex gap-3">
+          <span
+            aria-label={tp.done ? t["learning.done"] : t["learning.planned"]}
+            className={`mt-0.5 grid place-items-center size-4 shrink-0 border text-[0.65rem] leading-none ${
+              tp.done ? "bg-brass border-brass text-paper" : "border-ink/50 bg-paper"
+            }`}
+          >
+            {tp.done ? "✓" : ""}
+          </span>
+          <div className="min-w-0">
+            <p className={`font-bold leading-snug ${tp.done ? "text-umber line-through decoration-brass/60" : ""}`}>{tp.title}</p>
+            {tp.resources && tp.resources.length > 0 && (
+              <ul className="mt-1 space-y-0.5 text-sm text-olive">
+                {tp.resources.map((r, k) => (
+                  <li key={k} className="flex flex-wrap items-baseline gap-x-2">
+                    <span className="text-[0.62rem] uppercase tracking-[0.15em] text-brass">{r.type}</span>
+                    <span>{r.title}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function RoadmapLayout({ section }: { section: HobbySection }) {
+  const { lang } = useLang();
+  const t = DICT[lang];
+  const statuses = section.entries.map(stageStatus);
+  const done = statuses.filter((s) => s === "done").length;
+  const active = statuses.filter((s) => s === "progress").length;
+  // Progres keseluruhan = topik yang dicentang / semua topik (tanpa topik: per tahap).
+  const allTopics = section.entries.flatMap((e) => e.topics ?? []);
+  const topicsDone = allTopics.filter((tp) => tp.done).length;
+  const pct = allTopics.length
+    ? Math.round((topicsDone / allTopics.length) * 100)
+    : statuses.length
+      ? Math.round((done / statuses.length) * 100)
+      : 0;
+
+  return (
+    <div>
+      <div className="py-4 border-b border-fog">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[0.7rem] uppercase tracking-[0.15em] text-umber tabular-nums">
+          <span>
+            {allTopics.length > 0 && (
+              <>
+                <span className="text-ink font-bold">{topicsDone} / {allTopics.length}</span> {t["learning.topicsDone"]}
+                {" · "}
+              </>
+            )}
+            <span className="text-ink font-bold">{done} / {statuses.length}</span> {t["learning.stagesDone"]}
+            {active > 0 && (
+              <>
+                {" · "}
+                <span className="text-brass">{active}</span> {t["learning.stagesActive"]}
+              </>
+            )}
+          </span>
+          <span>{pct}%</span>
+        </div>
+        <div
+          role="progressbar"
+          aria-label={t["hobby.progress"]}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={pct}
+          className="mt-2 h-2 bg-fog/60 border border-ink/20"
+        >
+          <div className="h-full bg-brass" style={{ width: `${pct}%` }} />
+        </div>
+      </div>
+
+      <ol className="relative">
+        {/* garis vertikal penghubung tahap */}
+        <span aria-hidden className="absolute left-[calc(0.25rem+11px)] top-6 bottom-6 w-0.5 bg-fog" />
+        {section.entries.map((e, i) => {
+          const status = statuses[i];
+          const topics = e.topics ?? [];
+          const checked = topics.filter((tp) => tp.done).length;
+          return (
+            <li key={i} className="relative border-b border-fog">
+              <details className="edition group">
+                <summary className="flex items-start gap-3 sm:gap-5 py-4 px-1 cursor-pointer list-none select-none hover:bg-fog/25">
+                  <span className="relative shrink-0 pt-0.5">
+                    <StatusMark status={status} />
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[0.65rem] uppercase tracking-[0.18em] text-brass">
+                      No. {toRoman(i + 1)} · <span className={status === "planned" ? "text-umber" : ""}>{t[STATUS_KEY[status]]}</span>
+                      {topics.length > 0 && (
+                        <span className="text-umber tabular-nums">
+                          {" · "}
+                          {checked} / {topics.length} {t["learning.topics"]}
+                        </span>
+                      )}
+                    </p>
+                    <EntryHead e={e} />
+                  </div>
+                  <span
+                    aria-hidden
+                    className="shrink-0 pt-1 font-display text-xl leading-none text-umber transition-transform duration-200 group-open:rotate-90"
+                  >
+                    ›
+                  </span>
+                </summary>
+                <div className="pb-5 pl-11 sm:pl-14 pr-1 sm:pr-10 max-w-[64rem]">
+                  <EntryBody body={e.body} points={e.points} />
+                  {topics.length > 0 && <TopicChecklist topics={topics} />}
+                </div>
+              </details>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+export default function HobbyPage() {
+  const { slug } = useParams();
+  const hobby = getHobby(slug);
+  return <TopicPage page={hobby} all={getHobbies()} base="/hobbies" kicker="home.hobbies.kicker" others="hobby.others" />;
+}
+
+/** /learning/:slug — halaman belajar (content/learning.json), mis. Data Science & HR Analytics. */
+export function LearningPage() {
+  const { slug } = useParams();
+  const page = getLearningPage(slug);
+  return (
+    <TopicPage page={page} all={getLearningPages()} base="/learning" kicker="home.learning.kicker" others="learning.others" />
+  );
+}
+
+// Kerangka halaman bersama untuk hobi & belajar: kepala, bagian-bagian, lalu tautan kembali & halaman lain.
+function TopicPage({
+  page: hobby,
+  all,
+  base,
+  kicker,
+  others: othersLabel,
+}: {
+  page: Hobby | undefined;
+  all: Hobby[];
+  base: string;
+  kicker: DictKey;
+  others: DictKey;
+}) {
+  usePageTitle(hobby ? pick(hobby.title, DEFAULT_LANG) : "Not Found");
+  if (!hobby) return <NotFoundPage />;
+  const others = all.filter((h) => h.slug !== hobby.slug);
+
+  return (
+    <article>
+      <header className="text-center mb-10">
+        <p className="kicker"><T k={kicker} /></p>
+        <h1 className="font-display font-black text-[clamp(2.25rem,10vw,3.75rem)] mt-2">
+          <L v={hobby.title} />
+        </h1>
+        <p className="italic text-olive mt-3"><L v={hobby.intro} /></p>
+        <div className="rule-double mt-6" />
+      </header>
+
+      <div className="space-y-14">
+        {hobby.sections.map((section, si) => (
+          <section key={si}>
+            <h2 className="font-display font-black text-[clamp(1.75rem,5vw,2.75rem)] leading-tight">
+              <L v={section.heading} />
+            </h2>
+            <div className="rule-thick mt-3" />
+            {section.summary && (
+              <div className="py-3 border-b border-ink">
+                <p className="italic text-olive leading-relaxed text-news [text-align-last:start] max-w-[64rem]">
+                  <L v={section.summary} />
+                </p>
+              </div>
+            )}
+            {section.layout === "gallery" ? (
+              <div className="mt-6">
+                <GalleryLayout section={section} />
+              </div>
+            ) : section.layout === "books" ? (
+              <div className="mt-6">
+                <BooksLayout section={section} />
+              </div>
+            ) : section.layout === "roadmap" ? (
+              <RoadmapLayout section={section} />
+            ) : (
+              <ListLayout section={section} />
+            )}
+          </section>
+        ))}
+      </div>
+
+      <footer className="rule-double mt-12 pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <Link to="/" className="text-sm underline decoration-fog underline-offset-4 hover:text-brass hover:decoration-brass">
+          <T k="hobby.back" />
+        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          {others.length > 0 && <span className="kicker !text-[0.65rem] mr-1"><T k={othersLabel} /></span>}
+          {others.map((h) => (
+            <Link
+              key={h.slug}
+              to={`${base}/${h.slug}`}
+              className="border border-olive px-2.5 py-0.5 text-sm transition-colors hover:bg-ink hover:text-paper hover:border-ink"
+            >
+              <L v={h.title} />
+            </Link>
+          ))}
+        </div>
+      </footer>
+    </article>
+  );
+}

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 import { L, T } from "@/components/i18n/LangProvider";
 import type { DictKey, Localized } from "@/lib/i18n";
 import type { Item } from "@/lib/types";
@@ -6,16 +7,19 @@ import type { Item } from "@/lib/types";
 export function Section({
   kicker,
   title,
+  heading,
   children,
 }: {
   kicker: DictKey;
   title: DictKey;
+  /** Isi judul kustom (mis. dengan tombol di dalamnya); default = teks `title`. */
+  heading?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section>
       <p className="kicker"><T k={kicker} /></p>
-      <h3 className="font-display font-bold text-2xl leading-tight mt-1 mb-3"><T k={title} /></h3>
+      <h3 className="font-display font-bold text-2xl leading-tight mt-1 mb-3">{heading ?? <T k={title} />}</h3>
       <div className="rule-thin mb-3" />
       {children}
     </section>
@@ -30,7 +34,17 @@ export function ItemList({ items }: { items: Item[] }) {
     <ul className="space-y-3">
       {items.map((item, i) => (
         <li key={i}>
-          <p className="font-bold"><L v={item.title} /></p>
+          {item.to ? (
+            <Link
+              to={item.to}
+              className="font-bold underline decoration-fog underline-offset-4 hover:text-brass hover:decoration-brass"
+            >
+              <L v={item.title} />
+              <span aria-hidden className="ml-1 text-brass no-underline">›</span>
+            </Link>
+          ) : (
+            <p className="font-bold"><L v={item.title} /></p>
+          )}
           {item.note && (
             <p className="text-sm text-olive leading-relaxed"><L v={item.note} /></p>
           )}
@@ -40,12 +54,25 @@ export function ItemList({ items }: { items: Item[] }) {
   );
 }
 
-export function TagList({ tags }: { tags: Localized[] }) {
+/** Tag berbingkai. Dengan `to` → tautan ke halamannya sendiri. */
+export function TagList({ tags }: { tags: { label: Localized; to?: string }[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
       {tags.map((tag, i) => (
-        <li key={i} className="border border-olive px-2.5 py-0.5 text-sm">
-          <L v={tag} />
+        <li key={i}>
+          {tag.to ? (
+            <Link
+              to={tag.to}
+              className="inline-block border border-olive px-2.5 py-0.5 text-sm transition-colors hover:bg-ink hover:text-paper hover:border-ink"
+            >
+              <L v={tag.label} />
+              <span aria-hidden className="ml-1 text-brass">›</span>
+            </Link>
+          ) : (
+            <span className="inline-block border border-olive px-2.5 py-0.5 text-sm">
+              <L v={tag.label} />
+            </span>
+          )}
         </li>
       ))}
     </ul>

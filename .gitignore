@@ -41,3 +41,7 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# Foto asli yang tidak dipakai website (hanya di laptop)
+/public/img/foto-featureProfile.png
+/public/img/photo_2023-06-20_19-01-43.jpg

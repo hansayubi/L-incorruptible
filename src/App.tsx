@@ -2,9 +2,14 @@ import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router";
 import { Footer } from "@/components/Footer";
 import { LangProvider } from "@/components/i18n/LangProvider";
+import { MusicProvider } from "@/components/music/MusicProvider";
 import { Navbar } from "@/components/Navbar";
+import { BigBen } from "@/components/BigBen";
+import { PageScrollbar } from "@/components/PageScrollbar";
 import { getProfile } from "@/lib/content";
+import ChangelogPage from "@/pages/ChangelogPage";
 import ContactPage from "@/pages/ContactPage";
+import HobbyPage, { LearningPage } from "@/pages/HobbyPage";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import TimelinePage from "@/pages/TimelinePage";
@@ -19,24 +24,35 @@ export function App() {
   const profile = getProfile();
   return (
     <LangProvider>
-      <Navbar masthead={profile.masthead} />
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <Suspense fallback={<p className="italic text-umber">Memuat…</p>}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/timeline" element={<TimelinePage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            {AdminLayout && AdminPage && JournalPage && (
-              <Route path="/admin" element={<AdminLayout />}>
-                <Route index element={<AdminPage />} />
-                <Route path="jurnal" element={<JournalPage />} />
-              </Route>
-            )}
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
-      </main>
-      <Footer masthead={profile.masthead} name={profile.name} since={profile.since} />
+      <MusicProvider>
+        <Navbar masthead={profile.masthead} />
+        {/* "Lembar koran": kolom utama berisi semua konten + footer, dibatasi garis tipis hitam dan
+            bayangan 10% di sisi kiri-kanan supaya batasnya terlihat di atas latar kertas. */}
+        <div className="page-sheet flex-1 flex flex-col w-full max-w-6xl mx-auto">
+        <main className="flex-1 w-full px-4 sm:px-6 py-8">
+          <Suspense fallback={<p className="italic text-umber">Memuat…</p>}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/timeline" element={<TimelinePage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/changelog" element={<ChangelogPage />} />
+              <Route path="/hobbies/:slug" element={<HobbyPage />} />
+              <Route path="/learning/:slug" element={<LearningPage />} />
+              {AdminLayout && AdminPage && JournalPage && (
+                <Route path="/admin" element={<AdminLayout />}>
+                  <Route index element={<AdminPage />} />
+                  <Route path="jurnal" element={<JournalPage />} />
+                </Route>
+              )}
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </main>
+        <Footer masthead={profile.masthead} name={profile.name} since={profile.since} />
+        </div>
+        <PageScrollbar />
+        <BigBen />
+      </MusicProvider>
     </LangProvider>
   );
 }

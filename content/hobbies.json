@@ -1,0 +1,511 @@
+[
+  {
+    "slug": "reading",
+    "title": {
+      "en": "Reading",
+      "id": "Membaca",
+      "fr": "Lecture",
+      "ja": "読書",
+      "shk": "The reading of books"
+    },
+    "intro": {
+      "en": "Books, journals, and a personal typology.",
+      "id": "Buku, jurnal, dan tipologi kepribadian.",
+      "fr": "Livres, revues et typologie de la personnalité.",
+      "ja": "本、学術誌、そして性格類型。",
+      "shk": "Books, journals, and a reckoning of temperament."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "The Bookshelf",
+          "id": "Rak Buku",
+          "fr": "La bibliothèque",
+          "ja": "本棚",
+          "shk": "The Bookshelf"
+        },
+        "layout": "books",
+        "entries": [
+          {
+            "title": "The Psychology of Emotion",
+            "note": {
+              "en": "Mengerti Daya Ledak Emosi dan Cara Ampuh Mengelolanya",
+              "id": "Mengerti Daya Ledak Emosi dan Cara Ampuh Mengelolanya",
+              "fr": "Mengerti Daya Ledak Emosi dan Cara Ampuh Mengelolanya",
+              "ja": "Mengerti Daya Ledak Emosi dan Cara Ampuh Mengelolanya",
+              "shk": "Mengerti Daya Ledak Emosi dan Cara Ampuh Mengelolanya"
+            },
+            "author": "David J. Lieberman",
+            "cover": "/img/books/the-psychology-of-emotion.jpg",
+            "chapters": 7,
+            "chaptersRead": 7
+          },
+          {
+            "title": "An Introduction to Game Theory",
+            "author": "Martin J. Osborne",
+            "cover": "/img/books/an-introduction-to-game-theory.jpg",
+            "chapters": 16,
+            "chaptersRead": 1
+          },
+          {
+            "title": "Psychological Types",
+            "note": {
+              "en": "Collected Works, Volume 6",
+              "id": "Collected Works, Jilid 6",
+              "fr": "Œuvres complètes, volume 6",
+              "ja": "全集 第6巻",
+              "shk": "Collected Works, the Sixth Volume"
+            },
+            "author": "C. G. Jung",
+            "cover": "/img/books/psychological-types.jpg",
+            "chapters": 11
+          },
+          {
+            "title": "The Power of Nunchi",
+            "note": {
+              "en": "The Korean Sixth Sense for Winning Friends and Influencing People",
+              "id": "The Korean Sixth Sense for Winning Friends and Influencing People",
+              "fr": "The Korean Sixth Sense for Winning Friends and Influencing People",
+              "ja": "The Korean Sixth Sense for Winning Friends and Influencing People",
+              "shk": "The Korean Sixth Sense for Winning Friends and Influencing People"
+            },
+            "author": "Euny Hong",
+            "cover": "/img/books/the-power-of-nunchi.jpg",
+            "chapters": 9,
+            "chaptersRead": 9
+          },
+          {
+            "title": "The Psychology of Money",
+            "note": {
+              "en": "Timeless Lessons on Wealth, Greed, and Happiness",
+              "id": "Timeless Lessons on Wealth, Greed, and Happiness",
+              "fr": "Timeless Lessons on Wealth, Greed, and Happiness",
+              "ja": "Timeless Lessons on Wealth, Greed, and Happiness",
+              "shk": "Timeless Lessons on Wealth, Greed, and Happiness"
+            },
+            "author": "Morgan Housel",
+            "cover": "/img/books/the-psychology-of-money.jpg",
+            "chapters": 20,
+            "chaptersRead": 1
+          },
+          {
+            "title": "How to Win Friends and Influence People",
+            "author": "Dale Carnegie",
+            "cover": "/img/books/how-to-win-friends.jpg",
+            "chapters": 30,
+            "chaptersRead": 3
+          },
+          {
+            "title": "Emotional Intelligence",
+            "note": {
+              "en": "Why It Can Matter More Than IQ",
+              "id": "Why It Can Matter More Than IQ",
+              "fr": "Why It Can Matter More Than IQ",
+              "ja": "Why It Can Matter More Than IQ",
+              "shk": "Why It Can Matter More Than IQ"
+            },
+            "author": "Daniel Goleman",
+            "cover": "/img/books/emotional-intelligence.jpg",
+            "chapters": 16
+          },
+          {
+            "title": "Surrounded by Idiots",
+            "note": {
+              "en": "The Four Types of Human Behavior",
+              "id": "The Four Types of Human Behavior",
+              "fr": "The Four Types of Human Behavior",
+              "ja": "The Four Types of Human Behavior",
+              "shk": "The Four Types of Human Behavior"
+            },
+            "author": "Thomas Erikson",
+            "cover": "/img/books/surrounded-by-idiots.jpg",
+            "chapters": 21
+          },
+          {
+            "title": "12 Rules for Life",
+            "note": {
+              "en": "An Antidote to Chaos",
+              "id": "An Antidote to Chaos",
+              "fr": "An Antidote to Chaos",
+              "ja": "An Antidote to Chaos",
+              "shk": "An Antidote to Chaos"
+            },
+            "author": "Jordan B. Peterson",
+            "cover": "/img/books/12-rules-for-life.jpg",
+            "chapters": 12
+          },
+          {
+            "title": "Talking to Strangers",
+            "note": {
+              "en": "What We Should Know About the People We Don't Know",
+              "id": "What We Should Know About the People We Don't Know",
+              "fr": "What We Should Know About the People We Don't Know",
+              "ja": "What We Should Know About the People We Don't Know",
+              "shk": "What We Should Know About the People We Don't Know"
+            },
+            "author": "Malcolm Gladwell",
+            "cover": "/img/books/talking-to-strangers.jpg",
+            "chapters": 12
+          },
+          {
+            "title": "David and Goliath",
+            "note": {
+              "en": "Underdogs, Misfits, and the Art of Battling Giants",
+              "id": "Underdogs, Misfits, and the Art of Battling Giants",
+              "fr": "Underdogs, Misfits, and the Art of Battling Giants",
+              "ja": "Underdogs, Misfits, and the Art of Battling Giants",
+              "shk": "Underdogs, Misfits, and the Art of Battling Giants"
+            },
+            "author": "Malcolm Gladwell",
+            "cover": "/img/books/david-and-goliath.jpg",
+            "chapters": 9
+          },
+          {
+            "title": "The Psychology of Love",
+            "note": {
+              "en": "Terapi Cinta untuk Mereguk Kimia Kebahagiaan",
+              "id": "Terapi Cinta untuk Mereguk Kimia Kebahagiaan",
+              "fr": "Terapi Cinta untuk Mereguk Kimia Kebahagiaan",
+              "ja": "Terapi Cinta untuk Mereguk Kimia Kebahagiaan",
+              "shk": "Terapi Cinta untuk Mereguk Kimia Kebahagiaan"
+            },
+            "author": "Nevzat Tarhan",
+            "cover": "/img/books/the-psychology-of-love.png",
+            "chapters": 6,
+            "chaptersRead": 4
+          }
+        ],
+        "summary": {
+          "en": "Books read so far, on emotion, strategy, money, personality and the art of dealing with people.",
+          "id": "Buku-buku yang sudah dibaca, tentang emosi, strategi, uang, kepribadian, dan seni berhubungan dengan orang lain.",
+          "fr": "Livres lus jusqu'ici, sur l'émotion, la stratégie, l'argent, la personnalité et l'art de traiter avec les autres.",
+          "ja": "これまでに読んだ本。感情、戦略、お金、性格、そして人との付き合い方について。",
+          "shk": "Books already read, upon the passions, stratagem, money, temperament, and the art of dealing with one's fellows."
+        }
+      },
+      {
+        "heading": {
+          "en": "The Periodicals Room",
+          "id": "Ruang Jurnal",
+          "fr": "La salle des périodiques",
+          "ja": "定期刊行物室",
+          "shk": "The Periodicals Room"
+        },
+        "summary": {
+          "en": "Journal articles and research papers read along the way, chiefly on psychometrics, personality and HR analytics.",
+          "id": "Artikel jurnal dan makalah penelitian yang dibaca, terutama tentang psikometri, kepribadian, dan HR analytics.",
+          "fr": "Articles de revues et travaux de recherche lus au fil du temps, surtout en psychométrie, personnalité et analyse RH.",
+          "ja": "読んできた学術論文や研究報告。主に心理測定学、性格、HRアナリティクスに関するもの。",
+          "shk": "Articles of the learned journals and papers of research, read along the way, chiefly upon psychometrics, temperament, and the reckoning of HR."
+        },
+        "layout": "list",
+        "expandable": true,
+        "entries": [],
+        "placeholders": 3
+      },
+      {
+        "heading": {
+          "en": "The Character Study",
+          "id": "Kajian Watak",
+          "fr": "L'étude de caractère",
+          "ja": "性格研究",
+          "shk": "The Character Study"
+        },
+        "layout": "list",
+        "expandable": true,
+        "entries": [
+          {
+            "title": "ENTJ",
+            "note": "MBTI"
+          },
+          {
+            "title": "3w4",
+            "note": {
+              "en": "Enneagram · core type 3 · tritype 358",
+              "id": "Enneagram · tipe inti 3 · tritype 358",
+              "fr": "Ennéagramme · type central 3 · tritype 358",
+              "ja": "エニアグラム · コアタイプ3 · トライタイプ358",
+              "shk": "Enneagram · core type 3 · tritype 358"
+            }
+          },
+          {
+            "title": "LIE",
+            "note": {
+              "en": "Socionics, Model A · subtype LIE-Te",
+              "id": "Socionics, Model A · subtipe LIE-Te",
+              "fr": "Socionique, modèle A · sous-type LIE-Te",
+              "ja": "ソシオニクス モデルA · サブタイプ LIE-Te",
+              "shk": "Socionics, Model A · subtype LIE-Te"
+            }
+          },
+          {
+            "title": "ILI-Q",
+            "note": {
+              "en": "Socionics, Model K · subtype LIE-Q · accent LSE-Q",
+              "id": "Socionics, Model K · subtipe LIE-Q · aksen LSE-Q",
+              "fr": "Socionique, modèle K · sous-type LIE-Q · accent LSE-Q",
+              "ja": "ソシオニクス モデルK · サブタイプ LIE-Q · アクセント LSE-Q",
+              "shk": "Socionics, Model K · subtype LIE-Q · accent LSE-Q"
+            }
+          },
+          {
+            "title": "RCOEI",
+            "note": {
+              "en": "Big Five (IPIP) · SLOAN code",
+              "id": "Big Five (IPIP) · kode SLOAN",
+              "fr": "Big Five (IPIP) · code SLOAN",
+              "ja": "ビッグファイブ（IPIP）· SLOANコード",
+              "shk": "The Big Five (IPIP) · SLOAN code"
+            },
+            "body": {
+              "en": "This SLOAN code is an estimate from Big Five scores (IPIP test), set by the midpoint of each scale; it is not a fixed personality type. Letters near the midpoint can flip with a small difference in score.",
+              "id": "Kode SLOAN ini perkiraan dari skor Big Five (tes IPIP), ditentukan dari titik tengah skala, bukan tipe kepribadian yang tetap. Huruf yang dekat titik tengah bisa berubah dengan selisih skor kecil.",
+              "fr": "Ce code SLOAN est une estimation tirée des scores Big Five (test IPIP), fixée par le milieu de chaque échelle ; ce n'est pas un type de personnalité figé. Les lettres proches du milieu peuvent changer pour un faible écart de score.",
+              "ja": "このSLOANコードはビッグファイブ（IPIP検査）のスコアから各尺度の中央を基準に推定したもので、固定した性格タイプではない。中央付近の文字はわずかなスコア差で入れ替わりうる。",
+              "shk": "This SLOAN code is but a reckoning from the Big Five scores (the IPIP test), fixed by the midpoint of each scale, and no settled temperament. Letters nigh the midpoint may turn upon a small difference of score."
+            },
+            "points": [
+              {
+                "title": {
+                  "en": "R · Extraversion — Reserved.",
+                  "id": "R · Ekstraversi — Reserved (pendiam).",
+                  "fr": "R · Extraversion — Reserved (réserve).",
+                  "ja": "R · 外向性 — Reserved（控えめ）.",
+                  "shk": "R · Outwardness — Reserved (of few words)."
+                },
+                "body": {
+                  "en": "Score 48%, near the midpoint; higher than 27% of people.",
+                  "id": "Skor 48%, dekat titik tengah; lebih tinggi daripada 27% semua orang.",
+                  "fr": "Score 48 %, proche du milieu ; plus élevé que 27 % des gens.",
+                  "ja": "スコア48%（中央付近）。全体の27%より高い。",
+                  "shk": "Scored 48%, nigh the midpoint; higher than 27 in every hundred."
+                }
+              },
+              {
+                "title": {
+                  "en": "C · Neuroticism — Calm.",
+                  "id": "C · Neurotisisme — Calm (tenang).",
+                  "fr": "C · Névrosisme — Calm (calme).",
+                  "ja": "C · 神経症傾向 — Calm（落ち着き）.",
+                  "shk": "C · Disquiet of Spirit — Calm (untroubled)."
+                },
+                "body": {
+                  "en": "Score 41%; higher than 43% of people.",
+                  "id": "Skor 41%; lebih tinggi daripada 43% semua orang.",
+                  "fr": "Score 41 % ; plus élevé que 43 % des gens.",
+                  "ja": "スコア41%。全体の43%より高い。",
+                  "shk": "Scored 41%; higher than 43 in every hundred."
+                }
+              },
+              {
+                "title": {
+                  "en": "O · Conscientiousness — Organized.",
+                  "id": "O · Kehati-hatian — Organized (teratur).",
+                  "fr": "O · Conscienciosité — Organized (organisation).",
+                  "ja": "O · 誠実性 — Organized（几帳面）.",
+                  "shk": "O · Diligence — Organized (well-ordered)."
+                },
+                "body": {
+                  "en": "Score 68%; higher than 43% of people.",
+                  "id": "Skor 68%; lebih tinggi daripada 43% semua orang.",
+                  "fr": "Score 68 % ; plus élevé que 43 % des gens.",
+                  "ja": "スコア68%。全体の43%より高い。",
+                  "shk": "Scored 68%; higher than 43 in every hundred."
+                }
+              },
+              {
+                "title": {
+                  "en": "E · Agreeableness — Egocentric.",
+                  "id": "E · Kepersetujuan — Egocentric (lebih berorientasi pada diri sendiri).",
+                  "fr": "E · Agréabilité — Egocentric (orientation vers soi).",
+                  "ja": "E · 協調性 — Egocentric（自分本位寄り）.",
+                  "shk": "E · Agreeableness — Egocentric (turned toward oneself)."
+                },
+                "body": {
+                  "en": "Score 46%, near the midpoint; higher than 6% of people.",
+                  "id": "Skor 46%, dekat titik tengah; lebih tinggi daripada 6% semua orang.",
+                  "fr": "Score 46 %, proche du milieu ; plus élevé que 6 % des gens.",
+                  "ja": "スコア46%（中央付近）。全体の6%より高い。",
+                  "shk": "Scored 46%, nigh the midpoint; higher than 6 in every hundred."
+                }
+              },
+              {
+                "title": {
+                  "en": "I · Openness to Experience — Inquisitive.",
+                  "id": "I · Keterbukaan terhadap Pengalaman — Inquisitive (ingin tahu).",
+                  "fr": "I · Ouverture à l'expérience — Inquisitive (curiosité).",
+                  "ja": "I · 開放性 — Inquisitive（好奇心旺盛）.",
+                  "shk": "I · Openness to New Things — Inquisitive (desirous to know)."
+                },
+                "body": {
+                  "en": "Score 64%; higher than 59% of people.",
+                  "id": "Skor 64%; lebih tinggi daripada 59% semua orang.",
+                  "fr": "Score 64 % ; plus élevé que 59 % des gens.",
+                  "ja": "スコア64%。全体の59%より高い。",
+                  "shk": "Scored 64%; higher than 59 in every hundred."
+                }
+              }
+            ]
+          }
+        ],
+        "summary": {
+          "en": "Personality typologies Hans identifies with, read with a critical eye: not fixed labels, but lenses for self-understanding. Click a type for the reasoning behind it.",
+          "id": "Tipologi kepribadian yang dirasa paling cocok, dibaca dengan kritis: bukan label yang tetap, melainkan lensa untuk memahami diri. Klik sebuah tipe untuk membaca alasannya.",
+          "fr": "Typologies de personnalité retenues, lues d'un œil critique : non des étiquettes figées, mais des lentilles pour se comprendre. Cliquez sur un type pour en lire les raisons.",
+          "ja": "自分に当てはまると考える性格類型を批判的に読む。固定したラベルではなく、自分を理解するためのレンズである。各タイプをクリックすると理由が開く。",
+          "shk": "The typologies of temperament here owned, read with a doubting eye: no fixed labels, but lenses for knowing oneself. Touch a type to read the reasons thereof."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "writing",
+    "title": {
+      "en": "Writing",
+      "id": "Menulis",
+      "fr": "Écriture",
+      "ja": "執筆",
+      "shk": "The penning of words"
+    },
+    "intro": {
+      "en": "Novels in progress and a personal journal.",
+      "id": "Novel yang sedang ditulis dan jurnal pribadi.",
+      "fr": "Romans en cours et journal personnel.",
+      "ja": "執筆中の小説と個人的な日記。",
+      "shk": "Novels in the writing, and a private journal."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "On the Writing Desk",
+          "id": "Di Meja Tulis",
+          "fr": "Sur le bureau",
+          "ja": "机の上",
+          "shk": "Upon the Writing Desk"
+        },
+        "layout": "list",
+        "entries": [
+          {
+            "title": "Ascendant",
+            "note": {
+              "en": "Novel",
+              "id": "Novel",
+              "fr": "Roman",
+              "ja": "小説",
+              "shk": "A novel"
+            }
+          },
+          {
+            "title": "Days Before Us",
+            "note": {
+              "en": "Novel",
+              "id": "Novel",
+              "fr": "Roman",
+              "ja": "小説",
+              "shk": "A novel"
+            }
+          },
+          {
+            "title": {
+              "en": "Journal",
+              "id": "Jurnal",
+              "fr": "Journal",
+              "ja": "日記",
+              "shk": "A Journal"
+            },
+            "note": {
+              "en": "A personal journal, kept privately.",
+              "id": "Jurnal pribadi, disimpan untuk diri sendiri.",
+              "fr": "Un journal personnel, tenu en privé.",
+              "ja": "非公開でつけている個人的な日記。",
+              "shk": "A private journal, kept close."
+            }
+          }
+        ],
+        "summary": {
+          "en": "Two novels in progress and a journal kept for reflection. Excerpts and progress notes will appear here.",
+          "id": "Dua novel yang sedang ditulis dan jurnal untuk refleksi. Cuplikan dan catatan perkembangan akan muncul di sini.",
+          "fr": "Deux romans en cours et un journal tenu pour la réflexion. Extraits et notes d'avancement paraîtront ici.",
+          "ja": "執筆中の小説二作と、内省のための日記。抜粋や進捗の記録をここに載せる予定である。",
+          "shk": "Two novels in the writing, and a journal kept for reflection. Excerpts and notes of progress shall appear here."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "photography",
+    "title": {
+      "en": "Photography",
+      "id": "Fotografi",
+      "fr": "Photographie",
+      "ja": "写真",
+      "shk": "Photography"
+    },
+    "intro": {
+      "en": "A showcase of photographs, coming soon.",
+      "id": "Etalase hasil fotografi, segera hadir.",
+      "fr": "Une vitrine de photographies, bientôt.",
+      "ja": "写真作品のショーケース（近日公開）。",
+      "shk": "A gallery of photographs, anon to be hung."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Gallery",
+          "id": "Galeri",
+          "fr": "Galerie",
+          "ja": "ギャラリー",
+          "shk": "The Gallery"
+        },
+        "layout": "gallery",
+        "entries": [],
+        "placeholders": 6,
+        "summary": {
+          "en": "A showcase of photographs. The first prints are still in the darkroom.",
+          "id": "Etalase hasil fotografi. Cetakan pertama masih di kamar gelap.",
+          "fr": "Une vitrine de photographies. Les premiers tirages sont encore en chambre noire.",
+          "ja": "写真作品のショーケース。最初のプリントはまだ暗室の中である。",
+          "shk": "A gallery of photographs. The first prints yet tarry in the darkroom."
+        }
+      }
+    ]
+  },
+  {
+    "slug": "music",
+    "title": {
+      "en": "Listening to music",
+      "id": "Mendengarkan musik",
+      "fr": "Écouter de la musique",
+      "ja": "音楽鑑賞",
+      "shk": "Hearkening unto music"
+    },
+    "intro": {
+      "en": "A list of favourite songs, coming soon.",
+      "id": "Daftar lagu favorit, segera hadir.",
+      "fr": "Une liste de chansons préférées, bientôt.",
+      "ja": "お気に入りの曲のリスト（近日公開）。",
+      "shk": "A roll of beloved songs, anon to be writ."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Favourite Songs",
+          "id": "Lagu Favorit",
+          "fr": "Chansons préférées",
+          "ja": "お気に入りの曲",
+          "shk": "Songs Most Beloved"
+        },
+        "layout": "list",
+        "entries": [],
+        "placeholders": 5,
+        "summary": {
+          "en": "A list of favourite songs, to be compiled soon. Some may also find their way onto the gramophone at the top of the page.",
+          "id": "Daftar lagu favorit, segera disusun. Sebagian mungkin juga akan diputar di gramofon di pojok atas halaman.",
+          "fr": "Une liste de chansons préférées, bientôt établie. Certaines passeront peut-être aussi sur le gramophone, en haut de la page.",
+          "ja": "お気に入りの曲のリストは近日まとめる。その一部はページ上部の蓄音機でも流れるかもしれない。",
+          "shk": "A roll of beloved songs, soon to be gathered. Some may yet turn upon the gramophone above."
+        }
+      }
+    ]
+  }
+]

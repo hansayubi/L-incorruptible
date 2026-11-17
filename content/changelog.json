@@ -1,0 +1,254 @@
+[
+  {
+    "volume": 1,
+    "number": 1,
+    "date": "2026-11-17",
+    "headline": {
+      "en": "First Edition Goes to Press",
+      "id": "Edisi Perdana Naik Cetak",
+      "fr": "La première édition part sous presse",
+      "ja": "創刊号、印刷へ",
+      "shk": "The First Printing Cometh Forth"
+    },
+    "items": [
+      {
+        "en": "A front page in the manner of a Victorian broadsheet: masthead, motto, and a feature profile set in newspaper columns.",
+        "id": "Halaman depan bergaya surat kabar era Victoria: masthead, moto, dan profil utama dalam kolom koran.",
+        "fr": "Une une à la manière d'un journal victorien : titre, devise et portrait principal en colonnes.",
+        "ja": "ヴィクトリア朝の新聞を模した一面。題字、標語、段組みの人物特集。",
+        "shk": "A front page after the fashion of a Victorian broadsheet: masthead, motto, and a portrait set in columns."
+      },
+      {
+        "en": "Interests, hobbies, studies in progress, and plans for what comes next.",
+        "id": "Minat, hobi, hal yang sedang dipelajari, dan rencana berikutnya.",
+        "fr": "Centres d'intérêt, loisirs, apprentissages en cours et projets à venir.",
+        "ja": "関心事、趣味、学習中のこと、次の予定。",
+        "shk": "Interests, pastimes, studies now in hand, and designs for what shall follow."
+      },
+      {
+        "en": "A yearly record of the journey on the Timeline page.",
+        "id": "Catatan perjalanan per tahun di halaman Timeline.",
+        "fr": "Un registre annuel du parcours sur la page Chronologie.",
+        "ja": "年表ページに年ごとの歩みの記録。",
+        "shk": "A yearly record of the journey upon the Chronicle page."
+      },
+      {
+        "en": "Available in English and Indonesian.",
+        "id": "Tersedia dalam bahasa Inggris dan Indonesia.",
+        "fr": "Disponible en anglais et en indonésien.",
+        "ja": "英語とインドネシア語に対応。",
+        "shk": "Set forth in English and Indonesian."
+      }
+    ]
+  },
+  {
+    "volume": 1,
+    "number": 2,
+    "date": "2026-11-17",
+    "headline": {
+      "en": "Contact Desk Opens; Timeline Turns Sideways; Three New Tongues",
+      "id": "Meja Kontak Dibuka, Timeline Kini Mendatar, Tiga Bahasa Baru",
+      "fr": "Ouverture du bureau des contacts, la chronologie à l'horizontale et trois nouvelles langues",
+      "ja": "連絡窓口を開設、年表は横向きに、三つの言語を追加",
+      "shk": "The Desk of Missives Openeth; the Chronicle Lieth Sideways; Three Tongues Newly Added"
+    },
+    "items": [
+      {
+        "en": "New Contact page with business channels and a CV preview in four versions, downloadable as PDF in English or Indonesian.",
+        "id": "Halaman Kontak baru: kanal kontak bisnis dan pratinjau CV empat versi, bisa diunduh sebagai PDF dalam bahasa Inggris atau Indonesia.",
+        "fr": "Nouvelle page Contact : canaux professionnels et aperçu du CV en quatre versions, téléchargeable en PDF (anglais ou indonésien).",
+        "ja": "連絡先ページを新設。仕事用の連絡手段と4種類の履歴書プレビュー。英語版・インドネシア語版のPDFをダウンロードできる。",
+        "shk": "A new page of Missives, with channels for business and a CV in four versions, to be had as PDF in English or Indonesian."
+      },
+      {
+        "en": "The Timeline now runs horizontally, one mark per year from 2002 to 2067, magnifying beneath the cursor.",
+        "id": "Timeline kini mendatar, satu titik per tahun dari 2002 sampai 2067, membesar di bawah kursor.",
+        "fr": "La chronologie est désormais horizontale, un point par année de 2002 à 2067, avec effet loupe sous le curseur.",
+        "ja": "年表は横一列に。2002年から2067年まで一年一点で、カーソルの下が拡大される。",
+        "shk": "The Chronicle now runneth sideways, one mark for every year from 2002 unto 2067, swelling beneath the pointer."
+      },
+      {
+        "en": "Added French, Japanese, and Shakespearean English.",
+        "id": "Bahasa Prancis, Jepang, dan Inggris gaya Shakespeare ditambahkan.",
+        "fr": "Ajout du français, du japonais et de l'anglais shakespearien.",
+        "ja": "フランス語、日本語、シェイクスピア風英語を追加。",
+        "shk": "French, Japanese, and the English of Shakespeare are added."
+      },
+      {
+        "en": "A Projects in Progress column on the front page.",
+        "id": "Kolom Proyek yang Sedang Berjalan di halaman depan.",
+        "fr": "Une rubrique Projets en cours sur la une.",
+        "ja": "一面に「進行中のプロジェクト」欄。",
+        "shk": "A column of Works in Hand upon the front page."
+      }
+    ]
+  },
+  {
+    "volume": 1,
+    "number": 3,
+    "date": "2026-11-17",
+    "headline": {
+      "en": "A Gramophone Arrives in the Newsroom",
+      "id": "Sebuah Gramofon Tiba di Ruang Redaksi",
+      "fr": "Un gramophone fait son entrée à la rédaction",
+      "ja": "編集室に蓄音機がやって来た",
+      "shk": "A Gramophone Is Brought into the Printing-House"
+    },
+    "items": [
+      {
+        "en": "Music player in the far left corner of the navigation bar: a small turntable whose record spins and whose needle drifts inward as the song plays. Click the record to play; music carries on between pages.",
+        "id": "Pemutar musik di pojok kiri navbar: turntable mini dengan piringan yang berputar dan jarum yang bergeser ke dalam mengikuti lagu. Klik piringan untuk memutar; musik tetap jalan saat pindah halaman.",
+        "fr": "Lecteur de musique dans le coin gauche de la barre de navigation : une petite platine dont le disque tourne et dont le bras avance avec la chanson. Cliquez sur le disque pour lancer ; la musique continue d'une page à l'autre.",
+        "ja": "ナビゲーションバーの左端に音楽プレーヤー。小さなレコードプレーヤーで、盤が回り、曲の進みに合わせて針が内側へ動く。盤をクリックで再生。ページを移っても音楽は止まらない。",
+        "shk": "A music-box in the leftmost corner of the bar above: a little turntable whose record turneth and whose needle creepeth inward as the song proceedeth. Touch the record to play; the music followeth thee from page to page."
+      },
+      {
+        "en": "A portrait photograph now accompanies the feature profile.",
+        "id": "Foto potret kini menyertai profil utama.",
+        "fr": "Une photographie accompagne désormais le portrait principal.",
+        "ja": "人物特集に肖像写真を掲載。",
+        "shk": "A portrait doth now accompany the feature."
+      },
+      {
+        "en": "A slim, floating scrollbar of our own: it appears while scrolling, fades when idle, and no longer nudges the page sideways.",
+        "id": "Scrollbar buatan sendiri yang ramping dan melayang: muncul saat menggulir, memudar saat diam, dan tidak lagi membuat halaman bergeser.",
+        "fr": "Une barre de défilement maison, fine et flottante : elle apparaît au défilement, s'efface au repos et ne décale plus la page.",
+        "ja": "独自の細い浮遊式スクロールバー。スクロール中に現れ、止まると消え、ページが横にずれることもなくなった。",
+        "shk": "A slender scrollbar of our own making, that floateth: it appeareth when thou scrollest, fadeth when thou restest, and no more shoveth the page aside."
+      },
+      {
+        "en": "Feature profile text is fully justified on phones.",
+        "id": "Teks profil utama rata kiri-kanan penuh di ponsel.",
+        "fr": "Le texte du portrait est entièrement justifié sur mobile.",
+        "ja": "スマートフォンで人物特集の本文を両端揃えに。",
+        "shk": "The feature's text standeth fully justified upon small devices."
+      },
+      {
+        "en": "“Print the Newspaper” button in the footer: saves the whole page as a PNG image, exactly as it appears on screen.",
+        "id": "Tombol “Cetak Surat Kabar” di footer: menyimpan seluruh halaman sebagai gambar PNG, persis seperti tampil di layar.",
+        "fr": "Bouton « Imprimer le journal » en pied de page : enregistre la page entière en image PNG, exactement telle qu'elle s'affiche.",
+        "ja": "フッターに「新聞を印刷」ボタン。ページ全体を画面表示そのままのPNG画像として保存する。",
+        "shk": "A button, “Print the Broadsheet”, at the foot of each page: it keepeth the whole page as a PNG picture, even as it appeareth before thine eyes."
+      },
+      {
+        "en": "A live clock in the masthead showing the current time in Western Indonesian Time (WIB), set by the server; the “Anno” beside it now shows the current year.",
+        "id": "Jam realtime di masthead yang menampilkan waktu Indonesia Barat (WIB) sesuai jam server; tulisan “Anno” di sebelahnya kini menunjukkan tahun berjalan.",
+        "fr": "Une horloge en direct dans le bandeau, à l'heure de l'Indonésie occidentale (WIB), réglée sur le serveur ; l'« Anno » voisin indique désormais l'année en cours.",
+        "ja": "題字欄にリアルタイムの時計。サーバーの時刻に合わせた西部インドネシア時間（WIB）を表示する。隣の「Anno」は今年の年号を示すようになった。",
+        "shk": "A living clock within the masthead, that telleth the hour of Western Indonesia (WIB), as the server keepeth it; and the “Anno” beside it now declareth the present year."
+      },
+      {
+        "en": "The Timeline magnifier is a touch narrower.",
+        "id": "Lensa pembesar di Timeline sedikit dipersempit.",
+        "fr": "La loupe de la chronologie est légèrement plus étroite.",
+        "ja": "年表の拡大レンズをわずかに狭くした。",
+        "shk": "The Chronicle's magnifying glass is made somewhat narrower."
+      },
+      {
+        "en": "These Edition Notes: every update to the website is recorded here, and the masthead shows the current Volume and Number.",
+        "id": "Catatan Edisi ini: setiap pembaruan website dicatat di sini, dan masthead menampilkan Volume dan Nomor terkini.",
+        "fr": "Ces notes d'édition : chaque mise à jour du site est consignée ici, et le bandeau indique le volume et le numéro en cours.",
+        "ja": "この「版の記録」を新設。サイトの更新はすべてここに記録され、題字欄に現在の巻と号を表示する。",
+        "shk": "These Notices of Printing: each amendment to the site is here set down, and the masthead declareth the present Volume and Number."
+      }
+    ]
+  },
+  {
+    "volume": 1,
+    "number": 4,
+    "date": "2026-11-17",
+    "headline": {
+      "en": "New Pages for Leisure and Study; the Front Page Rearranged",
+      "id": "Halaman Baru untuk Hobi dan Belajar; Halaman Depan Ditata Ulang",
+      "fr": "De nouvelles pages pour les loisirs et l'étude ; la une réorganisée",
+      "ja": "趣味と学びのページを新設、一面を再編",
+      "shk": "New Pages for Leisure and Study; the Front Page Set Anew"
+    },
+    "items": [
+      {
+        "en": "Interests & Fascinations and Currently Learning rewritten, each field with a short note.",
+        "id": "Minat & Ketertarikan serta Sedang Dipelajari ditulis ulang, tiap bidang dengan keterangan singkat.",
+        "fr": "Centres d'intérêt et Apprentissages en cours réécrits, chaque domaine avec une courte note.",
+        "ja": "「関心事」と「学習中」を書き直し、各分野に短い説明を添えた。",
+        "shk": "The Interests & Fascinations and the Studies Now in Hand are writ anew, each field with a brief note."
+      },
+      {
+        "en": "Projects in Progress is now split into Personal Projects (creative writing & worldbuilding) and Commercial Projects under Alayyubi Group (ALYBE, Art Flows ON); new Education History and Work Experience sections in the same style. Click any entry to read about it.",
+        "id": "Proyek yang Sedang Berjalan kini dibagi menjadi Proyek Pribadi (penulisan kreatif & pembangunan dunia) dan Proyek Komersial di bawah Alayyubi Group (ALYBE, Art Flows ON); ditambah bagian Riwayat Pendidikan dan Pengalaman Kerja dengan gaya yang sama. Klik entri mana pun untuk membaca penjelasannya.",
+        "fr": "Projets en cours se divise désormais en Projets personnels (écriture créative & création d'univers) et Projets commerciaux d'Alayyubi Group (ALYBE, Art Flows ON) ; nouvelles rubriques Parcours scolaire et Expérience professionnelle dans le même style. Cliquez sur une entrée pour en lire la présentation.",
+        "ja": "「進行中のプロジェクト」を「個人プロジェクト」（創作と世界観づくり）とAlayyubi Groupの「商業プロジェクト」（ALYBE、Art Flows ON）に分け、同じ体裁の「学歴」「職歴」欄を新設した。各項目をクリックすると説明が開く。",
+        "shk": "The Works in Hand are now parted into Works of Mine Own Hand (creative writing & the building of worlds) and Works for Commerce under Alayyubi Group (ALYBE, Art Flows ON); and new columns, A Record of Schooling and Labours & Employments, after the same fashion. Touch any entry to read thereof."
+      },
+      {
+        "en": "Each hobby now has its own page, every section introduced by a short overview: Reading (a bookshelf with covers and authors, the Periodicals Room for journals, and a Character Study of personality typologies), Writing (novels and journal), Photography (a gallery to come), and Listening to Music (favourite songs to come).",
+        "id": "Setiap hobi kini punya halaman sendiri, tiap bagian dibuka dengan ringkasan singkat: Membaca (rak buku bersampul dan nama penulis, Ruang Jurnal, dan Kajian Watak berisi tipologi kepribadian), Menulis (novel dan jurnal), Fotografi (galeri menyusul), dan Mendengarkan Musik (lagu favorit menyusul).",
+        "fr": "Chaque loisir a désormais sa propre page, chaque rubrique ouverte par un court aperçu : Lecture (une bibliothèque avec couvertures et auteurs, la salle des périodiques et une étude de caractère consacrée aux typologies), Écriture (romans et journal), Photographie (galerie à venir) et Musique (chansons préférées à venir).",
+        "ja": "趣味ごとにページを設け、各欄の冒頭に短い概要を添えた。読書（表紙と著者つきの本棚、学術誌の定期刊行物室、性格類型をまとめた性格研究）、執筆（小説と日記）、写真（ギャラリーは近日公開）、音楽鑑賞（お気に入りの曲は近日公開）。",
+        "shk": "Each pastime hath now its own page, every part begun with a brief summary: Reading (a bookshelf with covers and authors, the Periodicals Room for journals, and a Character Study of the typologies of temperament), Writing (novels and a journal), Photography (a gallery anon), and Music (beloved songs anon)."
+      },
+      {
+        "en": "The navigation bar is trimmed to Home and Contact; the Timeline link now sits in the footer.",
+        "id": "Navbar dirampingkan menjadi Beranda dan Kontak; tautan Timeline kini ada di footer.",
+        "fr": "La barre de navigation se limite à Accueil et Contact ; le lien Chronologie se trouve désormais en pied de page.",
+        "ja": "ナビゲーションバーをホームと連絡先に絞り、年表へのリンクはフッターに移した。",
+        "shk": "The bar above is pared to Hearth and Missives; the Chronicle's link now dwelleth at the foot of the page."
+      },
+      {
+        "en": "Every book on the Bookshelf now has a reading-progress bar, counted in chapters.",
+        "id": "Setiap buku di Rak Buku kini punya bar progres membaca, dihitung per bab.",
+        "fr": "Chaque livre de la bibliothèque a désormais une barre de progression de lecture, comptée en chapitres.",
+        "ja": "本棚のすべての本に、章単位で数える読書の進み具合バーを付けた。",
+        "shk": "Each book upon the Bookshelf hath now a bar of reading-progress, reckoned by chapters."
+      },
+      {
+        "en": "Data Science & HR Analytics now has its own page: an eight-stage learning roadmap (after roadmap.sh) with a checklist of topics, recommended resources and progress, plus a column for practice projects.",
+        "id": "Data Science & HR Analytics kini punya halaman sendiri: peta jalan belajar delapan tahap (mengikuti roadmap.sh) dengan checklist topik, sumber belajar yang direkomendasikan, dan progresnya, serta kolom proyek latihan.",
+        "fr": "Data Science & HR Analytics a désormais sa propre page : une feuille de route en huit étapes (d'après roadmap.sh) avec une liste de sujets à cocher, des ressources recommandées et la progression, ainsi qu'une rubrique de projets d'entraînement.",
+        "ja": "「データサイエンスとHRアナリティクス」に専用ページを設けた。roadmap.shに基づく八段階の学習ロードマップに、トピックのチェックリスト、推奨教材、進み具合を載せ、練習プロジェクトの欄も設けた。",
+        "shk": "Data Science & HR Analytics hath now its own page: a map of study in eight stages (after roadmap.sh), with a list of matters to be ticked, sources commended, and its progress, and a column for works of practice."
+      },
+      {
+        "en": "Rows that unfold are now marked with a › that turns downward when opened, in place of the +.",
+        "id": "Baris yang bisa dibuka kini ditandai › yang berputar ke bawah saat dibuka, menggantikan tanda +.",
+        "fr": "Les lignes dépliables sont désormais signalées par un ›, qui pivote vers le bas à l'ouverture, à la place du +.",
+        "ja": "開閉できる行の印を「+」から、開くと下向きに回る「›」に変えた。",
+        "shk": "Rows that unfold are now marked with a ›, which turneth downward when opened, in place of the +."
+      },
+      {
+        "en": "A Big Ben now stands in the lower right corner, its hands keeping real time (WIB). On every hour it plays the Westminster Quarters and strikes the hour; click the tower to silence or restore the bells. The tower can be closed with its × button (the bells still ring unless silenced) and brought back by clicking the clock in the masthead.",
+        "id": "Big Ben kini berdiri di pojok kanan bawah, jarumnya berjalan real-time (WIB). Setiap jam pas, Westminster Quarters berbunyi lalu lonceng berdentang sebanyak jamnya; klik menaranya untuk mematikan atau menyalakan lonceng. Menaranya bisa ditutup dengan tombol × (lonceng tetap berbunyi kecuali dimatikan) dan ditampilkan lagi dengan mengklik jam di masthead.",
+        "fr": "Un Big Ben se dresse désormais en bas à droite, ses aiguilles à l'heure réelle (WIB). À chaque heure pile, il joue le carillon de Westminster puis sonne l'heure ; cliquez sur la tour pour faire taire ou rétablir les cloches. La tour se ferme avec son bouton × et revient d'un clic sur l'horloge du bandeau.",
+        "ja": "右下にビッグ・ベンを置いた。針は実時間（WIB）で動き、毎正時にウェストミンスターの鐘の調べを奏でてから時の数だけ鐘を打つ。塔をクリックすると鐘を止めたり戻したりできる。塔は×ボタンで閉じられ、題字欄の時計をクリックすると再び現れる。",
+        "shk": "A Big Ben now standeth in the lower right corner, its hands keeping true time (WIB). At every hour it playeth the Westminster Quarters and striketh the hour; touch the tower to still the bells or let them ring. The tower may be closed by its × and called back by touching the clock in the masthead."
+      },
+      {
+        "en": "The navigation bar now stays pinned to the top while scrolling.",
+        "id": "Navbar kini tetap menempel di atas saat halaman digulir.",
+        "fr": "La barre de navigation reste désormais épinglée en haut pendant le défilement.",
+        "ja": "ナビゲーションバーはスクロールしても上部に固定されるようになった。",
+        "shk": "The bar above now abideth at the top whilst thou scrollest."
+      },
+      {
+        "en": "The music player gains pin, shuffle and repeat (all songs or one) buttons; a pinned player stays open.",
+        "id": "Pemutar musik kini punya tombol sematkan, acak, dan ulang (semua lagu atau satu lagu); pemutar yang disematkan tetap terbuka.",
+        "fr": "Le lecteur de musique gagne des boutons épingler, lecture aléatoire et répétition (toutes les chansons ou une seule) ; épinglé, il reste ouvert.",
+        "ja": "音楽プレーヤーに固定、シャッフル、リピート（全曲／一曲）のボタンを加えた。固定すると開いたままになる。",
+        "shk": "The music-box gaineth buttons to pin, to play at hazard, and to repeat (every song or one alone); once pinned it staveth open."
+      },
+      {
+        "en": "The main column is now framed by a thin black rule and a soft shadow on either side.",
+        "id": "Kolom utama kini dibingkai garis hitam tipis dan bayangan lembut di kedua sisinya.",
+        "fr": "La colonne principale est désormais encadrée d'un filet noir et d'une ombre légère de chaque côté.",
+        "ja": "本文の段の両側に細い黒線と淡い影を付け、紙面の境目を示した。",
+        "shk": "The main column is now framed by a slender black rule and a gentle shadow upon either side."
+      },
+      {
+        "en": "“Learning” in the Currently Learning heading now opens the Study Desk: a Pomodoro timer with adjustable focus and break lengths, today's tally, focus noise and a task list. The timer ticks each second, rings a bell at every change of session (three strokes when focus ends, two when a break ends) and keeps running while the desk is closed.",
+        "id": "Kata “Dipelajari” pada judul Sedang Dipelajari kini membuka Meja Belajar: timer Pomodoro dengan durasi fokus dan istirahat yang bisa diatur, rekap hari ini, suara fokus, dan daftar tugas. Timer berdetak tiap detik, membunyikan bel di setiap pergantian sesi (tiga dentang saat fokus selesai, dua saat istirahat selesai), dan tetap berjalan walau meja ditutup.",
+        "fr": "Le mot « apprentissage » du titre ouvre désormais le bureau d'étude : un minuteur Pomodoro aux durées de concentration et de pause réglables, le bilan du jour, un bruit de concentration et une liste de tâches. Le minuteur fait tic-tac chaque seconde, sonne une cloche à chaque changement de séance (trois coups en fin de concentration, deux en fin de pause) et continue quand le bureau est fermé.",
+        "ja": "「いま学んでいること」の見出しから学習デスクを開けるようにした。集中と休憩の長さを変えられるポモドーロタイマー、今日の記録、集中用ノイズ、タスクリストがあり、タイマーは秒ごとに時を刻み、セッションが切り替わるたびに鐘が鳴り（集中の終わりは三打、休憩の終わりは二打）、デスクを閉じても動き続ける。",
+        "shk": "The word “Learning” in the heading now openeth the Desk of Study: a Pomodoro timer whose spans of labour and respite may be altered, this day's reckoning, a murmur for labour, and a list of tasks. The timer ticketh each second, ringeth a bell at every change of sitting (three strokes when labour endeth, two when respite endeth), and runneth on whilst the desk is closed."
+      }
+    ]
+  }
+]

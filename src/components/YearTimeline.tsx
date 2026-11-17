@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent } from "react";
 import { T } from "@/components/i18n/LangProvider";
 import { Timeline } from "@/components/Timeline";
 import type { TimelineYear } from "@/lib/types";
@@ -17,11 +17,22 @@ const DISTORTION = 1.6;
 const MIN_DOT = 3; // titik di sisi yang merapat tidak lebih kecil dari ini
 const MAX_DOT = 24; // titik di kursor tidak lebih besar dari ini
 
-// Fungsi fisheye (Sarkar–Brown) pada rentang 0..1: titik fokus `a` tetap di tempat, ujung 0 dan 1 tetap.
+// Lensa fisheye (Sarkar–Brown) membentang dari kursor sampai ujung garis di tiap sisi.
+// LENS_SHRINK (px) memperpendek lensa di tiap sisi → area titik yang membesar ikut menyempit
+// (10px ≈ area membesar −10px rata-rata; user minta diameter efek dikecilkan 10px).
+// Titik di luar lensa (dekat ujung garis) tidak bergeser. Makin besar angka ini, makin sempit lensanya.
+const LENS_SHRINK = 10;
+
+// Fungsi fisheye pada rentang 0..1: titik fokus `a` tetap di tempat, tepi lensa tetap.
+// `shrink` = LENS_SHRINK dalam satuan 0..1.
 const bend = (t: number) => ((DISTORTION + 1) * t) / (DISTORTION * t + 1);
-function fisheye(x: number, a: number) {
-  if (x >= a) return a >= 1 ? x : a + (1 - a) * bend((x - a) / (1 - a));
-  return a <= 0 ? x : a - a * bend((a - x) / a);
+function fisheye(x: number, a: number, shrink: number) {
+  if (x >= a) {
+    const rr = 1 - a - shrink;
+    return rr <= 0 || x - a >= rr ? x : a + rr * bend((x - a) / rr);
+  }
+  const rr = a - shrink;
+  return rr <= 0 || a - x >= rr ? x : a - rr * bend((a - x) / rr);
 }
 
 type Props = {
@@ -63,6 +74,15 @@ export function YearTimeline({ start, end, years, plans, birthYear, starMin }: P
   const [hover, setHover] = useState<number | null>(null); // posisi kursor dalam satuan indeks (pecahan)
   const [keyboard, setKeyboard] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
+  const [trackW, setTrackW] = useState(0); // lebar garis (px) → ubah LENS_SHRINK ke satuan 0..1
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setTrackW(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const dotRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const selectedIdx = all.indexOf(selected);
@@ -71,7 +91,8 @@ export function YearTimeline({ start, end, years, plans, birthYear, starMin }: P
 
   // Posisi tiap titik (0..1) dan diameternya (px).
   const base = 1 / (n - 1);
-  const pos = all.map((_, i) => (center == null ? i * base : fisheye(i * base, center * base)));
+  const shrink = trackW > 0 ? LENS_SHRINK / trackW : 0;
+  const pos = all.map((_, i) => (center == null ? i * base : fisheye(i * base, center * base, shrink)));
   const sizes = pos.map((_, i) => {
     if (center == null) return DOT;
     // Jarak ke tetangga terdekat (kiri atau kanan) — ukuran mengikuti ruang tersempit,

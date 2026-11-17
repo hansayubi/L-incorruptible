@@ -1,0 +1,538 @@
+[
+  {
+    "slug": "data-science",
+    "title": {
+      "en": "Data Science & HR Analytics",
+      "id": "Data Science & HR Analytics",
+      "fr": "Data Science & HR Analytics",
+      "ja": "データサイエンスとHRアナリティクス",
+      "shk": "Data Science & HR Analytics"
+    },
+    "intro": {
+      "en": "Learning progress and practice projects.",
+      "id": "Progres belajar dan proyek latihan.",
+      "fr": "Progression de l'apprentissage et projets d'entraînement.",
+      "ja": "学習の進み具合と練習プロジェクト。",
+      "shk": "The progress of study, and works of practice."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "The Roadmap",
+          "id": "Peta Jalan",
+          "fr": "La feuille de route",
+          "ja": "ロードマップ",
+          "shk": "The Map of the Road"
+        },
+        "summary": {
+          "en": "The eight stages of the AI & Data Scientist roadmap from roadmap.sh, from mathematics to MLOps, studied with HR analytics as the field of application. Each stage lists its topics as a checklist, with the recommended courses, books and papers. Click a stage to open it.",
+          "id": "Delapan tahap dari roadmap AI & Data Scientist di roadmap.sh, dari matematika hingga MLOps, dipelajari dengan HR analytics sebagai bidang penerapan. Tiap tahap berisi daftar topik berupa checklist, lengkap dengan kursus, buku, dan paper yang direkomendasikan. Klik sebuah tahap untuk membukanya.",
+          "fr": "Les huit étapes de la feuille de route AI & Data Scientist de roadmap.sh, des mathématiques au MLOps, étudiées avec l'analyse RH comme champ d'application. Chaque étape présente ses sujets sous forme de liste à cocher, avec les cours, livres et articles recommandés. Cliquez sur une étape pour l'ouvrir.",
+          "ja": "roadmap.shの「AI & Data Scientist」ロードマップにある八つの段階。数学からMLOpsまでを、HRアナリティクスを応用分野として学ぶ。各段階にはトピックのチェックリストと、推奨される講座・書籍・論文を載せた。段階をクリックすると開く。",
+          "shk": "The eight stages of the AI & Data Scientist roadmap of roadmap.sh, from mathematics unto MLOps, studied with the reckoning of HR as their field of use. Each stage setteth forth its matters as a list to be ticked, with the courses, books, and papers commended. Touch a stage to open it."
+        },
+        "layout": "roadmap",
+        "entries": [
+          {
+            "title": {
+              "en": "Mathematics",
+              "id": "Matematika",
+              "fr": "Mathématiques",
+              "ja": "数学",
+              "shk": "Mathematics"
+            },
+            "note": {
+              "en": "Linear algebra, calculus, probability and discrete mathematics.",
+              "id": "Aljabar linear, kalkulus, probabilitas, dan matematika diskret.",
+              "fr": "Algèbre linéaire, calcul, probabilités et mathématiques discrètes.",
+              "ja": "線形代数、微積分、確率、離散数学。",
+              "shk": "Linear algebra, calculus, probability, and discrete mathematics."
+            },
+            "body": {
+              "en": "The foundational language and tools for understanding and building algorithms: linear algebra for manipulating data, calculus for optimisation, probability and statistics for reasoning about uncertainty, and discrete mathematics for data structures and algorithms.",
+              "id": "Bahasa dan perangkat dasar untuk memahami dan membangun algoritma: aljabar linear untuk mengolah data, kalkulus untuk optimasi, probabilitas dan statistik untuk menalar ketidakpastian, serta matematika diskret untuk struktur data dan algoritma.",
+              "fr": "Le langage et les outils de base pour comprendre et construire des algorithmes : l'algèbre linéaire pour manipuler les données, le calcul pour l'optimisation, les probabilités et la statistique pour raisonner sur l'incertitude, et les mathématiques discrètes pour les structures de données et les algorithmes.",
+              "ja": "アルゴリズムを理解し構築するための基礎となる言語と道具。データ操作のための線形代数、最適化のための微積分、不確実性を扱う確率・統計、データ構造とアルゴリズムのための離散数学。",
+              "shk": "The groundwork of tongue and tools whereby algorithms are understood and built: linear algebra to handle data, calculus to make things best, probability and statistics to reason upon uncertainty, and discrete mathematics for the ordering of data and algorithms."
+            },
+            "status": "planned",
+            "topics": [
+              {
+                "title": "Linear Algebra, Calculus, Mathematical Analysis",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Mathematics for Machine Learning",
+                    "type": "Courses"
+                  }
+                ]
+              },
+              {
+                "title": "Differential Calculus",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Coursera: Algebra and Differential Calculus",
+                    "type": "Course"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Statistics",
+              "id": "Statistika",
+              "fr": "Statistique",
+              "ja": "統計学",
+              "shk": "Statistics"
+            },
+            "note": {
+              "en": "Collecting, analysing and interpreting data to draw sound inferences.",
+              "id": "Mengumpulkan, menganalisis, dan menafsirkan data untuk menarik kesimpulan yang tepat.",
+              "fr": "Collecter, analyser et interpréter les données pour en tirer des inférences solides.",
+              "ja": "データを集め、分析し、解釈して、確かな推論を導く。",
+              "shk": "The gathering, weighing, and reading of data, that sound conclusions be drawn."
+            },
+            "body": {
+              "en": "The science of collecting, analysing, interpreting, presenting and organising data, used to make informed decisions and to predict future events.",
+              "id": "Ilmu tentang mengumpulkan, menganalisis, menafsirkan, menyajikan, dan mengorganisasi data, dipakai untuk mengambil keputusan berdasarkan informasi dan memprediksi peristiwa mendatang.",
+              "fr": "La science de la collecte, de l'analyse, de l'interprétation, de la présentation et de l'organisation des données, utilisée pour prendre des décisions éclairées et prévoir l'avenir.",
+              "ja": "データの収集、分析、解釈、提示、整理に関する学問。根拠のある意思決定や将来の予測に用いる。",
+              "shk": "The science of gathering, weighing, reading, showing, and ordering data, whereby wise judgements are made and things to come foretold."
+            },
+            "status": "progress",
+            "topics": [
+              {
+                "title": "Statistics, CLT",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Coursera: Introduction to Statistics",
+                    "type": "Course"
+                  }
+                ]
+              },
+              {
+                "title": "Hypothesis Testing",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Coursera: Hypothesis Testing",
+                    "type": "Course"
+                  }
+                ]
+              },
+              {
+                "title": "Probability and Sampling",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Coursera: Probability and Statistics",
+                    "type": "Course"
+                  }
+                ]
+              },
+              {
+                "title": "AB Testing",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Practitioner's Guide to Statistical Tests",
+                    "type": "Article"
+                  },
+                  {
+                    "title": "Experiment Design Article",
+                    "type": "Article"
+                  }
+                ]
+              },
+              {
+                "title": "Increasing Test Sensitivity",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Minimum Detectable Effect",
+                    "type": "Article"
+                  },
+                  {
+                    "title": "Paper: Improving Test Sensitivity",
+                    "type": "Paper"
+                  },
+                  {
+                    "title": "Paper: Improving Sensitivity (CUPED)",
+                    "type": "Paper"
+                  },
+                  {
+                    "title": "CUPED at Booking.com",
+                    "type": "Article"
+                  },
+                  {
+                    "title": "Doordash: CUPAC",
+                    "type": "Article"
+                  },
+                  {
+                    "title": "Netflix: Stratification",
+                    "type": "Paper"
+                  }
+                ]
+              },
+              {
+                "title": "Ratio Metrics",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Microsoft: Delta Method in Metric Analytics",
+                    "type": "Paper"
+                  },
+                  {
+                    "title": "Paper: Ratio Metrics",
+                    "type": "Paper"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Econometrics",
+              "id": "Ekonometrika",
+              "fr": "Économétrie",
+              "ja": "計量経済学",
+              "shk": "Econometrics"
+            },
+            "note": {
+              "en": "Statistical methods applied to economic data.",
+              "id": "Metode statistik yang diterapkan pada data ekonomi.",
+              "fr": "Méthodes statistiques appliquées aux données économiques.",
+              "ja": "経済データに統計的手法を応用する。",
+              "shk": "Statistical methods applied unto the data of commerce."
+            },
+            "body": {
+              "en": "The application of statistical methods to economic data, giving empirical content to economic relations through regression, time series and related techniques.",
+              "id": "Penerapan metode statistik pada data ekonomi untuk memberi bukti empiris pada hubungan-hubungan ekonomi, melalui regresi, deret waktu, dan teknik terkait.",
+              "fr": "L'application de méthodes statistiques aux données économiques, pour donner un contenu empirique aux relations économiques par la régression, les séries temporelles et les techniques apparentées.",
+              "ja": "経済データへの統計的手法の応用。回帰や時系列などの手法によって、経済的な関係に実証的な裏付けを与える。",
+              "shk": "The applying of statistical methods to the data of commerce, giving proof in fact to the bonds of economy, by regression, series of time, and their kin."
+            },
+            "status": "planned",
+            "topics": [
+              {
+                "title": "Pre-requisites of Econometrics",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Fundamentals of Econometrics",
+                    "type": "Book"
+                  }
+                ]
+              },
+              {
+                "title": "Regression, Timeseries, Fitting Distributions",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Intro to Econometrics",
+                    "type": "Book"
+                  },
+                  {
+                    "title": "Coursera: Econometrics",
+                    "type": "Course"
+                  },
+                  {
+                    "title": "Kaggle: Learn Time Series",
+                    "type": "Course"
+                  },
+                  {
+                    "title": "Kaggle: Time Series Basics",
+                    "type": "Tutorial"
+                  },
+                  {
+                    "title": "ARIMA model for Time Series",
+                    "type": "Tutorial"
+                  },
+                  {
+                    "title": "Time Series Models",
+                    "type": "Tutorial"
+                  },
+                  {
+                    "title": "Forecasting Task with Solution",
+                    "type": "OpenSource"
+                  },
+                  {
+                    "title": "Coursera: Linear Regression",
+                    "type": "Course"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Coding",
+              "id": "Pemrograman",
+              "fr": "Programmation",
+              "ja": "プログラミング",
+              "shk": "The Writing of Code"
+            },
+            "note": {
+              "en": "Python, R and SQL for manipulating data, building models and deploying solutions.",
+              "id": "Python, R, dan SQL untuk mengolah data, membangun model, dan menerapkan solusi.",
+              "fr": "Python, R et SQL pour manipuler les données, construire des modèles et déployer des solutions.",
+              "ja": "データ操作、モデル構築、成果の運用のためのPython、R、SQL。",
+              "shk": "Python, R, and SQL, to handle data, build models, and set solutions to work."
+            },
+            "body": {
+              "en": "Programming is a fundamental skill for data scientists: writing code to manipulate data, build models and deploy solutions. Python and R are the most common languages, alongside SQL for querying databases.",
+              "id": "Pemrograman adalah keterampilan dasar data scientist: menulis kode untuk mengolah data, membangun model, dan menerapkan solusi. Python dan R adalah bahasa yang paling umum, ditambah SQL untuk mengambil data dari basis data.",
+              "fr": "La programmation est une compétence fondamentale du data scientist : écrire du code pour manipuler les données, construire des modèles et déployer des solutions. Python et R sont les langages les plus courants, avec SQL pour interroger les bases de données.",
+              "ja": "プログラミングはデータサイエンティストの基本的な技能である。データを操作し、モデルを作り、成果を運用するためのコードを書く。主な言語はPythonとRで、データベースへの問い合わせにはSQLを使う。",
+              "shk": "The writing of code is the very ground of the data scientist's craft: to handle data, build models, and set them to work. Python and R are the tongues most used, with SQL to question the stores of data."
+            },
+            "status": "progress",
+            "topics": [
+              {
+                "title": "Learn Python Programming Language",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Learn Python: Kaggle",
+                    "type": "Course"
+                  },
+                  {
+                    "title": "Google's Python Class",
+                    "type": "Course"
+                  }
+                ]
+              },
+              {
+                "title": "Data Structures and Algorithms (Python)",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Algorithmic Exercises",
+                    "type": "Tutorial + Challenges"
+                  },
+                  {
+                    "title": "Study Plans - Leetcode",
+                    "type": "Challenges"
+                  },
+                  {
+                    "title": "Algorithms Specialization",
+                    "type": "Course"
+                  }
+                ]
+              },
+              {
+                "title": "Learn SQL",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "SQL Tutorial",
+                    "type": "Course"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Exploratory Data Analysis",
+              "id": "Analisis Data Eksploratif",
+              "fr": "Analyse exploratoire des données",
+              "ja": "探索的データ分析",
+              "shk": "The Exploring of Data"
+            },
+            "note": {
+              "en": "Summarising a dataset's main characteristics, often visually, before formal modelling.",
+              "id": "Merangkum ciri utama sebuah dataset, sering secara visual, sebelum pemodelan formal.",
+              "fr": "Résumer les principales caractéristiques d'un jeu de données, souvent visuellement, avant toute modélisation.",
+              "ja": "本格的なモデル化の前に、データセットの主な特徴を多くは視覚的に要約する。",
+              "shk": "To sum up the chief marks of a body of data, oft by sight, ere any model be made."
+            },
+            "body": {
+              "en": "An approach to analysing datasets to summarise their main characteristics, often with visual methods, to understand what the data can tell us beyond formal modelling or hypothesis testing.",
+              "id": "Pendekatan untuk menganalisis dataset guna merangkum ciri-ciri utamanya, sering dengan metode visual, untuk memahami apa yang bisa diceritakan data di luar pemodelan formal atau uji hipotesis.",
+              "fr": "Une démarche d'analyse des jeux de données visant à en résumer les principales caractéristiques, souvent par des méthodes visuelles, pour comprendre ce que les données disent au-delà de la modélisation ou des tests d'hypothèses.",
+              "ja": "データセットの主な特徴を、多くは視覚的な方法で要約する分析の手法。正式なモデル化や仮説検定を超えて、データが語ることを理解するために行う。",
+              "shk": "A manner of searching a body of data to sum up its chief marks, oft by pictures, that one may learn what the data telleth beyond any formal model or trial of hypothesis."
+            },
+            "status": "progress",
+            "topics": [
+              {
+                "title": "Data understanding, Data Analysis and Visualization",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Exploratory Data Analysis with Python and Pandas",
+                    "type": "Course"
+                  },
+                  {
+                    "title": "Exploratory Data Analysis for Machine Learning",
+                    "type": "Course"
+                  },
+                  {
+                    "title": "Exploratory Data Analysis with Seaborn",
+                    "type": "Course"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Machine Learning",
+              "id": "Machine Learning",
+              "fr": "Apprentissage automatique",
+              "ja": "機械学習",
+              "shk": "The Learning of Machines"
+            },
+            "note": {
+              "en": "Algorithms that learn patterns from data: supervised, unsupervised and reinforcement learning.",
+              "id": "Algoritma yang mempelajari pola dari data: supervised, unsupervised, dan reinforcement learning.",
+              "fr": "Des algorithmes qui apprennent des motifs à partir des données : apprentissage supervisé, non supervisé et par renforcement.",
+              "ja": "データからパターンを学ぶアルゴリズム。教師あり学習、教師なし学習、強化学習。",
+              "shk": "Algorithms that learn the patterns of data: by tutor, without tutor, and by reward."
+            },
+            "body": {
+              "en": "Creating algorithms that let computer systems learn from data without being explicitly programmed, identifying patterns, making predictions and improving with experience.",
+              "id": "Membuat algoritma yang memungkinkan sistem komputer belajar dari data tanpa diprogram secara eksplisit: mengenali pola, membuat prediksi, dan makin baik seiring pengalaman.",
+              "fr": "Créer des algorithmes qui permettent aux systèmes informatiques d'apprendre à partir des données sans être explicitement programmés : repérer des motifs, faire des prédictions et s'améliorer avec l'expérience.",
+              "ja": "明示的にプログラムしなくても、コンピューターがデータから学べるようにするアルゴリズムを作る。パターンを見つけ、予測を行い、経験とともに精度を高める。",
+              "shk": "The making of algorithms whereby the engines of reckoning learn from data, unbidden by any explicit command: finding patterns, foretelling, and growing better with experience."
+            },
+            "status": "progress",
+            "topics": [
+              {
+                "title": "Classic ML (Sup., Unsup.), Advanced ML (Ensembles, NNs)",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Open Machine Learning Course - Open Data Science",
+                    "type": "Course"
+                  },
+                  {
+                    "title": "Machine Learning Specialization",
+                    "type": "Course"
+                  },
+                  {
+                    "title": "Pattern Recognition & ML by Christopher M. Bishop",
+                    "type": "eBook"
+                  },
+                  {
+                    "title": "GitHub repository with notes & code from the eBook above",
+                    "type": "GitHub"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Deep Learning",
+              "id": "Deep Learning",
+              "fr": "Apprentissage profond",
+              "ja": "深層学習",
+              "shk": "Deep Learning"
+            },
+            "note": {
+              "en": "Multi-layer neural networks for images, language and speech.",
+              "id": "Jaringan saraf berlapis-lapis untuk gambar, bahasa, dan suara.",
+              "fr": "Réseaux de neurones multicouches pour l'image, le langage et la parole.",
+              "ja": "画像、言語、音声のための多層ニューラルネットワーク。",
+              "shk": "Nets of many-layered neurons, for pictures, tongues, and speech."
+            },
+            "body": {
+              "en": "A subset of machine learning that uses artificial neural networks with many layers to learn complex patterns, especially effective for image recognition, natural language processing and speech recognition.",
+              "id": "Cabang machine learning yang memakai jaringan saraf tiruan berlapis-lapis untuk mempelajari pola yang rumit, terutama efektif untuk pengenalan gambar, pemrosesan bahasa alami, dan pengenalan suara.",
+              "fr": "Une branche de l'apprentissage automatique qui utilise des réseaux de neurones artificiels à nombreuses couches pour apprendre des motifs complexes, particulièrement efficace en reconnaissance d'images, traitement du langage naturel et reconnaissance vocale.",
+              "ja": "多層の人工ニューラルネットワークで複雑なパターンを学ぶ機械学習の一分野。画像認識、自然言語処理、音声認識で特に力を発揮する。",
+              "shk": "A branch of the learning of machines that useth artificial nets of many layers to learn patterns most intricate, chiefly apt for knowing pictures, the tongues of men, and speech."
+            },
+            "status": "planned",
+            "topics": [
+              {
+                "title": "Fully Connected, CNN, RNN, LSTM, Transformers, TL",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Deep Learning Specialization",
+                    "type": "Courses"
+                  },
+                  {
+                    "title": "Deep Learning Book",
+                    "type": "eBook"
+                  },
+                  {
+                    "title": "Attention is all you need",
+                    "type": "Paper"
+                  },
+                  {
+                    "title": "The Illustrated Transformer",
+                    "type": "Article"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "MLOps",
+              "id": "MLOps",
+              "fr": "MLOps",
+              "ja": "MLOps",
+              "shk": "MLOps"
+            },
+            "note": {
+              "en": "Training, deploying and monitoring models in production.",
+              "id": "Melatih, menerapkan, dan memantau model di lingkungan produksi.",
+              "fr": "Entraîner, déployer et surveiller les modèles en production.",
+              "ja": "本番環境でのモデルの学習、運用、監視。",
+              "shk": "The training, setting to work, and watching of models in use."
+            },
+            "body": {
+              "en": "Practices for collaboration between data scientists and operations teams to manage the production machine-learning lifecycle, automating training, deployment and monitoring so models deliver value at scale.",
+              "id": "Praktik kolaborasi antara data scientist dan tim operasional untuk mengelola siklus hidup machine learning di produksi, mengotomatiskan pelatihan, penerapan, dan pemantauan agar model memberi nilai dalam skala besar.",
+              "fr": "Des pratiques de collaboration entre data scientists et équipes d'exploitation pour gérer le cycle de vie du machine learning en production, en automatisant l'entraînement, le déploiement et la surveillance afin que les modèles apportent de la valeur à grande échelle.",
+              "ja": "データサイエンティストと運用チームが協力し、本番環境での機械学習のライフサイクルを管理する実践。学習、運用、監視を自動化し、モデルが大規模に価値を生むようにする。",
+              "shk": "The customs by which data scientists and the keepers of operations labour together over the life of models in use, making training, deploying, and watching run of themselves, that models may yield value at great scale."
+            },
+            "status": "planned",
+            "topics": [
+              {
+                "title": "Deployment Models, CI/CD",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "MLOps Specialization",
+                    "type": "Courses"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Practice Projects",
+          "id": "Proyek Latihan",
+          "fr": "Projets d'entraînement",
+          "ja": "練習プロジェクト",
+          "shk": "Works of Practice"
+        },
+        "summary": {
+          "en": "Hands-on exercises that apply each stage to HR data, such as employee turnover and attrition.",
+          "id": "Latihan praktik yang menerapkan tiap tahap pada data SDM, seperti turnover dan attrition karyawan.",
+          "fr": "Exercices pratiques qui appliquent chaque étape aux données RH, comme le turnover et l'attrition des employés.",
+          "ja": "各段階を、従業員の離職などの人事データに当てはめる実践的な演習。",
+          "shk": "Exercises of the hand, applying each stage unto the data of HR, as the coming and going of labourers."
+        },
+        "layout": "list",
+        "expandable": true,
+        "entries": [],
+        "placeholders": 3
+      }
+    ]
+  }
+]

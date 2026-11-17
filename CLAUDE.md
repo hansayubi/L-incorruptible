@@ -3,6 +3,16 @@
 Website personal bergaya surat kabar klasik (era Victoria / revolusi industri).
 Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS v4 (`@tailwindcss/vite`).
 
+## ⚠ Catatan Edisi (patch notes) — WAJIB diperbarui setiap ada perubahan website
+- Setiap perubahan yang terlihat pengunjung → catat di `content/changelog.json` (halaman `/changelog`, `src/pages/ChangelogPage.tsx`).
+- Satu nomor = satu batch pembaruan (biasanya satu commit/push). Perubahan yang **belum di-commit** digabung ke
+  nomor terbaru; setelah nomor itu ter-commit, perubahan berikutnya membuka nomor baru (`number` +1, tanggal hari itu).
+  `volume` naik hanya untuk perombakan besar (nomor kembali ke 1) — tanyakan user dulu.
+- Format entri: `volume`, `number`, `date` (YYYY-MM-DD), `headline` & `items` (Localized, isi kelima bahasa —
+  ditulis gaya pengumuman redaksi koran; `shk` gaya Shakespeare, `ja` gaya だ・である). Hanya hal yang tampak di
+  website publik — jangan sebut fitur admin/privat.
+- Edisi terbaru otomatis tampil di masthead ("Vol. I · No. III", tautan ke `/changelog`) dan footer. Helper: `src/lib/changelog.ts`.
+
 ## Arsitektur publik vs privat
 - **Publik**: `content/profile.json`, `content/timeline.json` → di-commit, di-`import` langsung ke bundle (`src/lib/content.ts`).
 - **Privat**: `private/plans.json` (rencana), `private/journal.json` (jurnal) → **di .gitignore**, hanya di laptop.
@@ -20,7 +30,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 
 ## Build & prerender
 - `npm run build` = `tsc` → `vite build` (client) → `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs`.
-- Prerender menulis `dist/index.html`, `dist/timeline/index.html`, `dist/404.html` (daftar di `ROUTES`),
+- Prerender menulis `dist/index.html`, `dist/timeline/index.html`, `dist/contact/index.html`, `dist/changelog/index.html`, `dist/404.html` (daftar di `ROUTES`),
   mengisi `<title>`/description dari `src/lib/meta.ts`. Client lalu `hydrateRoot` (`src/main.tsx`).
 - Halaman publik baru: tambahkan `<Route>` di `src/App.tsx`, entri di `ROUTES` (prerender) dan `TITLES` (`meta.ts`),
   dan panggil `usePageTitle()` di halamannya.
@@ -29,7 +39,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 ## Timeline horizontal (`/timeline`)
 - `src/components/YearTimeline.tsx`: satu titik per tahun di garis horizontal. Pengaturan di `timeline`
   pada `content/profile.json`: `start`/`end` (2002–2067 inklusif = 66 titik), `birthYear`, `starMin`.
-  Efek fisheye saat hover (`DISTORTION`): titik dekat kursor menjauh & membesar, ukuran = sebanding jarak ke
+  Efek fisheye saat hover (`DISTORTION`, lensa dipersempit `LENS_SHRINK` px per sisi): titik dekat kursor menjauh & membesar, ukuran = sebanding jarak ke
   tetangga terdekat → tidak pernah tumpang-tindih. Tahun tampil di atas titik yang di-hover.
   Klik/panah = pilih tahun → catatan tahun itu tampil di bawah (pakai komponen `Timeline` vertikal).
 - Simbol: titik brass = ada catatan, ★ kuning (`--color-gold`) = ≥ `starMin` pencapaian, bendera brass =
@@ -48,6 +58,107 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   Font standar Helvetica (WinAnsi) → hindari karakter di luar Latin-1 di cv.json.
 - Pratinjau (HTML) dan PDF harus tetap sama strukturnya: ubah keduanya bersamaan.
 - Teks `[...]` di cv.json = placeholder yang belum diisi (ditandai garis putus-putus di pratinjau, tidak dijadikan link).
+
+## Blok "Dispatches" (halaman depan: Proyek, Riwayat Pendidikan, Pengalaman Kerja)
+- Komponen `src/components/Dispatch.tsx`; data di content/profile.json: `projects`, `education`, `experience`, masing-masing
+  `{ kicker, updated, sections: [{ title, org?, groups: [{ title?, items: [{ title, org?, tagline?, body?, points? }] }] }] }`.
+  Tiap blok: kicker + "Terakhir diperbarui" + judul besar (h2) per `section` (Personal/Commercial Projects setara).
+  `section.org` = pemilik semua entri, tampil di samping judul ("Commercial Projects · Alayyubi Group" — semua proyek komersial milik Alayyubi Group).
+  `group.title` = subjudul kecil (mis. "Handcrafted Fashion"), kosong = tanpa subjudul.
+  Tiap entri = baris `<details>` yang bisa diklik (gaya Catatan Edisi); nomor Romawi dimulai ulang per section.
+  `org` = induk kecil di atas judul; `tagline` = keterangan singkat di bawah judul (selalu tampil);
+  `body`/`points` = isi saat diklik; kosong → "Rincian menyusul".
+- Isi pendidikan/pekerjaan hanya fakta yang sudah ada di profil — JANGAN salin placeholder `[...]` dari cv.json.
+
+## Halaman hobi (`/hobbies/:slug`)
+- Data: `content/hobbies.json` (urutan = urutan tag "Hobbies" di halaman depan). Per hobi: `slug`, `title`, `intro`,
+  `sections: [{ heading, summary?, layout, expandable?, entries, placeholders? }]` (Reading = The Bookshelf · The Periodicals Room
+  · The Character Study). `summary` = ringkasan di bawah judul bagian (WAJIB untuk setiap bagian baru).
+  `layout`: `list` = daftar bernomor | `books` = rak buku bersampul | `gallery` = kisi foto. `expandable` = baris bisa diklik → `body`/`points` (komponen `EntryBody`
+  dari Dispatch.tsx; kosong → "Rincian menyusul"). Entri: `{ title, note?, author?, cover?, chapters?, chaptersRead?, body?, points?, src? }`. `placeholders` = jumlah
+  baris/bingkai "Segera diisi" selama `entries` kosong.
+- Buku: sampul di `public/img/books/` (Open Library Covers per ISBN; edisi Indonesia dari og:image Gramedia); `note` = subjudul.
+  Rak: The Psychology of Emotion (David J. Lieberman, edisi Indonesia terbitan baca/Bentara Aksara Cahaya) · An Introduction to
+  Game Theory (Martin J. Osborne) · Psychological Types (C. G. Jung) · The Power of Nunchi (Euny Hong) · The Psychology of Money
+  (Morgan Housel) · How to Win Friends and Influence People (Dale Carnegie) · Emotional Intelligence (Daniel Goleman) ·
+  Surrounded by Idiots (Thomas Erikson) · 12 Rules for Life (Jordan B. Peterson) · Talking to Strangers & David and Goliath
+  (Malcolm Gladwell) · The Psychology of Love (Nevzat Tarhan, edisi Indonesia Penerbit Qaf, ISBN 978-623-6219-93-5).
+- Progress baca (layout books): bar = `chaptersRead / chapters` (per BAB, bukan halaman — halaman beda tiap edisi).
+  `chaptersRead` diisi user; kosong → "— / N bab" + bar kosong; penuh → "Selesai". Jumlah bab hasil riset (bab bernomor saja,
+  tanpa pendahuluan/lampiran): Lieberman 7 (review Gramedia, belum pasti) · Osborne 16 (+ lampiran matematika) · Jung 11 · Nunchi 9
+  · Housel 20 · Carnegie 30 · Goleman 16 · Erikson 21 · Peterson 12 · Talking to Strangers 12 · David and Goliath 9 · Tarhan 6 (daftar isi penerbit Qaf).
+- The Character Study (Reading): MBTI ENTJ · Enneagram 3w4 (tritype 358) · Socionics Model A LIE (sub LIE-Te) · Model K ILI-Q
+  (sub LIE-Q, aksen LSE-Q) · Big Five RCOEI (skor & persentil di `points`). Alasan memilih tiap tipe = `body`, diisi user nanti. Tipe `Hobby` di types.ts, helper `getHobbies/getHobby` di content.ts.
+- Halaman `src/pages/HobbyPage.tsx`; slug tak dikenal → NotFoundPage. Prerender membuat rutenya otomatis dari hobbies.json
+  (`scripts/prerender.mjs`), judul tab dari `titleForPath` (meta.ts). Hobi baru = cukup tambah entri di JSON.
+- Writing memuat "Journal" hanya sebagai catatan ("disimpan pribadi") — isi `private/journal.json` TIDAK PERNAH ditampilkan.
+- Catatan dev: file .tsx BARU kadang belum dipindai Tailwind (folder OneDrive) → kelas tak ter-generate; restart `npm run dev`.
+
+## Halaman belajar (`/learning/:slug`)
+- Data: `content/learning.json` (struktur sama dengan hobbies.json, tipe `Hobby`); helper `getLearningPages/getLearningPage`.
+  Halaman: `LearningPage` di `src/pages/HobbyPage.tsx` — hobi & belajar memakai kerangka `TopicPage` yang sama (kicker beda).
+  Prerender & judul tab otomatis dari JSON. Item di "Currently Learning"/"Interests" dengan `to` → judul jadi tautan.
+- `data-science`: bagian "The Roadmap" (`layout: roadmap`) = 8 tahap AI & Data Scientist roadmap.sh (sumber:
+  github.com/nilbuild/developer-roadmap, roadmaps/ai-data-scientist/content): Mathematics, Statistics, Econometrics, Coding, EDA,
+  Machine Learning, Deep Learning, MLOps. Sub-topik (17) + sumber belajar dari PDF roadmap yang dikirim user → `topics: [{ title,
+  done, resources: [{ title, type }] }]` (checklist). Status tahap otomatis dari checklist (semua = done, sebagian = progress);
+  kalau belum ada yang dicentang dipakai `status` di JSON (awal: Statistics, Coding, EDA, ML = progress, disimpulkan dari profil).
+  Bar keseluruhan = topik dicentang / semua topik. User mencentang dengan `"done": true`.
+  "Practice Projects" = list expandable, masih placeholder.
+
+## Pemutar musik (gramofon)
+- Tombol di pojok paling kiri navbar (`MusicButton`, absolute di `<header>`, bukan di samping logo) → popover kecil vertikal (lebar 18rem) di bawah tombol (`MusicPanel`):
+  dari atas: turntable SVG mini (`Turntable`), judul, progres, prev/play/next, volume, daftar lagu bernomor Romawi.
+  Tutup dengan ×, tombol navbar, klik di luar, atau Escape — musik tetap jalan. Tombol pin (`pinned`) = panel tidak tertutup
+  oleh klik di luar/Escape. Shuffle (acak selain lagu sekarang) & repeat `off → all → one` di MusicProvider (onEnded).
+- `MusicProvider` (dipasang di `App.tsx`, di dalam `LangProvider`) memegang satu `<audio>` untuk seluruh website
+  → lagu terus berputar saat pindah halaman. Context + `useMusic()` di `src/components/music/music-context.ts`.
+- Turntable: piringan berputar 33⅓ rpm (CSS `.tt-spin`, dijeda via `animation-play-state`), klik piringan = play/pause.
+  Tonearm berporos di kanan atas: sandaran (0°) saat berhenti, turun ke alur luar (`ARM_START`) lalu bergeser ke
+  dalam sampai `ARM_END` mengikuti progres lagu.
+- Daftar lagu: `content/music.json` (`tracks`: `title` Localized, `artist`, `year`, `src`), file audio di `public/music/`
+  (`src: "/music/nama.mp3"`). Helper & tipe: `src/lib/music.ts`. Daftar kosong = panel menampilkan "lemari kosong".
+
+## Jam WIB & tahun "Anno" di masthead
+- Sumber waktu tunggal: `src/lib/server-time.ts` (`useServerNow()` via useSyncExternalStore, berdetak tiap detik).
+  Waktu server = header `Date` dari request HEAD ke halaman sendiri (website statis, tak ada API), dikoreksi waktu tempuh;
+  gagal → jam perangkat. Snapshot server/prerender = null (hidrasi aman).
+- `LiveClock` (setelah "Online Edition · Indonesia") = jam WIB; "--:--:--" sebelum siap.
+- "Anno MMXXVI" = tahun SEKARANG menurut WIB (bukan tahun terakhir di timeline). Sebelum jam siap: tahun edisi terbaru di changelog.
+
+## Meja Belajar (Study Desk)
+- Kata kunci judul "Currently Learning" (`home.learning.lead` + `home.learning.word`, hanya `word` yang jadi tombol)
+  → `StudyDeskButton` (`src/components/study/StudyDesk.tsx`) membuka popup (portal ke body): Pomodoro (focus/short/long
+  + jumlah ronde + auto-start, bisa diatur), rekap hari ini (sesi & menit fokus), suara fokus brown/white (`src/lib/noise.ts`),
+  daftar tugas. Store di luar React (`src/lib/study-store.ts`, useSyncExternalStore): timer tetap jalan saat popup ditutup /
+  pindah halaman, sisa waktu tampil di samping tombol. Detak tiap detik → `tick()` (bisa dimatikan: `settings.ticking`).
+  Pergantian sesi → `ding("break")` 3 dentang (fokus selesai) / `ding("focus")` 2 dentang (istirahat selesai), chime.ts.
+  Data di localStorage (`study-*`).
+
+## Lembar koran (kolom utama)
+- App.tsx membungkus <main> + Footer dalam `.page-sheet` (max-w-6xl): garis tipis hitam + bayangan 10% di sisi kiri/kanan
+  (globals.css), disembunyikan di layar < 74rem. Lebar/padding kolom ada di wrapper ini, bukan di <main>.
+
+## Big Ben (hiasan pojok kanan bawah)
+- `src/components/BigBen.tsx` (w-28/lg:w-32, dipasang di App.tsx, layar md ke atas, `data-snapshot-skip`, tidak ikut dicetak): Menara Elizabeth SVG,
+  jarum jam/menit/detik dari `useServerNow()` + `wibParts()` (WIB). Menit 00 (toleransi 5 dtk, sekali per jam) → `ringHour()`.
+- `src/lib/chime.ts`: Web Audio, tanpa file. Westminster Quarters frasa 2–5 (G♯4 F♯4 E4 B3) + Great Bell E3 sebanyak jam (1–12).
+  Audio baru diizinkan setelah interaksi pertama pengunjung (`unlockAudio` di pointerdown/keydown) — tanpa itu dilewati diam-diam.
+- Klik menara = mute/unmute. Tombol × = sembunyikan menara saja (lonceng TETAP berbunyi kecuali di-mute). Klik jam WIB di masthead (`LiveClock`, kini tombol)
+  = tampilkan/sembunyikan lagi. Keduanya di `src/lib/bigben-store.ts` (localStorage `bigben-muted` / `bigben-hidden`,
+  useSyncExternalStore, snapshot server = false → aman untuk hidrasi).
+
+## Cetak Surat Kabar (PNG)
+- Tombol di footer (`src/components/PrintButton.tsx`) mengunduh PNG seluruh isi halaman persis seperti di layar,
+  TANPA navbar (atribut `data-snapshot-skip` di <header> Navbar) dan dipotong kiri-kanan pas kolom <main> (max-w-6xl + padding)
+  lewat viewBox SVG — halaman tetap dirender selebar layar asli supaya layout tidak berubah.
+  Nama file: `<Masthead>_Vol-I-No-III_<halaman>.png`.
+- `src/lib/snapshot.ts` (tanpa library): salin DOM #root → dokumen XHTML berisi SEMUA CSS website apa adanya → `<foreignObject>` SVG
+  → canvas → PNG. Jangan pakai html-to-image/html2canvas: keduanya menyalin style per elemen sehingga `::first-letter`
+  (dropcap) hilang dan kolom koran meluber. Foto & font disematkan sebagai data URL; font disaring: hanya yang sudah
+  dimuat (`document.fonts`) DAN unicode-range-nya mengenai teks halaman. `.page-scrollbar`, `#music-panel`, `audio` tidak ikut.
+- `captureRoot()` dipanggil SINKRON sebelum `setBusy` → tulisan "Mencetak…" tidak ikut terfoto.
+- Ctrl+P tetap ada: `@media print` di akhir globals.css (kertas 1280px → layout desktop); `<details>` dibuka saat `beforeprint`.
 
 ## Bahasa (EN / ID / FR / JP / SHK)
 - `LANGS = en, id, fr, ja, shk` (= kunci di content/*.json). Label tombol dari `LANG_SHORT` (Jepang "JP"),
@@ -70,7 +181,8 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - `index.html` — template (placeholder `<!--app-head-->`, `<!--app-html-->` untuk prerender)
 - `src/main.tsx` (entry client + import font & CSS), `src/entry-server.tsx` (render untuk prerender), `src/App.tsx` (layout + routes)
 - `src/pages/` — `HomePage`, `TimelinePage`, `NotFoundPage`; `admin/` (`AdminLayout`, `AdminPage`, `JournalPage`)
-- `src/components/` — Navbar, Masthead, Timeline, Section, Footer, PlansToggle; `admin/` editor; `i18n/`
+- Navbar `sticky top-0` (menempel saat scroll). Navbar: Home & Contact saja; Timeline & Administrator (dev) ada di Footer sebagai tautan tanpa border.
+- `src/components/` — Navbar, Masthead, Timeline, Section, Dispatch, Footer, PlansToggle; `admin/` editor; `i18n/`
 - `src/lib/` — `types.ts`, `content.ts`, `admin.ts`, `admin-api.ts`, `meta.ts`, `i18n.ts`, `format.ts`, `palette.ts`
 - `src/styles/globals.css` — token Tailwind + komponen CSS
 - `server/` — kode Node khusus dev server (API admin, baca/tulis JSON, git). Import relatif pakai ekstensi `.ts`.
@@ -87,6 +199,12 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   Mrs Saint Delafield (tulisan tangan untuk bagian nama `nameScript` di halaman depan;
   CSS var `--font-handwriting` → kelas `font-script`), Noto Serif JP (cadangan huruf Jepang).
   Daftar font juga ada di Footer — jaga sinkron.
+- Scrollbar HALAMAN: bawaan browser disembunyikan (`html { scrollbar-width: none }` + `html::-webkit-scrollbar`) dan diganti
+  `src/components/PageScrollbar.tsx` (dipasang di `App.tsx`): position fixed, melayang → lebar body tidak berubah, halaman tidak bergeser.
+  Muncul saat scroll/hover tepi kanan/drag, memudar setelah 1,2 dtk. Thumb bisa di-drag, klik jalur = lompat 1 layar.
+  Posisi ditulis langsung ke DOM (tanpa state). Tinggi halaman dipantau `ResizeObserver` di body.
+- Scrollbar area gulir LAIN (popover musik, dll.): gaya klasik via `::-webkit-scrollbar` (JANGAN set `scrollbar-color` global —
+  itu mematikan gaya webkit); Firefox: `scrollbar-width: thin` di `@supports (-moz-appearance: none)`. Kelas `.no-scrollbar` = bisa digulir tanpa scrollbar.
 
 ## Perintah
 - `npm run dev` — http://localhost:411 (mode admin aktif)

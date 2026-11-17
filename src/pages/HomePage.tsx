@@ -2,9 +2,10 @@ import { Link } from "react-router";
 import { L, LParagraphs, T } from "@/components/i18n/LangProvider";
 import { Masthead } from "@/components/Masthead";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
-import { Projects } from "@/components/Projects";
+import { Dispatch } from "@/components/Dispatch";
 import { ItemList, Section, TagList } from "@/components/Section";
-import { getProfile, getTimeline } from "@/lib/content";
+import { StudyDeskButton } from "@/components/study/StudyDesk";
+import { getHobbies, getProfile, getTimeline } from "@/lib/content";
 import { usePageTitle } from "@/lib/meta";
 
 // Menulis bagian `script` dari nama dengan huruf tulisan tangan.
@@ -27,7 +28,6 @@ export default function HomePage() {
   const profile = getProfile();
   const timeline = getTimeline();
   const recent = [...timeline].reverse().slice(0, 3);
-  const latestYear = timeline.at(-1)?.year;
 
   return (
     <article>
@@ -35,8 +35,6 @@ export default function HomePage() {
         title={profile.masthead}
         motto={profile.motto}
         location={profile.location}
-        volume={1}
-        latestYear={latestYear}
       />
 
       {/* Berita utama: profil */}
@@ -58,15 +56,21 @@ export default function HomePage() {
 
       <div className="rule-thick mb-6" />
 
-      <div className="dropcap newspaper-columns md:columns-2 lg:columns-3 text-[1.05rem] leading-relaxed text-news mb-10">
+      <div className="dropcap newspaper-columns md:columns-2 lg:columns-3 text-[1.05rem] leading-relaxed text-news [text-align-last:start] mb-10">
         <ProfilePhoto src={profile.photo || undefined} name={profile.aliases[0] ?? profile.name} />
         <LParagraphs v={profile.about} className="mb-1.5 indent-6 first-of-type:indent-0" />
       </div>
 
       <div className="rule-double mb-8" />
 
-      {/* Berita singkat: proyek yang sedang berjalan */}
-      <Projects data={profile.projects} />
+      {/* Blok "Dispatches": proyek, riwayat pendidikan, pengalaman kerja */}
+      <Dispatch data={profile.projects} />
+
+      <div className="rule-double mt-10 mb-8" />
+      <Dispatch data={profile.education} />
+
+      <div className="rule-double mt-10 mb-8" />
+      <Dispatch data={profile.experience} />
 
       <div className="rule-double mt-10 mb-8" />
 
@@ -74,17 +78,28 @@ export default function HomePage() {
       <div className="grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-fog">
         <div className="md:pr-8">
           <Section kicker="home.interests.kicker" title="home.interests.title">
-            <TagList tags={profile.interests} />
+            <ItemList items={profile.interests} />
           </Section>
           <div className="mt-10">
             <Section kicker="home.hobbies.kicker" title="home.hobbies.title">
-              <TagList tags={profile.hobbies} />
+              <TagList tags={getHobbies().map((h) => ({ label: h.title, to: `/hobbies/${h.slug}` }))} />
             </Section>
           </div>
         </div>
 
         <div className="md:px-8">
-          <Section kicker="home.learning.kicker" title="home.learning.title">
+          <Section
+            kicker="home.learning.kicker"
+            title="home.learning.title"
+            heading={
+              <>
+                <T k="home.learning.lead" />
+                <StudyDeskButton>
+                  <T k="home.learning.word" />
+                </StudyDeskButton>
+              </>
+            }
+          >
             <ItemList items={profile.learning} />
           </Section>
         </div>

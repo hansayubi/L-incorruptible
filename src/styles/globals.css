@@ -38,6 +38,179 @@ html {
   background: var(--color-paper);
 }
 
+/* ── Scrollbar klasik & minimalis ──
+   Chromium/Safari: lajur kertas dengan satu garis tinta tipis di tengah (seperti garis kolom koran),
+   pegangan umber ramping yang berubah brass saat di-hover.
+   Firefox tidak mengenal ::-webkit-scrollbar → pakai scrollbar-width/color.
+   (Sengaja tidak memakai scrollbar-color untuk Chromium: kalau diisi, gaya ::-webkit-scrollbar diabaikan.) */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background:
+    linear-gradient(to right, transparent 5px, var(--color-fog) 5px, var(--color-fog) 6px, transparent 6px),
+    var(--color-paper);
+}
+::-webkit-scrollbar-track:horizontal {
+  background:
+    linear-gradient(to bottom, transparent 5px, var(--color-fog) 5px, var(--color-fog) 6px, transparent 6px),
+    var(--color-paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-umber);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  min-height: 2.5rem;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-brass);
+}
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--color-ink);
+}
+::-webkit-scrollbar-corner {
+  background: var(--color-paper);
+}
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-umber) transparent;
+  }
+}
+
+/* ── Scrollbar HALAMAN: bawaan browser disembunyikan, diganti <PageScrollbar /> yang melayang ──
+   Scrollbar bawaan memakan lebar body → halaman bergeser saat konten jadi lebih panjang dari layar.
+   Gaya klasik di atas tetap berlaku untuk area gulir lain (popover musik, dll.). */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.page-scrollbar {
+  position: fixed;
+  top: 3px;
+  right: 0;
+  bottom: 3px;
+  width: 14px;
+  z-index: 60;
+  opacity: 0;
+  transition: opacity 300ms;
+  touch-action: none;
+}
+.page-scrollbar[data-hidden] {
+  display: none;
+}
+.page-scrollbar[data-active],
+.page-scrollbar:hover {
+  opacity: 1;
+}
+/* garis tinta tipis sebagai jalur, hanya saat kursor di atasnya */
+.page-scrollbar::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: var(--color-fog);
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.page-scrollbar:hover::before,
+.page-scrollbar[data-dragging]::before {
+  opacity: 1;
+}
+.page-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  width: 5px;
+  border-radius: 1px;
+  background: var(--color-umber);
+  box-shadow: 0 0 0 1px rgb(252 252 252 / 0.6); /* tetap terlihat di atas navbar gelap */
+  cursor: grab;
+  transition:
+    width 150ms,
+    right 150ms,
+    background-color 150ms;
+}
+.page-scrollbar:hover .page-scrollbar-thumb {
+  width: 7px;
+  right: 3.5px;
+  background: var(--color-brass);
+}
+.page-scrollbar[data-dragging] .page-scrollbar-thumb {
+  width: 7px;
+  right: 3.5px;
+  background: var(--color-ink);
+  cursor: grabbing;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-scrollbar,
+  .page-scrollbar::before,
+  .page-scrollbar-thumb {
+    transition: none;
+  }
+}
+
+/* ── Lembar koran: kolom utama (App.tsx) ──
+   Garis tipis hitam + bayangan 10% hanya di sisi kiri & kanan (y-offset 0, spread negatif → atas/bawah bersih).
+   Di layar selebar kolom (mobile) garis & bayangan disembunyikan karena menempel ke tepi layar. */
+.page-sheet {
+  /* tanpa latar sendiri: serat kertas di <body> tetap menyambung */
+  border-inline: 1px solid var(--color-ink);
+  box-shadow:
+    -10px 0 18px -10px rgb(0 0 0 / 0.1),
+    10px 0 18px -10px rgb(0 0 0 / 0.1);
+}
+@media (width < 74rem) {
+  .page-sheet {
+    border-inline: 0;
+    box-shadow: none;
+  }
+}
+
+/* ── Big Ben (pojok kanan bawah) ── berayun pelan saat berdentang; tidak ikut dicetak */
+@keyframes bigben-swing {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-1.5deg);
+  }
+  75% {
+    transform: rotate(1.5deg);
+  }
+}
+.bigben {
+  transform-origin: 50% 100%;
+}
+.bigben.is-chiming {
+  animation: bigben-swing 2.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bigben.is-chiming {
+    animation: none;
+  }
+}
+@media print {
+  .bigben {
+    display: none !important;
+  }
+}
+
+/* Area yang tetap bisa digulir tapi tanpa scrollbar terlihat (mis. daftar lagu). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   background-color: var(--color-paper);
   /* serat kertas koran yang sangat halus */
@@ -144,5 +317,184 @@ body {
     outline: 2px solid var(--color-brass);
     outline-offset: -1px;
     border-color: var(--color-brass);
+  }
+}
+
+/* ── Pemutar musik: piringan hitam & kontrol ── */
+@keyframes vinyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 33⅓ rpm = 1,8 detik per putaran. Dijeda (bukan dihentikan) supaya posisi label tidak melompat. */
+.tt-spin,
+.tt-icon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vinyl-spin 1.8s linear infinite;
+  animation-play-state: paused;
+}
+.tt-spin.is-playing,
+.tt-icon.is-playing {
+  animation-play-state: running;
+}
+
+.tt-disc {
+  cursor: pointer;
+  outline: none;
+}
+.tt-disc.is-disabled {
+  cursor: not-allowed;
+}
+.tt-ring {
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.tt-disc:not(.is-disabled):hover .tt-ring,
+.tt-disc:focus-visible .tt-ring {
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-spin,
+  .tt-icon {
+    animation: none;
+  }
+}
+
+.music-ctl {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-ink);
+  transition: color 150ms;
+}
+.music-ctl:hover:not(:disabled) {
+  color: var(--color-brass);
+}
+/* shuffle/repeat: redup saat mati, brass + titik kecil di bawah saat aktif */
+.music-toggle {
+  color: var(--color-umber);
+  opacity: 0.7;
+  position: relative;
+}
+.music-toggle.is-on {
+  color: var(--color-brass);
+  opacity: 1;
+}
+.music-toggle.is-on::after {
+  content: "";
+  position: absolute;
+  bottom: 0.15rem;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  border-radius: 9999px;
+  background: currentColor;
+}
+.music-play {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 9999px;
+  background: var(--color-brass);
+  color: var(--color-paper);
+  box-shadow:
+    inset 0 0 0 2px var(--color-paper),
+    0 0 0 1px var(--color-brass),
+    2px 2px 0 1px var(--color-ink);
+  transition: background-color 150ms;
+}
+.music-play:hover:not(:disabled) {
+  background: var(--color-olive-deep);
+}
+.music-ctl:disabled,
+.music-play:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Slider kuningan: garis tinta tipis, bagian yang sudah lewat berwarna brass (lewat --p). */
+.music-range {
+  appearance: none;
+  height: 1rem;
+  background: transparent;
+  cursor: pointer;
+}
+.music-range:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.music-range::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--color-brass) var(--p, 0%), var(--color-fog) var(--p, 0%));
+}
+.music-range::-moz-range-track {
+  height: 3px;
+  background: linear-gradient(to right, var(--color-brass) var(--p, 0%), var(--color-fog) var(--p, 0%));
+}
+.music-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4px;
+  background: var(--color-paper);
+  border: 2px solid var(--color-brass);
+  transform: rotate(45deg);
+}
+.music-range::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  background: var(--color-paper);
+  border: 2px solid var(--color-brass);
+  transform: rotate(45deg);
+}
+.music-range:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+/* Catatan Edisi: sembunyikan segitiga bawaan <summary> (Safari). */
+.edition > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ── Cetak Surat Kabar (Ctrl+P / tombol di footer → "Save as PDF") ──
+   Hasil cetak = tampilan DESKTOP apa adanya (navbar, warna, tekstur kertas, layout 3 kolom).
+   Kuncinya ukuran kertas: lebarnya dibuat 1280px (proporsi A4) sehingga media query Tailwind
+   (md/lg) membaca lebar desktop. Di kertas A4 biasa (~720px) website jatuh ke layout tablet.
+   Hanya elemen melayang yang disembunyikan: scrollbar halaman & popover musik. */
+@media print {
+  @page {
+    size: 1280px 1810px; /* rasio A4 (1 : 1,414) */
+    margin: 0;
+  }
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page-scrollbar,
+  #music-panel {
+    display: none !important;
+  }
+  /* jangan memotong foto, butir daftar, atau judul di batas halaman */
+  h1,
+  h2,
+  h3,
+  .kicker {
+    break-after: avoid;
+  }
+  figure,
+  img,
+  li,
+  details,
+  footer {
+    break-inside: avoid;
   }
 }

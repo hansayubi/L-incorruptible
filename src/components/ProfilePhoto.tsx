@@ -10,7 +10,7 @@ export function ProfilePhoto({ src, name }: { src?: string; name: string }) {
           <img
             src={src}
             alt={name}
-            className="block w-full aspect-[4/5] object-cover grayscale-[35%] sepia-[15%]"
+            className="block w-full aspect-[4/5] object-cover object-[50%_30%] grayscale-[35%] sepia-[15%]"
           />
         ) : (
           <div

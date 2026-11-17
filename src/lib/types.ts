@@ -1,6 +1,7 @@
 import type { Localized } from "./i18n";
 
-export type Item = { title: Localized; note?: Localized };
+/** `to` (opsional) = judul jadi tautan ke halamannya sendiri, mis. "/learning/data-science". */
+export type Item = { title: Localized; note?: Localized; to?: string };
 
 export type Profile = {
   masthead: string;
@@ -26,25 +27,101 @@ export type Profile = {
   /** Path foto profil di folder public/ (mis. "/foto-hans.jpg"). Kosong = placeholder. */
   photo?: string;
   about: Localized;
-  hobbies: Localized[];
-  interests: Localized[];
+  /** Minat: judul + penjelasan singkat (ditampilkan seperti daftar "Currently Learning"). */
+  interests: Item[];
   learning: Item[];
   nextUp: Item[];
-  projects: Projects;
+  projects: Dispatch;
+  education: Dispatch;
+  experience: Dispatch;
 };
 
-/** Section "Proyek yang Sedang Berjalan" (berita singkat di halaman depan). */
-export type Projects = {
+/** Blok berita bergaya "Dispatches" di halaman depan (proyek, pendidikan, pekerjaan):
+ *  kicker + "Terakhir diperbarui" + satu/lebih judul besar, masing-masing berisi daftar yang bisa diklik. */
+export type Dispatch = {
+  kicker: Localized;
   /** Diisi manual, mis. "November 2026" — bukan tanggal otomatis. */
   updated: Localized;
+  /** Judul besar setara (mis. "Personal Projects", "Commercial Projects"), masing-masing berisi kategori. */
+  sections: ProjectSection[];
+};
+
+export type ProjectSection = {
+  title: Localized;
+  /** Pemilik/induk semua entri di judul ini, tampil di samping judul: "Commercial Projects · Alayyubi Group". */
+  org?: Localized;
+  groups: ProjectGroup[];
+};
+
+export type ProjectGroup = {
+  /** Nama kategori / subjudul, mis. "Art & Illustration" atau "Alayyubi Group". Kosong = tanpa subjudul. */
+  title?: Localized;
   items: Project[];
 };
 
 export type Project = {
   title: Localized;
-  body: Localized;
+  /** Induk/organisasi (opsional), tampil kecil di atas judul: "Alayyubi Group ›". */
+  org?: Localized;
+  /** Keterangan singkat di bawah judul (selalu tampil), mis. "Novel". */
+  tagline?: Localized;
+  /** Penjelasan. Kosong = "Rincian menyusul". */
+  body?: Localized;
   /** Sub-poin opsional: judul tebal + penjelasan. */
   points?: { title: Localized; body: Localized }[];
+};
+
+/** Hobi (content/hobbies.json): tag di halaman depan → halaman sendiri di /hobbies/<slug>. */
+export type Hobby = {
+  slug: string;
+  title: Localized;
+  intro: Localized;
+  /** Satu atau lebih bagian, mis. "The Bookshelf" lalu "Typology". */
+  sections: HobbySection[];
+};
+
+export type HobbySection = {
+  heading: Localized;
+  /** Ringkasan/overview di bawah judul bagian. */
+  summary?: Localized;
+  /** list = daftar bernomor; books = rak buku bersampul; gallery = kisi foto; roadmap = tahapan belajar berstatus. */
+  layout: "list" | "books" | "gallery" | "roadmap";
+  /** Baris bisa diklik untuk membuka `body`/`points` (kosong → "Rincian menyusul"). Hanya layout list. */
+  expandable?: boolean;
+  entries: HobbyEntry[];
+  /** Jumlah baris/bingkai kosong yang ditampilkan selama `entries` masih kosong. */
+  placeholders?: number;
+};
+
+export type HobbyEntry = {
+  title: Localized;
+  /** Keterangan singkat (untuk buku: subjudul). */
+  note?: Localized;
+  /** Penulis (layout books). */
+  author?: string;
+  /** Sampul buku (layout books), path di public/, mis. "/img/books/judul.jpg". */
+  cover?: string;
+  /** Jumlah bab buku (layout books) → progress bar. */
+  chapters?: number;
+  /** Bab yang sudah dibaca. Kosong = belum dicatat ("— / 12 bab"). */
+  chaptersRead?: number;
+  /** Status tahap belajar (layout roadmap). Bila ada `topics` yang dicentang, status dihitung otomatis. */
+  status?: "done" | "progress" | "planned";
+  /** Sub-topik tahap (layout roadmap) sebagai checklist + sumber belajarnya. */
+  topics?: RoadmapTopic[];
+  /** Penjelasan saat baris dibuka (section expandable). */
+  body?: Localized;
+  points?: { title: Localized; body: Localized }[];
+  /** Foto (layout gallery), path di public/, mis. "/img/foto.jpg". */
+  src?: string;
+};
+
+export type RoadmapTopic = {
+  title: string;
+  /** Sudah dikuasai → dicentang. */
+  done?: boolean;
+  /** Sumber belajar: judul + jenis (Course, Article, Paper, Book, eBook, …). */
+  resources?: { title: string; type: string }[];
 };
 
 export type TimelineEntry = { title: Localized; description: Localized };

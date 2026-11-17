@@ -14,6 +14,17 @@ const ROUTES = [
   { url: "/", file: "index.html" },
   { url: "/timeline", file: "timeline/index.html" },
   { url: "/contact", file: "contact/index.html" },
+  { url: "/changelog", file: "changelog/index.html" },
+  // halaman hobi: satu per entri di content/hobbies.json
+  ...JSON.parse(await readFile(path.join(root, "content/hobbies.json"), "utf-8")).map((h) => ({
+    url: `/hobbies/${h.slug}`,
+    file: `hobbies/${h.slug}/index.html`,
+  })),
+  // halaman belajar: satu per entri di content/learning.json
+  ...JSON.parse(await readFile(path.join(root, "content/learning.json"), "utf-8")).map((h) => ({
+    url: "/learning/" + h.slug,
+    file: "learning/" + h.slug + "/index.html",
+  })),
   { url: "/404", file: "404.html" }, // tidak cocok dengan route mana pun → halaman Not Found
 ];
 

@@ -1,9 +1,11 @@
 import { Link, NavLink } from "react-router";
 import { T } from "@/components/i18n/LangProvider";
 import { LangSwitcher } from "@/components/i18n/LangSwitcher";
-import { isAdmin } from "@/lib/admin";
+import { MusicButton } from "@/components/music/MusicButton";
+import { MusicPanel } from "@/components/music/MusicPanel";
 import type { DictKey } from "@/lib/i18n";
 
+// Menu navbar: Home & Contact. Timeline dan Administrator ada di footer (FooterNav).
 // Menu berupa tulisan saja (tanpa border):
 // hover = garis bawah tipis, halaman aktif = garis bawah tebal.
 const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -13,7 +15,6 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 const LINKS: { to: string; label: DictKey; end?: boolean }[] = [
   { to: "/", label: "nav.home", end: true },
-  { to: "/timeline", label: "nav.timeline" },
   { to: "/contact", label: "nav.contact" },
 ];
 
@@ -27,13 +28,6 @@ function NavLinks({ className }: { className: string }) {
           </NavLink>
         </li>
       ))}
-      {isAdmin && (
-        <li>
-          <NavLink to="/admin" className={linkClass}>
-            <T k="nav.admin" />
-          </NavLink>
-        </li>
-      )}
     </ul>
   );
 }
@@ -42,8 +36,13 @@ function NavLinks({ className }: { className: string }) {
 // Mobile : baris 1 logo + bahasa, baris 2 menu — tanpa hamburger, semua langsung terlihat.
 export function Navbar({ masthead }: { masthead: string }) {
   return (
-    <header className="bg-moss text-white border-b-4 border-double border-brass">
-      <nav className="max-w-6xl mx-auto px-4 sm:px-6">
+    <header data-snapshot-skip className="sticky top-0 z-40 bg-moss text-white border-b-4 border-double border-brass">
+      {/* Tombol musik menempel di pojok kiri navbar (bukan ikut kontainer menu).
+          Layar < 80rem: kontainer diberi padding kiri ekstra supaya logo tidak tertimpa. */}
+      <div className="absolute left-3 sm:left-4 top-0 h-14 flex items-center z-10">
+        <MusicButton />
+      </div>
+      <nav className="max-w-6xl mx-auto pl-16 pr-4 sm:pl-[4.5rem] sm:pr-6 min-[80rem]:px-6">
         <div className="h-14 flex items-center justify-between gap-3">
           <Link to="/" className="font-masthead text-2xl leading-none whitespace-nowrap truncate">
             {masthead}
@@ -53,8 +52,9 @@ export function Navbar({ masthead }: { masthead: string }) {
             <LangSwitcher />
           </div>
         </div>
-        <NavLinks className="sm:hidden flex items-center justify-center gap-6 border-t border-white/15 py-1 text-[0.7rem] uppercase tracking-[0.18em]" />
+        <NavLinks className="sm:hidden -ml-12 flex items-center justify-center gap-6 border-t border-white/15 py-1 text-[0.7rem] uppercase tracking-[0.18em]" />
       </nav>
+      <MusicPanel masthead={masthead} />
     </header>
   );
 }
