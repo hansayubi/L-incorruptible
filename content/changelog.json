@@ -250,5 +250,26 @@
         "shk": "The word “Learning” in the heading now openeth the Desk of Study: a Pomodoro timer whose spans of labour and respite may be altered, this day's reckoning, a murmur for labour, and a list of tasks. The timer ticketh each second, ringeth a bell at every change of sitting (three strokes when labour endeth, two when respite endeth), and runneth on whilst the desk is closed."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 5,
+    "date": "2026-11-18",
+    "headline": {
+      "en": "An Almanac Joins the Paper",
+      "id": "Sebuah Almanak Bergabung dengan Surat Kabar",
+      "fr": "Un almanach rejoint le journal",
+      "ja": "本紙に暦が加わる",
+      "shk": "An Almanack Is Joined unto the Paper"
+    },
+    "items": [
+      {
+        "en": "Clicking “Anno” in the masthead now opens a calendar with year, month, week, three-day and single-day views, marking today and the present hour in Western Indonesian Time (WIB).",
+        "id": "Mengklik “Anno” di masthead kini membuka kalender dengan tampilan tahun, bulan, minggu, tiga hari, dan satu hari, lengkap dengan penanda hari ini dan jam sekarang menurut Waktu Indonesia Barat (WIB).",
+        "fr": "Un clic sur « Anno » dans le bandeau ouvre désormais un calendrier en vues année, mois, semaine, trois jours et jour, qui signale aujourd'hui et l'heure présente selon l'heure de l'Indonésie occidentale (WIB).",
+        "ja": "題字欄の「Anno」をクリックすると、年・月・週・3日・1日の表示ができるカレンダーが開くようにした。今日と現在時刻を西部インドネシア時間（WIB）で示す。",
+        "shk": "To touch “Anno” in the masthead now openeth a calendar, to be viewed by year, month, sennight, three days, or a single day, marking this day and the present hour by the time of Western Indonesia (WIB)."
+      }
+    ]
   }
 ]

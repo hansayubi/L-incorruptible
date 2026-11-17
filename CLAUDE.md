@@ -30,7 +30,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 
 ## Build & prerender
 - `npm run build` = `tsc` → `vite build` (client) → `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs`.
-- Prerender menulis `dist/index.html`, `dist/timeline/index.html`, `dist/contact/index.html`, `dist/changelog/index.html`, `dist/404.html` (daftar di `ROUTES`),
+- Prerender menulis `dist/index.html`, `dist/timeline/index.html`, `dist/contact/index.html`, `dist/changelog/index.html`, `dist/calendar/index.html`, halaman hobi & belajar, `dist/404.html` (daftar di `ROUTES`),
   mengisi `<title>`/description dari `src/lib/meta.ts`. Client lalu `hydrateRoot` (`src/main.tsx`).
 - Halaman publik baru: tambahkan `<Route>` di `src/App.tsx`, entri di `ROUTES` (prerender) dan `TITLES` (`meta.ts`),
   dan panggil `usePageTitle()` di halamannya.
@@ -125,6 +125,13 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   gagal → jam perangkat. Snapshot server/prerender = null (hidrasi aman).
 - `LiveClock` (setelah "Online Edition · Indonesia") = jam WIB; "--:--:--" sebelum siap.
 - "Anno MMXXVI" = tahun SEKARANG menurut WIB (bukan tahun terakhir di timeline). Sebelum jam siap: tahun edisi terbaru di changelog.
+
+## Kalender (`/calendar`, "The Almanac")
+- `src/pages/CalendarPage.tsx`, dibuka dari "Anno MMXXVI" di Masthead (kini `<Link>`). Tampilan: tahun (12 mini-bulan) · bulan
+  (grid 6×7) · minggu / 3 hari / 1 hari (kolom per jam, garis merah = waktu sekarang). Minggu mulai Senin.
+- Tanggal disimpan sebagai tengah malam UTC (`Date.UTC`) + formatter `timeZone: "UTC"` → bebas zona perangkat.
+  "Hari ini" = `wibDate(useServerNow())` (server-time.ts). Prerender: jam null → bingkai kosong, diisi di browser.
+- Nama bulan/hari dari Intl sesuai bahasa (`LANG_HTML`, en → en-GB). Belum ada acara/event — hanya tampilan kalender.
 
 ## Meja Belajar (Study Desk)
 - Kata kunci judul "Currently Learning" (`home.learning.lead` + `home.learning.word`, hanya `word` yang jadi tombol)

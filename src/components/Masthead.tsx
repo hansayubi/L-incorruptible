@@ -37,7 +37,14 @@ export function Masthead({ title, motto, location }: Props) {
         <span className="hidden sm:inline">
           <T k="masthead.edition" /> · <L v={location} /> · <LiveClock />
         </span>
-        <span>{year ? `Anno ${toRoman(year)}` : "—"}</span>
+        {/* "Anno MMXXVI" → kalender (The Almanac) */}
+        <Link
+          to="/calendar"
+          title={DICT[lang]["calendar.title"]}
+          className="underline-offset-4 decoration-brass hover:underline hover:text-brass"
+        >
+          {year ? `Anno ${toRoman(year)}` : "—"}
+        </Link>
       </div>
       <div className="rule-double" />
       <h1 className="font-masthead text-[clamp(2.4rem,12vw,6rem)] leading-none py-4 sm:py-6 break-words">

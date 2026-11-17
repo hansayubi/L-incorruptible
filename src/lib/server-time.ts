@@ -62,6 +62,15 @@ const YEAR_FMT = new Intl.DateTimeFormat("en-GB", { timeZone: WIB, year: "numeri
 
 export const formatWibTime = (t: number) => TIME_FMT.format(t);
 
+const DATE_FMT = new Intl.DateTimeFormat("en-CA", { timeZone: WIB, year: "numeric", month: "2-digit", day: "2-digit" });
+
+/** Tanggal hari ini menurut WIB sebagai {y, m (0–11), d}. */
+export function wibDate(t: number): { y: number; m: number; d: number } {
+  const parts = DATE_FMT.formatToParts(t);
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  return { y: get("year"), m: get("month") - 1, d: get("day") };
+}
+
 /** Jam, menit, detik (WIB) sebagai angka — untuk jarum jam analog. */
 export function wibParts(t: number): { h: number; m: number; s: number } {
   const parts = TIME_FMT.formatToParts(t);

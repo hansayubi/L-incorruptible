@@ -7,6 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { BigBen } from "@/components/BigBen";
 import { PageScrollbar } from "@/components/PageScrollbar";
 import { getProfile } from "@/lib/content";
+import CalendarPage from "@/pages/CalendarPage";
 import ChangelogPage from "@/pages/ChangelogPage";
 import ContactPage from "@/pages/ContactPage";
 import HobbyPage, { LearningPage } from "@/pages/HobbyPage";
@@ -36,6 +37,7 @@ export function App() {
               <Route path="/timeline" element={<TimelinePage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/changelog" element={<ChangelogPage />} />
+              <Route path="/calendar" element={<CalendarPage />} />
               <Route path="/hobbies/:slug" element={<HobbyPage />} />
               <Route path="/learning/:slug" element={<LearningPage />} />
               {AdminLayout && AdminPage && JournalPage && (
