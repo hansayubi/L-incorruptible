@@ -1,0 +1,112 @@
+import { Link } from "react-router";
+import { L, LParagraphs, T } from "@/components/i18n/LangProvider";
+import { Masthead } from "@/components/Masthead";
+import { ItemList, Section, TagList } from "@/components/Section";
+import { getProfile, getTimeline } from "@/lib/content";
+import { usePageTitle } from "@/lib/meta";
+
+// Menulis bagian `script` dari nama dengan huruf tulisan tangan.
+function ScriptName({ name, script }: { name: string; script?: string }) {
+  const at = script ? name.lastIndexOf(script) : -1;
+  if (!script || at < 0) return <>{name}</>;
+  return (
+    <>
+      {name.slice(0, at)}
+      <span className="font-script font-normal text-[1.5em] leading-none align-[-0.12em] text-brass px-0.5">
+        {script}
+      </span>
+      {name.slice(at + script.length)}
+    </>
+  );
+}
+
+export default function HomePage() {
+  usePageTitle();
+  const profile = getProfile();
+  const timeline = getTimeline();
+  const recent = [...timeline].reverse().slice(0, 3);
+  const latestYear = timeline.at(-1)?.year;
+
+  return (
+    <article>
+      <Masthead
+        title={profile.masthead}
+        motto={profile.motto}
+        location={profile.location}
+        volume={1}
+        latestYear={latestYear}
+      />
+
+      {/* Berita utama: profil */}
+      <header className="text-center max-w-4xl mx-auto mb-8">
+        <p className="kicker"><T k="home.lead" /></p>
+        <h2 className="font-display font-black text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.05] mt-2 text-balance">
+          <L v={profile.headline} />
+        </h2>
+        <p className="mt-4 italic text-base sm:text-lg text-olive">
+          <T k="home.by" />{" "}
+          <span className="not-italic font-bold text-ink">
+            <ScriptName name={profile.name} script={profile.nameScript} />
+          </span>
+          {profile.aliases.length > 0 && (
+            <> — <T k="home.aka" /> {profile.aliases.join(", ")}</>
+          )}
+        </p>
+      </header>
+
+      <div className="rule-thick mb-6" />
+
+      <div className="dropcap newspaper-columns md:columns-2 lg:columns-3 text-[1.05rem] leading-relaxed text-left md:text-justify hyphens-auto mb-10">
+        <LParagraphs v={profile.about} className="mb-4 break-inside-avoid-column" />
+      </div>
+
+      <div className="rule-double mb-8" />
+
+      {/* Kolom-kolom berita */}
+      <div className="grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-fog">
+        <div className="md:pr-8">
+          <Section kicker="home.interests.kicker" title="home.interests.title">
+            <TagList tags={profile.interests} />
+          </Section>
+          <div className="mt-10">
+            <Section kicker="home.hobbies.kicker" title="home.hobbies.title">
+              <TagList tags={profile.hobbies} />
+            </Section>
+          </div>
+        </div>
+
+        <div className="md:px-8">
+          <Section kicker="home.learning.kicker" title="home.learning.title">
+            <ItemList items={profile.learning} />
+          </Section>
+          <div className="mt-10">
+            <Section kicker="home.working.kicker" title="home.working.title">
+              <ItemList items={profile.workingOn} />
+            </Section>
+          </div>
+        </div>
+
+        <div className="md:pl-8">
+          <Section kicker="home.next.kicker" title="home.next.title">
+            <ItemList items={profile.nextUp} />
+          </Section>
+          <div className="mt-10 bg-ink text-paper p-5">
+            <p className="kicker !text-fog"><T k="home.archive.kicker" /></p>
+            <h3 className="font-display font-bold text-2xl mt-1 mb-3"><T k="home.archive.title" /></h3>
+            <ul className="space-y-2 mb-4">
+              {recent.map((y) => (
+                <li key={y.year} className="flex gap-3">
+                  <span className="font-display font-black text-brass">{y.year}</span>
+                  <span className="text-sm text-fog"><L v={y.entries[0]?.title} /></span>
+                </li>
+              ))}
+            </ul>
+            <Link to="/timeline" className="text-xs uppercase tracking-[0.2em] underline underline-offset-4 hover:text-brass">
+              <T k="home.archive.link" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}

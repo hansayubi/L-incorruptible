@@ -1,0 +1,17 @@
+import { StrictMode } from "react";
+import { renderToString } from "react-dom/server";
+import { StaticRouter } from "react-router";
+import { App } from "./App";
+import { siteDescription, titleForPath } from "./lib/meta";
+
+// Dipakai scripts/prerender.mjs saat `npm run build` untuk membuat HTML statis per halaman.
+export function render(url: string) {
+  const html = renderToString(
+    <StrictMode>
+      <StaticRouter location={url}>
+        <App />
+      </StaticRouter>
+    </StrictMode>,
+  );
+  return { html, title: titleForPath(url), description: siteDescription() };
+}

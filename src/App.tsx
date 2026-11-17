@@ -1,0 +1,40 @@
+import { lazy, Suspense } from "react";
+import { Route, Routes } from "react-router";
+import { Footer } from "@/components/Footer";
+import { LangProvider } from "@/components/i18n/LangProvider";
+import { Navbar } from "@/components/Navbar";
+import { getProfile } from "@/lib/content";
+import HomePage from "@/pages/HomePage";
+import NotFoundPage from "@/pages/NotFoundPage";
+import TimelinePage from "@/pages/TimelinePage";
+
+// Halaman admin hanya didaftarkan saat `npm run dev`. Saat build, `import.meta.env.DEV`
+// bernilai false sehingga import() di bawah terbuang dan /admin* jatuh ke halaman 404.
+const AdminLayout = import.meta.env.DEV ? lazy(() => import("@/pages/admin/AdminLayout")) : null;
+const AdminPage = import.meta.env.DEV ? lazy(() => import("@/pages/admin/AdminPage")) : null;
+const JournalPage = import.meta.env.DEV ? lazy(() => import("@/pages/admin/JournalPage")) : null;
+
+export function App() {
+  const profile = getProfile();
+  return (
+    <LangProvider>
+      <Navbar masthead={profile.masthead} />
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <Suspense fallback={<p className="italic text-umber">Memuat…</p>}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/timeline" element={<TimelinePage />} />
+            {AdminLayout && AdminPage && JournalPage && (
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route index element={<AdminPage />} />
+                <Route path="jurnal" element={<JournalPage />} />
+              </Route>
+            )}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </main>
+      <Footer masthead={profile.masthead} name={profile.name} since={profile.since} />
+    </LangProvider>
+  );
+}

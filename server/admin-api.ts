@@ -1,0 +1,218 @@
+import { execFile } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { promisify } from "node:util";
+import type { Plugin } from "vite";
+import { LANGS, type Lang, type Localized } from "../src/lib/i18n.ts";
+import type { ActionResult, JournalEntry, TimelineYear } from "../src/lib/types.ts";
+import { assertAdmin, enableAdmin } from "./guard.ts";
+import { getJournal, getPlans, writeJournal, writePlans } from "./private-data.ts";
+import { writeTimeline } from "./public-content.ts";
+
+// API admin. Hanya terpasang di `vite dev` (apply: "serve"):
+// tidak ada di hasil build maupun `vite preview`, jadi tidak pernah online.
+export const API_PREFIX = "/api/admin";
+
+const execFileAsync = promisify(execFile);
+const MAX_BODY = 1_000_000;
+
+// ---------- Validasi input (sama seperti versi Next) ----------
+
+function cleanLocalized(value: unknown, max: number): Localized {
+  if (typeof value === "string") return value.trim().slice(0, max);
+  const out: Partial<Record<Lang, string>> = {};
+  if (value && typeof value === "object") {
+    for (const lang of LANGS) {
+      const v = (value as Record<string, unknown>)[lang];
+      if (typeof v === "string" && v.trim()) out[lang] = v.trim().slice(0, max);
+    }
+  }
+  return out;
+}
+
+const isEmpty = (v: Localized) => (typeof v === "string" ? !v : Object.keys(v).length === 0);
+
+function cleanTimeline(input: unknown): TimelineYear[] {
+  if (!Array.isArray(input)) throw new Error("Format timeline tidak valid.");
+  return input
+    .map((y) => {
+      const year = Number(y?.year);
+      if (!Number.isInteger(year) || year < 1900 || year > 2200) {
+        throw new Error(`Tahun tidak valid: ${y?.year}`);
+      }
+      const entries: unknown[] = Array.isArray(y?.entries) ? y.entries : [];
+      return {
+        year,
+        entries: entries
+          .map((e) => {
+            const entry = e as Partial<Record<string, unknown>>;
+            return {
+              title: cleanLocalized(entry?.title, 200),
+              description: cleanLocalized(entry?.description, 2000),
+            };
+          })
+          .filter((e) => !isEmpty(e.title) || !isEmpty(e.description)),
+      };
+    })
+    .sort((a, b) => a.year - b.year);
+}
+
+// ---------- Handler ----------
+
+function saveTimeline(data: unknown): ActionResult {
+  assertAdmin();
+  writeTimeline(cleanTimeline(data));
+  return { ok: true, message: "Timeline publik tersimpan. Klik Publish agar tampil online." };
+}
+
+function savePlans(data: unknown): ActionResult {
+  assertAdmin();
+  writePlans(cleanTimeline(data));
+  return { ok: true, message: "Rencana privat tersimpan (hanya di laptop ini)." };
+}
+
+function saveJournalEntry(raw: unknown): ActionResult & { id?: string } {
+  assertAdmin();
+  const input = (raw ?? {}) as Partial<Record<keyof JournalEntry, unknown>>;
+  const title = String(input.title ?? "").trim().slice(0, 200);
+  const body = String(input.body ?? "").slice(0, 100_000);
+  let date = String(input.date ?? "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    date = new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD, zona waktu lokal
+  }
+  if (!title && !body.trim()) throw new Error("Jurnal masih kosong.");
+
+  const entries = getJournal();
+  const inputId = typeof input.id === "string" ? input.id : undefined;
+  const id = inputId && entries.some((e) => e.id === inputId) ? inputId : randomUUID();
+  const entry: JournalEntry = { id, date, title: title || "Tanpa judul", body };
+  const next = entries.some((e) => e.id === id)
+    ? entries.map((e) => (e.id === id ? entry : e))
+    : [entry, ...entries];
+
+  writeJournal(next);
+  return { ok: true, message: "Jurnal tersimpan.", id };
+}
+
+function deleteJournalEntry(id: string): ActionResult {
+  assertAdmin();
+  writeJournal(getJournal().filter((e) => e.id !== id));
+  return { ok: true, message: "Jurnal dihapus." };
+}
+
+// Commit + push konten publik (folder content/) ke GitHub.
+// Hosting akan otomatis build ulang website setelah push.
+async function publish(root: string): Promise<ActionResult> {
+  assertAdmin();
+  const git = (...args: string[]) => execFileAsync("git", args, { cwd: root });
+  try {
+    await git("add", "content");
+    const { stdout: staged } = await git("diff", "--cached", "--name-only", "--", "content");
+    if (!staged.trim()) {
+      return { ok: true, message: "Tidak ada perubahan konten publik untuk dipublish." };
+    }
+    await git("commit", "-m", "Perbarui konten publik", "--", "content");
+
+    const { stdout: remotes } = await git("remote");
+    if (!remotes.trim()) {
+      return {
+        ok: true,
+        message: "Tersimpan sebagai commit lokal. Belum ada remote GitHub, jadi belum di-push.",
+      };
+    }
+    await git("push");
+    return { ok: true, message: "Berhasil dipublish! Website online akan ter-update sebentar lagi." };
+  } catch (err) {
+    const e = err as { stderr?: string; message?: string };
+    return { ok: false, message: `Publish gagal: ${(e.stderr || e.message || "").trim()}` };
+  }
+}
+
+// ---------- HTTP ----------
+
+function readJson(req: IncomingMessage): Promise<unknown> {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks: Buffer[] = [];
+    req.on("data", (c: Buffer) => {
+      size += c.length;
+      if (size > MAX_BODY) {
+        reject(new Error("Data terlalu besar."));
+        req.destroy();
+        return;
+      }
+      chunks.push(c);
+    });
+    req.on("end", () => {
+      try {
+        const text = Buffer.concat(chunks).toString("utf-8");
+        resolve(text ? JSON.parse(text) : null);
+      } catch {
+        reject(new Error("JSON tidak valid."));
+      }
+    });
+    req.on("error", reject);
+  });
+}
+
+function send(res: ServerResponse, status: number, data: unknown) {
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  res.end(JSON.stringify(data));
+}
+
+// Tolak request dari website lain (mis. halaman jahat yang mencoba memanggil API localhost).
+function isSameOrigin(req: IncomingMessage): boolean {
+  const origin = req.headers.origin;
+  const host = req.headers.host ?? "";
+  if (origin && origin !== `http://${host}`) return false;
+  if (req.method !== "GET") {
+    const type = req.headers["content-type"] ?? "";
+    if (!type.startsWith("application/json")) return false;
+  }
+  return true;
+}
+
+async function route(req: IncomingMessage, root: string): Promise<[number, unknown]> {
+  const url = new URL(req.url ?? "/", "http://localhost");
+  const p = url.pathname.slice(API_PREFIX.length) || "/";
+  const m = req.method ?? "GET";
+
+  if (p === "/plans" && m === "GET") return [200, getPlans()];
+  if (p === "/plans" && m === "PUT") return [200, savePlans(await readJson(req))];
+  if (p === "/timeline" && m === "PUT") return [200, saveTimeline(await readJson(req))];
+  if (p === "/journal" && m === "GET") return [200, getJournal()];
+  if (p === "/journal" && m === "POST") return [200, saveJournalEntry(await readJson(req))];
+  const del = p.match(/^\/journal\/([\w-]{1,64})$/);
+  if (del && m === "DELETE") return [200, deleteJournalEntry(del[1])];
+  if (p === "/publish" && m === "POST") return [200, await publish(root)];
+  return [404, { ok: false, message: "Endpoint tidak ditemukan." }];
+}
+
+export function adminApi(): Plugin {
+  return {
+    name: "lincorruptible-admin-api",
+    apply: "serve",
+    configureServer(server) {
+      if (server.config.mode !== "development") return;
+      enableAdmin();
+      const root = server.config.root;
+
+      server.middlewares.use(API_PREFIX, async (req, res) => {
+        // `use(prefix)` memotong prefix dari req.url — kembalikan agar route() konsisten.
+        req.url = API_PREFIX + (req.url ?? "");
+        if (!isSameOrigin(req)) {
+          send(res, 403, { ok: false, message: "Ditolak." });
+          return;
+        }
+        try {
+          const [status, data] = await route(req, root);
+          send(res, status, data);
+        } catch (err) {
+          send(res, 200, { ok: false, message: err instanceof Error ? err.message : String(err) });
+        }
+      });
+    },
+  };
+}

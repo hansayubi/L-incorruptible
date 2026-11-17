@@ -1,0 +1,45 @@
+[
+  {
+    "year": 2023,
+    "entries": [
+      {
+        "title": { "en": "Sample achievement", "id": "Contoh pencapaian", "fr": "Exemple de réussite" },
+        "description": {
+          "en": "Replace with your achievement for this year.",
+          "id": "Ganti dengan pencapaianmu di tahun ini.",
+          "fr": "Remplacez par votre réussite de cette année."
+        }
+      }
+    ]
+  },
+  {
+    "year": 2024,
+    "entries": [
+      {
+        "title": { "en": "Sample achievement", "id": "Contoh pencapaian", "fr": "Exemple de réussite" },
+        "description": {
+          "en": "You can add more than one point per year.",
+          "id": "Bisa lebih dari satu poin per tahun.",
+          "fr": "Vous pouvez ajouter plusieurs points par année."
+        }
+      },
+      {
+        "title": { "en": "Another achievement", "id": "Pencapaian lain", "fr": "Une autre réussite" },
+        "description": {
+          "en": "Edit all of this from the Administrator page on localhost.",
+          "id": "Edit semua ini lewat halaman Administrator di localhost.",
+          "fr": "Modifiez tout ceci depuis la page Administrateur en local."
+        }
+      }
+    ]
+  },
+  {
+    "year": 2025,
+    "entries": [
+      {
+        "title": { "en": "Sample achievement", "id": "Contoh pencapaian", "fr": "Exemple de réussite" },
+        "description": { "en": "A short description.", "id": "Deskripsi singkat.", "fr": "Une courte description." }
+      }
+    ]
+  }
+]

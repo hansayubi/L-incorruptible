@@ -1,0 +1,73 @@
+{
+  "masthead": "L'Incorruptible",
+  "motto": {
+    "en": "Notes of a person who is learning, building, and growing.",
+    "id": "Catatan seorang manusia yang sedang belajar, membangun, dan bertumbuh.",
+    "fr": "Carnets d'une personne qui apprend, construit et grandit."
+  },
+  "name": "Nurhanif Shiddiq Agustian Alayyubi",
+  "nameScript": "Alayyubi",
+  "since": 2026,
+  "aliases": ["Hans Ayyubi"],
+  "location": { "en": "Indonesia", "id": "Indonesia", "fr": "Indonésie" },
+  "headline": {
+    "en": "A lifelong learner devoted to erudition.",
+    "id": "Pembelajar seumur hidup yang mengabdikan diri pada keilmuan.",
+    "fr": "Un apprenant de toute une vie, voué à l'érudition."
+  },
+  "about": {
+    "en": "Write a short introduction about yourself here. Who you are, where you come from, and what gets you excited every day. This paragraph appears like the lead story on a newspaper's front page.\n\nAdd a second paragraph with a blank line. Tell your journey, the values you hold, or what you are chasing.",
+    "id": "Tulis perkenalan singkat tentang dirimu di sini. Siapa kamu, dari mana asalmu, dan apa yang membuatmu bersemangat setiap hari. Paragraf ini akan tampil seperti artikel utama di halaman depan surat kabar.\n\nKamu bisa menambah paragraf kedua dengan baris kosong. Ceritakan perjalananmu, nilai yang kamu pegang, atau hal yang sedang kamu kejar.",
+    "fr": "Écrivez ici une courte présentation de vous-même. Qui vous êtes, d'où vous venez et ce qui vous enthousiasme chaque jour. Ce paragraphe apparaît comme l'article principal à la une d'un journal.\n\nAjoutez un second paragraphe avec une ligne vide. Racontez votre parcours, vos valeurs ou ce que vous poursuivez."
+  },
+  "hobbies": [
+    { "en": "Reading", "id": "Membaca", "fr": "Lecture" },
+    { "en": "Writing", "id": "Menulis", "fr": "Écriture" },
+    { "en": "Photography", "id": "Fotografi", "fr": "Photographie" },
+    { "en": "Listening to music", "id": "Mendengarkan musik", "fr": "Écouter de la musique" }
+  ],
+  "interests": [
+    { "en": "Technology", "id": "Teknologi", "fr": "Technologie" },
+    { "en": "History", "id": "Sejarah", "fr": "Histoire" },
+    { "en": "Design", "id": "Desain", "fr": "Design" },
+    { "en": "Philosophy", "id": "Filsafat", "fr": "Philosophie" }
+  ],
+  "learning": [
+    {
+      "title": "Next.js & React",
+      "note": {
+        "en": "Building this personal website.",
+        "id": "Membangun website pribadi ini.",
+        "fr": "Construire ce site personnel."
+      }
+    },
+    {
+      "title": { "en": "A new language", "id": "Bahasa baru", "fr": "Une nouvelle langue" },
+      "note": {
+        "en": "Replace with what you are currently learning.",
+        "id": "Ganti dengan apa yang sedang kamu pelajari.",
+        "fr": "Remplacez par ce que vous apprenez en ce moment."
+      }
+    }
+  ],
+  "workingOn": [
+    {
+      "title": { "en": "Personal website", "id": "Website pribadi", "fr": "Site personnel" },
+      "note": {
+        "en": "L'Incorruptible — a newspaper about oneself.",
+        "id": "L'Incorruptible — surat kabar tentang diri sendiri.",
+        "fr": "L'Incorruptible — un journal sur soi-même."
+      }
+    }
+  ],
+  "nextUp": [
+    {
+      "title": { "en": "Next project", "id": "Proyek berikutnya", "fr": "Prochain projet" },
+      "note": {
+        "en": "What you will work on next.",
+        "id": "Apa yang akan kamu kerjakan selanjutnya.",
+        "fr": "Ce sur quoi vous travaillerez ensuite."
+      }
+    }
+  ]
+}

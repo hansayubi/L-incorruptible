@@ -1,0 +1,35 @@
+import type { ActionResult, JournalEntry, TimelineYear } from "./types";
+
+// Pemanggil API admin di dev server (server/admin-api.ts).
+// Hanya dipakai saat isAdmin; di website online endpoint ini tidak ada.
+const BASE = "/api/admin";
+
+async function call<T>(path: string, method = "GET", body?: unknown): Promise<T> {
+  const res = await fetch(BASE + path, {
+    method,
+    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(`API admin gagal (${res.status}).`);
+  return (await res.json()) as T;
+}
+
+// Ubah error jaringan jadi ActionResult supaya UI cukup menampilkan pesannya.
+async function action<T extends ActionResult>(path: string, method: string, body?: unknown): Promise<T> {
+  try {
+    return await call<T>(path, method, body ?? {});
+  } catch (err) {
+    return { ok: false, message: err instanceof Error ? err.message : String(err) } as T;
+  }
+}
+
+export const adminApi = {
+  getPlans: () => call<TimelineYear[]>("/plans"),
+  getJournal: () => call<JournalEntry[]>("/journal"),
+  saveTimeline: (data: TimelineYear[]) => action<ActionResult>("/timeline", "PUT", data),
+  savePlans: (data: TimelineYear[]) => action<ActionResult>("/plans", "PUT", data),
+  saveJournalEntry: (input: Pick<JournalEntry, "title" | "body" | "date"> & { id?: string }) =>
+    action<ActionResult & { id?: string }>("/journal", "POST", input),
+  deleteJournalEntry: (id: string) => action<ActionResult>(`/journal/${encodeURIComponent(id)}`, "DELETE"),
+  publish: () => action<ActionResult>("/publish", "POST"),
+};

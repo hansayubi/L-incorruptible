@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* Nama family dari paket @fontsource (di-import di src/main.tsx) */
+:root {
+  --font-unifraktur: "UnifrakturMaguntia";
+  --font-playfair: "Playfair Display";
+  --font-oldstandard: "Old Standard TT";
+  --font-handwriting: "Mrs Saint Delafield";
+}
+
+/* Palet: klasik abad 20 — era Victoria & revolusi industri */
+@theme inline {
+  --color-paper: #fcfcfc;
+  --color-fog: #d1d0d0;
+  --color-brass: #775735;
+  --color-ink: #1f1e18;
+  --color-olive: #39372a;
+  --color-olive-deep: #2d2c22;
+  --color-umber: #544b3d;
+  --color-moss: #454d32; /* navbar */
+
+  --font-masthead: var(--font-unifraktur);
+  --font-display: var(--font-playfair);
+  --font-serif: var(--font-oldstandard);
+  --font-script: var(--font-handwriting);
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  background-color: var(--color-paper);
+  /* serat kertas koran yang sangat halus */
+  background-image:
+    radial-gradient(rgb(31 30 24 / 0.035) 1px, transparent 1px),
+    radial-gradient(rgb(119 87 53 / 0.03) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+  color: var(--color-ink);
+  font-family: var(--font-oldstandard), Georgia, "Times New Roman", serif;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: var(--color-paper);
+}
+
+@layer components {
+  /* Garis ganda khas surat kabar */
+  .rule-double {
+    border-top: 4px double var(--color-ink);
+  }
+  .rule-thick {
+    border-top: 3px solid var(--color-ink);
+  }
+  .rule-thin {
+    border-top: 1px solid var(--color-ink);
+  }
+
+  /* Huruf kapital besar di awal artikel */
+  .dropcap > p:first-child::first-letter {
+    float: left;
+    font-family: var(--font-playfair), serif;
+    font-weight: 900;
+    font-size: 4.2em;
+    line-height: 0.82;
+    padding: 0.06em 0.1em 0 0;
+    color: var(--color-brass);
+  }
+
+  .kicker {
+    font-family: var(--font-oldstandard), serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-brass);
+  }
+
+  .newspaper-columns {
+    column-gap: 2rem;
+    column-rule: 1px solid var(--color-fog);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--color-ink);
+    padding: 0.45rem 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: background-color 150ms, color 150ms;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+  }
+  .btn-brass {
+    background: var(--color-brass);
+    border-color: var(--color-brass);
+    color: var(--color-paper);
+  }
+  .btn-brass:hover {
+    background: var(--color-olive-deep);
+    border-color: var(--color-olive-deep);
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-fog);
+    background: #fff;
+    padding: 0.5rem 0.65rem;
+    font-family: var(--font-oldstandard), serif;
+    color: var(--color-ink);
+  }
+  .field:focus {
+    outline: 2px solid var(--color-brass);
+    outline-offset: -1px;
+    border-color: var(--color-brass);
+  }
+}

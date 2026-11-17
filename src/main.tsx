@@ -1,0 +1,34 @@
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
+import { App } from "./App";
+
+// Font di-host sendiri (paket @fontsource), pengganti next/font.
+import "@fontsource/unifrakturmaguntia/400.css";
+import "@fontsource/playfair-display/400.css";
+import "@fontsource/playfair-display/400-italic.css";
+import "@fontsource/playfair-display/700.css";
+import "@fontsource/playfair-display/700-italic.css";
+import "@fontsource/playfair-display/900.css";
+import "@fontsource/playfair-display/900-italic.css";
+import "@fontsource/old-standard-tt/400.css";
+import "@fontsource/old-standard-tt/400-italic.css";
+import "@fontsource/old-standard-tt/700.css";
+import "@fontsource/mrs-saint-delafield/400.css";
+import "./styles/globals.css";
+
+const container = document.getElementById("root")!;
+const app = (
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
+);
+
+// Hasil build: HTML sudah di-prerender → hydrate. Saat dev: render dari nol.
+if (container.firstElementChild) {
+  hydrateRoot(container, app);
+} else {
+  createRoot(container).render(app);
+}
