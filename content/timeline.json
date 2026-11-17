@@ -3,11 +3,19 @@
     "year": 2023,
     "entries": [
       {
-        "title": { "en": "Sample achievement", "id": "Contoh pencapaian", "fr": "Exemple de réussite" },
+        "title": {
+          "en": "Sample achievement",
+          "id": "Contoh pencapaian",
+          "fr": "Exemple de réussite",
+          "ja": "成果の例",
+          "shk": "An achievement, for example"
+        },
         "description": {
           "en": "Replace with your achievement for this year.",
           "id": "Ganti dengan pencapaianmu di tahun ini.",
-          "fr": "Remplacez par votre réussite de cette année."
+          "fr": "Remplacez par votre réussite de cette année.",
+          "ja": "この年の成果に書き換えてください。",
+          "shk": "Replace this with thy triumph of the year."
         }
       }
     ]
@@ -16,19 +24,35 @@
     "year": 2024,
     "entries": [
       {
-        "title": { "en": "Sample achievement", "id": "Contoh pencapaian", "fr": "Exemple de réussite" },
+        "title": {
+          "en": "Sample achievement",
+          "id": "Contoh pencapaian",
+          "fr": "Exemple de réussite",
+          "ja": "成果の例",
+          "shk": "An achievement, for example"
+        },
         "description": {
           "en": "You can add more than one point per year.",
           "id": "Bisa lebih dari satu poin per tahun.",
-          "fr": "Vous pouvez ajouter plusieurs points par année."
+          "fr": "Vous pouvez ajouter plusieurs points par année.",
+          "ja": "1年に複数の項目を追加できます。",
+          "shk": "Thou mayst add more than one entry for each year."
         }
       },
       {
-        "title": { "en": "Another achievement", "id": "Pencapaian lain", "fr": "Une autre réussite" },
+        "title": {
+          "en": "Another achievement",
+          "id": "Pencapaian lain",
+          "fr": "Une autre réussite",
+          "ja": "別の成果",
+          "shk": "Another feat"
+        },
         "description": {
           "en": "Edit all of this from the Administrator page on localhost.",
           "id": "Edit semua ini lewat halaman Administrator di localhost.",
-          "fr": "Modifiez tout ceci depuis la page Administrateur en local."
+          "fr": "Modifiez tout ceci depuis la page Administrateur en local.",
+          "ja": "ローカル環境の管理者ページからすべて編集できます。",
+          "shk": "All this mayst thou amend from the Steward's page upon localhost."
         }
       }
     ]
@@ -37,8 +61,20 @@
     "year": 2025,
     "entries": [
       {
-        "title": { "en": "Sample achievement", "id": "Contoh pencapaian", "fr": "Exemple de réussite" },
-        "description": { "en": "A short description.", "id": "Deskripsi singkat.", "fr": "Une courte description." }
+        "title": {
+          "en": "Sample achievement",
+          "id": "Contoh pencapaian",
+          "fr": "Exemple de réussite",
+          "ja": "成果の例",
+          "shk": "An achievement, for example"
+        },
+        "description": {
+          "en": "A short description.",
+          "id": "Deskripsi singkat.",
+          "fr": "Une courte description.",
+          "ja": "短い説明。",
+          "shk": "A brief description."
+        }
       }
     ]
   }

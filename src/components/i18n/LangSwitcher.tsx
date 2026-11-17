@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { DICT, LANG_NAMES, LANGS, nextLang } from "@/lib/i18n";
+import { DICT, LANG_NAMES, LANG_SHORT, LANGS, nextLang } from "@/lib/i18n";
 import { useLang } from "./lang-context";
 
 const LONG_PRESS_MS = 450;
@@ -67,13 +67,15 @@ export function LangSwitcher() {
           setOpen((v) => !v);
         }}
         style={{ WebkitTouchCallout: "none" }}
-        className="flex items-center gap-1.5 py-2 underline decoration-brass decoration-2 underline-offset-4 sm:no-underline sm:border sm:border-white/40 sm:px-2.5 sm:py-1.5 text-xs tracking-[0.2em] sm:hover:border-brass sm:hover:bg-brass hover:text-fog sm:hover:text-white transition-colors select-none touch-manipulation"
+        className={`flex items-center gap-1.5 py-2 text-xs tracking-[0.2em] underline-offset-[6px] decoration-white hover:underline hover:decoration-1 select-none touch-manipulation ${
+          open ? "underline decoration-2" : ""
+        }`}
       >
         <svg aria-hidden viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
         </svg>
-        {lang.toUpperCase()}
+        {LANG_SHORT[lang]}
       </button>
 
       {open && (
@@ -97,7 +99,7 @@ export function LangSwitcher() {
                   l === lang ? "font-bold" : ""
                 }`}
               >
-                <span className="w-6 text-xs tracking-[0.15em] text-brass">{l.toUpperCase()}</span>
+                <span className="w-6 text-xs tracking-[0.15em] text-brass">{LANG_SHORT[l]}</span>
                 <span className="flex-1">{LANG_NAMES[l]}</span>
                 {l === lang && <span aria-hidden>✓</span>}
               </button>

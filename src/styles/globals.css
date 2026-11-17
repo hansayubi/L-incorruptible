@@ -1,11 +1,19 @@
 @import "tailwindcss";
 
-/* Nama family dari paket @fontsource (di-import di src/main.tsx) */
+/* Nama family dari paket @fontsource (di-import di src/main.tsx).
+   "Noto Serif JP" jadi cadangan untuk huruf Jepang yang tidak ada di font Latin. */
 :root {
-  --font-unifraktur: "UnifrakturMaguntia";
-  --font-playfair: "Playfair Display";
-  --font-oldstandard: "Old Standard TT";
+  --font-unifraktur: "UnifrakturMaguntia", "Noto Serif JP";
+  --font-playfair: "Playfair Display", "Noto Serif JP";
+  --font-oldstandard: "Old Standard TT", "Noto Serif JP";
   --font-handwriting: "Mrs Saint Delafield";
+}
+
+/* Bahasa Jepang: huruf kanji/kana tidak punya bentuk miring — jangan dimiringkan paksa. */
+html:lang(ja) .italic,
+html:lang(ja) em,
+html:lang(ja) i {
+  font-style: normal;
 }
 
 /* Palet: klasik abad 20 — era Victoria & revolusi industri */
@@ -18,6 +26,7 @@
   --color-olive-deep: #2d2c22;
   --color-umber: #544b3d;
   --color-moss: #454d32; /* navbar */
+  --color-gold: #d4a72c; /* bintang "tahun penuh pencapaian" di timeline */
 
   --font-masthead: var(--font-unifraktur);
   --font-display: var(--font-playfair);
@@ -59,7 +68,7 @@ body {
   }
 
   /* Huruf kapital besar di awal artikel */
-  .dropcap > p:first-child::first-letter {
+  .dropcap > p:first-of-type::first-letter {
     float: left;
     font-family: var(--font-playfair), serif;
     font-weight: 900;
@@ -75,6 +84,17 @@ body {
     letter-spacing: 0.25em;
     text-transform: uppercase;
     color: var(--color-brass);
+  }
+
+  /* Teks isi ala koran: rata kiri-kanan. Di mobile baris terakhir tiap paragraf di tengah. */
+  .text-news {
+    text-align: justify;
+    hyphens: auto;
+  }
+  @media (width < 48rem) {
+    .text-news {
+      text-align-last: center;
+    }
   }
 
   .newspaper-columns {

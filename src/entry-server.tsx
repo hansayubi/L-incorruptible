@@ -4,6 +4,10 @@ import { StaticRouter } from "react-router";
 import { App } from "./App";
 import { siteDescription, titleForPath } from "./lib/meta";
 
+// Untuk prerender: PDF CV ditulis ke dist/cv/.
+export { cvFiles } from "./lib/cv";
+export { renderCvPdf } from "./lib/cv-pdf";
+
 // Dipakai scripts/prerender.mjs saat `npm run build` untuk membuat HTML statis per halaman.
 export function render(url: string) {
   const html = renderToString(

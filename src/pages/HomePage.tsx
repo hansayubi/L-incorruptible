@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 import { L, LParagraphs, T } from "@/components/i18n/LangProvider";
 import { Masthead } from "@/components/Masthead";
+import { ProfilePhoto } from "@/components/ProfilePhoto";
+import { Projects } from "@/components/Projects";
 import { ItemList, Section, TagList } from "@/components/Section";
 import { getProfile, getTimeline } from "@/lib/content";
 import { usePageTitle } from "@/lib/meta";
@@ -38,7 +40,7 @@ export default function HomePage() {
       />
 
       {/* Berita utama: profil */}
-      <header className="text-center max-w-4xl mx-auto mb-8">
+      <header className="text-center mb-8">
         <p className="kicker"><T k="home.lead" /></p>
         <h2 className="font-display font-black text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.05] mt-2 text-balance">
           <L v={profile.headline} />
@@ -56,11 +58,17 @@ export default function HomePage() {
 
       <div className="rule-thick mb-6" />
 
-      <div className="dropcap newspaper-columns md:columns-2 lg:columns-3 text-[1.05rem] leading-relaxed text-left md:text-justify hyphens-auto mb-10">
-        <LParagraphs v={profile.about} className="mb-4 break-inside-avoid-column" />
+      <div className="dropcap newspaper-columns md:columns-2 lg:columns-3 text-[1.05rem] leading-relaxed text-news mb-10">
+        <ProfilePhoto src={profile.photo || undefined} name={profile.aliases[0] ?? profile.name} />
+        <LParagraphs v={profile.about} className="mb-1.5 indent-6 first-of-type:indent-0" />
       </div>
 
       <div className="rule-double mb-8" />
+
+      {/* Berita singkat: proyek yang sedang berjalan */}
+      <Projects data={profile.projects} />
+
+      <div className="rule-double mt-10 mb-8" />
 
       {/* Kolom-kolom berita */}
       <div className="grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-fog">
@@ -79,11 +87,6 @@ export default function HomePage() {
           <Section kicker="home.learning.kicker" title="home.learning.title">
             <ItemList items={profile.learning} />
           </Section>
-          <div className="mt-10">
-            <Section kicker="home.working.kicker" title="home.working.title">
-              <ItemList items={profile.workingOn} />
-            </Section>
-          </div>
         </div>
 
         <div className="md:pl-8">

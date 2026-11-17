@@ -13,6 +13,7 @@ const ssrDir = path.join(root, "dist-ssr");
 const ROUTES = [
   { url: "/", file: "index.html" },
   { url: "/timeline", file: "timeline/index.html" },
+  { url: "/contact", file: "contact/index.html" },
   { url: "/404", file: "404.html" }, // tidak cocok dengan route mana pun → halaman Not Found
 ];
 
@@ -20,7 +21,9 @@ const escapeHtml = (s) =>
   s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 const template = await readFile(path.join(dist, "index.html"), "utf-8");
-const { render } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
+const { render, renderCvPdf, cvFiles } = await import(
+  pathToFileURL(path.join(ssrDir, "entry-server.js")).href
+);
 
 for (const { url, file } of ROUTES) {
   const { html, title, description } = render(url);
@@ -30,6 +33,14 @@ for (const { url, file } of ROUTES) {
   await mkdir(path.dirname(out), { recursive: true });
   await writeFile(out, page);
   console.log(`  prerender  ${url.padEnd(10)} → dist/${file}`);
+}
+
+// PDF CV (format ATS) untuk tombol unduh di halaman /contact: tiap versi × bahasa.
+for (const { variant, lang, file } of cvFiles()) {
+  const out = path.join(dist, "cv", file);
+  await mkdir(path.dirname(out), { recursive: true });
+  await writeFile(out, await renderCvPdf(variant.id, lang));
+  console.log(`  cv pdf     ${`${variant.id}/${lang}`.padEnd(22)} → dist/cv/${file}`);
 }
 
 await rm(ssrDir, { recursive: true, force: true });

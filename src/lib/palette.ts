@@ -3,6 +3,7 @@ export const PALETTE = [
   { name: "Paper", hex: "#fcfcfc" },
   { name: "Fog", hex: "#d1d0d0" },
   { name: "Brass", hex: "#775735" },
+  { name: "Gold", hex: "#d4a72c" },
   { name: "Moss", hex: "#454d32" },
   { name: "Umber", hex: "#544b3d" },
   { name: "Olive", hex: "#39372a" },

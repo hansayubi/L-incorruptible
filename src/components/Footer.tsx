@@ -33,7 +33,7 @@ export function Footer({ masthead, name, since }: Props) {
           <li>
             <span className="kicker !text-[0.65rem]"><T k="footer.type" /></span>{" "}
             <a className={linkClass} href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">
-              UnifrakturMaguntia, Playfair Display, Old Standard TT, Mrs Saint Delafield
+              UnifrakturMaguntia, Playfair Display, Old Standard TT, Mrs Saint Delafield, Noto Serif JP
             </a>{" "}
             (SIL OFL)
           </li>

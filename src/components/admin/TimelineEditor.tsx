@@ -1,5 +1,5 @@
 import { useState, useTransition } from "react";
-import { LANG_NAMES, LANGS, type Lang, type Localized } from "@/lib/i18n";
+import { LANG_NAMES, LANG_SHORT, LANGS, type Lang, type Localized } from "@/lib/i18n";
 import type { ActionResult, TimelineYear } from "@/lib/types";
 
 type Texts = Record<Lang, string>;
@@ -15,13 +15,13 @@ type Props = {
   variant?: "past" | "plan";
 };
 
-const emptyTexts = (): Texts => ({ en: "", id: "", fr: "" });
+const emptyTexts = (): Texts => Object.fromEntries(LANGS.map((l) => [l, ""])) as Texts;
 
 // String lama (satu bahasa) dianggap sebagai teks EN.
 function toTexts(v: Localized | undefined): Texts {
   if (v == null) return emptyTexts();
   if (typeof v === "string") return { ...emptyTexts(), en: v };
-  return { en: v.en ?? "", id: v.id ?? "", fr: v.fr ?? "" };
+  return Object.fromEntries(LANGS.map((l) => [l, v[l] ?? ""])) as Texts;
 }
 
 function fromTexts(t: Texts): Localized {
@@ -98,7 +98,7 @@ export function TimelineEditor({ kicker, title, description, initial, onSave, va
               lang === l ? "bg-ink text-paper border-ink" : "border-fog hover:border-ink"
             }`}
           >
-            {l.toUpperCase()}
+            {LANG_SHORT[l]}
           </button>
         ))}
         <span className="text-xs italic text-umber ml-2">Kosong = otomatis pakai EN.</span>

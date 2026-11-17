@@ -1,25 +1,37 @@
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import { T } from "@/components/i18n/LangProvider";
 import { LangSwitcher } from "@/components/i18n/LangSwitcher";
 import { isAdmin } from "@/lib/admin";
+import type { DictKey } from "@/lib/i18n";
 
-const ADMIN_DESKTOP = "block border border-brass bg-brass/20 px-3 py-1.5 hover:bg-brass transition-colors";
-const ADMIN_MOBILE = "block py-2 underline decoration-brass decoration-2 underline-offset-4 hover:text-fog";
+// Menu berupa tulisan saja (tanpa border):
+// hover = garis bawah tipis, halaman aktif = garis bawah tebal.
+const linkClass = ({ isActive }: { isActive: boolean }) =>
+  `block py-2 underline-offset-[6px] decoration-white ${
+    isActive ? "underline decoration-2" : "hover:underline hover:decoration-1"
+  }`;
 
-function NavLinks({ className, adminClass }: { className: string; adminClass: string }) {
+const LINKS: { to: string; label: DictKey; end?: boolean }[] = [
+  { to: "/", label: "nav.home", end: true },
+  { to: "/timeline", label: "nav.timeline" },
+  { to: "/contact", label: "nav.contact" },
+];
+
+function NavLinks({ className }: { className: string }) {
   return (
     <ul className={className}>
-      <li>
-        <Link to="/" className="block py-2 hover:text-fog"><T k="nav.home" /></Link>
-      </li>
-      <li>
-        <Link to="/timeline" className="block py-2 hover:text-fog"><T k="nav.timeline" /></Link>
-      </li>
+      {LINKS.map((l) => (
+        <li key={l.to}>
+          <NavLink to={l.to} end={l.end} className={linkClass}>
+            <T k={l.label} />
+          </NavLink>
+        </li>
+      ))}
       {isAdmin && (
         <li>
-          <Link to="/admin" className={adminClass}>
+          <NavLink to="/admin" className={linkClass}>
             <T k="nav.admin" />
-          </Link>
+          </NavLink>
         </li>
       )}
     </ul>
@@ -37,17 +49,11 @@ export function Navbar({ masthead }: { masthead: string }) {
             {masthead}
           </Link>
           <div className="flex items-center gap-6">
-            <NavLinks
-              className="hidden sm:flex items-center gap-6 text-xs uppercase tracking-[0.2em]"
-              adminClass={ADMIN_DESKTOP}
-            />
+            <NavLinks className="hidden sm:flex items-center gap-6 text-xs uppercase tracking-[0.2em]" />
             <LangSwitcher />
           </div>
         </div>
-        <NavLinks
-          className="sm:hidden flex items-center justify-center gap-6 border-t border-white/15 py-1 text-[0.7rem] uppercase tracking-[0.18em]"
-          adminClass={ADMIN_MOBILE}
-        />
+        <NavLinks className="sm:hidden flex items-center justify-center gap-6 border-t border-white/15 py-1 text-[0.7rem] uppercase tracking-[0.18em]" />
       </nav>
     </header>
   );

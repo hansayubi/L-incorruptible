@@ -1,0 +1,625 @@
+{
+  "name": "Nurhanif Shiddiq Agustian Alayyubi",
+  "contact": {
+    "email": "[email-bisnis@domain.com]",
+    "phone": "[+62 8xx-xxxx-xxxx]",
+    "whatsapp": "[628xxxxxxxxxx]",
+    "linkedin": "[linkedin.com/in/username]",
+    "portfolio": "[portofolio-ilustrasi.com]",
+    "location": {
+      "en": "Indonesia",
+      "id": "Indonesia",
+      "fr": "Indonésie",
+      "ja": "インドネシア",
+      "shk": "Indonesia"
+    },
+    "openTo": [
+      {
+        "en": "Illustration commissions",
+        "id": "Pesanan ilustrasi",
+        "fr": "Commandes d'illustration",
+        "ja": "イラスト制作のご依頼",
+        "shk": "Commissions for illustration"
+      },
+      {
+        "en": "Freelance projects",
+        "id": "Proyek freelance",
+        "fr": "Projets freelance",
+        "ja": "フリーランスの案件",
+        "shk": "Freelance undertakings"
+      },
+      {
+        "en": "Education and school data administration",
+        "id": "Pendidikan dan administrasi data sekolah",
+        "fr": "Éducation et administration des données scolaires",
+        "ja": "教育・学校データ管理",
+        "shk": "Schooling and the keeping of school records"
+      },
+      {
+        "en": "Collaboration in HR analytics and psychometrics",
+        "id": "Kolaborasi di bidang HR analytics dan psikometri",
+        "fr": "Collaborations en HR analytics et psychométrie",
+        "ja": "HRアナリティクスと心理測定学での協業",
+        "shk": "Fellowship in HR analytics and psychometrics"
+      }
+    ]
+  },
+  "education": [
+    {
+      "degree": {
+        "en": "Bachelor's Degree, [Study Program]",
+        "id": "Sarjana (S1), [Program Studi]"
+      },
+      "school": "Universitas Muhammadiyah Bandung",
+      "period": {
+        "en": "[Start Year] – 2025",
+        "id": "[Tahun Masuk] – 2025"
+      },
+      "notes": [
+        {
+          "en": "Thesis: [thesis title]",
+          "id": "Tugas akhir: [judul tugas akhir]"
+        }
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "name": {
+        "en": "Indonesian",
+        "id": "Bahasa Indonesia"
+      },
+      "level": {
+        "en": "Native",
+        "id": "Bahasa ibu"
+      }
+    },
+    {
+      "name": {
+        "en": "English",
+        "id": "Bahasa Inggris"
+      },
+      "level": {
+        "en": "[Level, e.g. Professional working proficiency]",
+        "id": "[Tingkat, mis. Mahir untuk kerja profesional]"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "hr-analytics",
+      "ready": false,
+      "label": {
+        "en": "HR Analytics",
+        "id": "HR Analytics",
+        "fr": "HR Analytics",
+        "ja": "HRアナリティクス"
+      },
+      "headline": {
+        "en": "HR Analytics Learner | Psychometrics | School Data Administration",
+        "id": "Pembelajar HR Analytics | Psikometri | Administrasi Data Sekolah"
+      },
+      "summary": {
+        "en": "Education professional with hands-on experience managing institutional data (Dapodik, PIP) and a growing focus on HR Analytics. Practises Data Science and HR Analytics every week to understand people and organisations through data. Brings a critical grounding in psychometrics: the validity, reliability, norms, and validation methods of personality assessments. Bachelor's graduate of Universitas Muhammadiyah Bandung (2025).",
+        "id": "Praktisi pendidikan dengan pengalaman langsung mengelola data institusi (Dapodik, PIP) dan fokus yang terus berkembang pada HR Analytics. Rutin berlatih Data Science dan HR Analytics setiap pekan untuk memahami manusia dan organisasi melalui data. Memiliki dasar kritis di bidang psikometri: validitas, reliabilitas, norma, dan metode validasi tes kepribadian. Lulusan sarjana Universitas Muhammadiyah Bandung (2025)."
+      },
+      "experience": [
+        {
+          "role": {
+            "en": "School Operator & Teacher",
+            "id": "Operator Sekolah & Guru"
+          },
+          "org": "[Nama Sekolah Swasta]",
+          "place": "[Kota], Indonesia",
+          "period": {
+            "en": "[Month Year] – Present",
+            "id": "[Bulan Tahun] – Sekarang"
+          },
+          "bullets": [
+            {
+              "en": "Maintain institutional records in Dapodik, the national education database, keeping school data up to date [e.g. student and staff data].",
+              "id": "Mengelola data institusi di Dapodik (Data Pokok Pendidikan) agar data sekolah selalu mutakhir [mis. data peserta didik dan PTK]."
+            },
+            {
+              "en": "Administer the Program Indonesia Pintar (PIP) student assistance program.",
+              "id": "Mengurus administrasi Program Indonesia Pintar (PIP) bagi peserta didik."
+            },
+            {
+              "en": "Track policy changes and system updates every week and apply them to school administration.",
+              "id": "Memantau perubahan kebijakan dan pembaruan sistem setiap pekan, lalu menerapkannya dalam administrasi sekolah."
+            },
+            {
+              "en": "Teach classes [subject / grade level].",
+              "id": "Mengajar [mata pelajaran / jenjang kelas]."
+            }
+          ]
+        },
+        {
+          "role": {
+            "en": "Freelance Illustrator",
+            "id": "Ilustrator Freelance"
+          },
+          "org": {
+            "en": "Self-employed",
+            "id": "Mandiri"
+          },
+          "place": {
+            "en": "Remote",
+            "id": "Jarak jauh"
+          },
+          "period": {
+            "en": "[Year] – Present",
+            "id": "[Tahun] – Sekarang"
+          },
+          "bullets": [
+            {
+              "en": "Run client illustration projects independently, from brief to delivery.",
+              "id": "Menjalankan proyek ilustrasi klien secara mandiri, dari brief hingga penyerahan hasil."
+            }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "title": {
+            "en": "Personality Test Consistency Study",
+            "id": "Studi Konsistensi Hasil Tes Kepribadian"
+          },
+          "period": {
+            "en": "[Year]",
+            "id": "[Tahun]"
+          },
+          "bullets": [
+            {
+              "en": "Compared results across several personality instruments and models.",
+              "id": "Membandingkan hasil dari beberapa instrumen dan model kepribadian."
+            },
+            {
+              "en": "Ran a Big Five retest (IPIP-NEO-300) two months apart to assess the stability of results over time.",
+              "id": "Melakukan tes ulang Big Five (IPIP-NEO-300) dengan jeda dua bulan untuk menilai stabilitas hasil dari waktu ke waktu."
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Critical Literature Review: LIE–SEI Relation in Socionics",
+            "id": "Kajian Literatur Kritis: Relasi LIE–SEI dalam Socionics"
+          },
+          "bullets": [
+            {
+              "en": "Separated source claims from personal interpretation, traced contradictions across references, and avoided hasty conclusions.",
+              "id": "Memisahkan klaim sumber dari tafsiran pribadi, menelusuri kontradiksi antarreferensi, dan menghindari kesimpulan terburu-buru."
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Weekly HR Analytics Practice",
+            "id": "Latihan HR Analytics Mingguan"
+          },
+          "bullets": [
+            {
+              "en": "Structured weekly exercises in Data Science and HR Analytics [datasets / project links].",
+              "id": "Latihan terstruktur setiap pekan di bidang Data Science dan HR Analytics [dataset / link proyek]."
+            }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "group": {
+            "en": "HR Analytics",
+            "id": "HR Analytics"
+          },
+          "items": {
+            "en": "HR Analytics and Data Science (in progress), [tools, e.g. Excel, Python]",
+            "id": "HR Analytics dan Data Science (sedang dipelajari), [tools, mis. Excel, Python]"
+          }
+        },
+        {
+          "group": {
+            "en": "Psychometrics",
+            "id": "Psikometri"
+          },
+          "items": {
+            "en": "Test validity and reliability, test norms, validation methods",
+            "id": "Validitas dan reliabilitas tes, norma tes, metode validasi"
+          }
+        },
+        {
+          "group": {
+            "en": "Data Administration",
+            "id": "Administrasi Data"
+          },
+          "items": "Dapodik, Program Indonesia Pintar (PIP)"
+        },
+        {
+          "group": {
+            "en": "Research",
+            "id": "Riset"
+          },
+          "items": {
+            "en": "Critical literature review, cross-source verification",
+            "id": "Kajian literatur kritis, verifikasi lintas sumber"
+          }
+        }
+      ]
+    },
+    {
+      "id": "data-scientist",
+      "ready": false,
+      "label": {
+        "en": "Data Scientist",
+        "id": "Data Scientist",
+        "fr": "Data Scientist",
+        "ja": "データサイエンティスト"
+      },
+      "headline": {
+        "en": "Aspiring Data Scientist | Data Science & Analytics | Education Data",
+        "id": "Calon Data Scientist | Data Science & Analitik | Data Pendidikan"
+      },
+      "summary": {
+        "en": "Aspiring data scientist building skills through structured, weekly Data Science practice, with a focus on using data to understand people and organisations. Brings hands-on experience with administrative data from managing Dapodik and PIP as a school operator, and a research mindset grounded in psychometrics: validity, reliability, and careful handling of evidence. Bachelor's graduate of Universitas Muhammadiyah Bandung (2025), planning graduate study in Data Science, Artificial Intelligence, or Computer Science.",
+        "id": "Calon data scientist yang membangun kemampuan melalui latihan Data Science terstruktur setiap pekan, dengan fokus memanfaatkan data untuk memahami manusia dan organisasi. Berpengalaman langsung mengelola data administrasi melalui Dapodik dan PIP sebagai operator sekolah, serta memiliki pola pikir riset yang berakar pada psikometri: validitas, reliabilitas, dan kehati-hatian dalam menimbang bukti. Lulusan sarjana Universitas Muhammadiyah Bandung (2025) yang merencanakan studi magister di bidang Data Science, Kecerdasan Buatan, atau Ilmu Komputer."
+      },
+      "experience": [
+        {
+          "role": {
+            "en": "School Operator & Teacher",
+            "id": "Operator Sekolah & Guru"
+          },
+          "org": "[Nama Sekolah Swasta]",
+          "place": "[Kota], Indonesia",
+          "period": {
+            "en": "[Month Year] – Present",
+            "id": "[Bulan Tahun] – Sekarang"
+          },
+          "bullets": [
+            {
+              "en": "Manage school data in Dapodik, the national education database [e.g. records maintained, update cycle].",
+              "id": "Mengelola data sekolah di Dapodik (Data Pokok Pendidikan) [mis. jenis data yang dikelola, siklus pembaruan]."
+            },
+            {
+              "en": "Administer Program Indonesia Pintar (PIP) student assistance data.",
+              "id": "Mengelola data Program Indonesia Pintar (PIP) bagi peserta didik."
+            },
+            {
+              "en": "Track system updates and policy changes every week.",
+              "id": "Memantau pembaruan sistem dan perubahan kebijakan setiap pekan."
+            },
+            {
+              "en": "Teach classes [subject / grade level].",
+              "id": "Mengajar [mata pelajaran / jenjang kelas]."
+            }
+          ]
+        },
+        {
+          "role": {
+            "en": "Freelance Illustrator",
+            "id": "Ilustrator Freelance"
+          },
+          "org": {
+            "en": "Self-employed",
+            "id": "Mandiri"
+          },
+          "place": {
+            "en": "Remote",
+            "id": "Jarak jauh"
+          },
+          "period": {
+            "en": "[Year] – Present",
+            "id": "[Tahun] – Sekarang"
+          },
+          "bullets": [
+            {
+              "en": "Run client illustration projects independently, from brief to delivery.",
+              "id": "Menjalankan proyek ilustrasi klien secara mandiri, dari brief hingga penyerahan hasil."
+            }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "title": {
+            "en": "Data Science Practice Projects",
+            "id": "Proyek Latihan Data Science"
+          },
+          "period": {
+            "en": "[Year] – Present",
+            "id": "[Tahun] – Sekarang"
+          },
+          "bullets": [
+            {
+              "en": "[Project 1: dataset, method, result / link]",
+              "id": "[Proyek 1: dataset, metode, hasil / link]"
+            },
+            {
+              "en": "[Project 2: dataset, method, result / link]",
+              "id": "[Proyek 2: dataset, metode, hasil / link]"
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Personality Test Consistency Study",
+            "id": "Studi Konsistensi Hasil Tes Kepribadian"
+          },
+          "period": {
+            "en": "[Year]",
+            "id": "[Tahun]"
+          },
+          "bullets": [
+            {
+              "en": "Compared results across several personality instruments and models to evaluate consistency.",
+              "id": "Membandingkan hasil dari beberapa instrumen dan model kepribadian untuk menilai konsistensinya."
+            },
+            {
+              "en": "Ran a Big Five retest (IPIP-NEO-300) two months apart to measure test–retest stability.",
+              "id": "Melakukan tes ulang Big Five (IPIP-NEO-300) dengan jeda dua bulan untuk mengukur stabilitas tes ulang."
+            }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "group": {
+            "en": "Data Science",
+            "id": "Data Science"
+          },
+          "items": {
+            "en": "[Languages & libraries, e.g. Python, pandas, scikit-learn, SQL]",
+            "id": "[Bahasa & library, mis. Python, pandas, scikit-learn, SQL]"
+          }
+        },
+        {
+          "group": {
+            "en": "Statistics & Measurement",
+            "id": "Statistik & Pengukuran"
+          },
+          "items": {
+            "en": "Reliability and validity, test norms, test–retest comparison",
+            "id": "Reliabilitas dan validitas, norma tes, perbandingan tes ulang"
+          }
+        },
+        {
+          "group": {
+            "en": "Data Management",
+            "id": "Pengelolaan Data"
+          },
+          "items": "Dapodik, Program Indonesia Pintar (PIP)"
+        },
+        {
+          "group": {
+            "en": "Research",
+            "id": "Riset"
+          },
+          "items": {
+            "en": "Critical literature review, cross-source verification",
+            "id": "Kajian literatur kritis, verifikasi lintas sumber"
+          }
+        }
+      ]
+    },
+    {
+      "id": "digital-illustrator",
+      "label": {
+        "en": "Digital Illustrator",
+        "id": "Ilustrator Digital",
+        "fr": "Illustration numérique",
+        "ja": "デジタルイラストレーター"
+      },
+      "headline": {
+        "en": "Digital Illustrator | Freelance",
+        "id": "Ilustrator Digital | Freelance"
+      },
+      "summary": {
+        "en": "Freelance digital illustrator from Indonesia who works independently from home and manages client projects from brief to delivery. Has pictured a career built on independence from the start, with the long-term goal of building an independent business. Balances illustration work with a role as a teacher and school operator, bringing structure and consistency to every project. Bachelor's graduate of Universitas Muhammadiyah Bandung (2025).",
+        "id": "Ilustrator digital freelance dari Indonesia yang bekerja mandiri dari rumah dan mengelola proyek klien dari brief hingga penyerahan hasil. Sejak awal membayangkan karier yang bertumpu pada kemandirian, dengan tujuan jangka panjang membangun usaha sendiri. Menjalankan pekerjaan ilustrasi berdampingan dengan peran sebagai guru dan operator sekolah, sehingga terbiasa bekerja terstruktur dan konsisten. Lulusan sarjana Universitas Muhammadiyah Bandung (2025)."
+      },
+      "experience": [
+        {
+          "role": {
+            "en": "Freelance Digital Illustrator",
+            "id": "Ilustrator Digital Freelance"
+          },
+          "org": {
+            "en": "Self-employed",
+            "id": "Mandiri"
+          },
+          "place": {
+            "en": "Remote",
+            "id": "Jarak jauh"
+          },
+          "period": {
+            "en": "[Year] – Present",
+            "id": "[Tahun] – Sekarang"
+          },
+          "bullets": [
+            {
+              "en": "Create digital illustrations for client projects [types, e.g. book covers, editorial, characters].",
+              "id": "Membuat ilustrasi digital untuk proyek klien [jenis, mis. sampul buku, editorial, karakter]."
+            },
+            {
+              "en": "Manage projects end to end, from brief and communication to final delivery.",
+              "id": "Mengelola proyek dari awal hingga akhir, mulai dari brief, komunikasi, hingga penyerahan hasil akhir."
+            },
+            {
+              "en": "Work independently and remotely, setting schedules and meeting deadlines without supervision.",
+              "id": "Bekerja mandiri dan jarak jauh, mengatur jadwal dan tenggat sendiri."
+            }
+          ]
+        },
+        {
+          "role": {
+            "en": "Teacher & School Operator",
+            "id": "Guru & Operator Sekolah"
+          },
+          "org": "[Nama Sekolah Swasta]",
+          "place": "[Kota], Indonesia",
+          "period": {
+            "en": "[Month Year] – Present",
+            "id": "[Bulan Tahun] – Sekarang"
+          },
+          "bullets": [
+            {
+              "en": "Teach classes and manage school administration (Dapodik, PIP).",
+              "id": "Mengajar dan mengelola administrasi sekolah (Dapodik, PIP)."
+            }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "title": {
+            "en": "[Project Title]",
+            "id": "[Judul Proyek]"
+          },
+          "period": {
+            "en": "[Year]",
+            "id": "[Tahun]"
+          },
+          "bullets": [
+            {
+              "en": "[Client or personal project: short description, tools, link]",
+              "id": "[Klien atau proyek pribadi: deskripsi singkat, tools, link]"
+            }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "group": {
+            "en": "Illustration",
+            "id": "Ilustrasi"
+          },
+          "items": {
+            "en": "Digital illustration, [styles, e.g. character, editorial]",
+            "id": "Ilustrasi digital, [gaya, mis. karakter, editorial]"
+          }
+        },
+        {
+          "group": {
+            "en": "Tools",
+            "id": "Tools"
+          },
+          "items": {
+            "en": "[e.g. Procreate, Adobe Photoshop, Clip Studio Paint]",
+            "id": "[mis. Procreate, Adobe Photoshop, Clip Studio Paint]"
+          }
+        },
+        {
+          "group": {
+            "en": "Professional",
+            "id": "Profesional"
+          },
+          "items": {
+            "en": "Independent project management, client communication",
+            "id": "Manajemen proyek mandiri, komunikasi dengan klien"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teacher",
+      "label": {
+        "en": "Teacher",
+        "id": "Guru",
+        "fr": "Enseignement",
+        "ja": "教師"
+      },
+      "headline": {
+        "en": "Teacher & School Operator",
+        "id": "Guru & Operator Sekolah"
+      },
+      "summary": {
+        "en": "Teacher and school operator at a private school in Indonesia, combining classroom teaching with education administration through Dapodik and Program Indonesia Pintar (PIP). Follows education policy and system updates every week. Sees education as a process that reshapes how people think rather than a path to a credential, and keeps learning through weekly Data Science practice. Bachelor's graduate of Universitas Muhammadiyah Bandung (2025).",
+        "id": "Guru sekaligus operator sekolah di sebuah sekolah swasta di Indonesia yang memadukan pengajaran di kelas dengan administrasi pendidikan melalui Dapodik dan Program Indonesia Pintar (PIP). Rutin mengikuti perkembangan kebijakan pendidikan dan pembaruan sistem setiap pekan. Memandang pendidikan sebagai proses yang membentuk ulang cara berpikir, bukan sekadar jalan menuju ijazah, dan terus belajar melalui latihan Data Science setiap pekan. Lulusan sarjana Universitas Muhammadiyah Bandung (2025)."
+      },
+      "experience": [
+        {
+          "role": {
+            "en": "Teacher & School Operator",
+            "id": "Guru & Operator Sekolah"
+          },
+          "org": "[Nama Sekolah Swasta]",
+          "place": "[Kota], Indonesia",
+          "period": {
+            "en": "[Month Year] – Present",
+            "id": "[Bulan Tahun] – Sekarang"
+          },
+          "bullets": [
+            {
+              "en": "Teach classes at a private school [subject / grade level].",
+              "id": "Mengajar di sekolah swasta [mata pelajaran / jenjang kelas]."
+            },
+            {
+              "en": "Manage school data in Dapodik, the national education database.",
+              "id": "Mengelola data sekolah di Dapodik (Data Pokok Pendidikan)."
+            },
+            {
+              "en": "Administer the Program Indonesia Pintar (PIP) student assistance program.",
+              "id": "Mengurus administrasi Program Indonesia Pintar (PIP) bagi peserta didik."
+            },
+            {
+              "en": "Monitor policy changes and system updates for Dapodik and PIP every week.",
+              "id": "Memantau perubahan kebijakan dan pembaruan sistem Dapodik dan PIP setiap pekan."
+            }
+          ]
+        },
+        {
+          "role": {
+            "en": "Freelance Illustrator",
+            "id": "Ilustrator Freelance"
+          },
+          "org": {
+            "en": "Self-employed",
+            "id": "Mandiri"
+          },
+          "place": {
+            "en": "Remote",
+            "id": "Jarak jauh"
+          },
+          "period": {
+            "en": "[Year] – Present",
+            "id": "[Tahun] – Sekarang"
+          },
+          "bullets": [
+            {
+              "en": "Create illustrations for client projects, working independently from home.",
+              "id": "Membuat ilustrasi untuk proyek klien, dikerjakan secara mandiri dari rumah."
+            }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "group": {
+            "en": "Teaching",
+            "id": "Pengajaran"
+          },
+          "items": {
+            "en": "Teaching [subject / grade level], [e.g. lesson planning, assessment]",
+            "id": "Mengajar [mata pelajaran / jenjang], [mis. perencanaan pembelajaran, penilaian]"
+          }
+        },
+        {
+          "group": {
+            "en": "School Administration",
+            "id": "Administrasi Sekolah"
+          },
+          "items": "Dapodik, Program Indonesia Pintar (PIP)"
+        },
+        {
+          "group": {
+            "en": "Other",
+            "id": "Lainnya"
+          },
+          "items": {
+            "en": "Illustration, Data Science (in progress)",
+            "id": "Ilustrasi, Data Science (sedang dipelajari)"
+          }
+        }
+      ]
+    }
+  ]
+}

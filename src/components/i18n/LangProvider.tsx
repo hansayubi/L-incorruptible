@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { DEFAULT_LANG, DICT, pick, type DictKey, type Lang, type Localized } from "@/lib/i18n";
+import { DEFAULT_LANG, DICT, LANG_HTML, pick, type DictKey, type Lang, type Localized } from "@/lib/i18n";
 import { LangContext, useLang } from "./lang-context";
 
 // Bahasa disimpan di state layout: tetap terbawa saat pindah halaman,
@@ -8,7 +8,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>(DEFAULT_LANG);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = LANG_HTML[lang];
   }, [lang]);
 
   return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>;

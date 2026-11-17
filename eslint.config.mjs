@@ -20,6 +20,11 @@ export default defineConfig([
     },
   },
   {
+    // Entry prerender (build saja), tidak pernah di-hot-reload.
+    files: ["src/entry-server.tsx"],
+    rules: { "react-refresh/only-export-components": "off" },
+  },
+  {
     files: ["scripts/**/*.mjs"],
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },

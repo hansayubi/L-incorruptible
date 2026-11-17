@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { LangProvider } from "@/components/i18n/LangProvider";
 import { Navbar } from "@/components/Navbar";
 import { getProfile } from "@/lib/content";
+import ContactPage from "@/pages/ContactPage";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import TimelinePage from "@/pages/TimelinePage";
@@ -24,6 +25,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/timeline" element={<TimelinePage />} />
+            <Route path="/contact" element={<ContactPage />} />
             {AdminLayout && AdminPage && JournalPage && (
               <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<AdminPage />} />
