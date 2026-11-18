@@ -565,6 +565,26 @@ body {
   }
 }
 
+/* Scrollbar di dalam kartu A4 (Publikasi & Pengumuman): tipis sekali, cukup terlihat sedikit */
+.paper-scroll::-webkit-scrollbar {
+  width: 2px;
+}
+.paper-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border: 0;
+}
+.paper-scroll::-webkit-scrollbar-thumb {
+  background: rgb(84 75 61 / 0.45);
+  border: 0;
+  border-radius: 2px;
+}
+@supports (-moz-appearance: none) {
+  .paper-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(84 75 61 / 0.45) transparent;
+  }
+}
+
 /* Tabel di artikel: selebar halaman, tidak terpotong di antara kolom koran */
 .article-table {
   column-span: all;

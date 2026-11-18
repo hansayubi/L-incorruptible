@@ -33,7 +33,7 @@ function Card({ kicker, title, children }: { kicker: DictKey; title: DictKey; ch
         <p className="kicker !text-[0.62rem]"><T k={kicker} /></p>
         <p className="font-display font-black text-xl leading-tight"><T k={title} /></p>
       </div>
-      <div className="paper-scroll mt-3 min-h-0 flex-1 overflow-y-auto pr-1">{children}</div>
+      <div className="paper-scroll mt-3 min-h-0 flex-1 overflow-y-auto pr-1.5">{children}</div>
     </div>
   );
 }

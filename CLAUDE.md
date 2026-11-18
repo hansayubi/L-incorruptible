@@ -259,7 +259,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   `position: absolute` di dalam <main> → IKUT TER-SCROLL (bukan fixed). Lebar = margin kanan − 2 × `--gap` (jarak kiri ke koran =
   jarak kanan ke tepi layar), CSS `.front-margin` di globals.css. Layar ≥ 106rem selalu tampil; md–106rem = tab vertikal
   "Publications" di tepi kanan atas (klik buka/tutup); mobile disembunyikan. Tiap kartu berasio A4 (`aspect-[210/297]`), isi
-  yang tak muat digulir di dalam kartu (kepala tetap).
+  yang tak muat digulir di dalam kartu (kepala tetap); scrollbarnya setipis rambut (`.paper-scroll`, 2px).
 - Surat Pengumuman = 3 kategori (`NOTICE_TABS`): Acara · Catatan Edisi (edisi terbaru changelog + tautan /changelog) · Kabar Terbitan
   (publikasi sendiri bulan ini, atau yang terakhir). Ganti dengan panah ‹ ›, swipe (pointer, >40px), atau tombol panah; titik penanda.
 - Acara: acara bulan berjalan (WIB, `useServerNow`) dari `content/holidays.json` = kalender PUBLIK Google "Hari Libur

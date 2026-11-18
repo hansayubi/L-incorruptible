@@ -572,5 +572,26 @@
         "shk": "The letter of Proclamations upon the front page is now parted into Feasts & Days, Notes of the Edition, and Notices of Printing; readers pass betwixt them by the arrows on either side, by a sweep of the hand, or by the arrow keys."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 15,
+    "date": "2026-11-19",
+    "headline": {
+      "en": "A Finer Scrollbar",
+      "id": "Scrollbar yang Lebih Halus",
+      "fr": "Une barre de défilement plus fine",
+      "ja": "より細いスクロールバー",
+      "shk": "A Finer Scrollbar"
+    },
+    "items": [
+      {
+        "en": "The scrollbar inside the Latest Publications and Announcements sheets is now a hairline, just visible enough to show there is more to read.",
+        "id": "Scrollbar di dalam lembar Publikasi Terbaru dan Surat Pengumuman kini setipis rambut, cukup terlihat untuk menandai masih ada isi yang bisa dibaca.",
+        "fr": "La barre de défilement des feuilles « Dernières publications » et « Annonces » n’est plus qu’un trait fin, juste assez visible pour signaler qu’il reste à lire.",
+        "ja": "「最新の刊行物」と「お知らせ」の紙の中のスクロールバーを髪の毛ほどの細さにした。続きがあることがわかる程度に見える。",
+        "shk": "The scrollbar within the sheets of Latest Publications and Proclamations is now fine as a hair, seen just enough to show there is more to read."
+      }
+    ]
   }
 ]
