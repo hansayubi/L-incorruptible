@@ -432,5 +432,33 @@
         "shk": "A Hall of Fame, linked hard beneath the title of the paper, now gathereth feats worthy of note: laurels and milestones, beginning with the bachelor's degree."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 10,
+    "date": "2026-11-18",
+    "headline": {
+      "en": "In Colour, or in Black and White",
+      "id": "Berwarna, atau Hitam-Putih",
+      "fr": "En couleur, ou en noir et blanc",
+      "ja": "カラーか、白黒か",
+      "shk": "In Colour, or in Black and White"
+    },
+    "items": [
+      {
+        "en": "The Contact page gains a Social Media column beneath Open To, with a button for each account: Instagram, LinkedIn, X, Facebook, YouTube and TikTok, each with its logo.",
+        "id": "Halaman Kontak mendapat kolom Media Sosial di bawah Terbuka Untuk, dengan tombol untuk setiap akun: Instagram, LinkedIn, X, Facebook, YouTube, dan TikTok, masing-masing dengan logonya.",
+        "fr": "La page Contact s’enrichit d’une rubrique Réseaux sociaux sous « Ouvert à », avec un bouton par compte : Instagram, LinkedIn, X, Facebook, YouTube et TikTok, chacun avec son logo.",
+        "ja": "連絡先ページの「受付中」の下にSNS欄を設け、Instagram、LinkedIn、X、Facebook、YouTube、TikTokの各アカウントへのボタンをロゴつきで並べた。",
+        "shk": "The page of Contact gaineth a column of the Gazettes of the Common Folk beneath Open To, with a button for each account: Instagram, LinkedIn, X, Facebook, YouTube, and TikTok, each bearing its device."
+      },
+      {
+        "en": "Settings gains a Display panel: readers may keep the paper in full colour, turn photos and icons black and white, or print the whole page in shades of grey.",
+        "id": "Pengaturan mendapat panel Tampilan: pembaca dapat membiarkan surat kabar tetap berwarna, menjadikan foto dan ikon hitam-putih, atau mencetak seluruh halaman dalam nuansa abu-abu.",
+        "fr": "Les Réglages s’enrichissent d’un panneau Affichage : chacun peut garder le journal en couleur, passer photos et icônes en noir et blanc, ou imprimer toute la page en nuances de gris.",
+        "ja": "設定に「表示」パネルを加えた。本紙をカラーのままにするか、写真とアイコンを白黒にするか、ページ全体を灰色の濃淡で刷るかを選べる。",
+        "shk": "The Settings gain a panel of Display: readers may keep the paper in full colour, turn likenesses and icons black and white, or print the whole page in shades of grey."
+      }
+    ]
   }
 ]

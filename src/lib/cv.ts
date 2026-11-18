@@ -1,5 +1,6 @@
 import cvJson from "../../content/cv.json";
 import { pick, type Lang, type Localized } from "./i18n";
+import type { SocialPlatform } from "./social-icons";
 
 // Data CV + halaman kontak (content/cv.json). Dipakai oleh preview di halaman /contact
 // dan oleh generator PDF (src/lib/cv-pdf.ts) — keduanya membaca data yang sama.
@@ -16,6 +17,8 @@ export type CvContact = {
   portfolio?: string;
   location: Localized;
   openTo: Localized[];
+  /** Akun media sosial (tombol logo + teks di halaman /contact; tidak masuk CV). */
+  socials?: { platform: SocialPlatform; label: string; handle: string; url: string }[];
 };
 
 export type CvEntry = {

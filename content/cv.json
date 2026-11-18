@@ -42,6 +42,44 @@
         "ja": "HRアナリティクスと心理測定学での協業",
         "shk": "Fellowship in HR analytics and psychometrics"
       }
+    ],
+    "socials": [
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "handle": "@hansayyubi",
+        "url": "https://www.instagram.com/hansayyubi/"
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn",
+        "handle": "hansalayyubi",
+        "url": "https://www.linkedin.com/in/hansalayyubi"
+      },
+      {
+        "platform": "x",
+        "label": "X",
+        "handle": "@hansayyubi",
+        "url": "https://x.com/hansayyubi"
+      },
+      {
+        "platform": "facebook",
+        "label": "Facebook",
+        "handle": "hansayyubi",
+        "url": "https://www.facebook.com/hansayyubi"
+      },
+      {
+        "platform": "youtube",
+        "label": "YouTube",
+        "handle": "@hansayyubi",
+        "url": "https://www.youtube.com/@hansayyubi"
+      },
+      {
+        "platform": "tiktok",
+        "label": "TikTok",
+        "handle": "@hansayyubi",
+        "url": "https://www.tiktok.com/@hansayyubi"
+      }
     ]
   },
   "education": [

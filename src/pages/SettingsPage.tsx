@@ -4,10 +4,17 @@ import { useLang } from "@/components/i18n/lang-context";
 import { ensureAudio, previewTicks, ringHour } from "@/lib/chime";
 import { DICT, type DictKey } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
+import { setDisplayMode, useDisplayMode, type DisplayMode } from "@/lib/display-settings";
 import { sound, useSoundSettings, type BellStyle, type TickStyle } from "@/lib/sound-settings";
 
-// /settings — pengaturan suara per pengunjung (disimpan di browser): bel jam Big Ben & detik Pomodoro.
+// /settings — pengaturan tampilan (berwarna / hitam-putih) dan suara per pengunjung (disimpan di browser): bel jam Big Ben & detik Pomodoro.
 // Perubahan langsung berlaku (chime.ts membaca pengaturan setiap kali berbunyi).
+
+const DISPLAY_MODES: { v: DisplayMode; key: DictKey }[] = [
+  { v: "color", key: "settings.display.color" },
+  { v: "mono-media", key: "settings.display.monoMedia" },
+  { v: "mono-all", key: "settings.display.monoAll" },
+];
 
 const BELL_STYLES: { v: BellStyle; key: DictKey }[] = [
   { v: "pendulum", key: "settings.bell.pendulum" },
@@ -113,6 +120,7 @@ export default function SettingsPage() {
   const { lang } = useLang();
   const t = DICT[lang];
   const s = useSoundSettings();
+  const display = useDisplayMode();
   const [playing, setPlaying] = useState(false);
 
   const playBell = async () => {
@@ -141,6 +149,14 @@ export default function SettingsPage() {
       </header>
 
       <div className="space-y-14">
+        <Panel title="settings.display" summary="settings.display.summary">
+          <div>
+            <p className="kicker mb-1.5">{t["settings.display.colour"]}</p>
+            <Segmented options={DISPLAY_MODES} value={display} onChange={setDisplayMode} />
+          </div>
+          <p className="text-sm italic text-umber">{t[`settings.display.${display === "color" ? "color" : display === "mono-media" ? "monoMedia" : "monoAll"}.note` as DictKey]}</p>
+        </Panel>
+
         <Panel title="settings.bell" summary="settings.bell.summary">
           <div>
             <p className="kicker mb-1.5">{t["settings.style"]}</p>

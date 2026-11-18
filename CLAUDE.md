@@ -251,6 +251,14 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   = tampilkan/sembunyikan lagi. Keduanya di `src/lib/bigben-store.ts` (localStorage `bigben-muted` / `bigben-hidden`,
   useSyncExternalStore, snapshot server = false → aman untuk hidrasi).
 
+## Media sosial (halaman Contact) & Tampilan (Settings)
+- `contact.socials` di cv.json (platform, label, handle, url) → kolom "Social Media" di bawah "Open To" (ContactPage.tsx),
+  tombol logo + teks. Logo = path SVG Simple Icons (CC0) di `src/lib/social-icons.ts` (+ warna merek, CSS `.social-btn`).
+  Akun diambil dari situs Art Flow's ON milik user (hansayyubi; LinkedIn hansalayyubi).
+- Panel "Display/Tampilan" di /settings (paling atas): `src/lib/display-settings.ts` (localStorage `display-settings`,
+  useSyncExternalStore, snapshot server "color") → `<html data-display>`: `color` | `mono-media` (img/svg/video/canvas
+  grayscale, logo sosial ikut warna teks) | `mono-all` (filter di <html>). CSS di globals.css sebelum @media print.
+
 ## Pengaturan suara (`/settings`)
 - `src/pages/SettingsPage.tsx` (tautan di Footer, di samping Timeline). Per pengunjung, localStorage `sound-settings`
   (`src/lib/sound-settings.ts`: `useSoundSettings()`, `getSoundSettings()` untuk kode non-React, `sound.setBell/setTick/reset*`).

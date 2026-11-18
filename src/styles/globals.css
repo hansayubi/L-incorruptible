@@ -531,6 +531,26 @@ body {
    Kuncinya ukuran kertas: lebarnya dibuat 1280px (proporsi A4) sehingga media query Tailwind
    (md/lg) membaca lebar desktop. Di kertas A4 biasa (~720px) website jatuh ke layout tablet.
    Hanya elemen melayang yang disembunyikan: scrollbar halaman & popover musik. */
+/* ---- Tampilan: berwarna / hitam-putih (/settings → Tampilan, src/lib/display-settings.ts) ---- */
+/* Logo media sosial berwarna merek; ikut warna teks saat hover. */
+.social-btn .social-icon {
+  color: var(--brand);
+}
+.social-btn:hover .social-icon {
+  color: currentColor;
+}
+/* Foto, gambar & ikon hitam-putih */
+html[data-display="mono-media"] :is(img, video, canvas, svg) {
+  filter: grayscale(1);
+}
+html[data-display="mono-media"] .social-btn .social-icon {
+  color: currentColor;
+}
+/* Seluruh halaman hitam-putih (filter di <html> tidak mengganggu elemen position:fixed) */
+html[data-display="mono-all"] {
+  filter: grayscale(1);
+}
+
 @media print {
   @page {
     size: 1280px 1810px; /* rasio A4 (1 : 1,414) */

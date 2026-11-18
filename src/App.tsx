@@ -7,6 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { BigBen } from "@/components/BigBen";
 import { PageScrollbar } from "@/components/PageScrollbar";
 import { getProfile } from "@/lib/content";
+import { useApplyDisplayMode } from "@/lib/display-settings";
 import ArticlePage from "@/pages/ArticlePage";
 import CalendarPage from "@/pages/CalendarPage";
 import ChangelogPage from "@/pages/ChangelogPage";
@@ -25,6 +26,7 @@ const JournalPage = import.meta.env.DEV ? lazy(() => import("@/pages/admin/Journ
 
 export function App() {
   const profile = getProfile();
+  useApplyDisplayMode();
   return (
     <LangProvider>
       <MusicProvider>
