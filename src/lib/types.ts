@@ -135,3 +135,43 @@ export type JournalEntry = {
 };
 
 export type ActionResult = { ok: boolean; message: string };
+
+// ---- Google Calendar & Tasks (khusus mode admin, lewat server/google-calendar.ts) ----
+
+export type CalendarEvent = {
+  id: string;
+  title: string;
+  /** Acara seharian: tanggal "YYYY-MM-DD"; acara berjam: waktu ISO. */
+  start: string;
+  /** Akhir — seharian: tanggal "YYYY-MM-DD" EKSKLUSIF; berjam: waktu ISO. */
+  end: string;
+  allDay: boolean;
+  location?: string;
+  /** Nama kalender asal (dari X-WR-CALNAME). */
+  calendar?: string;
+};
+
+export type CalendarTask = {
+  id: string;
+  title: string;
+  /** Tenggat "YYYY-MM-DD" (Google Tasks hanya menyimpan tanggal). */
+  due: string;
+  done: boolean;
+  list: string;
+  notes?: string;
+};
+
+export type CalendarFeed = {
+  events: CalendarEvent[];
+  tasks: CalendarTask[];
+  errors: string[];
+};
+
+export type CalendarStatus = {
+  /** jumlah alamat iCal di private/google.json */
+  icalCount: number;
+  /** client OAuth sudah diisi */
+  oauthConfigured: boolean;
+  /** refresh token Google Tasks tersimpan */
+  tasksConnected: boolean;
+};

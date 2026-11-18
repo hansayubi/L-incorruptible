@@ -45,3 +45,6 @@ yarn-error.log*
 # Foto asli yang tidak dipakai website (hanya di laptop)
 /public/img/foto-featureProfile.png
 /public/img/photo_2023-06-20_19-01-43.jpg
+
+# Peluncur 1-klik hasil kompilasi (dibuat ulang dengan tools/launcher/build.ps1)
+/L'Incorruptible.exe

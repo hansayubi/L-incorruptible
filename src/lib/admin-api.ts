@@ -1,4 +1,4 @@
-import type { ActionResult, JournalEntry, TimelineYear } from "./types";
+import type { ActionResult, CalendarFeed, CalendarStatus, JournalEntry, TimelineYear } from "./types";
 
 // Pemanggil API admin di dev server (server/admin-api.ts).
 // Hanya dipakai saat isAdmin; di website online endpoint ini tidak ada.
@@ -32,4 +32,12 @@ export const adminApi = {
     action<ActionResult & { id?: string }>("/journal", "POST", input),
   deleteJournalEntry: (id: string) => action<ActionResult>(`/journal/${encodeURIComponent(id)}`, "DELETE"),
   publish: () => action<ActionResult>("/publish", "POST"),
+  // Google Calendar & Tasks (server/google-calendar.ts)
+  calendarStatus: () => call<CalendarStatus>("/calendar/status"),
+  calendarFeed: (from: string, to: string) =>
+    call<CalendarFeed & { ok?: boolean; message?: string }>(
+      `/calendar/feed?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
+    ),
+  /** Halaman login Google Tasks (navigasi biasa, bukan fetch). */
+  googleAuthHref: BASE + "/google/auth",
 };

@@ -6,6 +6,7 @@ import type { Plugin } from "vite";
 import { LANGS, type Lang, type Localized } from "../src/lib/i18n.ts";
 import type { ActionResult, JournalEntry, TimelineYear } from "../src/lib/types.ts";
 import { assertAdmin, enableAdmin } from "./guard.ts";
+import { authUrl, calendarFeed, calendarStatus, handleCallback } from "./google-calendar.ts";
 import { getJournal, getPlans, writeJournal, writePlans } from "./private-data.ts";
 import { writeTimeline } from "./public-content.ts";
 
@@ -187,7 +188,39 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   const del = p.match(/^\/journal\/([\w-]{1,64})$/);
   if (del && m === "DELETE") return [200, deleteJournalEntry(del[1])];
   if (p === "/publish" && m === "POST") return [200, await publish(root)];
+  if (p === "/calendar/status" && m === "GET") return [200, calendarStatus()];
+  if (p === "/calendar/feed" && m === "GET") {
+    return [200, await calendarFeed(url.searchParams.get("from") ?? "", url.searchParams.get("to") ?? "")];
+  }
   return [404, { ok: false, message: "Endpoint tidak ditemukan." }];
+}
+
+// /google/auth → redirect ke halaman persetujuan Google; /google/callback → simpan token lalu kembali ke /calendar.
+async function googleOAuth(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
+  const url = new URL(req.url ?? "/", "http://localhost");
+  const p = url.pathname.slice(API_PREFIX.length);
+  if (req.method !== "GET" || (p !== "/google/auth" && p !== "/google/callback")) return false;
+  const host = req.headers.host ?? "localhost:411";
+  const redirect = (to: string) => {
+    res.statusCode = 302;
+    res.setHeader("Location", to);
+    res.setHeader("Cache-Control", "no-store");
+    res.end();
+  };
+  try {
+    assertAdmin();
+    if (p === "/google/auth") {
+      redirect(authUrl(host));
+    } else {
+      const err = url.searchParams.get("error");
+      if (err) throw new Error(`Google menolak: ${err}`);
+      await handleCallback(host, url.searchParams.get("code") ?? "", url.searchParams.get("state") ?? "");
+      redirect("/calendar?google=connected");
+    }
+  } catch (e) {
+    redirect(`/calendar?google_error=${encodeURIComponent(e instanceof Error ? e.message : String(e))}`);
+  }
+  return true;
 }
 
 export function adminApi(): Plugin {
@@ -206,6 +239,8 @@ export function adminApi(): Plugin {
           send(res, 403, { ok: false, message: "Ditolak." });
           return;
         }
+        // Login Google Tasks: navigasi biasa (redirect), bukan JSON.
+        if (await googleOAuth(req, res)) return;
         try {
           const [status, data] = await route(req, root);
           send(res, status, data);

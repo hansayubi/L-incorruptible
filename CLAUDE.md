@@ -131,7 +131,28 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   (grid 6×7) · minggu / 3 hari / 1 hari (kolom per jam, garis merah = waktu sekarang). Minggu mulai Senin.
 - Tanggal disimpan sebagai tengah malam UTC (`Date.UTC`) + formatter `timeZone: "UTC"` → bebas zona perangkat.
   "Hari ini" = `wibDate(useServerNow())` (server-time.ts). Prerender: jam null → bingkai kosong, diisi di browser.
-- Nama bulan/hari dari Intl sesuai bahasa (`LANG_HTML`, en → en-GB). Belum ada acara/event — hanya tampilan kalender.
+- Nama bulan/hari dari Intl sesuai bahasa (`LANG_HTML`, en → en-GB).
+- **Google Calendar & Tasks — KHUSUS MODE ADMIN** (Pilihan A: hanya terlihat di laptop, tidak pernah online; pengunjung
+  melihat kalender kosong). Server: `server/google-calendar.ts` (dipanggil dari admin-api: `GET /calendar/status`,
+  `GET /calendar/feed?from&to`, `GET /google/auth` & `/google/callback` = OAuth redirect). Client: `src/lib/agenda.ts`
+  (feed → agenda per hari WIB, lajur untuk acara bertumpuk), `src/components/calendar/Agenda.tsx` (chip, blok jam,
+  `AdminCalendarBar`), dirender hanya bila `isAdmin` → kode admin terbuang saat build.
+  - Event: alamat iCal rahasia di `private/google.json` → `icalUrls` (dibaca `node-ical`, devDependency; acara berulang
+    via `expandRecurringEvent`, cache 5 menit). Acara seharian tanpa TZID dibaca dengan getter LOKAL (bukan UTC) supaya
+    tanggal tidak mundur sehari. Saat ini terisi kalender publik Hari Libur Nasional Indonesia.
+  - Tugas/pengingat: Google Tasks API (scope `tasks.readonly`). Setup sekali: Google Cloud Console → project baru →
+    aktifkan "Google Tasks API" → OAuth consent screen (External, tambahkan email sendiri sebagai test user) →
+    Credentials → OAuth client ID tipe **Web application**, redirect URI `http://localhost:411/api/admin/google/callback`
+    → isi `oauth.clientId` & `oauth.clientSecret` di `private/google.json` → klik "Hubungkan Google Tasks" di /calendar.
+    Refresh token → `private/google-token.json`. App berstatus "Testing" → token bisa kedaluwarsa ±7 hari (pesan
+    "Sambungan … kedaluwarsa" → klik Hubungkan lagi).
+  - Satu arah (baca saja). Tidak dicatat di changelog (fitur admin).
+
+## Peluncur 1-klik (L'Incorruptible.exe)
+- Sumber `tools/launcher/Launcher.cs`, kompilasi: `powershell -ExecutionPolicy Bypass -File tools/launcher/build.ps1`
+  (csc.exe bawaan .NET Framework, ikon dari `public/favicon.ico`) → `L'Incorruptible.exe` di root (di .gitignore).
+- Jalankan `npm run dev` di jendela cmd yang di-minimize bila port 411 belum aktif, tunggu siap (≤ 90 dtk), lalu buka
+  browser. Shortcut di Desktop pengguna. Mematikan server = tutup jendela "L'Incorruptible - dev server".
 
 ## Meja Belajar (Study Desk)
 - Kata kunci judul "Currently Learning" (`home.learning.lead` + `home.learning.word`, hanya `word` yang jadi tombol)

@@ -1,14 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AdminCalendarBar, AgendaBlock, AgendaChip } from "@/components/calendar/Agenda";
 import { T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
+import { isAdmin } from "@/lib/admin";
+import { adminApi } from "@/lib/admin-api";
+import { buildAgenda, layoutLanes, rangeToIso, type Agenda } from "@/lib/agenda";
 import { DICT, LANG_HTML, type DictKey, type Lang } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
 import { useServerNow, wibDate, wibParts } from "@/lib/server-time";
+import type { CalendarFeed } from "@/lib/types";
 
 // "The Almanac" — kalender (/calendar), dibuka dari "Anno MMXXVI" di masthead.
 // Tampilan: tahun · bulan · minggu · 3 hari · 1 hari. Hari ini & garis waktu sekarang mengikuti WIB (jam server).
 // Semua tanggal disimpan sebagai tengah malam UTC (Date.UTC) supaya bebas zona waktu perangkat;
 // formatter juga memakai timeZone "UTC". Saat prerender jam belum ada → bingkai kosong, diisi di browser.
+// Mode admin (npm run dev): acara Google Calendar & tugas Google Tasks ikut tampil (src/lib/agenda.ts,
+// server/google-calendar.ts). Di website online `isAdmin` = false → agenda kosong & kode admin terbuang.
 
 type View = "year" | "month" | "week" | "3day" | "day";
 const VIEWS: { v: View; key: DictKey }[] = [
@@ -65,6 +72,7 @@ function MiniMonth({
   m,
   today,
   fmt,
+  agenda,
   onMonth,
   onDay,
 }: {
@@ -72,6 +80,7 @@ function MiniMonth({
   m: number;
   today: number;
   fmt: ReturnType<typeof useFormatters>;
+  agenda: Agenda | null;
   onMonth: (t: number) => void;
   onDay: (t: number) => void;
 }) {
@@ -98,11 +107,15 @@ function MiniMonth({
               type="button"
               onClick={() => onDay(d)}
               disabled={!inMonth}
-              className={`aspect-square grid place-items-center rounded-full ${
+              className={`relative aspect-square grid place-items-center rounded-full ${
                 !inMonth ? "invisible" : isToday ? "bg-brass text-paper font-bold" : parts(d).dow > 4 ? "text-brass hover:bg-fog/50" : "hover:bg-fog/50"
               }`}
             >
               {parts(d).d}
+              {/* titik penanda: ada acara/tugas di hari ini (mode admin) */}
+              {inMonth && agenda?.has(d) && (
+                <span aria-hidden className={`absolute bottom-0.5 size-1 rounded-full ${isToday ? "bg-paper" : "bg-brass"}`} />
+              )}
             </button>
           );
         })}
@@ -115,11 +128,13 @@ function MonthView({
   anchor,
   today,
   fmt,
+  agenda,
   onDay,
 }: {
   anchor: number;
   today: number;
   fmt: ReturnType<typeof useFormatters>;
+  agenda: Agenda | null;
   onDay: (t: number) => void;
 }) {
   const days = monthGrid(anchor);
@@ -154,6 +169,19 @@ function MonthView({
               >
                 {p.d}
               </span>
+              {/* acara & tugas (mode admin): maks. 3, sisanya "+n" */}
+              {(() => {
+                const items = agenda?.get(d) ?? [];
+                if (!items.length) return null;
+                return (
+                  <span className="mt-0.5 block space-y-px">
+                    {items.slice(0, 3).map((it) => (
+                      <AgendaChip key={it.key} item={it} />
+                    ))}
+                    {items.length > 3 && <span className="block text-[0.65rem] text-umber px-1">+{items.length - 3}</span>}
+                  </span>
+                );
+              })()}
             </button>
           );
         })}
@@ -169,6 +197,7 @@ function TimeGrid({
   today,
   minuteNow,
   fmt,
+  agenda,
   onDay,
 }: {
   days: number[];
@@ -176,8 +205,10 @@ function TimeGrid({
   /** menit sejak tengah malam WIB, null bila belum ada jam */
   minuteNow: number | null;
   fmt: ReturnType<typeof useFormatters>;
+  agenda: Agenda | null;
   onDay: (t: number) => void;
 }) {
+  const hasAllDay = days.some((d) => agenda?.get(d)?.some((i) => i.allDay));
   const scroller = useRef<HTMLDivElement>(null);
   // gulir otomatis ke sekitar jam sekarang (atau 07:00) saat tampilan dibuka
   const startHour = minuteNow != null ? Math.max(0, Math.floor(minuteNow / 60) - 2) : 7;
@@ -208,6 +239,23 @@ function TimeGrid({
           );
         })}
       </div>
+      {/* baris "seharian": acara sepanjang hari & tugas (mode admin) */}
+      {hasAllDay && (
+        <div className="grid border-b border-ink" style={cols}>
+          <span className="pr-2 pt-1 text-right text-[0.6rem] uppercase tracking-[0.1em] text-umber">
+            <T k="calendar.allDay" />
+          </span>
+          {days.map((d) => (
+            <div key={d} className="border-l border-fog p-0.5 space-y-px min-w-0">
+              {(agenda?.get(d) ?? [])
+                .filter((i) => i.allDay)
+                .map((it) => (
+                  <AgendaChip key={it.key} item={it} compact />
+                ))}
+            </div>
+          ))}
+        </div>
+      )}
       <div ref={scroller} className="relative max-h-[65vh] overflow-y-auto">
         <div className="grid relative" style={cols}>
           {/* label jam */}
@@ -222,6 +270,17 @@ function TimeGrid({
             <div key={d} className={`relative border-l border-fog ${parts(d).dow > 4 ? "bg-brass/5" : ""}`}>
               {Array.from({ length: 24 }, (_, h) => (
                 <div key={h} style={{ height: HOUR_H }} className="border-t border-fog/70" />
+              ))}
+              {/* acara berjam: diposisikan menurut jam, yang bertumpuk dibagi ke beberapa lajur */}
+              {layoutLanes(agenda?.get(d) ?? []).map(({ item, lane, lanes }) => (
+                <AgendaBlock
+                  key={item.key}
+                  item={item}
+                  top={(item.startMin! / 60) * HOUR_H}
+                  height={Math.max(18, ((item.endMin! - item.startMin!) / 60) * HOUR_H - 2)}
+                  left={`calc(${(lane / lanes) * 100}% + 2px)`}
+                  width={`calc(${100 / lanes}% - 4px)`}
+                />
               ))}
               {/* garis waktu sekarang (WIB) */}
               {d === today && minuteNow != null && (
@@ -246,6 +305,10 @@ export default function CalendarPage() {
   const now = useServerNow();
   const [view, setView] = useState<View>("month");
   const [anchorState, setAnchor] = useState<number | null>(null);
+  // agenda Google (mode admin saja)
+  const [feed, setFeed] = useState<CalendarFeed | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   const td = now != null ? wibDate(now) : null;
   const today = td ? utc(td.y, td.m, td.d) : null;
@@ -282,6 +345,50 @@ export default function CalendarPage() {
     }
     if (view === "day") days = [anchor];
   }
+
+  // Rentang hari yang terlihat [rangeStart, rangeEnd) → diminta ke server (mode admin).
+  let rangeStart = 0;
+  let rangeEnd = 0;
+  if (anchor != null) {
+    if (view === "year") {
+      const y = parts(anchor).y;
+      rangeStart = utc(y, 0, 1);
+      rangeEnd = utc(y + 1, 0, 1);
+    } else if (view === "month") {
+      const grid = monthGrid(anchor);
+      rangeStart = grid[0];
+      rangeEnd = grid[41] + DAY;
+    } else {
+      rangeStart = days[0];
+      rangeEnd = days[days.length - 1] + DAY;
+    }
+  }
+
+  useEffect(() => {
+    if (!isAdmin || !rangeStart) return;
+    let alive = true;
+    const { from, to } = rangeToIso(rangeStart, rangeEnd);
+    // setState di dalam callback (bukan langsung di body effect)
+    Promise.resolve()
+      .then(() => alive && setLoading(true))
+      .then(() => adminApi.calendarFeed(from, to))
+      .then(
+        (f) => alive && setFeed(f.ok === false ? { events: [], tasks: [], errors: [f.message ?? "Gagal memuat."] } : f),
+        (e) => alive && setFeed({ events: [], tasks: [], errors: [e instanceof Error ? e.message : String(e)] }),
+      )
+      .finally(() => alive && setLoading(false));
+    return () => {
+      alive = false;
+    };
+  }, [rangeStart, rangeEnd, reloadKey]);
+
+  const agenda = useMemo(() => (feed ? buildAgenda(feed) : null), [feed]);
+  const itemCount = useMemo(() => {
+    if (!agenda) return 0;
+    let n = 0;
+    for (const [k, list] of agenda) if (k >= rangeStart && k < rangeEnd) n += list.length;
+    return n;
+  }, [agenda, rangeStart, rangeEnd]);
 
   return (
     <article>
@@ -330,6 +437,15 @@ export default function CalendarPage() {
         </div>
       </div>
 
+      {isAdmin && (
+        <AdminCalendarBar
+          loading={loading}
+          errors={feed?.errors ?? []}
+          count={itemCount}
+          onReload={() => setReloadKey((k) => k + 1)}
+        />
+      )}
+
       {anchor == null || today == null ? (
         <div className="min-h-[50vh] border border-ink" />
       ) : view === "year" ? (
@@ -341,6 +457,7 @@ export default function CalendarPage() {
               m={m}
               today={today}
               fmt={fmt}
+              agenda={agenda}
               onMonth={(d) => {
                 setAnchor(d);
                 setView("month");
@@ -350,9 +467,9 @@ export default function CalendarPage() {
           ))}
         </div>
       ) : view === "month" ? (
-        <MonthView anchor={anchor} today={today} fmt={fmt} onDay={openDay} />
+        <MonthView anchor={anchor} today={today} fmt={fmt} agenda={agenda} onDay={openDay} />
       ) : (
-        <TimeGrid days={days} today={today} minuteNow={minuteNow} fmt={fmt} onDay={openDay} />
+        <TimeGrid days={days} today={today} minuteNow={minuteNow} fmt={fmt} agenda={agenda} onDay={openDay} />
       )}
 
       <p className="mt-4 text-xs italic text-umber">
