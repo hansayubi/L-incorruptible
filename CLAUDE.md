@@ -260,7 +260,9 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   jarak kanan ke tepi layar), CSS `.front-margin` di globals.css. Layar ≥ 106rem selalu tampil; md–106rem = tab vertikal
   "Publications" di tepi kanan atas (klik buka/tutup); mobile disembunyikan. Tiap kartu berasio A4 (`aspect-[210/297]`), isi
   yang tak muat digulir di dalam kartu (kepala tetap).
-- Surat Pengumuman: acara bulan berjalan (WIB, `useServerNow`) dari `content/holidays.json` = kalender PUBLIK Google "Hari Libur
+- Surat Pengumuman = 3 kategori (`NOTICE_TABS`): Acara · Catatan Edisi (edisi terbaru changelog + tautan /changelog) · Kabar Terbitan
+  (publikasi sendiri bulan ini, atau yang terakhir). Ganti dengan panah ‹ ›, swipe (pointer, >40px), atau tombol panah; titik penanda.
+- Acara: acara bulan berjalan (WIB, `useServerNow`) dari `content/holidays.json` = kalender PUBLIK Google "Hari Libur
   di Indonesia" (id + en), dibuat `node scripts/fetch-holidays.mjs` (2026–2027; jalankan ulang awal tahun). Kalender pribadi user
   TIDAK PERNAH dipakai di sini. Bulan kosong → "tidak ada hari libur/perayaan" + acara berikutnya.
 - Isi = `getPublications()` (content.ts): artikel `kind: "own"` yang punya `category` ("journal" = Tulisan Jurnal | "opinion" = Jurnal Opini)

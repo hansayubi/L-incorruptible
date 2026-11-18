@@ -551,5 +551,26 @@
         "shk": "The Latest Publications and the Proclamations are now printed upon sheets in the measure of A4; when a notice runneth long, its matter scrolleth within the sheet."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 14,
+    "date": "2026-11-19",
+    "headline": {
+      "en": "Announcements in Three Columns",
+      "id": "Pengumuman dalam Tiga Rubrik",
+      "fr": "Les annonces en trois rubriques",
+      "ja": "お知らせを三つの欄に",
+      "shk": "Proclamations in Three Columns"
+    },
+    "items": [
+      {
+        "en": "The Announcements letter on the front page is now sorted into Events, Patch Notes and Publication Notes; readers move between them with the arrows on either side, by swiping, or with the arrow keys.",
+        "id": "Surat Pengumuman di halaman depan kini dibagi menjadi Acara, Catatan Edisi, dan Kabar Terbitan; pembaca dapat berpindah di antaranya dengan panah di kiri-kanan, dengan menggeser, atau dengan tombol panah.",
+        "fr": "La lettre d’annonces de la une se divise désormais en Événements, Notes d’édition et Avis de publication ; on passe de l’une à l’autre avec les flèches de part et d’autre, d’un glissement ou avec les touches fléchées.",
+        "ja": "一面の「お知らせ」を「行事」「更新履歴」「刊行のお知らせ」の三つに分けた。左右の矢印、スワイプ、または矢印キーで切り替えられる。",
+        "shk": "The letter of Proclamations upon the front page is now parted into Feasts & Days, Notes of the Edition, and Notices of Printing; readers pass betwixt them by the arrows on either side, by a sweep of the hand, or by the arrow keys."
+      }
+    ]
   }
 ]

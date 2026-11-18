@@ -3,14 +3,16 @@ import { Link } from "react-router";
 import { L, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { getHolidays, getPublications } from "@/lib/content";
-import { LANG_HTML, pick, type DictKey, type Lang } from "@/lib/i18n";
+import { formatIssueDate, issueLabel, latestIssue } from "@/lib/changelog";
+import { DICT, LANG_HTML, pick, type DictKey, type Lang } from "@/lib/i18n";
 import { useServerNow, wibDate } from "@/lib/server-time";
 import type { Article } from "@/lib/types";
 
 // Kolom margin kanan halaman depan (DI LUAR lembar koran), ikut ter-scroll bersama halaman (bukan melayang):
 //  1. "Publikasi Terbaru" — tulisan sendiri (articles.json, kind "own" + category + date), per kategori, terbaru di atas.
-//  2. "Surat Pengumuman" — acara bulan ini (WIB) dari kalender publik Hari Libur di Indonesia (content/holidays.json,
-//     dibuat scripts/fetch-holidays.mjs). Bulan kosong → keterangan + acara berikutnya.
+//  2. "Surat Pengumuman" — tiga kategori, ganti dengan panah ‹ ›, swipe, atau tombol panah keyboard:
+//     Acara (hari libur & perayaan bulan ini, WIB, content/holidays.json dari scripts/fetch-holidays.mjs; kosong → acara berikutnya),
+//     Catatan Edisi (patch note edisi terbaru, changelog.json), Kabar Terbitan (tulisan sendiri yang terbit bulan ini / terakhir).
 // Layar ≥ 106rem: kartu mengisi margin kanan, jarak kiri (ke koran) = jarak kanan (ke tepi layar).
 // md–106rem: tab vertikal di tepi kanan atas halaman, klik = buka/tutup. Mobile: tidak tampil.
 
@@ -78,65 +80,199 @@ function Publications() {
   );
 }
 
-function Announcements() {
-  const { lang } = useLang();
+/** Tanggal hari ini menurut WIB sebagai "YYYY-MM" & "YYYY-MM-DD" (null sebelum jam siap / saat prerender). */
+function useWibToday() {
   const now = useServerNow();
   const today = now != null ? wibDate(now) : null;
-  const holidays = getHolidays();
   // wibDate: bulan 0–11 → +1 untuk format YYYY-MM
   const ym = today ? `${today.y}-${String(today.m + 1).padStart(2, "0")}` : null;
-  const todayIso = today ? `${ym}-${String(today.d).padStart(2, "0")}` : null;
-  const month = ym ? holidays.filter((h) => h.date.startsWith(ym)) : [];
-  const next = todayIso ? holidays.find((h) => h.date > todayIso && !h.date.startsWith(ym!)) : undefined;
+  const iso = today ? `${ym}-${String(today.d).padStart(2, "0")}` : null;
+  return { ym, iso };
+}
 
+/** Pembuka & penutup surat yang sama untuk semua kategori. */
+function Letter({ children, source }: { children: ReactNode; source?: ReactNode }) {
   return (
-    <Card kicker="notice.kicker" title="notice.title">
-      {!ym ? (
-        <p className="text-sm italic text-umber">…</p>
-      ) : (
-        <div className="text-sm leading-relaxed">
-          <p className="text-center font-display font-bold text-ink">
-            {fmt(`${ym}-01`, lang, { month: "long", year: "numeric" })}
-          </p>
-          <p className="mt-2 italic text-olive"><T k="notice.dear" /></p>
-          {month.length === 0 ? (
-            <p className="mt-2 text-news [text-align-last:start]"><T k="notice.none" /></p>
-          ) : (
-            <>
-              <p className="mt-2"><T k="notice.lead" /></p>
-              <ul className="mt-2 space-y-2">
-                {month.map((h) => (
-                  <li key={h.date + pick(h.title, "en")} className="flex gap-2.5">
-                    <span className="w-7 shrink-0 text-right font-display font-black text-lg leading-none text-brass tabular-nums">
-                      {Number(h.date.slice(8, 10))}
-                    </span>
-                    <span className={h.date < todayIso! ? "text-umber/70" : ""}>
-                      <L v={h.title} />
-                      <span className="block text-[0.62rem] uppercase tracking-[0.14em] text-umber">
-                        <T k={h.kind === "holiday" ? "notice.holiday" : "notice.observance"} />
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          {next && (
-            <p className="mt-3 pt-2 border-t border-fog text-[0.8rem]">
-              <span className="kicker !text-[0.6rem]"><T k="notice.next" /></span>{" "}
-              <span className="font-bold">{fmt(next.date, lang, { day: "numeric", month: "long" })}</span>
-              {" · "}
-              <L v={next.title} />
-            </p>
-          )}
-          <p className="mt-3 text-right italic text-olive">— <T k="notice.sign" /></p>
-          <p className="mt-2 text-[0.62rem] italic text-umber/80"><T k="notice.source" /></p>
-        </div>
-      )}
-    </Card>
+    <div className="text-sm leading-relaxed">
+      <p className="italic text-olive"><T k="notice.dear" /></p>
+      {children}
+      <p className="mt-3 text-right italic text-olive">— <T k="notice.sign" /></p>
+      {source && <p className="mt-2 text-[0.62rem] italic text-umber/80">{source}</p>}
+    </div>
   );
 }
 
+/** Kategori 1 — Acara: hari libur & perayaan bulan ini (kalender publik Hari Libur di Indonesia). */
+function EventsNote() {
+  const { lang } = useLang();
+  const { ym, iso } = useWibToday();
+  if (!ym || !iso) return <p className="text-sm italic text-umber">…</p>;
+  const holidays = getHolidays();
+  const month = holidays.filter((h) => h.date.startsWith(ym));
+  const next = holidays.find((h) => h.date > iso && !h.date.startsWith(ym));
+  return (
+    <>
+      <p className="mb-2 text-center font-display font-bold text-ink">{fmt(`${ym}-01`, lang, { month: "long", year: "numeric" })}</p>
+      <Letter source={<T k="notice.source" />}>
+        {month.length === 0 ? (
+          <p className="mt-2 text-news [text-align-last:start]"><T k="notice.none" /></p>
+        ) : (
+          <>
+            <p className="mt-2"><T k="notice.lead" /></p>
+            <ul className="mt-2 space-y-2">
+              {month.map((h) => (
+                <li key={h.date + pick(h.title, "en")} className="flex gap-2.5">
+                  <span className="w-7 shrink-0 text-right font-display font-black text-lg leading-none text-brass tabular-nums">
+                    {Number(h.date.slice(8, 10))}
+                  </span>
+                  <span className={h.date < iso ? "text-umber/70" : ""}>
+                    <L v={h.title} />
+                    <span className="block text-[0.62rem] uppercase tracking-[0.14em] text-umber">
+                      <T k={h.kind === "holiday" ? "notice.holiday" : "notice.observance"} />
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {next && (
+          <p className="mt-3 pt-2 border-t border-fog text-[0.8rem]">
+            <span className="kicker !text-[0.6rem]"><T k="notice.next" /></span>{" "}
+            <span className="font-bold">{fmt(next.date, lang, { day: "numeric", month: "long" })}</span>
+            {" · "}
+            <L v={next.title} />
+          </p>
+        )}
+      </Letter>
+    </>
+  );
+}
+
+/** Kategori 2 — Catatan Edisi: patch note edisi terbaru (content/changelog.json). */
+function PatchNote() {
+  const { lang } = useLang();
+  const issue = latestIssue();
+  if (!issue) return null;
+  return (
+    <>
+      <p className="mb-2 text-center">
+        <span className="font-display font-bold text-ink">{issueLabel(issue)}</span>
+        <span className="block text-[0.62rem] uppercase tracking-[0.14em] text-umber">{formatIssueDate(issue.date, lang)}</span>
+      </p>
+      <Letter
+        source={
+          <Link to="/changelog" className="not-italic font-bold text-ink underline decoration-fog underline-offset-2 hover:text-brass">
+            <T k="notice.allEditions" /> ›
+          </Link>
+        }
+      >
+        <p className="mt-2"><T k="notice.patchLead" /></p>
+        <p className="mt-2 font-display font-bold leading-snug"><L v={issue.headline} /></p>
+        <ul className="mt-2 space-y-2">
+          {issue.items.map((it, i) => (
+            <li key={i} className="flex gap-2 text-[0.82rem]">
+              <span aria-hidden className="text-brass">✦</span>
+              <span className="text-news [text-align-last:start]"><L v={it} /></span>
+            </li>
+          ))}
+        </ul>
+      </Letter>
+    </>
+  );
+}
+
+/** Kategori 3 — Kabar Terbitan: tulisan yang terbit bulan ini, atau yang terakhir terbit. */
+function PublicationNote() {
+  const { lang } = useLang();
+  const { ym } = useWibToday();
+  const pubs = getPublications();
+  if (!ym) return <p className="text-sm italic text-umber">…</p>;
+  const month = pubs.filter((a) => a.date?.startsWith(ym));
+  const shown = month.length > 0 ? month : pubs.slice(0, 1);
+  return (
+    <>
+      <p className="mb-2 text-center font-display font-bold text-ink">{fmt(`${ym}-01`, lang, { month: "long", year: "numeric" })}</p>
+      <Letter>
+        <p className="mt-2"><T k={month.length > 0 ? "notice.pubLead" : "notice.pubNone"} /></p>
+        <ul className="mt-2 space-y-3">
+          {shown.map((a) => (
+            <li key={a.slug} className="leading-snug">
+              <Link
+                to={`/articles/${a.slug}`}
+                className="font-bold underline decoration-fog underline-offset-2 hover:text-brass hover:decoration-brass"
+              >
+                <L v={a.title} />
+              </Link>
+              <span className="block mt-0.5 text-[0.62rem] uppercase tracking-[0.14em] text-umber">
+                <T k={a.category === "opinion" ? "pubs.opinion" : "pubs.journal"} />
+                {a.date && <> · {fmt(a.date, lang, { day: "numeric", month: "short", year: "numeric" })}</>}
+              </span>
+              {a.summary && (
+                <span className="block mt-1 text-[0.8rem] text-olive text-news [text-align-last:start]">
+                  <L v={a.summary} />
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </Letter>
+    </>
+  );
+}
+
+const NOTICE_TABS: { key: DictKey; Body: () => ReactNode }[] = [
+  { key: "notice.cat.events", Body: EventsNote },
+  { key: "notice.cat.patch", Body: PatchNote },
+  { key: "notice.cat.pubs", Body: PublicationNote },
+];
+
+/** Surat Pengumuman: tiga kategori, ganti dengan panah ‹ ›, geser (swipe), atau tombol panah keyboard. */
+function Announcements() {
+  const { lang } = useLang();
+  const [tab, setTab] = useState(0);
+  const [startX, setStartX] = useState<number | null>(null);
+  const go = (d: number) => setTab((t) => (t + d + NOTICE_TABS.length) % NOTICE_TABS.length);
+  const { key, Body } = NOTICE_TABS[tab];
+  const arrow =
+    "grid size-7 shrink-0 place-items-center border border-ink/40 text-umber transition-colors hover:border-ink hover:bg-ink hover:text-paper";
+  return (
+    <Card kicker="notice.kicker" title="notice.title">
+      <div
+        className="touch-pan-y select-none"
+        onPointerDown={(e) => setStartX(e.clientX)}
+        onPointerUp={(e) => {
+          if (startX != null && Math.abs(e.clientX - startX) > 40) go(e.clientX < startX ? 1 : -1);
+          setStartX(null);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") go(-1);
+          if (e.key === "ArrowRight") go(1);
+        }}
+      >
+        <div className="flex items-center gap-2 border-b border-fog pb-2 mb-3">
+          <button type="button" className={arrow} onClick={() => go(-1)} aria-label={DICT[lang]["notice.prev"]}>
+            ‹
+          </button>
+          <div className="flex-1 text-center">
+            <p className="font-display font-bold italic text-brass leading-tight"><T k={key} /></p>
+            <p className="mt-1 flex justify-center gap-1.5" aria-hidden>
+              {NOTICE_TABS.map((t, i) => (
+                <span key={t.key} className={`size-1.5 rounded-full ${i === tab ? "bg-brass" : "bg-fog"}`} />
+              ))}
+            </p>
+          </div>
+          <button type="button" className={arrow} onClick={() => go(1)} aria-label={DICT[lang]["notice.nextTab"]}>
+            ›
+          </button>
+        </div>
+        <div aria-live="polite">
+          <Body />
+        </div>
+      </div>
+    </Card>
+  );
+}
 
 export function LatestPublications() {
   const [open, setOpen] = useState(false);
