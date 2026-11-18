@@ -34,6 +34,8 @@ export type CvVariant = {
   ready?: boolean;
   /** Nama versi di tab, mis. "HR Analytics". Versi EN juga dipakai di nama file PDF. */
   label: Localized;
+  /** Portofolio khusus versi ini: kosong = pakai contact.portfolio, null = tanpa portofolio. */
+  portfolio?: string | null;
   headline: Localized;
   summary: Localized;
   experience: CvEntry[];
@@ -95,10 +97,14 @@ export const cvText = (v: Localized | undefined, lang: CvLang) => pick(v, lang);
 /** True bila nilainya masih placeholder "[...]" yang belum diisi. */
 export const isPlaceholder = (text?: string) => !!text && /^\[[^\]]+\]$/.test(text.trim());
 
+/** Portofolio yang dipakai suatu versi CV (bisa beda per versi, null = tidak ada). */
+export const cvPortfolio = (variant: CvVariant) =>
+  variant.portfolio === undefined ? cv.contact.portfolio : (variant.portfolio ?? undefined);
+
 /** Baris kontak di kepala CV: lokasi | email | telepon | LinkedIn | portofolio. */
-export function cvContactLine(lang: CvLang): string[] {
+export function cvContactLine(lang: CvLang, variant: CvVariant): string[] {
   const c = cv.contact;
-  return [cvText(c.location, lang), c.email, c.phone, c.linkedin, c.portfolio].filter(
+  return [cvText(c.location, lang), c.email, c.phone, c.linkedin, cvPortfolio(variant)].filter(
     (s): s is string => !!s && s.trim() !== "",
   );
 }

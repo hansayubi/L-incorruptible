@@ -70,7 +70,7 @@ export function renderCvPdf(variantId: string, lang: CvLang): Promise<Buffer> {
   doc.font(BOLD).fontSize(19).fillColor("#000").text(cv.name, L, doc.y, { width: W });
   doc.font(FONT).fontSize(10.5).fillColor("#222").text(t(v.headline), { width: W });
   doc.moveDown(0.25);
-  doc.fontSize(9.5).fillColor("#333").text(cvContactLine(lang).join("  |  "), { width: W });
+  doc.fontSize(9.5).fillColor("#333").text(cvContactLine(lang, v).join("  |  "), { width: W });
 
   // ---- Ringkasan ----
   section(h.summary);

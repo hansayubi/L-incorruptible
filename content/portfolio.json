@@ -1,0 +1,532 @@
+[
+  {
+    "slug": "hr-analytics",
+    "title": {
+      "en": "HR Analytics",
+      "id": "HR Analytics",
+      "fr": "Analyse RH",
+      "ja": "HRアナリティクス",
+      "shk": "HR Analytics"
+    },
+    "intro": {
+      "en": "Work samples in people analytics and psychometrics: questions about people, answered with data.",
+      "id": "Contoh karya di bidang people analytics dan psikometri: pertanyaan tentang manusia, dijawab dengan data.",
+      "fr": "Travaux en analyse RH et en psychométrie : des questions sur les personnes, résolues par les données.",
+      "ja": "ピープル・アナリティクスと心理測定の作品集。人に関する問いに、データで答える。",
+      "shk": "Works in the reckoning of folk and the measuring of minds: questions of people, answered by records."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Case Studies",
+          "id": "Studi Kasus",
+          "fr": "Études de cas",
+          "ja": "ケーススタディ",
+          "shk": "Studies of Cases"
+        },
+        "summary": {
+          "en": "Analyses of HR questions such as turnover and attrition, from raw data to recommendation.",
+          "id": "Analisis persoalan SDM seperti turnover dan attrition, dari data mentah sampai rekomendasi.",
+          "fr": "Analyses de questions RH comme le turnover et l’attrition, des données brutes à la recommandation.",
+          "ja": "離職などの人事課題を、生データから提言まで分析する。",
+          "shk": "Inquiries into matters of HR, as turnover and attrition, from raw records unto counsel."
+        },
+        "layout": "list",
+        "entries": [],
+        "expandable": true,
+        "placeholders": 3
+      },
+      {
+        "heading": {
+          "en": "Psychometric Work",
+          "id": "Karya Psikometri",
+          "fr": "Travaux psychométriques",
+          "ja": "心理測定の仕事",
+          "shk": "Works of Mental Measure"
+        },
+        "summary": {
+          "en": "Reviews of test reliability and validity, and instruments built or adapted.",
+          "id": "Telaah reliabilitas dan validitas tes, serta instrumen yang disusun atau diadaptasi.",
+          "fr": "Examens de la fidélité et de la validité des tests, et instruments conçus ou adaptés.",
+          "ja": "検査の信頼性と妥当性の検討、そして作成・翻案した尺度。",
+          "shk": "Trials of the soundness and truth of tests, and instruments built or adapted."
+        },
+        "layout": "list",
+        "entries": [],
+        "expandable": true,
+        "placeholders": 2
+      }
+    ]
+  },
+  {
+    "slug": "data-science",
+    "title": {
+      "en": "Data Science",
+      "id": "Data Science",
+      "fr": "Science des données",
+      "ja": "データサイエンス",
+      "shk": "Data Science"
+    },
+    "intro": {
+      "en": "Projects in Python, SQL, statistics and machine learning, each with its question, method and result.",
+      "id": "Proyek dengan Python, SQL, statistik, dan machine learning, masing-masing dengan pertanyaan, metode, dan hasilnya.",
+      "fr": "Projets en Python, SQL, statistiques et apprentissage automatique, chacun avec sa question, sa méthode et son résultat.",
+      "ja": "Python、SQL、統計、機械学習のプロジェクト。それぞれに問い、方法、結果を添える。",
+      "shk": "Works in Python, SQL, statistics, and the learning of engines, each with its question, its method, and its fruit."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Projects",
+          "id": "Proyek",
+          "fr": "Projets",
+          "ja": "プロジェクト",
+          "shk": "Works"
+        },
+        "summary": {
+          "en": "Each project lists the question, the data, the method, and what was found.",
+          "id": "Setiap proyek memuat pertanyaan, data, metode, dan temuannya.",
+          "fr": "Chaque projet présente la question, les données, la méthode et les résultats.",
+          "ja": "各プロジェクトに、問い・データ・方法・わかったことを記す。",
+          "shk": "Each work setteth down the question, the records, the method, and what was found."
+        },
+        "layout": "list",
+        "entries": [],
+        "expandable": true,
+        "placeholders": 3
+      },
+      {
+        "heading": {
+          "en": "The Learning Path",
+          "id": "Jalur Belajar",
+          "fr": "Le parcours d’apprentissage",
+          "ja": "学びの道筋",
+          "shk": "The Path of Learning"
+        },
+        "summary": {
+          "en": "The roadmap these projects grow out of.",
+          "id": "Peta belajar yang melahirkan proyek-proyek ini.",
+          "fr": "La feuille de route dont naissent ces projets.",
+          "ja": "これらのプロジェクトが生まれる学習ロードマップ。",
+          "shk": "The map of study whence these works do spring."
+        },
+        "layout": "list",
+        "entries": [
+          {
+            "title": {
+              "en": "AI & Data Scientist Roadmap",
+              "id": "Roadmap AI & Data Scientist",
+              "fr": "Feuille de route IA & Data Scientist",
+              "ja": "AI・データサイエンティストのロードマップ",
+              "shk": "The Map of AI & the Data Scientist"
+            },
+            "note": {
+              "en": "Eight stages, from mathematics to MLOps.",
+              "id": "Delapan tahap, dari matematika sampai MLOps.",
+              "fr": "Huit étapes, des mathématiques au MLOps.",
+              "ja": "数学からMLOpsまでの八段階。",
+              "shk": "Eight stages, from mathematics unto MLOps."
+            },
+            "to": "/learning/data-science"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "web-development",
+    "title": {
+      "en": "Web Development",
+      "id": "Pengembangan Web",
+      "fr": "Développement web",
+      "ja": "ウェブ開発",
+      "shk": "The Building of Web Pages"
+    },
+    "intro": {
+      "en": "Websites and tools made through AI-assisted development: the idea, design and decisions are mine; the code is written together with an AI assistant.",
+      "id": "Website dan perangkat yang dibuat lewat pengembangan berbantuan AI: ide, desain, dan keputusannya dari saya; kodenya ditulis bersama asisten AI.",
+      "fr": "Sites et outils réalisés en développement assisté par l’IA : l’idée, la conception et les choix sont les miens ; le code est écrit avec un assistant IA.",
+      "ja": "AIの支援を受けて作ったウェブサイトとツール。発想・設計・判断は自分が担い、コードはAIアシスタントと共に書く。",
+      "shk": "Pages and tools wrought by development aided by AI: the notion, the design, and the judgements are mine own; the code is writ in fellowship with an assistant of AI."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "The Builds",
+          "id": "Karya",
+          "fr": "Les réalisations",
+          "ja": "作品",
+          "shk": "The Works"
+        },
+        "summary": {
+          "en": "In the order they were made, each described by role, features and method.",
+          "id": "Diurutkan sesuai waktu pembuatan, masing-masing dirinci menurut peran, fitur, dan metodenya.",
+          "fr": "Dans l’ordre de leur création, chacune présentée par rôle, fonctionnalités et méthode.",
+          "ja": "制作順に並べ、それぞれ役割・機能・手法を記す。",
+          "shk": "In the order of their making, each set down by part played, by features, and by method."
+        },
+        "layout": "list",
+        "expandable": true,
+        "entries": [
+          {
+            "title": "Art Flow's ON",
+            "note": {
+              "en": "My first web project: the showcase site of my digital art brand, for graphic design, illustration and VTuber models.",
+              "id": "Proyek web pertama saya: situs pameran brand seni digital saya, untuk desain grafis, ilustrasi, dan model VTuber.",
+              "fr": "Mon premier projet web : le site vitrine de ma marque d’art numérique, pour le graphisme, l’illustration et les modèles VTuber.",
+              "ja": "初めてのウェブ制作。グラフィックデザイン、イラスト、VTuberモデルを扱う自分のデジタルアート・ブランドのショーケースサイトだ。",
+              "shk": "Mine first work upon the web: the showplace of my brand of digital art, for graphic design, illustration, and VTuber figures."
+            },
+            "body": {
+              "en": "Conceived and directed by me and built through AI-assisted development, like this paper. It presents the brand's works and lets visitors commission a piece, adopt a ready-made design, and leave a review.",
+              "id": "Digagas dan diarahkan oleh saya, dibangun lewat pengembangan berbantuan AI seperti surat kabar ini. Situs ini memamerkan karya-karya brand dan memungkinkan pengunjung memesan karya (commission), mengadopsi desain jadi, dan meninggalkan ulasan.",
+              "fr": "Conçu et dirigé par moi, réalisé en développement assisté par l’IA, comme ce journal. Il présente les œuvres de la marque et permet aux visiteurs de commander une pièce, d’adopter un design prêt à l’emploi et de laisser un avis.",
+              "ja": "本紙と同じく、自分が企画・監修し、AI支援開発で作った。ブランドの作品を紹介し、訪問者は制作依頼（コミッション）、既成デザインの購入（アダプト）、レビューの投稿ができる。",
+              "shk": "Conceived and directed by mine own hand, and built by development aided by AI, even as this paper. It showeth the brand's works, and letteth visitors bespeak a piece, adopt a design ready made, and leave their judgement."
+            },
+            "points": [
+              {
+                "title": {
+                  "en": "My role",
+                  "id": "Peran saya",
+                  "fr": "Mon rôle",
+                  "ja": "自分の役割",
+                  "shk": "Mine own part"
+                },
+                "body": {
+                  "en": "Brand and concept, visual direction, feature design, the artworks on display and their texts in three languages, and testing.",
+                  "id": "Brand dan konsep, arah visual, rancangan fitur, karya-karya yang dipamerkan beserta teksnya dalam tiga bahasa, dan pengujian.",
+                  "fr": "Marque et concept, direction visuelle, conception des fonctionnalités, les œuvres exposées et leurs textes en trois langues, et les tests.",
+                  "ja": "ブランドとコンセプト、ビジュアルの方向性、機能設計、展示作品と三言語の文章、テスト。",
+                  "shk": "The brand and its conceit, the guiding of its look, the design of its features, the works shown and their words in three tongues, and the trial thereof."
+                }
+              },
+              {
+                "title": {
+                  "en": "Features",
+                  "id": "Fitur",
+                  "fr": "Fonctionnalités",
+                  "ja": "機能",
+                  "shk": "Its Features"
+                },
+                "body": {
+                  "en": "A gallery sorted into categories straight from the image folders (with a script that optimises the pictures), a work viewer, commission and adoption pages, commission letters saved as PDF, likes, comments and star ratings stored in Supabase, three languages (Indonesian, English, Japanese), a music player, patch notes, an archive bookshelf, and basic protection for the artwork.",
+                  "id": "Galeri yang tersusun per kategori langsung dari folder gambar (dengan skrip pengoptimal gambar), penampil karya, halaman commission dan adopsi, surat pesanan yang bisa disimpan sebagai PDF, suka, komentar, dan rating bintang yang disimpan di Supabase, tiga bahasa (Indonesia, Inggris, Jepang), pemutar musik, catatan pembaruan, rak arsip, dan perlindungan dasar untuk karya.",
+                  "fr": "Une galerie classée par catégories directement depuis les dossiers d’images (avec un script d’optimisation), une visionneuse, des pages de commande et d’adoption, des lettres de commande enregistrables en PDF, des « j’aime », commentaires et notes stockés dans Supabase, trois langues (indonésien, anglais, japonais), un lecteur de musique, des notes de version, une bibliothèque d’archives et une protection de base des œuvres.",
+                  "ja": "画像フォルダからそのまま分類されるギャラリー（画像最適化スクリプト付き）、作品ビューア、コミッションとアダプトのページ、PDFで保存できる依頼状、Supabaseに保存される「いいね」・コメント・星評価、三言語（インドネシア語・英語・日本語）、音楽プレーヤー、更新履歴、アーカイブの本棚、作品の簡易保護。",
+                  "shk": "A gallery ordered by kind straight from the folders of pictures (with a script to lighten them), a viewer of works, pages to bespeak and to adopt, letters of order kept as PDF, likings, comments, and ratings by stars kept in Supabase, three tongues (Indonesian, English, Japanese), a music player, notes of change, a bookshelf of archives, and a plain guard upon the artwork."
+                }
+              },
+              {
+                "title": {
+                  "en": "Built with",
+                  "id": "Dibangun dengan",
+                  "fr": "Technologies",
+                  "ja": "使用技術",
+                  "shk": "Wrought with"
+                },
+                "body": {
+                  "en": "Vite, React, React Router, Tailwind CSS and Supabase; hosted on Netlify.",
+                  "id": "Vite, React, React Router, Tailwind CSS, dan Supabase; di-hosting di Netlify.",
+                  "fr": "Vite, React, React Router, Tailwind CSS et Supabase ; hébergé sur Netlify.",
+                  "ja": "Vite、React、React Router、Tailwind CSS、Supabase。Netlifyで公開。",
+                  "shk": "Vite, React, React Router, Tailwind CSS, and Supabase; lodged upon Netlify."
+                }
+              }
+            ],
+            "links": [
+              {
+                "label": {
+                  "en": "Visit the site",
+                  "id": "Kunjungi situsnya",
+                  "fr": "Visiter le site",
+                  "ja": "サイトを見る",
+                  "shk": "Visit the site"
+                },
+                "href": "https://artflowson.netlify.app"
+              },
+              {
+                "label": {
+                  "en": "Source code on GitHub",
+                  "id": "Kode sumber di GitHub",
+                  "fr": "Code source sur GitHub",
+                  "ja": "GitHubのソースコード",
+                  "shk": "The source code upon GitHub"
+                },
+                "href": "https://github.com/nurhanifshiddiqagustian-ux/artflowson",
+                "note": {
+                  "en": "private repository; access on request",
+                  "id": "repositori privat; akses bisa diminta",
+                  "fr": "dépôt privé ; accès sur demande",
+                  "ja": "非公開リポジトリ。閲覧は要相談",
+                  "shk": "a private store; access granted upon asking"
+                }
+              }
+            ]
+          },
+          {
+            "title": "L'Incorruptible",
+            "note": {
+              "en": "This very newspaper: a personal website in the manner of a Victorian broadsheet.",
+              "id": "Surat kabar ini sendiri: website pribadi bergaya surat kabar era Victoria.",
+              "fr": "Ce journal même : un site personnel à la manière d’un quotidien victorien.",
+              "ja": "本紙そのもの。ヴィクトリア朝の新聞をかたどった個人サイトだ。",
+              "shk": "This very paper: a personal site after the fashion of a Victorian broadsheet."
+            },
+            "body": {
+              "en": "Conceived, art-directed, written and tested by me; built through AI-assisted development, in which I set the requirements and design, and an AI coding assistant (Claude Code) writes the code under my review.",
+              "id": "Digagas, diarahkan desainnya, ditulis isinya, dan diuji oleh saya; dibangun lewat pengembangan berbantuan AI, yaitu saya menetapkan kebutuhan dan desain, lalu asisten pemrograman AI (Claude Code) menulis kodenya di bawah tinjauan saya.",
+              "fr": "Conçu, dirigé artistiquement, rédigé et testé par moi ; réalisé en développement assisté par l’IA : je fixe les besoins et la conception, et un assistant de programmation IA (Claude Code) écrit le code sous ma relecture.",
+              "ja": "企画、アートディレクション、執筆、テストは自分が行った。AI支援開発で作られており、要件と設計を自分が決め、AIのコーディングアシスタント（Claude Code）が自分のレビューのもとでコードを書く。",
+              "shk": "Conceived, its look directed, its words written, and its working tried by mine own hand; built by development aided by AI, wherein I set the needs and the design, and an assistant of AI in the writing of code (Claude Code) doth write it under mine eye."
+            },
+            "points": [
+              {
+                "title": {
+                  "en": "My role",
+                  "id": "Peran saya",
+                  "fr": "Mon rôle",
+                  "ja": "自分の役割",
+                  "shk": "Mine own part"
+                },
+                "body": {
+                  "en": "Idea and concept, visual direction, feature design, content in five languages, testing, and every final decision.",
+                  "id": "Ide dan konsep, arah visual, rancangan fitur, isi dalam lima bahasa, pengujian, dan semua keputusan akhir.",
+                  "fr": "Idée et concept, direction visuelle, conception des fonctionnalités, contenu en cinq langues, tests et toutes les décisions finales.",
+                  "ja": "発想とコンセプト、ビジュアルの方向性、機能設計、五言語の内容、テスト、そして最終判断のすべて。",
+                  "shk": "The notion and conceit, the guiding of its look, the design of its features, its matter in five tongues, its trial, and every final judgement."
+                }
+              },
+              {
+                "title": {
+                  "en": "Features",
+                  "id": "Fitur",
+                  "fr": "Fonctionnalités",
+                  "ja": "機能",
+                  "shk": "Its Features"
+                },
+                "body": {
+                  "en": "Five languages (including Japanese and Shakespearean English), a gramophone music player, a Big Ben that chimes on the hour, a live WIB clock, a Pomodoro study desk, a calendar, sound settings, a PNG “print” of any page, and downloadable CVs in PDF.",
+                  "id": "Lima bahasa (termasuk Jepang dan Inggris gaya Shakespeare), pemutar musik gramofon, Big Ben yang berdentang tiap jam, jam WIB langsung, meja belajar Pomodoro, kalender, pengaturan suara, “cetak” PNG setiap halaman, dan CV PDF yang bisa diunduh.",
+                  "fr": "Cinq langues (dont le japonais et l’anglais shakespearien), un gramophone, un Big Ben qui sonne les heures, une horloge WIB en direct, un bureau d’étude Pomodoro, un calendrier, des réglages sonores, une « impression » PNG de chaque page et des CV PDF téléchargeables.",
+                  "ja": "五言語（日本語とシェイクスピア風英語を含む）、蓄音機の音楽プレーヤー、毎正時に鳴るビッグ・ベン、WIBのライブ時計、ポモドーロの学習デスク、カレンダー、音の設定、各ページのPNG「印刷」、PDFの履歴書ダウンロード。",
+                  "shk": "Five tongues (Japanese and the English of Shakespeare among them), a gramophone, a Big Ben that striketh the hours, a living clock of WIB, a Pomodoro desk of study, a calendar, settings of sound, a PNG “printing” of every page, and CVs in PDF to be carried away."
+                }
+              },
+              {
+                "title": {
+                  "en": "Built with",
+                  "id": "Dibangun dengan",
+                  "fr": "Technologies",
+                  "ja": "使用技術",
+                  "shk": "Wrought with"
+                },
+                "body": {
+                  "en": "Vite, React, TypeScript and Tailwind CSS, with every public page pre-rendered as static HTML.",
+                  "id": "Vite, React, TypeScript, dan Tailwind CSS, dengan setiap halaman publik di-prerender menjadi HTML statis.",
+                  "fr": "Vite, React, TypeScript et Tailwind CSS, chaque page publique étant pré-rendue en HTML statique.",
+                  "ja": "Vite、React、TypeScript、Tailwind CSS。公開ページはすべて静的HTMLとして事前生成している。",
+                  "shk": "Vite, React, TypeScript, and Tailwind CSS, each public page made ready beforehand as static HTML."
+                }
+              },
+              {
+                "title": {
+                  "en": "Method",
+                  "id": "Metode",
+                  "fr": "Méthode",
+                  "ja": "手法",
+                  "shk": "The Method"
+                },
+                "body": {
+                  "en": "AI-assisted development, often called “vibe coding”: describe the idea, let the assistant draft the code, then review, test in the browser, and refine until it is right.",
+                  "id": "Pengembangan berbantuan AI, sering disebut “vibe coding”: jelaskan idenya, biarkan asisten menyusun kode, lalu tinjau, uji di browser, dan perbaiki sampai tepat.",
+                  "fr": "Développement assisté par l’IA, souvent appelé « vibe coding » : décrire l’idée, laisser l’assistant ébaucher le code, puis relire, tester dans le navigateur et affiner jusqu’à ce que ce soit juste.",
+                  "ja": "AI支援開発、いわゆる「バイブコーディング」。発想を言葉で伝え、アシスタントにコードの下書きを任せ、レビューし、ブラウザで試し、納得いくまで磨く。",
+                  "shk": "Development aided by AI, oft called “vibe coding”: declare the notion, let the assistant draught the code, then examine it, try it in the browser, and amend it till it be right."
+                }
+              }
+            ],
+            "links": [
+              {
+                "label": {
+                  "en": "Source code on GitHub",
+                  "id": "Kode sumber di GitHub",
+                  "fr": "Code source sur GitHub",
+                  "ja": "GitHubのソースコード",
+                  "shk": "The source code upon GitHub"
+                },
+                "href": "https://github.com/nurhanifshiddiqagustian-ux/L-Incorruptible",
+                "note": {
+                  "en": "private repository; access on request",
+                  "id": "repositori privat; akses bisa diminta",
+                  "fr": "dépôt privé ; accès sur demande",
+                  "ja": "非公開リポジトリ。閲覧は要相談",
+                  "shk": "a private store; access granted upon asking"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "illustration",
+    "title": {
+      "en": "Digital Illustration",
+      "id": "Ilustrasi Digital",
+      "fr": "Illustration numérique",
+      "ja": "デジタルイラスト",
+      "shk": "Illustration by Digital Means"
+    },
+    "intro": {
+      "en": "Selected drawings and paintings; the full collection lives at Art Flow's ON.",
+      "id": "Gambar dan lukisan pilihan; koleksi lengkapnya ada di Art Flow's ON.",
+      "fr": "Dessins et peintures choisis ; la collection complète se trouve sur Art Flow's ON.",
+      "ja": "選りすぐりの絵。全作品は Art Flow's ON に収めている。",
+      "shk": "Drawings and paintings chosen; the whole collection dwelleth at Art Flow's ON."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Selected Works",
+          "id": "Karya Pilihan",
+          "fr": "Œuvres choisies",
+          "ja": "選りすぐりの作品",
+          "shk": "Works Chosen"
+        },
+        "summary": {
+          "en": "A handful of pieces chosen for this paper.",
+          "id": "Beberapa karya yang dipilih untuk surat kabar ini.",
+          "fr": "Quelques pièces choisies pour ce journal.",
+          "ja": "本紙のために選んだ数点。",
+          "shk": "A handful of pieces chosen for this paper."
+        },
+        "layout": "gallery",
+        "entries": [],
+        "placeholders": 6
+      },
+      {
+        "heading": {
+          "en": "The Full Portfolio",
+          "id": "Portofolio Lengkap",
+          "fr": "Le portfolio complet",
+          "ja": "全作品集",
+          "shk": "The Whole Portfolio"
+        },
+        "summary": {
+          "en": "The complete collection, kept on its own site.",
+          "id": "Koleksi lengkapnya, disimpan di situs tersendiri.",
+          "fr": "La collection complète, sur son propre site.",
+          "ja": "全作品は専用サイトにまとめている。",
+          "shk": "The whole collection, kept upon a site of its own."
+        },
+        "layout": "list",
+        "entries": [
+          {
+            "title": "Art Flow's ON",
+            "note": "artflowson.netlify.app",
+            "href": "https://artflowson.netlify.app"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "teaching",
+    "title": {
+      "en": "Teaching",
+      "id": "Mengajar",
+      "fr": "Enseignement",
+      "ja": "教育",
+      "shk": "The Teaching Art"
+    },
+    "intro": {
+      "en": "Lesson materials, classroom records, and the work of school administration.",
+      "id": "Bahan ajar, catatan kelas, dan pekerjaan administrasi sekolah.",
+      "fr": "Supports de cours, traces de classe et travail d’administration scolaire.",
+      "ja": "教材、授業の記録、そして学校事務の仕事。",
+      "shk": "Matter for lessons, records of the classroom, and the labours of the school's ledgers."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Teaching Materials",
+          "id": "Bahan Ajar",
+          "fr": "Supports pédagogiques",
+          "ja": "教材",
+          "shk": "Matter for Lessons"
+        },
+        "summary": {
+          "en": "Lesson plans, teaching modules, and learning media.",
+          "id": "Rencana pembelajaran, modul ajar, dan media pembelajaran.",
+          "fr": "Plans de cours, modules d’enseignement et supports d’apprentissage.",
+          "ja": "学習指導案、教材モジュール、学習メディア。",
+          "shk": "Plans of lessons, modules of teaching, and means of learning."
+        },
+        "layout": "list",
+        "entries": [],
+        "expandable": true,
+        "placeholders": 3
+      },
+      {
+        "heading": {
+          "en": "In the Classroom",
+          "id": "Di Dalam Kelas",
+          "fr": "En classe",
+          "ja": "教室にて",
+          "shk": "Within the Classroom"
+        },
+        "summary": {
+          "en": "Photographs and notes from lessons.",
+          "id": "Foto dan catatan dari kegiatan belajar.",
+          "fr": "Photographies et notes prises en cours.",
+          "ja": "授業の写真と記録。",
+          "shk": "Likenesses and notes from the lessons."
+        },
+        "layout": "gallery",
+        "entries": [],
+        "placeholders": 3
+      },
+      {
+        "heading": {
+          "en": "School Administration",
+          "id": "Administrasi Sekolah",
+          "fr": "Administration scolaire",
+          "ja": "学校事務",
+          "shk": "The Ledgers of the School"
+        },
+        "summary": {
+          "en": "Keeping school data accurate and up to date.",
+          "id": "Menjaga data sekolah tetap akurat dan mutakhir.",
+          "fr": "Tenir les données de l’école exactes et à jour.",
+          "ja": "学校のデータを正確かつ最新に保つ。",
+          "shk": "The keeping of the school's records true and current."
+        },
+        "layout": "list",
+        "entries": [
+          {
+            "title": "Dapodik",
+            "note": {
+              "en": "Managing the school's records in the national education database.",
+              "id": "Mengelola data sekolah di Data Pokok Pendidikan.",
+              "fr": "Gestion des données de l’école dans la base nationale de l’éducation.",
+              "ja": "国の教育基本データベースで学校のデータを管理する。",
+              "shk": "The keeping of the school's records in the nation's great ledger of schooling."
+            }
+          },
+          {
+            "title": "PIP",
+            "note": {
+              "en": "Administering the Smart Indonesia Programme (PIP) for students.",
+              "id": "Mengurus administrasi Program Indonesia Pintar (PIP) untuk siswa.",
+              "fr": "Gestion du Programme Indonésie intelligente (PIP) pour les élèves.",
+              "ja": "生徒向けのスマート・インドネシア・プログラム（PIP）の事務を担う。",
+              "shk": "The ordering of the Smart Indonesia Programme (PIP) for scholars."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

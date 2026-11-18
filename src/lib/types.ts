@@ -3,6 +3,9 @@ import type { Localized } from "./i18n";
 /** `to` (opsional) = judul jadi tautan ke halamannya sendiri, mis. "/learning/data-science". */
 export type Item = { title: Localized; note?: Localized; to?: string };
 
+/** Daftar item berkategori (Interests, Currently Learning): subjudul kecil + daftarnya. */
+export type ItemGroup = { category: Localized; items: Item[] };
+
 export type Profile = {
   masthead: string;
   motto: Localized;
@@ -28,8 +31,8 @@ export type Profile = {
   photo?: string;
   about: Localized;
   /** Minat: judul + penjelasan singkat (ditampilkan seperti daftar "Currently Learning"). */
-  interests: Item[];
-  learning: Item[];
+  interests: ItemGroup[];
+  learning: ItemGroup[];
   nextUp: Item[];
   projects: Dispatch;
   education: Dispatch;
@@ -125,6 +128,10 @@ export type HobbyEntry = {
   src?: string;
   /** Judul jadi tautan ke halaman lain (mis. "/alayyubi-group"). */
   to?: string;
+  /** Tautan ke situs luar (dibuka di tab baru), mis. portofolio seni. */
+  href?: string;
+  /** Tautan tambahan di rincian entri yang dibuka (mis. repositori GitHub); `note` = keterangan kecil. */
+  links?: { label: Localized; href: string; note?: Localized }[];
   /** Silsilah (layout tree): id simpul & id orang tua. Tanpa `parent` = akar pohon. */
   id?: string;
   parent?: string;

@@ -43,152 +43,385 @@
   },
   "interests": [
     {
-      "title": {
-        "en": "Data Science & HR Analytics",
-        "id": "Data Science & HR Analytics",
-        "fr": "Data Science & HR Analytics",
-        "ja": "データサイエンスとHRアナリティクス",
-        "shk": "Data Science & HR Analytics"
+      "category": {
+        "en": "Data & Technology",
+        "id": "Data & Teknologi",
+        "fr": "Données & technologie",
+        "ja": "データとテクノロジー",
+        "shk": "Data & the Mechanical Arts"
       },
-      "note": {
-        "en": "Turning people data into better decisions.",
-        "id": "Mengubah data tentang manusia menjadi keputusan yang lebih baik.",
-        "fr": "Transformer les données humaines en meilleures décisions.",
-        "ja": "人に関するデータを、より良い意思決定に生かす。",
-        "shk": "The turning of folk's records into wiser judgement."
-      },
-      "to": "/learning/data-science"
+      "items": [
+        {
+          "title": {
+            "en": "Data Science & HR Analytics",
+            "id": "Data Science & HR Analytics",
+            "fr": "Data Science & HR Analytics",
+            "ja": "データサイエンスとHRアナリティクス",
+            "shk": "Data Science & HR Analytics"
+          },
+          "note": {
+            "en": "Turning people data into better decisions.",
+            "id": "Mengubah data tentang manusia menjadi keputusan yang lebih baik.",
+            "fr": "Transformer les données humaines en meilleures décisions.",
+            "ja": "人に関するデータを、より良い意思決定に生かす。",
+            "shk": "The turning of folk's records into wiser judgement."
+          },
+          "to": "/learning/data-science"
+        },
+        {
+          "title": {
+            "en": "Coding",
+            "id": "Coding",
+            "fr": "Programmation",
+            "ja": "コーディング",
+            "shk": "The Writing of Code"
+          },
+          "note": {
+            "en": "Writing programs to solve problems and automate work.",
+            "id": "Menulis program untuk memecahkan masalah dan mengotomasi pekerjaan.",
+            "fr": "Écrire des programmes pour résoudre des problèmes et automatiser le travail.",
+            "ja": "プログラムを書いて問題を解き、作業を自動化する。",
+            "shk": "The writing of programs, to solve vexing problems and spare the hand its labour."
+          }
+        },
+        {
+          "title": {
+            "en": "Web Development",
+            "id": "Pengembangan Web",
+            "fr": "Développement web",
+            "ja": "ウェブ開発",
+            "shk": "The Building of Web Pages"
+          },
+          "note": {
+            "en": "Building websites, this very newspaper among them.",
+            "id": "Membangun website, termasuk surat kabar ini.",
+            "fr": "Construire des sites web, dont ce journal même.",
+            "ja": "ウェブサイトを作る。本紙もその一つだ。",
+            "shk": "The building of pages for the web, this very paper among them."
+          }
+        },
+        {
+          "title": {
+            "en": "UI/UX Design",
+            "id": "Desain UI/UX",
+            "fr": "Design UI/UX",
+            "ja": "UI/UXデザイン",
+            "shk": "The Craft of UI/UX"
+          },
+          "note": {
+            "en": "Interfaces that are clear, pleasant, and easy to use.",
+            "id": "Antarmuka yang jelas, nyaman, dan mudah dipakai.",
+            "fr": "Des interfaces claires, agréables et faciles à utiliser.",
+            "ja": "わかりやすく、心地よく、使いやすい画面づくり。",
+            "shk": "Faces of engines made plain, pleasing, and easy to the hand."
+          }
+        }
+      ]
     },
     {
-      "title": {
-        "en": "Psychometrics",
-        "id": "Psikometri",
-        "fr": "Psychométrie",
-        "ja": "心理測定学",
-        "shk": "Psychometrics"
+      "category": {
+        "en": "Humanities",
+        "id": "Humaniora",
+        "fr": "Sciences humaines",
+        "ja": "人文学",
+        "shk": "The Humanities"
       },
-      "note": {
-        "en": "How tests are built, scored, normed and validated.",
-        "id": "Bagaimana tes disusun, diskor, dinormakan, dan divalidasi.",
-        "fr": "Comment les tests sont conçus, notés, étalonnés et validés.",
-        "ja": "検査はどう作られ、採点され、標準化され、妥当性を確かめられるのか。",
-        "shk": "How tests be built, scored, normed, and proven true."
-      }
+      "items": [
+        {
+          "title": {
+            "en": "Psychology",
+            "id": "Psikologi",
+            "fr": "Psychologie",
+            "ja": "心理学",
+            "shk": "The Study of the Mind"
+          },
+          "note": {
+            "en": "Why people think, feel, and act as they do.",
+            "id": "Mengapa manusia berpikir, merasa, dan bertindak seperti itu.",
+            "fr": "Pourquoi les gens pensent, ressentent et agissent comme ils le font.",
+            "ja": "人はなぜそう考え、感じ、行動するのか。",
+            "shk": "Wherefore folk do think, feel, and act as they do."
+          }
+        },
+        {
+          "title": {
+            "en": "Psychometrics",
+            "id": "Psikometri",
+            "fr": "Psychométrie",
+            "ja": "心理測定学",
+            "shk": "Psychometrics"
+          },
+          "note": {
+            "en": "How tests are built, scored, normed and validated.",
+            "id": "Bagaimana tes disusun, diskor, dinormakan, dan divalidasi.",
+            "fr": "Comment les tests sont conçus, notés, étalonnés et validés.",
+            "ja": "検査はどう作られ、採点され、標準化され、妥当性を確かめられるのか。",
+            "shk": "How tests be built, scored, normed, and proven true."
+          }
+        },
+        {
+          "title": {
+            "en": "Personality Typology",
+            "id": "Tipologi Kepribadian",
+            "fr": "Typologie de la personnalité",
+            "ja": "性格類型論",
+            "shk": "The Typology of Temperaments"
+          },
+          "note": {
+            "en": "MBTI and Socionics, read with a critical eye.",
+            "id": "MBTI dan Socionics, dibaca dengan kritis.",
+            "fr": "MBTI et Socionique, lus d'un œil critique.",
+            "ja": "MBTIとソシオニクスを批判的な目で読む。",
+            "shk": "MBTI and Socionics, read with a doubting eye."
+          }
+        },
+        {
+          "title": {
+            "en": "Sociology",
+            "id": "Sosiologi",
+            "fr": "Sociologie",
+            "ja": "社会学",
+            "shk": "The Study of Society"
+          },
+          "note": {
+            "en": "How groups, institutions, and cultures shape our lives.",
+            "id": "Bagaimana kelompok, lembaga, dan budaya membentuk kehidupan kita.",
+            "fr": "Comment les groupes, les institutions et les cultures façonnent nos vies.",
+            "ja": "集団や制度、文化が私たちの暮らしをどう形づくるのか。",
+            "shk": "How fellowships, institutions, and customs do fashion our lives."
+          }
+        },
+        {
+          "title": {
+            "en": "Politics",
+            "id": "Politik",
+            "fr": "Politique",
+            "ja": "政治",
+            "shk": "Statecraft"
+          },
+          "note": {
+            "en": "Power, policy, and how societies govern themselves.",
+            "id": "Kekuasaan, kebijakan, dan cara masyarakat mengatur dirinya.",
+            "fr": "Le pouvoir, les politiques publiques et la manière dont les sociétés se gouvernent.",
+            "ja": "権力と政策、そして社会が自らをどう治めるのか。",
+            "shk": "Power, policy, and how commonwealths do govern themselves."
+          }
+        }
+      ]
     },
     {
-      "title": {
-        "en": "Personality Typology",
-        "id": "Tipologi Kepribadian",
-        "fr": "Typologie de la personnalité",
-        "ja": "性格類型論",
-        "shk": "The Typology of Temperaments"
+      "category": {
+        "en": "Economy & Business",
+        "id": "Ekonomi & Bisnis",
+        "fr": "Économie & affaires",
+        "ja": "経済とビジネス",
+        "shk": "Trade & Commerce"
       },
-      "note": {
-        "en": "MBTI and Socionics, read with a critical eye.",
-        "id": "MBTI dan Socionics, dibaca dengan kritis.",
-        "fr": "MBTI et Socionique, lus d'un œil critique.",
-        "ja": "MBTIとソシオニクスを批判的な目で読む。",
-        "shk": "MBTI and Socionics, read with a doubting eye."
-      }
+      "items": [
+        {
+          "title": {
+            "en": "Economics",
+            "id": "Ekonomi",
+            "fr": "Économie",
+            "ja": "経済学",
+            "shk": "The Economy of Nations"
+          },
+          "note": {
+            "en": "Markets, money, and the choices behind them.",
+            "id": "Pasar, uang, dan pilihan-pilihan di baliknya.",
+            "fr": "Les marchés, l'argent et les choix qui les animent.",
+            "ja": "市場とお金、そしてその背後にある選択。",
+            "shk": "Markets, coin, and the choices that lie beneath them."
+          }
+        },
+        {
+          "title": {
+            "en": "Business",
+            "id": "Bisnis",
+            "fr": "Affaires",
+            "ja": "ビジネス",
+            "shk": "Commerce"
+          },
+          "note": {
+            "en": "Building ventures, as with Alayyubi Group.",
+            "id": "Membangun usaha, seperti Alayyubi Group.",
+            "fr": "Bâtir des entreprises, comme Alayyubi Group.",
+            "ja": "事業を築く。Alayyubi Groupもその一つだ。",
+            "shk": "The raising of ventures, as Alayyubi Group."
+          },
+          "to": "/alayyubi-group"
+        }
+      ]
     },
     {
-      "title": {
-        "en": "Illustration & Visual Storytelling",
-        "id": "Ilustrasi & Penceritaan Visual",
-        "fr": "Illustration & narration visuelle",
-        "ja": "イラストとビジュアル・ストーリーテリング",
-        "shk": "Illustration & Pictured Tales"
+      "category": {
+        "en": "Arts & Media",
+        "id": "Seni & Media",
+        "fr": "Arts & médias",
+        "ja": "芸術とメディア",
+        "shk": "The Arts & the Press"
       },
-      "note": {
-        "en": "Drawing as a way to explain ideas.",
-        "id": "Menggambar sebagai cara menjelaskan gagasan.",
-        "fr": "Le dessin comme moyen d'expliquer les idées.",
-        "ja": "考えを説明する手段としての絵。",
-        "shk": "Drawing, as a means to make plain one's thoughts."
-      }
+      "items": [
+        {
+          "title": {
+            "en": "Illustration & Visual Storytelling",
+            "id": "Ilustrasi & Penceritaan Visual",
+            "fr": "Illustration & narration visuelle",
+            "ja": "イラストとビジュアル・ストーリーテリング",
+            "shk": "Illustration & Pictured Tales"
+          },
+          "note": {
+            "en": "Drawing as a way to explain ideas.",
+            "id": "Menggambar sebagai cara menjelaskan gagasan.",
+            "fr": "Le dessin comme moyen d'expliquer les idées.",
+            "ja": "考えを説明する手段としての絵。",
+            "shk": "Drawing, as a means to make plain one's thoughts."
+          }
+        },
+        {
+          "title": {
+            "en": "Fact-checking & Current Affairs",
+            "id": "Cek Fakta & Isu Terkini",
+            "fr": "Vérification des faits & actualité",
+            "ja": "ファクトチェックと時事",
+            "shk": "The Trying of Facts & Matters of the Day"
+          },
+          "note": {
+            "en": "Trade, environment, and AI’s real-world footprint.",
+            "id": "Perdagangan, lingkungan, dan jejak nyata AI di dunia.",
+            "fr": "Commerce, environnement et empreinte réelle de l'IA.",
+            "ja": "貿易、環境、そしてAIが現実の世界に残す足跡。",
+            "shk": "Trade, the natural world, and the true footprint of AI upon the earth."
+          }
+        }
+      ]
     },
     {
-      "title": {
-        "en": "Education & School Tech",
-        "id": "Pendidikan & Teknologi Sekolah",
-        "fr": "Éducation & technologies scolaires",
-        "ja": "教育とスクールテック",
-        "shk": "Schooling & the Engines of the School"
+      "category": {
+        "en": "Education",
+        "id": "Pendidikan",
+        "fr": "Éducation",
+        "ja": "教育",
+        "shk": "Schooling"
       },
-      "note": {
-        "en": "Classrooms, school data systems and lab tools.",
-        "id": "Ruang kelas, sistem data sekolah, dan perangkat laboratorium.",
-        "fr": "Salles de classe, systèmes de données scolaires et outils de laboratoire.",
-        "ja": "教室、学校のデータシステム、実験用の道具。",
-        "shk": "Classrooms, the school's ledgers of data, and instruments of the laboratory."
-      }
-    },
-    {
-      "title": {
-        "en": "Fact-checking & Current Affairs",
-        "id": "Cek Fakta & Isu Terkini",
-        "fr": "Vérification des faits & actualité",
-        "ja": "ファクトチェックと時事",
-        "shk": "The Trying of Facts & Matters of the Day"
-      },
-      "note": {
-        "en": "Trade, environment, and AI’s real-world footprint.",
-        "id": "Perdagangan, lingkungan, dan jejak nyata AI di dunia.",
-        "fr": "Commerce, environnement et empreinte réelle de l'IA.",
-        "ja": "貿易、環境、そしてAIが現実の世界に残す足跡。",
-        "shk": "Trade, the natural world, and the true footprint of AI upon the earth."
-      }
+      "items": [
+        {
+          "title": {
+            "en": "Education & School Tech",
+            "id": "Pendidikan & Teknologi Sekolah",
+            "fr": "Éducation & technologies scolaires",
+            "ja": "教育とスクールテック",
+            "shk": "Schooling & the Engines of the School"
+          },
+          "note": {
+            "en": "Classrooms, school data systems and lab tools.",
+            "id": "Ruang kelas, sistem data sekolah, dan perangkat laboratorium.",
+            "fr": "Salles de classe, systèmes de données scolaires et outils de laboratoire.",
+            "ja": "教室、学校のデータシステム、実験用の道具。",
+            "shk": "Classrooms, the school's ledgers of data, and instruments of the laboratory."
+          }
+        }
+      ]
     }
   ],
   "learning": [
     {
-      "title": {
-        "en": "Data Science & HR Analytics",
-        "id": "Data Science & HR Analytics",
-        "fr": "Data Science & HR Analytics",
-        "ja": "データサイエンスとHRアナリティクス",
-        "shk": "Data Science & HR Analytics"
+      "category": {
+        "en": "Data & Technology",
+        "id": "Data & Teknologi",
+        "fr": "Données & technologie",
+        "ja": "データとテクノロジー",
+        "shk": "Data & the Mechanical Arts"
       },
-      "note": {
-        "en": "Weekly hands-on practice in Python (pandas), SQL, statistics, and simple predictive models, applied to HR metrics like turnover and attrition.",
-        "id": "Latihan praktik setiap pekan dengan Python (pandas), SQL, statistik, dan model prediktif sederhana, diterapkan pada metrik SDM seperti turnover dan attrition.",
-        "fr": "Pratique hebdomadaire de Python (pandas), SQL, statistiques et modèles prédictifs simples, appliqués à des indicateurs RH comme le turnover et l'attrition.",
-        "ja": "Python（pandas）、SQL、統計、簡単な予測モデルを毎週実践し、離職率などの人事指標に応用している。",
-        "shk": "Weekly practice, hands upon the work, in Python (pandas), SQL, statistics, and simple engines of prediction, applied unto the reckonings of HR, as turnover and attrition."
-      },
-      "to": "/learning/data-science"
+      "items": [
+        {
+          "title": {
+            "en": "Data Science & HR Analytics",
+            "id": "Data Science & HR Analytics",
+            "fr": "Data Science & HR Analytics",
+            "ja": "データサイエンスとHRアナリティクス",
+            "shk": "Data Science & HR Analytics"
+          },
+          "note": {
+            "en": "Weekly hands-on practice in Python (pandas), SQL, statistics, and simple predictive models, applied to HR metrics like turnover and attrition.",
+            "id": "Latihan praktik setiap pekan dengan Python (pandas), SQL, statistik, dan model prediktif sederhana, diterapkan pada metrik SDM seperti turnover dan attrition.",
+            "fr": "Pratique hebdomadaire de Python (pandas), SQL, statistiques et modèles prédictifs simples, appliqués à des indicateurs RH comme le turnover et l'attrition.",
+            "ja": "Python（pandas）、SQL、統計、簡単な予測モデルを毎週実践し、離職率などの人事指標に応用している。",
+            "shk": "Weekly practice, hands upon the work, in Python (pandas), SQL, statistics, and simple engines of prediction, applied unto the reckonings of HR, as turnover and attrition."
+          },
+          "to": "/learning/data-science"
+        },
+        {
+          "title": {
+            "en": "Coding: HTML, CSS & JavaScript",
+            "id": "Coding: HTML, CSS & JavaScript",
+            "fr": "Programmation : HTML, CSS & JavaScript",
+            "ja": "コーディング：HTML・CSS・JavaScript",
+            "shk": "The Writing of Code: HTML, CSS & JavaScript"
+          },
+          "note": {
+            "en": "The three building blocks of the web: structure (HTML), style (CSS), and behaviour (JavaScript).",
+            "id": "Tiga fondasi web: struktur (HTML), tampilan (CSS), dan perilaku (JavaScript).",
+            "fr": "Les trois piliers du web : la structure (HTML), le style (CSS) et le comportement (JavaScript).",
+            "ja": "ウェブを支える三つの柱、構造（HTML）、見た目（CSS）、動き（JavaScript）を学んでいる。",
+            "shk": "The three pillars of the web: its frame (HTML), its dress (CSS), and its motion (JavaScript)."
+          }
+        }
+      ]
     },
     {
-      "title": {
-        "en": "Psychometrics",
-        "id": "Psikometri",
-        "fr": "Psychométrie",
-        "ja": "心理測定学",
-        "shk": "Psychometrics"
+      "category": {
+        "en": "Humanities",
+        "id": "Humaniora",
+        "fr": "Sciences humaines",
+        "ja": "人文学",
+        "shk": "The Humanities"
       },
-      "note": {
-        "en": "How tests are scored, normed, and validated, with a focus on the reliability and validity of personality instruments.",
-        "id": "Bagaimana tes diskor, dinormakan, dan divalidasi, dengan fokus pada reliabilitas dan validitas instrumen kepribadian.",
-        "fr": "Comment les tests sont notés, étalonnés et validés, en particulier la fidélité et la validité des instruments de personnalité.",
-        "ja": "検査の採点、標準化、妥当性の検証。特に性格検査の信頼性と妥当性に注目している。",
-        "shk": "How tests be scored, normed, and proven, with especial regard to the soundness and truth of instruments that measure temperament."
-      }
+      "items": [
+        {
+          "title": {
+            "en": "Psychometrics",
+            "id": "Psikometri",
+            "fr": "Psychométrie",
+            "ja": "心理測定学",
+            "shk": "Psychometrics"
+          },
+          "note": {
+            "en": "How tests are scored, normed, and validated, with a focus on the reliability and validity of personality instruments.",
+            "id": "Bagaimana tes diskor, dinormakan, dan divalidasi, dengan fokus pada reliabilitas dan validitas instrumen kepribadian.",
+            "fr": "Comment les tests sont notés, étalonnés et validés, en particulier la fidélité et la validité des instruments de personnalité.",
+            "ja": "検査の採点、標準化、妥当性の検証。特に性格検査の信頼性と妥当性に注目している。",
+            "shk": "How tests be scored, normed, and proven, with especial regard to the soundness and truth of instruments that measure temperament."
+          }
+        }
+      ]
     },
     {
-      "title": {
-        "en": "Digital Illustration",
-        "id": "Ilustrasi Digital",
-        "fr": "Illustration numérique",
-        "ja": "デジタルイラスト",
-        "shk": "Illustration by Digital Means"
+      "category": {
+        "en": "Arts",
+        "id": "Seni",
+        "fr": "Arts",
+        "ja": "芸術",
+        "shk": "The Arts"
       },
-      "note": {
-        "en": "Leveling up my 2D illustration and developing a semi-realistic digital painting style.",
-        "id": "Meningkatkan kemampuan ilustrasi 2D saya dan mengembangkan gaya lukis digital semi-realis.",
-        "fr": "Progresser en illustration 2D et développer un style de peinture numérique semi-réaliste.",
-        "ja": "2Dイラストの腕を磨き、セミリアルなデジタルペイントの画風を育てている。",
-        "shk": "The bettering of mine art in two dimensions, and the growing of a painting style half-true to life, by digital means."
-      }
+      "items": [
+        {
+          "title": {
+            "en": "Digital Illustration",
+            "id": "Ilustrasi Digital",
+            "fr": "Illustration numérique",
+            "ja": "デジタルイラスト",
+            "shk": "Illustration by Digital Means"
+          },
+          "note": {
+            "en": "Leveling up my 2D illustration and developing a semi-realistic digital painting style.",
+            "id": "Meningkatkan kemampuan ilustrasi 2D saya dan mengembangkan gaya lukis digital semi-realis.",
+            "fr": "Progresser en illustration 2D et développer un style de peinture numérique semi-réaliste.",
+            "ja": "2Dイラストの腕を磨き、セミリアルなデジタルペイントの画風を育てている。",
+            "shk": "The bettering of mine art in two dimensions, and the growing of a painting style half-true to life, by digital means."
+          }
+        }
+      ]
     }
   ],
   "nextUp": [

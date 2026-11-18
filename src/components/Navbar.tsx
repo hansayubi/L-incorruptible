@@ -15,6 +15,7 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
 
 const LINKS: { to: string; label: DictKey; end?: boolean }[] = [
   { to: "/", label: "nav.home", end: true },
+  { to: "/portfolio", label: "nav.portfolio" },
   { to: "/contact", label: "nav.contact" },
 ];
 

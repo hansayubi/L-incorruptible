@@ -3,6 +3,7 @@ import familyJson from "../../content/alayyubi.json";
 import profileJson from "../../content/profile.json";
 import hobbiesJson from "../../content/hobbies.json";
 import learningJson from "../../content/learning.json";
+import portfolioJson from "../../content/portfolio.json";
 import timelineJson from "../../content/timeline.json";
 import { DEFAULT_LANG, pick } from "./i18n";
 import type { Hobby, HobbyEntry, Profile, TimelineYear } from "./types";
@@ -28,6 +29,15 @@ export function getHobbies(): Hobby[] {
 
 export function getHobby(slug: string | undefined): Hobby | undefined {
   return hobbies.find((h) => h.slug === slug);
+}
+
+// Halaman portofolio (/portfolio/:slug), satu per bidang; /portfolio = bidang pertama.
+const portfolio = portfolioJson as unknown as Hobby[];
+export function getPortfolios(): Hobby[] {
+  return portfolio;
+}
+export function getPortfolio(slug: string | undefined): Hobby | undefined {
+  return slug === undefined ? portfolio[0] : portfolio.find((h) => h.slug === slug);
 }
 
 // Halaman belajar (/learning/:slug), struktur sama dengan halaman hobi.

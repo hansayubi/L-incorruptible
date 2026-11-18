@@ -1,8 +1,18 @@
+import type { ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { EntryBody } from "@/components/Dispatch";
 import { L, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
-import { getFamilyPage, getGroupPage, getHobbies, getHobby, getLearningPage, getLearningPages } from "@/lib/content";
+import {
+  getFamilyPage,
+  getGroupPage,
+  getHobbies,
+  getHobby,
+  getLearningPage,
+  getLearningPages,
+  getPortfolio,
+  getPortfolios,
+} from "@/lib/content";
 import { toRoman } from "@/lib/format";
 import { DEFAULT_LANG, DICT, pick, type DictKey } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
@@ -26,6 +36,17 @@ function EntryHead({ e }: { e: HobbyEntry }) {
             <L v={e.title} />
             <span aria-hidden className="ml-1 text-brass">›</span>
           </Link>
+        ) : e.href ? (
+          // situs luar → tab baru
+          <a
+            href={e.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-brass/40 decoration-1 underline-offset-4 hover:text-brass hover:decoration-brass"
+          >
+            <L v={e.title} />
+            <span aria-hidden className="ml-1 text-brass">↗</span>
+          </a>
         ) : (
           <L v={e.title} />
         )}
@@ -36,6 +57,32 @@ function EntryHead({ e }: { e: HobbyEntry }) {
         </p>
       )}
     </div>
+  );
+}
+
+/** Tautan luar di rincian entri (mis. repositori kode), dibuka di tab baru. */
+function EntryLinks({ links }: { links: NonNullable<HobbyEntry["links"]> }) {
+  return (
+    <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      {links.map((l) => (
+        <li key={l.href}>
+          <a
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold underline decoration-brass/40 underline-offset-4 hover:text-brass hover:decoration-brass"
+          >
+            <L v={l.label} />
+            <span aria-hidden className="ml-1 text-brass">↗</span>
+          </a>
+          {l.note && (
+            <span className="ml-2 italic text-umber">
+              <L v={l.note} />
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -64,6 +111,7 @@ function ListLayout({ section }: { section: HobbySection }) {
                 </summary>
                 <div className="pb-5 pl-1 sm:pl-[8.25rem] pr-1 sm:pr-10 max-w-[64rem]">
                   <EntryBody body={e.body} points={e.points} />
+                  {e.links && e.links.length > 0 && <EntryLinks links={e.links} />}
                 </div>
               </details>
             </li>
@@ -478,6 +526,52 @@ export function FamilyPage() {
   return <TopicPage page={getFamilyPage()} all={[]} base="" kicker="family.kicker" others="hobby.others" />;
 }
 
+/** /portfolio dan /portfolio/:slug — portofolio per bidang (content/portfolio.json), dengan tombol ganti bidang. */
+export function PortfolioPage() {
+  const { slug } = useParams();
+  const page = getPortfolio(slug);
+  return (
+    <TopicPage
+      page={page}
+      all={[]}
+      base="/portfolio"
+      kicker="portfolio.kicker"
+      others="hobby.others"
+      tabPrefix="Portfolio"
+      switcher={page && <PortfolioSwitcher current={page.slug} />}
+    />
+  );
+}
+
+function PortfolioSwitcher({ current }: { current: string }) {
+  return (
+    <nav aria-label="Portfolio" className="mt-5 flex flex-col items-center gap-2">
+      <span className="kicker !text-[0.65rem]"><T k="portfolio.switch" /></span>
+      <ul className="flex flex-wrap justify-center gap-2">
+        {getPortfolios().map((p) => {
+          const active = p.slug === current;
+          return (
+            <li key={p.slug}>
+              <Link
+                to={`/portfolio/${p.slug}`}
+                aria-current={active ? "page" : undefined}
+                className={
+                  "inline-block border px-3 py-1 text-sm transition-colors " +
+                  (active
+                    ? "bg-ink text-paper border-ink"
+                    : "border-olive hover:bg-ink hover:text-paper hover:border-ink")
+                }
+              >
+                <L v={p.title} />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
 // Kerangka halaman bersama untuk hobi, belajar, grup & marga: kepala, bagian-bagian, lalu tautan kembali & halaman lain.
 function TopicPage({
   page: hobby,
@@ -485,14 +579,21 @@ function TopicPage({
   base,
   kicker,
   others: othersLabel,
+  tabPrefix,
+  switcher,
 }: {
   page: Hobby | undefined;
   all: Hobby[];
   base: string;
   kicker: DictKey;
   others: DictKey;
+  /** Awalan judul tab, mis. "Portfolio" → "Portfolio: HR Analytics". */
+  tabPrefix?: string;
+  /** Baris tombol di bawah kepala halaman (mis. ganti bidang portofolio). */
+  switcher?: ReactNode;
 }) {
-  usePageTitle(hobby ? pick(hobby.title, DEFAULT_LANG) : "Not Found");
+  const name = hobby ? pick(hobby.title, DEFAULT_LANG) : undefined;
+  usePageTitle(name ? (tabPrefix ? `${tabPrefix}: ${name}` : name) : "Not Found");
   if (!hobby) return <NotFoundPage />;
   const others = all.filter((h) => h.slug !== hobby.slug);
 
@@ -515,6 +616,7 @@ function TopicPage({
           <L v={hobby.title} />
         </h1>
         <p className="italic text-olive mt-3"><L v={hobby.intro} /></p>
+        {switcher}
         <div className="rule-double mt-6" />
       </header>
 

@@ -10,7 +10,7 @@ import { getProfile } from "@/lib/content";
 import CalendarPage from "@/pages/CalendarPage";
 import ChangelogPage from "@/pages/ChangelogPage";
 import ContactPage from "@/pages/ContactPage";
-import HobbyPage, { FamilyPage, GroupPage, LearningPage } from "@/pages/HobbyPage";
+import HobbyPage, { FamilyPage, GroupPage, LearningPage, PortfolioPage } from "@/pages/HobbyPage";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import SettingsPage from "@/pages/SettingsPage";
@@ -44,6 +44,8 @@ export function App() {
               <Route path="/learning/:slug" element={<LearningPage />} />
               <Route path="/alayyubi-group" element={<GroupPage />} />
               <Route path="/alayyubi" element={<FamilyPage />} />
+              <Route path="/portfolio" element={<PortfolioPage />} />
+              <Route path="/portfolio/:slug" element={<PortfolioPage />} />
               {AdminLayout && AdminPage && JournalPage && (
                 <Route path="/admin" element={<AdminLayout />}>
                   <Route index element={<AdminPage />} />

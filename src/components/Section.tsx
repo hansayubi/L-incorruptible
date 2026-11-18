@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { L, T } from "@/components/i18n/LangProvider";
 import type { DictKey, Localized } from "@/lib/i18n";
-import type { Item } from "@/lib/types";
+import type { Item, ItemGroup } from "@/lib/types";
 
 export function Section({
   kicker,
@@ -51,6 +51,23 @@ export function ItemList({ items }: { items: Item[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Daftar item per kategori: subjudul kecil berwarna brass di atas tiap kelompok. */
+export function GroupedItemList({ groups }: { groups: ItemGroup[] }) {
+  if (groups.length === 0) return <ItemList items={[]} />;
+  return (
+    <div className="space-y-6">
+      {groups.map((g, i) => (
+        <div key={i}>
+          <p className="font-display font-bold italic text-brass text-sm border-b border-fog pb-1 mb-2.5">
+            <L v={g.category} />
+          </p>
+          <ItemList items={g.items} />
+        </div>
+      ))}
+    </div>
   );
 }
 

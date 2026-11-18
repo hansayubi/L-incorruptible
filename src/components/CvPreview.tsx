@@ -19,7 +19,7 @@ export function CvPreview({ variant: v, lang }: { variant: CvVariant; lang: CvLa
         <h3 className="text-xl sm:text-2xl font-bold leading-tight">{cv.name}</h3>
         <p className="text-neutral-800 mt-0.5"><Ph text={t(v.headline)} /></p>
         <p className="text-neutral-600 text-xs mt-1.5 flex flex-wrap gap-x-2 gap-y-0.5">
-          {cvContactLine(lang).map((item, i) => (
+          {cvContactLine(lang, v).map((item, i) => (
             <span key={i}>
               {i > 0 && <span aria-hidden className="mr-2">|</span>}
               <Ph text={item} />

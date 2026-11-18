@@ -29,6 +29,12 @@ const ROUTES = [
     url: "/learning/" + h.slug,
     file: "learning/" + h.slug + "/index.html",
   })),
+  // portofolio: /portfolio (= bidang pertama) + satu per entri di content/portfolio.json
+  { url: "/portfolio", file: "portfolio/index.html" },
+  ...JSON.parse(await readFile(path.join(root, "content/portfolio.json"), "utf-8")).map((h) => ({
+    url: "/portfolio/" + h.slug,
+    file: "portfolio/" + h.slug + "/index.html",
+  })),
   { url: "/404", file: "404.html" }, // tidak cocok dengan route mana pun → halaman Not Found
 ];
 

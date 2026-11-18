@@ -1,11 +1,11 @@
 {
   "name": "Nurhanif Shiddiq Agustian Alayyubi",
   "contact": {
-    "email": "[email-bisnis@domain.com]",
+    "email": "nurhanifshiddiqagustian@gmail.com",
     "phone": "[+62 8xx-xxxx-xxxx]",
     "whatsapp": "[628xxxxxxxxxx]",
-    "linkedin": "[linkedin.com/in/username]",
-    "portfolio": "[portofolio-ilustrasi.com]",
+    "linkedin": "linkedin.com/in/hansalayyubi",
+    "portfolio": "artflowson.netlify.app",
     "location": {
       "en": "Indonesia",
       "id": "Indonesia",
@@ -527,6 +527,7 @@
         "fr": "Enseignement",
         "ja": "教師"
       },
+      "portfolio": null,
       "headline": {
         "en": "Teacher & School Operator",
         "id": "Guru & Operator Sekolah"

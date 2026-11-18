@@ -70,6 +70,11 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   `body`/`points` = isi saat diklik; kosong → "Rincian menyusul".
 - Isi pendidikan/pekerjaan hanya fakta yang sudah ada di profil — JANGAN salin placeholder `[...]` dari cv.json.
 
+## Interests & Currently Learning (halaman depan)
+- `interests` & `learning` di profile.json = `ItemGroup[]` (`{ category, items: Item[] }`) → `GroupedItemList` (Section.tsx):
+  subjudul kategori miring brass. Kategori: Data & Technology · Humanities · Economy & Business · Arts & Media/Arts · Education.
+  Item baru masuk ke kategori yang cocok; `to` = judul jadi tautan.
+
 ## Halaman hobi (`/hobbies/:slug`)
 - Data: `content/hobbies.json` (urutan = urutan tag "Hobbies" di halaman depan). Per hobi: `slug`, `title`, `intro`,
   `sections: [{ heading, summary?, layout, expandable?, entries, placeholders? }]` (Reading = The Bookshelf · The Periodicals Room
@@ -93,6 +98,16 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   (`scripts/prerender.mjs`), judul tab dari `titleForPath` (meta.ts). Hobi baru = cukup tambah entri di JSON.
 - Writing memuat "Journal" hanya sebagai catatan ("disimpan pribadi") — isi `private/journal.json` TIDAK PERNAH ditampilkan.
 - Catatan dev: file .tsx BARU kadang belum dipindai Tailwind (folder OneDrive) → kelas tak ter-generate; restart `npm run dev`.
+
+## Halaman Portofolio (`/portfolio`, `/portfolio/:slug`)
+- Data `content/portfolio.json` (struktur Hobby), satu entri per bidang = sejajar versi CV: `hr-analytics`, `data-science`,
+  `web-development`, `illustration`, `teaching`. Web Development = karya AI-assisted development (vibe coding): ide/desain/keputusan
+  dari user, kode ditulis bersama asisten AI — tulis jujur begitu; bagian "The Builds" urut waktu: No. I Art Flow's ON (proyek web pertama, artflowson.netlify.app,
+  repo privat nurhanifshiddiqagustian-ux/artflowson), No. II website ini. Entri boleh punya `links` (label, href, note) di rinciannya. `/portfolio` = bidang pertama. Halaman `PortfolioPage` (HobbyPage.tsx, kerangka TopicPage, kicker
+  "Works on Display") + `PortfolioSwitcher` = baris tombol ganti bidang di bawah intro (prop `switcher`). Tautan di Navbar.
+- Bagian karya masih placeholder (`placeholders`) — isi dengan karya nyata dari user, JANGAN mengarang.
+  Ilustrasi → tautan luar Art Flows ON (`href` pada entri = tab baru, ↗). Mengajar → Dapodik & PIP (fakta dari cv.json).
+- Prerender & judul tab ("Portfolio: <bidang>") otomatis dari JSON. Bidang baru = cukup tambah entri.
 
 ## Halaman Alayyubi Group (`/alayyubi-group`)
 - Dibuka dari "Alayyubi Group ›" di judul Commercial Projects (`section.orgTo` di profile.json → Link di Dispatch.tsx).

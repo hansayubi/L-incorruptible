@@ -5,7 +5,7 @@ import { DICT } from "@/lib/i18n";
 import { Masthead } from "@/components/Masthead";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
 import { Dispatch } from "@/components/Dispatch";
-import { ItemList, Section, TagList } from "@/components/Section";
+import { GroupedItemList, ItemList, Section, TagList } from "@/components/Section";
 import { StudyDeskButton } from "@/components/study/StudyDesk";
 import { getHobbies, getProfile, getTimeline } from "@/lib/content";
 import { usePageTitle } from "@/lib/meta";
@@ -86,7 +86,7 @@ export default function HomePage() {
       <div className="grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-fog">
         <div className="md:pr-8">
           <Section kicker="home.interests.kicker" title="home.interests.title">
-            <ItemList items={profile.interests} />
+            <GroupedItemList groups={profile.interests} />
           </Section>
           <div className="mt-10">
             <Section kicker="home.hobbies.kicker" title="home.hobbies.title">
@@ -108,7 +108,7 @@ export default function HomePage() {
               </>
             }
           >
-            <ItemList items={profile.learning} />
+            <GroupedItemList groups={profile.learning} />
           </Section>
         </div>
 

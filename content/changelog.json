@@ -327,5 +327,40 @@
         "shk": "A new page of Settings, linked at the foot, doth let each reader tune the sounds: the bell of the clock (pendulum clock, tower bell, or music box, with pitch, pace, length of ringing, and loudness) and the ticking of the Pomodoro. Big Ben now chimeth by default after the fashion of a pendulum clock."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 7,
+    "date": "2026-11-18",
+    "headline": {
+      "en": "The Portfolio Opens Its Doors",
+      "id": "Portofolio Membuka Pintunya",
+      "fr": "Le portfolio ouvre ses portes",
+      "ja": "作品集、開館",
+      "shk": "The Portfolio Openeth Its Doors"
+    },
+    "items": [
+      {
+        "en": "A new Portfolio page, linked in the navigation bar, gathers work by field — HR Analytics, Data Science, Web Development (this newspaper among it), Digital Illustration, and Teaching — with buttons beneath the title to switch between them. Web Development presents Art Flow's ON, the first web project, alongside this paper, each with links to the live site and its source on GitHub (private, access on request).",
+        "id": "Halaman Portofolio baru, ditautkan di bilah navigasi, mengumpulkan karya per bidang — HR Analytics, Data Science, Pengembangan Web (termasuk surat kabar ini), Ilustrasi Digital, dan Mengajar — dengan tombol di bawah judul untuk berpindah antarbidang. Pengembangan Web menampilkan Art Flow's ON, proyek web pertama, bersama surat kabar ini, masing-masing dengan tautan ke situs dan kode sumbernya di GitHub (privat, akses bisa diminta).",
+        "fr": "Une nouvelle page Portfolio, accessible depuis la barre de navigation, rassemble les travaux par domaine — analyse RH, science des données, développement web (dont ce journal), illustration numérique et enseignement — avec des boutons sous le titre pour passer de l’un à l’autre. Le développement web présente Art Flow's ON, le premier projet web, aux côtés de ce journal, chacun avec des liens vers le site et son code source sur GitHub (privé, accès sur demande).",
+        "ja": "ナビゲーションバーから開ける作品集ページを新設した。HRアナリティクス、データサイエンス、ウェブ開発（本紙を含む）、デジタルイラスト、教育の分野ごとに作品をまとめ、題字の下のボタンで分野を切り替えられる。ウェブ開発には、初めてのウェブ制作 Art Flow's ON と本紙を掲載し、それぞれサイトとGitHub上のソースコード（非公開・閲覧は要相談）へのリンクを添えた。",
+        "shk": "A new page of Portfolio, linked in the bar of navigation, doth gather works by field — HR Analytics, Data Science, the Building of Web Pages (this very paper among them), Illustration by Digital Means, and the Teaching Art — with buttons beneath the title to pass from one unto another. The Building of Web Pages showeth Art Flow's ON, the first work upon the web, beside this paper, each with links unto the site and its source upon GitHub (private, access upon asking)."
+      },
+      {
+        "en": "The Contact page and the curriculum vitae now carry a real email address, a LinkedIn profile, and a link to the illustration portfolio.",
+        "id": "Halaman Kontak dan CV kini memuat alamat email, profil LinkedIn, dan tautan ke portofolio ilustrasi yang sebenarnya.",
+        "fr": "La page Contact et le curriculum vitae indiquent désormais une véritable adresse e-mail, un profil LinkedIn et un lien vers le portfolio d’illustration.",
+        "ja": "連絡先ページと履歴書に、実際のメールアドレス、LinkedInのプロフィール、イラストのポートフォリオへのリンクを掲載した。",
+        "shk": "The page of Contact and the curriculum vitae now bear a true address for letters, a LinkedIn profile, and a link unto the portfolio of illustrations."
+      },
+      {
+        "en": "Interests and Currently Learning on the front page are now sorted under headings (Data & Technology, Humanities, Economy & Business, and more), with new entries: Coding, Web Development, UI/UX Design, Psychology, Sociology, Politics, Economics, Business, and the study of HTML, CSS and JavaScript.",
+        "id": "Minat dan Sedang Dipelajari di halaman depan kini dikelompokkan per kategori (Data & Teknologi, Humaniora, Ekonomi & Bisnis, dan lainnya), dengan entri baru: Coding, Pengembangan Web, Desain UI/UX, Psikologi, Sosiologi, Politik, Ekonomi, Bisnis, serta belajar HTML, CSS, dan JavaScript.",
+        "fr": "Les centres d’intérêt et les apprentissages en cours de la une sont désormais classés par rubriques (Données & technologie, Sciences humaines, Économie & affaires, etc.), avec de nouvelles entrées : programmation, développement web, design UI/UX, psychologie, sociologie, politique, économie, affaires, ainsi que l’étude de HTML, CSS et JavaScript.",
+        "ja": "一面の「関心分野」と「学習中」を分野別（データとテクノロジー、人文学、経済とビジネスほか）に整理し、コーディング、ウェブ開発、UI/UXデザイン、心理学、社会学、政治、経済学、ビジネス、そしてHTML・CSS・JavaScriptの学習を新たに加えた。",
+        "shk": "The Interests and the Present Studies upon the front page are now set in order under headings (Data & the Mechanical Arts, the Humanities, Trade & Commerce, and more), with new entries: the writing of code, the building of web pages, UI/UX, the mind, society, statecraft, the economy, commerce, and the study of HTML, CSS, and JavaScript."
+      }
+    ]
   }
 ]
