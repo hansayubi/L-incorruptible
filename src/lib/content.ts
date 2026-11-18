@@ -1,8 +1,11 @@
+import groupJson from "../../content/alayyubi-group.json";
+import familyJson from "../../content/alayyubi.json";
 import profileJson from "../../content/profile.json";
 import hobbiesJson from "../../content/hobbies.json";
 import learningJson from "../../content/learning.json";
 import timelineJson from "../../content/timeline.json";
-import type { Hobby, Profile, TimelineYear } from "./types";
+import { DEFAULT_LANG, pick } from "./i18n";
+import type { Hobby, HobbyEntry, Profile, TimelineYear } from "./types";
 
 // Konten publik: ikut di-commit ke git, dibundel saat build, dan tampil di website online.
 // Saat dev, menyimpan dari halaman admin menulis ulang file JSON → Vite memuat ulang otomatis.
@@ -36,4 +39,31 @@ export function getLearningPages(): Hobby[] {
 
 export function getLearningPage(slug: string | undefined): Hobby | undefined {
   return learning.find((h) => h.slug === slug);
+}
+
+// Halaman Alayyubi Group (/alayyubi-group): content/alayyubi-group.json (struktur sama dengan halaman hobi).
+// Bagian bertanda `fromProfile` diisi otomatis dari proyek komersial milik grup di profile.json,
+// jadi usaha baru cukup ditambahkan di "Commercial Projects" halaman depan.
+function venturesOf(org: string): HobbyEntry[] {
+  const section = profile.projects.sections.find((s) => s.org && pick(s.org, DEFAULT_LANG) === org);
+  if (!section) return [];
+  return section.groups.flatMap((g) =>
+    g.items.map((it) => ({ title: it.title, note: it.tagline, body: it.body, points: it.points })),
+  );
+}
+
+const groupPage = groupJson as unknown as Hobby;
+
+export function getGroupPage(): Hobby {
+  return {
+    ...groupPage,
+    sections: groupPage.sections.map((s) => (s.fromProfile ? { ...s, entries: venturesOf(s.fromProfile) } : s)),
+  };
+}
+
+// Halaman marga Alayyubi (/alayyubi): content/alayyubi.json (struktur sama dengan halaman hobi).
+const familyPage = familyJson as unknown as Hobby;
+
+export function getFamilyPage(): Hobby {
+  return familyPage;
 }

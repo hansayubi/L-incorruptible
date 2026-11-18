@@ -10,9 +10,10 @@ import { getProfile } from "@/lib/content";
 import CalendarPage from "@/pages/CalendarPage";
 import ChangelogPage from "@/pages/ChangelogPage";
 import ContactPage from "@/pages/ContactPage";
-import HobbyPage, { LearningPage } from "@/pages/HobbyPage";
+import HobbyPage, { FamilyPage, GroupPage, LearningPage } from "@/pages/HobbyPage";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
+import SettingsPage from "@/pages/SettingsPage";
 import TimelinePage from "@/pages/TimelinePage";
 
 // Halaman admin hanya didaftarkan saat `npm run dev`. Saat build, `import.meta.env.DEV`
@@ -38,8 +39,11 @@ export function App() {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/changelog" element={<ChangelogPage />} />
               <Route path="/calendar" element={<CalendarPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
               <Route path="/hobbies/:slug" element={<HobbyPage />} />
               <Route path="/learning/:slug" element={<LearningPage />} />
+              <Route path="/alayyubi-group" element={<GroupPage />} />
+              <Route path="/alayyubi" element={<FamilyPage />} />
               {AdminLayout && AdminPage && JournalPage && (
                 <Route path="/admin" element={<AdminLayout />}>
                   <Route index element={<AdminPage />} />

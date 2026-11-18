@@ -1,6 +1,8 @@
+import { Link } from "react-router";
 import { L, T } from "@/components/i18n/LangProvider";
+import { useLang } from "@/components/i18n/lang-context";
 import { toRoman } from "@/lib/format";
-import type { Localized } from "@/lib/i18n";
+import { DICT, type Localized } from "@/lib/i18n";
 import type { Dispatch as DispatchData, ProjectGroup } from "@/lib/types";
 
 // Blok berita "Dispatches" di halaman depan (dipakai untuk Proyek, Riwayat Pendidikan, Pengalaman Kerja):
@@ -74,7 +76,17 @@ function Groups({ groups }: { groups: ProjectGroup[] }) {
                         </p>
                       )}
                       <h4 className="font-display font-bold text-lg sm:text-xl leading-snug group-open:text-brass">
-                        <L v={p.title} />
+                        {p.to ? (
+                          <Link
+                            to={p.to}
+                            className="underline decoration-brass/40 decoration-1 underline-offset-4 hover:text-brass hover:decoration-brass"
+                          >
+                            <L v={p.title} />
+                            <span aria-hidden className="ml-1 text-brass">›</span>
+                          </Link>
+                        ) : (
+                          <L v={p.title} />
+                        )}
                       </h4>
                       {p.tagline && (
                         <p className="text-sm italic text-umber leading-snug mt-0.5">
@@ -103,6 +115,7 @@ function Groups({ groups }: { groups: ProjectGroup[] }) {
 }
 
 export function Dispatch({ data }: { data: DispatchData }) {
+  const { lang } = useLang();
   const sections = data.sections
     .map((sec) => ({ ...sec, groups: sec.groups.filter((g) => g.items.length > 0) }))
     .filter((sec) => sec.groups.length > 0);
@@ -125,7 +138,19 @@ export function Dispatch({ data }: { data: DispatchData }) {
             {sec.org && (
               <span className="font-normal italic text-brass text-[0.5em] align-middle whitespace-nowrap">
                 {" · "}
-                <L v={sec.org} />
+                {sec.orgTo ? (
+                  // nama grup → halaman khususnya (mis. /alayyubi-group)
+                  <Link
+                    to={sec.orgTo}
+                    title={DICT[lang]["group.visit"]}
+                    className="underline decoration-brass/50 decoration-1 underline-offset-[0.2em] hover:decoration-brass hover:text-ink"
+                  >
+                    <L v={sec.org} />
+                    <span aria-hidden className="ml-1 not-italic">›</span>
+                  </Link>
+                ) : (
+                  <L v={sec.org} />
+                )}
               </span>
             )}
           </h2>

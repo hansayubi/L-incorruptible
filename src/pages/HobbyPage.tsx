@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router";
 import { EntryBody } from "@/components/Dispatch";
 import { L, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
-import { getHobbies, getHobby, getLearningPage, getLearningPages } from "@/lib/content";
+import { getFamilyPage, getGroupPage, getHobbies, getHobby, getLearningPage, getLearningPages } from "@/lib/content";
 import { toRoman } from "@/lib/format";
 import { DEFAULT_LANG, DICT, pick, type DictKey } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
@@ -20,7 +20,15 @@ function EntryHead({ e }: { e: HobbyEntry }) {
   return (
     <div className="flex-1 min-w-0">
       <p className="font-display font-bold text-lg sm:text-xl leading-snug group-open:text-brass">
-        <L v={e.title} />
+        {e.to ? (
+          // entri dengan tautan (mis. Alayyubi Group → /alayyubi-group)
+          <Link to={e.to} className="underline decoration-brass/40 decoration-1 underline-offset-4 hover:text-brass hover:decoration-brass">
+            <L v={e.title} />
+            <span aria-hidden className="ml-1 text-brass">›</span>
+          </Link>
+        ) : (
+          <L v={e.title} />
+        )}
       </p>
       {e.note && (
         <p className="text-sm italic text-umber leading-snug mt-0.5">
@@ -160,6 +168,76 @@ function ReadingProgress({ read, total }: { read?: number; total: number }) {
       </p>
     </div>
   );
+}
+
+// Silsilah keluarga (layout "tree"): pohon atas → bawah dari id/parent. Garis penghubung = CSS (.ftree di globals.css).
+function TreeNode({ e }: { e: HobbyEntry }) {
+  return (
+    <div
+      className={`inline-block min-w-48 max-w-64 px-4 py-2.5 text-center bg-paper ${
+        e.pending
+          ? "border border-dashed border-umber/60 text-umber"
+          : e.highlight
+            ? "border-2 border-brass shadow-[3px_3px_0_var(--color-brass)]"
+            : "border border-ink shadow-[3px_3px_0_var(--color-fog)]"
+      }`}
+    >
+      <p className={`font-display font-bold leading-snug ${e.pending ? "italic font-normal" : ""}`}>
+        {e.to ? (
+          <Link to={e.to} className="underline decoration-brass/40 decoration-1 underline-offset-4 hover:text-brass">
+            <L v={e.title} />
+          </Link>
+        ) : (
+          <L v={e.title} />
+        )}
+      </p>
+      {e.note && (
+        <p className={`mt-0.5 text-[0.65rem] uppercase tracking-[0.15em] ${e.highlight ? "text-brass" : "text-umber"}`}>
+          <L v={e.note} />
+        </p>
+      )}
+      {/* keterangan tambahan (mis. untuk simpul yang belum ada) */}
+      {e.body && (
+        <p className="mt-1.5 pt-1.5 border-t border-dotted border-fog text-xs italic text-olive leading-snug">
+          <L v={e.body} />
+        </p>
+      )}
+    </div>
+  );
+}
+
+function TreeLayout({ section }: { section: HobbySection }) {
+  // pasangan (spouse) tidak masuk alur induk→anak; tampil di samping pasangannya
+  const all = section.entries.filter((e) => !e.spouse);
+  const spouses = section.entries.filter((e) => e.spouse);
+  const ids = new Set(all.map((e) => e.id));
+  const childrenOf = (id?: string) => all.filter((e) => e.parent === id && id != null);
+  const roots = all.filter((e) => !e.parent || !ids.has(e.parent));
+  const branch = (nodes: HobbyEntry[]) => (
+    <ul>
+      {nodes.map((e, i) => {
+        const kids = childrenOf(e.id);
+        const partner = spouses.find((s) => s.spouse === e.id);
+        return (
+          <li key={e.id ?? i}>
+            {/* garis dari induk & ke anak tetap tepat di tengah simpul ini; pasangan "menggantung" di kanannya */}
+            <div className="relative inline-block">
+              <TreeNode e={e} />
+              {partner && (
+                // layar kecil: di bawah (garis ganda tegak); sm ke atas: di kanan (garis ganda datar)
+                <div className="flex flex-col items-center sm:absolute sm:left-full sm:top-1/2 sm:-translate-y-1/2 sm:flex-row">
+                  <span aria-hidden className="h-4 w-1.5 border-x border-ink sm:h-1.5 sm:w-8 sm:border-x-0 sm:border-y" />
+                  <TreeNode e={partner} />
+                </div>
+              )}
+            </div>
+            {kids.length > 0 && branch(kids)}
+          </li>
+        );
+      })}
+    </ul>
+  );
+  return <div className="ftree mt-8 overflow-x-auto pb-2">{branch(roots)}</div>;
 }
 
 // Rak buku: sampul berbingkai + judul, subjudul, penulis, progress bab. Tanpa sampul → bingkai arsir berisi judul.
@@ -390,7 +468,17 @@ export function LearningPage() {
   );
 }
 
-// Kerangka halaman bersama untuk hobi & belajar: kepala, bagian-bagian, lalu tautan kembali & halaman lain.
+/** /alayyubi-group — halaman khusus Alayyubi Group (content/alayyubi-group.json + usaha dari profile.json). */
+export function GroupPage() {
+  return <TopicPage page={getGroupPage()} all={[]} base="" kicker="group.kicker" others="hobby.others" />;
+}
+
+/** /alayyubi — halaman nama marga Alayyubi (content/alayyubi.json). */
+export function FamilyPage() {
+  return <TopicPage page={getFamilyPage()} all={[]} base="" kicker="family.kicker" others="hobby.others" />;
+}
+
+// Kerangka halaman bersama untuk hobi, belajar, grup & marga: kepala, bagian-bagian, lalu tautan kembali & halaman lain.
 function TopicPage({
   page: hobby,
   all,
@@ -412,6 +500,17 @@ function TopicPage({
     <article>
       <header className="text-center mb-10">
         <p className="kicker"><T k={kicker} /></p>
+        {hobby.emblem && (
+          // lambang berbingkai di antara kicker dan judul
+          <figure className="mx-auto mt-4 mb-2 w-40 sm:w-52">
+            <div className="border border-ink p-1 bg-paper shadow-[3px_3px_0_var(--color-fog)]">
+              <img src={hobby.emblem.src} alt={pick(hobby.emblem.caption, DEFAULT_LANG)} className="block w-full aspect-square" />
+            </div>
+            <figcaption className="mt-1.5 text-[0.65rem] uppercase tracking-[0.18em] text-umber">
+              <L v={hobby.emblem.caption} />
+            </figcaption>
+          </figure>
+        )}
         <h1 className="font-display font-black text-[clamp(2.25rem,10vw,3.75rem)] mt-2">
           <L v={hobby.title} />
         </h1>
@@ -441,6 +540,8 @@ function TopicPage({
               <div className="mt-6">
                 <BooksLayout section={section} />
               </div>
+            ) : section.layout === "tree" ? (
+              <TreeLayout section={section} />
             ) : section.layout === "roadmap" ? (
               <RoadmapLayout section={section} />
             ) : (

@@ -26,6 +26,9 @@ export function Footer({ masthead, name, since }: Props) {
             <NavLink to="/timeline" className={navClass}>
               <T k="nav.timeline" />
             </NavLink>
+            <NavLink to="/settings" className={navClass}>
+              <T k="nav.settings" />
+            </NavLink>
             {isAdmin && (
               <NavLink to="/admin" className={navClass}>
                 <T k="nav.admin" />

@@ -50,6 +50,8 @@ export type ProjectSection = {
   title: Localized;
   /** Pemilik/induk semua entri di judul ini, tampil di samping judul: "Commercial Projects · Alayyubi Group". */
   org?: Localized;
+  /** Tautan untuk nama `org` (mis. "/alayyubi-group" → halaman khusus grup). */
+  orgTo?: string;
   groups: ProjectGroup[];
 };
 
@@ -61,6 +63,8 @@ export type ProjectGroup = {
 
 export type Project = {
   title: Localized;
+  /** Judul jadi tautan ke halaman lain (mis. "/alayyubi"). */
+  to?: string;
   /** Induk/organisasi (opsional), tampil kecil di atas judul: "Alayyubi Group ›". */
   org?: Localized;
   /** Keterangan singkat di bawah judul (selalu tampil), mis. "Novel". */
@@ -78,19 +82,24 @@ export type Hobby = {
   intro: Localized;
   /** Satu atau lebih bagian, mis. "The Bookshelf" lalu "Typology". */
   sections: HobbySection[];
+  /** Lambang di atas judul halaman (mis. lambang keluarga Alayyubi). */
+  emblem?: { src: string; caption: Localized };
 };
 
 export type HobbySection = {
   heading: Localized;
   /** Ringkasan/overview di bawah judul bagian. */
   summary?: Localized;
-  /** list = daftar bernomor; books = rak buku bersampul; gallery = kisi foto; roadmap = tahapan belajar berstatus. */
-  layout: "list" | "books" | "gallery" | "roadmap";
+  /** list = daftar bernomor; books = rak buku bersampul; gallery = kisi foto; roadmap = tahapan belajar berstatus;
+   *  tree = silsilah keluarga (entri dengan id/parent). */
+  layout: "list" | "books" | "gallery" | "roadmap" | "tree";
   /** Baris bisa diklik untuk membuka `body`/`points` (kosong → "Rincian menyusul"). Hanya layout list. */
   expandable?: boolean;
   entries: HobbyEntry[];
   /** Jumlah baris/bingkai kosong yang ditampilkan selama `entries` masih kosong. */
   placeholders?: number;
+  /** Isi `entries` otomatis dari proyek komersial milik org ini (profile.json → projects, `section.org`). */
+  fromProfile?: string;
 };
 
 export type HobbyEntry = {
@@ -114,6 +123,17 @@ export type HobbyEntry = {
   points?: { title: Localized; body: Localized }[];
   /** Foto (layout gallery), path di public/, mis. "/img/foto.jpg". */
   src?: string;
+  /** Judul jadi tautan ke halaman lain (mis. "/alayyubi-group"). */
+  to?: string;
+  /** Silsilah (layout tree): id simpul & id orang tua. Tanpa `parent` = akar pohon. */
+  id?: string;
+  parent?: string;
+  /** Silsilah: simpul yang ditonjolkan (mis. pendiri marga). */
+  highlight?: boolean;
+  /** Silsilah: simpul yang belum ada (mis. keturunan yang akan datang) → bingkai putus-putus. */
+  pending?: boolean;
+  /** Silsilah: id pasangan → simpul ini tampil di samping pasangannya, disambung garis ganda (pernikahan). */
+  spouse?: string;
 };
 
 export type RoadmapTopic = {

@@ -1,7 +1,10 @@
-// Lonceng Big Ben, disintesis dengan Web Audio (tanpa file audio). KHUSUS BROWSER.
-// Tiap jam pas: Westminster Quarters (4 frasa) lalu lonceng besar "Great Bell" berdentang sebanyak jamnya (1–12).
+// Bunyi-bunyian website, disintesis dengan Web Audio (tanpa file audio). KHUSUS BROWSER.
+// - ringHour(): bel jam tiap jam pas (Big Ben) — Westminster lalu dentang sebanyak jamnya (1–12).
+// - tick(): detak Pomodoro. - ding(): bel pergantian sesi Pomodoro.
+// Gaya, nada, tempo, gema & volume bel/detik mengikuti pengaturan pengunjung (src/lib/sound-settings.ts, halaman /settings).
 // Browser hanya mengizinkan suara setelah pengunjung berinteraksi (klik/ketik) → AudioContext dibuat
-// & di-resume pada interaksi pertama (unlockAudio). Tanpa interaksi, lonceng dilewati diam-diam.
+// & di-resume pada interaksi pertama (unlockAudio). Tanpa interaksi, bunyi dilewati diam-diam.
+import { getSoundSettings, type BellStyle, type TickStyle } from "./sound-settings";
 
 let ctx: AudioContext | null = null;
 
@@ -26,13 +29,67 @@ export function unlockAudio() {
   if (c && c.state === "suspended") c.resume().catch(() => {});
 }
 
+/** Seperti unlockAudio, tapi menunggu sampai audio benar-benar siap (untuk tombol "Putar"). */
+export async function ensureAudio(): Promise<boolean> {
+  const c = getCtx();
+  if (!c) return false;
+  if (c.state !== "running") {
+    try {
+      await c.resume();
+    } catch {
+      return false;
+    }
+  }
+  return c.state === "running";
+}
+
 export function audioReady(): boolean {
   return !!ctx && ctx.state === "running";
 }
 
-// Satu pukulan lonceng: beberapa parsial khas lonceng (hum, prime, tierce minor, quint, nominal…)
-// yang meluruh eksponensial — parsial tinggi lebih cepat hilang.
-const PARTIALS: [ratio: number, gain: number, decay: number][] = [
+type Partials = [ratio: number, gain: number, decay: number][];
+
+/** Satu pukulan: kumpulan parsial sinus yang meluruh eksponensial (parsial tinggi lebih cepat hilang). */
+function struck(c: AudioContext, out: AudioNode, partials: Partials, freq: number, at: number, length: number, volume: number) {
+  for (const [ratio, gain, decay] of partials) {
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq * ratio;
+    const dur = Math.max(0.08, length * decay);
+    g.gain.setValueAtTime(0, at);
+    g.gain.linearRampToValueAtTime(volume * gain, at + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    osc.connect(g).connect(out);
+    osc.start(at);
+    osc.stop(at + dur + 0.05);
+  }
+}
+
+/** Semburan derau sangat pendek yang disaring — "klik" mekanisme palu / detak mekanis. */
+function noiseClick(c: AudioContext, out: AudioNode, at: number, volume: number, freq = 2600, q = 3, len = 0.025) {
+  const n = Math.floor(c.sampleRate * len);
+  const buf = c.createBuffer(1, n, c.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  const bp = c.createBiquadFilter();
+  bp.type = "bandpass";
+  bp.frequency.value = freq;
+  bp.Q.value = q;
+  const g = c.createGain();
+  g.gain.value = volume;
+  src.connect(bp).connect(g).connect(out);
+  src.start(at);
+}
+
+const semis = (n: number) => Math.pow(2, n / 12);
+
+// ---------------- Lonceng & gong ----------------
+
+// Lonceng menara: hum, prime, tierce minor, quint, nominal…
+const BELL: Partials = [
   [0.5, 0.35, 1.0],
   [1, 0.55, 0.8],
   [1.2, 0.3, 0.55],
@@ -41,27 +98,106 @@ const PARTIALS: [ratio: number, gain: number, decay: number][] = [
   [2.51, 0.12, 0.3],
   [3.01, 0.08, 0.22],
 ];
+// Batang logam jam pendulum (getar bebas, tidak harmonis: 1 · 2,76 · 5,40) → "ting" chime rod.
+const ROD: Partials = [
+  [1, 0.6, 1],
+  [2.76, 0.22, 0.45],
+  [5.4, 0.08, 0.2],
+];
+// Gong spiral jam lemari: fundamental panjang + parsial logam cepat hilang + "detune" berdenyut.
+const GONG: Partials = [
+  [1, 0.7, 1],
+  [1.006, 0.35, 0.95],
+  [2.02, 0.25, 0.55],
+  [2.93, 0.14, 0.35],
+  [4.18, 0.07, 0.2],
+];
+// Bilah sisir kotak musik: bening, parsial atas jauh (≈ 6,27×).
+const TINE: Partials = [
+  [1, 0.7, 1],
+  [2, 0.12, 0.5],
+  [6.27, 0.06, 0.15],
+];
 
-function strike(c: AudioContext, out: AudioNode, freq: number, at: number, length: number, volume: number) {
-  for (const [ratio, gain, decay] of PARTIALS) {
-    const osc = c.createOscillator();
-    const g = c.createGain();
-    osc.type = "sine";
-    osc.frequency.value = freq * ratio;
-    const dur = length * decay;
-    g.gain.setValueAtTime(0, at);
-    g.gain.linearRampToValueAtTime(volume * gain, at + 0.008);
-    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-    osc.connect(g).connect(out);
-    osc.start(at);
-    osc.stop(at + dur + 0.05);
+// Westminster Quarters (E mayor), oktaf dasar 4: G♯4, F♯4, E4, B3.
+const W = { Gs: 415.3, Fs: 369.99, E: 329.63, B: 246.94 };
+const PHRASES = [
+  [W.Gs, W.Fs, W.E, W.B],
+  [W.E, W.Gs, W.Fs, W.B],
+  [W.E, W.Fs, W.Gs, W.E],
+  [W.Gs, W.E, W.Fs, W.B],
+  [W.B, W.Fs, W.Gs, W.E],
+];
+
+type BellPreset = {
+  melody: Partials;
+  /** pengali oktaf melodi (1 = oktaf 4) */
+  octave: number;
+  /** panjang gema not melodi & not terakhir frasa (detik) */
+  noteLen: number;
+  lastLen: number;
+  /** jarak not & jeda antarfrasa (detik) */
+  note: number;
+  phraseGap: number;
+  hour: Partials;
+  hourFreq: number;
+  hourLen: number;
+  /** jarak antar-dentang jam (detik) */
+  gap: number;
+  clicks: boolean;
+  gain: number;
+};
+
+const PRESETS: Record<BellStyle, BellPreset> = {
+  // jam lemari / jam dinding
+  pendulum: { melody: ROD, octave: 2, noteLen: 1.9, lastLen: 2.6, note: 0.5, phraseGap: 0.7, hour: GONG, hourFreq: 130.81, hourLen: 4.5, gap: 1.7, clicks: true, gain: 0.3 },
+  // lonceng menara (Big Ben)
+  tower: { melody: BELL, octave: 1, noteLen: 2.4, lastLen: 3.2, note: 0.62, phraseGap: 0.85, hour: BELL, hourFreq: 164.81, hourLen: 6, gap: 2.6, clicks: false, gain: 0.28 },
+  // kotak musik
+  musicbox: { melody: TINE, octave: 4, noteLen: 1.4, lastLen: 1.9, note: 0.34, phraseGap: 0.45, hour: TINE, hourFreq: 1318.5, hourLen: 1.8, gap: 0.9, clicks: false, gain: 0.26 },
+};
+
+/**
+ * Bunyikan bel jam sesuai pengaturan: (opsional) frasa 2–5 Westminster, lalu dentang sebanyak `hour12`.
+ * Mengembalikan lama total (detik) supaya animasi menara bisa disesuaikan; 0 bila audio belum diizinkan.
+ */
+export function ringHour(hour12: number): number {
+  const c = getCtx();
+  if (!c || c.state !== "running") return 0;
+  const s = getSoundSettings().bell;
+  const p = PRESETS[s.style] ?? PRESETS.pendulum;
+  const shift = semis(s.pitch);
+  const tempo = 1 / Math.max(0.3, s.tempo); // tempo besar = jarak kecil
+  const decay = s.decay;
+
+  const out = c.createGain();
+  out.gain.value = p.gain * s.volume;
+  out.connect(c.destination);
+
+  let t = c.currentTime + 0.15;
+  if (s.melody) {
+    if (p.clicks) noiseClick(c, out, t - 0.1, 0.08);
+    const note = p.note * tempo;
+    for (const phrase of PHRASES.slice(1)) {
+      phrase.forEach((f, i) => {
+        if (p.clicks) noiseClick(c, out, t + i * note - 0.012, 0.05);
+        struck(c, out, p.melody, f * p.octave * shift, t + i * note, (i === 3 ? p.lastLen : p.noteLen) * decay, 0.55);
+      });
+      t += note * 4 + p.phraseGap * tempo;
+    }
+    t += 0.9 * tempo;
   }
+  const gap = p.gap * tempo;
+  for (let i = 0; i < hour12; i++) {
+    if (p.clicks) noiseClick(c, out, t + i * gap - 0.015, 0.1);
+    struck(c, out, p.hour, p.hourFreq * shift, t + i * gap, p.hourLen * decay, 0.95);
+  }
+  return t - c.currentTime + (hour12 - 1) * gap + p.hourLen * decay * 0.8;
 }
 
 /**
- * Bel pergantian sesi Pomodoro.
- * "break" = sesi fokus selesai → 3 dentang menurun (waktunya istirahat);
- * "focus" = istirahat selesai → 2 dentang menaik (kembali bekerja).
+ * Bel pergantian sesi Pomodoro (lonceng meja, tidak ikut pengaturan).
+ * "break" = sesi fokus selesai → 3 dentang menurun; "focus" = istirahat selesai → 2 dentang menaik.
  */
 export function ding(kind: "break" | "focus" = "focus") {
   const c = getCtx();
@@ -71,57 +207,65 @@ export function ding(kind: "break" | "focus" = "focus") {
   out.connect(c.destination);
   const t = c.currentTime + 0.05;
   const notes = kind === "break" ? [987.77, 783.99, 659.25] : [659.25, 987.77];
-  notes.forEach((f, i) => strike(c, out, f, t + i * 0.5, 2.6, 0.6));
+  notes.forEach((f, i) => struck(c, out, BELL, f, t + i * 0.5, 2.6, 0.6));
 }
 
-/** Detak jam meja (tik / tok berselang) untuk timer Pomodoro — klik pendek & pelan. */
+// ---------------- Detak ----------------
+
+/** Satu detak sesuai gaya pengaturan. `tock` = ketukan kedua (sedikit lebih rendah), berselang dengan "tik". */
+function playTick(c: AudioContext, style: TickStyle, pitch: number, volume: number, tock: boolean, at: number) {
+  const shift = semis(pitch) * (tock ? 0.8 : 1);
+  const out = c.createGain();
+  out.gain.value = volume;
+  out.connect(c.destination);
+  const env = (osc: OscillatorNode, peak: number, len: number) => {
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(peak, at + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    osc.connect(g).connect(out);
+    osc.start(at);
+    osc.stop(at + len + 0.02);
+  };
+  if (style === "desk") {
+    // jam meja: klik segitiga pendek
+    const osc = c.createOscillator();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(1800 * shift, at);
+    osc.frequency.exponentialRampToValueAtTime(900 * shift, at + 0.03);
+    env(osc, 0.09, 0.045);
+  } else if (style === "pendulum") {
+    // pendulum kayu: "tok" rendah berbobot + sedikit derau gesekan
+    const osc = c.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(620 * shift, at);
+    osc.frequency.exponentialRampToValueAtTime(300 * shift, at + 0.06);
+    env(osc, 0.22, 0.09);
+    noiseClick(c, out, at, 0.08, 1400 * shift, 1.5, 0.02);
+  } else if (style === "click") {
+    // mekanis: klik derau tajam
+    noiseClick(c, out, at, 0.35, 3200 * shift, 4, 0.015);
+  } else {
+    // lembut: denting sinus kecil
+    const osc = c.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = 1000 * shift;
+    env(osc, 0.05, 0.06);
+  }
+}
+
+/** Detak Pomodoro (tik / tok berselang), mengikuti pengaturan detik. */
 export function tick(tock = false) {
   const c = getCtx();
   if (!c || c.state !== "running") return;
-  const t = c.currentTime;
-  const osc = c.createOscillator();
-  const g = c.createGain();
-  osc.type = "triangle";
-  osc.frequency.setValueAtTime(tock ? 1400 : 1800, t);
-  osc.frequency.exponentialRampToValueAtTime(tock ? 700 : 900, t + 0.03);
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(0.06, t + 0.003);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
-  osc.connect(g).connect(c.destination);
-  osc.start(t);
-  osc.stop(t + 0.06);
+  const s = getSoundSettings().tick;
+  playTick(c, s.style, s.pitch, s.volume, tock, c.currentTime);
 }
 
-// Nada Westminster Quarters pada lonceng kuarter Big Ben (E mayor): G♯4, F♯4, E4, B3.
-const N = { Gs: 415.3, Fs: 369.99, E: 329.63, B: 246.94 };
-const PHRASES = [
-  [N.Gs, N.Fs, N.E, N.B],
-  [N.E, N.Gs, N.Fs, N.B],
-  [N.E, N.Fs, N.Gs, N.E],
-  [N.Gs, N.E, N.Fs, N.B],
-  [N.B, N.Fs, N.Gs, N.E],
-];
-const GREAT_BELL = 164.81; // E3
-
-/**
- * Bunyikan lonceng jam: frasa 2–5 Westminster Quarters, jeda, lalu dentang sebanyak `hour12`.
- * Mengembalikan lama total (detik) supaya animasi menara bisa disesuaikan; 0 bila audio belum diizinkan.
- */
-export function ringHour(hour12: number): number {
+/** Contoh detak untuk halaman pengaturan: 4 detak (tik-tok-tik-tok). */
+export function previewTicks() {
   const c = getCtx();
-  if (!c || c.state !== "running") return 0;
-  const out = c.createGain();
-  out.gain.value = 0.22;
-  out.connect(c.destination);
-
-  let t = c.currentTime + 0.1;
-  const NOTE = 0.62;
-  for (const phrase of PHRASES.slice(1)) {
-    phrase.forEach((f, i) => strike(c, out, f, t + i * NOTE, i === 3 ? 3.2 : 2.4, 0.5));
-    t += NOTE * 4 + 0.85;
-  }
-  t += 1.2;
-  const GAP = 2.6;
-  for (let i = 0; i < hour12; i++) strike(c, out, GREAT_BELL, t + i * GAP, 6, 0.9);
-  return t - c.currentTime + (hour12 - 1) * GAP + 4;
+  if (!c || c.state !== "running") return;
+  const s = getSoundSettings().tick;
+  for (let i = 0; i < 4; i++) playTick(c, s.style, s.pitch, s.volume, i % 2 === 1, c.currentTime + 0.05 + i);
 }

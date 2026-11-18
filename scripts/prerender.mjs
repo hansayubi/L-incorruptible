@@ -16,6 +16,9 @@ const ROUTES = [
   { url: "/contact", file: "contact/index.html" },
   { url: "/changelog", file: "changelog/index.html" },
   { url: "/calendar", file: "calendar/index.html" },
+  { url: "/settings", file: "settings/index.html" },
+  { url: "/alayyubi-group", file: "alayyubi-group/index.html" },
+  { url: "/alayyubi", file: "alayyubi/index.html" },
   // halaman hobi: satu per entri di content/hobbies.json
   ...JSON.parse(await readFile(path.join(root, "content/hobbies.json"), "utf-8")).map((h) => ({
     url: `/hobbies/${h.slug}`,

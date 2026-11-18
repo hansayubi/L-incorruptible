@@ -24,6 +24,9 @@ const TITLES: Record<string, string | undefined> = {
   "/contact": "Contact",
   "/changelog": "Edition Notes",
   "/calendar": "Calendar",
+  "/settings": "Settings",
+  "/alayyubi-group": "Alayyubi Group",
+  "/alayyubi": "Alayyubi",
 };
 
 export function titleForPath(pathname: string): string {

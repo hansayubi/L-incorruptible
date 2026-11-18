@@ -94,6 +94,33 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - Writing memuat "Journal" hanya sebagai catatan ("disimpan pribadi") — isi `private/journal.json` TIDAK PERNAH ditampilkan.
 - Catatan dev: file .tsx BARU kadang belum dipindai Tailwind (folder OneDrive) → kelas tak ter-generate; restart `npm run dev`.
 
+## Halaman Alayyubi Group (`/alayyubi-group`)
+- Dibuka dari "Alayyubi Group ›" di judul Commercial Projects (`section.orgTo` di profile.json → Link di Dispatch.tsx).
+- Data `content/alayyubi-group.json` (struktur Hobby), halaman `GroupPage` di HobbyPage.tsx (kerangka TopicPage, kicker "The Business Desk").
+  Bagian dengan `fromProfile: "Alayyubi Group"` diisi otomatis dari proyek komersial grup di profile.json (`getGroupPage()`, content.ts)
+  → usaha baru cukup ditambah di Commercial Projects. "About the Group" = ringkasan; profil lengkap grup belum ditulis user
+  (JANGAN mengarang sejarah/visi grup).
+
+## Halaman marga Alayyubi (`/alayyubi`)
+- Dibuka dari "Alayyubi" (tulisan tangan, `nameScript`) di baris "By …" halaman depan (`ScriptName` di HomePage.tsx, kini `<Link>`).
+- Data `content/alayyubi.json`, halaman `FamilyPage` (HobbyPage.tsx, kicker "The Family Name"). Isi dari user: marga diinisiasi
+  sendiri oleh Hans (bukan warisan); terinspirasi Salahuddin Al-Ayyubi (Dinasti Ayyubiyah, dinamai dari ayahnya Najmuddin Ayyub)
+  dan nilai-nilai kisah Nabi Ayyub; visi = bagian dari pembaharu dunia Islam, misi = dampak positif bagi kemajuan umat.
+  Tegaskan PENGHORMATAN, bukan klaim keturunan.
+- Lambang keluarga: `public/img/alayyubi-emblem.png` (900px, dipotong dari file asli user 5767px; kaligrafi Kufi persegi,
+  teratai 8 kelopak, deretan buku). Bagian "The Emblem" (setelah "The Name") = TAFSIRAN REDAKSI per unsur
+  (Kufi persegi, bintang 8 sudut/Rub el Hizb, teratai 8 kelopak ↔ kesabaran Nabi Ayyub, lingkaran ganda, buku ↔ Iqra', warna),
+  ditandai sebagai satu penafsiran. Bunyi kaligrafi Kufi BELUM diketahui — jangan ditebak; tanyakan user. Tampil di bawah kicker "The Family Name", di atas judul, lewat `emblem: { src, caption }` pada data halaman (TopicPage).
+- Bagian "Family Members" (setelah The Emblem) = SILSILAH (`layout: tree`, `TreeLayout` di HobbyPage.tsx, garis via CSS `.ftree`):
+  Siti Walimah (Alayyubi) [id walimah] → Nurhanif Shiddiq Agustian Alayyubi [id hans, `highlight` = pendiri, tautan ke /] →
+  "Heirs to come" [`pending`, bingkai putus-putus]. Istri [id wife, `spouse: hans`, `pending`, belum ada/nama belum diisi]: "Lady of the House of Alayyubi" + `body`
+  "Awaited, in God's good time." (`body` tampil miring kecil di kotak). Ibu = "Mother of the founder" (BUKAN Matriarch —
+  kepala keluarga adalah Hans: "Founder & Head of the House"). Pasangan tampil di
+  kanan simpulnya (sm+) atau di bawahnya (mobile), disambung garis ganda; tidak ikut alur induk→anak. Anggota baru = entri dengan `id` + `parent` (id orang tua); saudara
+  sekandung = beberapa entri dengan parent yang sama → otomatis bercabang.
+- Bagian "The Family's Works" (karya/produk keluarga): (1) nama marga yang diwariskan ke keturunan, (2) Alayyubi Group sebagai
+  salah satu AMAL USAHA keluarga (tautan `to`). Halaman grup menautkan balik ke /alayyubi. Entri hobi/halaman mendukung `to` (judul jadi Link).
+
 ## Halaman belajar (`/learning/:slug`)
 - Data: `content/learning.json` (struktur sama dengan hobbies.json, tipe `Hobby`); helper `getLearningPages/getLearningPage`.
   Halaman: `LearningPage` di `src/pages/HobbyPage.tsx` — hobi & belajar memakai kerangka `TopicPage` yang sama (kicker beda).
@@ -175,11 +202,21 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 ## Big Ben (hiasan pojok kanan bawah)
 - `src/components/BigBen.tsx` (w-28/lg:w-32, dipasang di App.tsx, layar md ke atas, `data-snapshot-skip`, tidak ikut dicetak): Menara Elizabeth SVG,
   jarum jam/menit/detik dari `useServerNow()` + `wibParts()` (WIB). Menit 00 (toleransi 5 dtk, sekali per jam) → `ringHour()`.
-- `src/lib/chime.ts`: Web Audio, tanpa file. Westminster Quarters frasa 2–5 (G♯4 F♯4 E4 B3) + Great Bell E3 sebanyak jam (1–12).
+- `src/lib/chime.ts`: Web Audio, tanpa file. Suara JAM PENDULUM (permintaan user): Westminster frasa 2–5 pada chime rods
+  (G♯5 F♯5 E5 B4, parsial batang 1·2,76·5,40, gema pendek) + gong spiral C3 sebanyak jam (1–12, jeda 1,7 dtk) + klik palu.
   Audio baru diizinkan setelah interaksi pertama pengunjung (`unlockAudio` di pointerdown/keydown) — tanpa itu dilewati diam-diam.
 - Klik menara = mute/unmute. Tombol × = sembunyikan menara saja (lonceng TETAP berbunyi kecuali di-mute). Klik jam WIB di masthead (`LiveClock`, kini tombol)
   = tampilkan/sembunyikan lagi. Keduanya di `src/lib/bigben-store.ts` (localStorage `bigben-muted` / `bigben-hidden`,
   useSyncExternalStore, snapshot server = false → aman untuk hidrasi).
+
+## Pengaturan suara (`/settings`)
+- `src/pages/SettingsPage.tsx` (tautan di Footer, di samping Timeline). Per pengunjung, localStorage `sound-settings`
+  (`src/lib/sound-settings.ts`: `useSoundSettings()`, `getSoundSettings()` untuk kode non-React, `sound.setBell/setTick/reset*`).
+- Bel jam (Big Ben): gaya `pendulum` (bawaan: chime rods + gong spiral + klik palu) | `tower` (lonceng menara) | `musicbox`;
+  melodi Westminster on/off; pitch (semiton ±12), tempo (×0,6–1,6), panjang gema (×0,5–2), volume. Preset di `PRESETS` (chime.ts).
+- Detik Pomodoro: `desk` (bawaan) | `pendulum` (tok kayu) | `click` (mekanis) | `soft`; pitch & volume. `previewTicks()` = 4 detak.
+- chime.ts membaca pengaturan SETIAP kali berbunyi (tanpa muat ulang). Tombol Putar pakai `ensureAudio()` (menunggu resume).
+  `ding()` (bel pergantian sesi Pomodoro) tidak ikut pengaturan.
 
 ## Cetak Surat Kabar (PNG)
 - Tombol di footer (`src/components/PrintButton.tsx`) mengunduh PNG seluruh isi halaman persis seperti di layar,

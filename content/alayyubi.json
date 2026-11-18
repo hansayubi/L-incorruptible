@@ -1,0 +1,452 @@
+{
+  "slug": "alayyubi",
+  "title": "Alayyubi",
+  "intro": {
+    "en": "A family name, founded by Hans as a compass for life.",
+    "id": "Sebuah nama marga, didirikan Hans sebagai kompas hidup.",
+    "fr": "Un nom de famille, fondé par Hans comme boussole de vie.",
+    "ja": "ハンスが人生の羅針盤として創始した家名。",
+    "shk": "A family name, founded by Hans to be a compass for life."
+  },
+  "emblem": {
+    "src": "/img/alayyubi-emblem.png",
+    "caption": {
+      "en": "The Alayyubi emblem",
+      "id": "Lambang Alayyubi",
+      "fr": "L'emblème des Alayyubi",
+      "ja": "Alayyubiの紋章",
+      "shk": "The Arms of Alayyubi"
+    }
+  },
+  "sections": [
+    {
+      "heading": {
+        "en": "The Name",
+        "id": "Nama Marga",
+        "fr": "Le nom",
+        "ja": "家名",
+        "shk": "Of the Name"
+      },
+      "summary": {
+        "en": "Alayyubi is a family name initiated by Hans himself. It was not inherited but chosen: a name meant to give direction, vision and mission to Hans's own life and to the family that will carry it.",
+        "id": "Alayyubi adalah nama marga yang diinisiasi langsung oleh Hans. Nama ini tidak diwariskan, melainkan dipilih: sebuah nama yang dimaksudkan menjadi arah, visi, dan misi bagi hidup Hans sendiri dan bagi keluarga yang kelak menyandangnya.",
+        "fr": "Alayyubi est un nom de famille fondé par Hans lui-même. Il n'a pas été hérité mais choisi : un nom destiné à donner une direction, une vision et une mission à la vie de Hans et à la famille qui le portera.",
+        "ja": "Alayyubiはハンス自身が創始した家名である。受け継いだのではなく選んだ名であり、ハンス自身の人生と、この名を継ぐ家族に方向・ビジョン・使命を与えるためのものだ。",
+        "shk": "Alayyubi is a family name begun by Hans himself. 'Twas not inherited but chosen: a name to lend direction, vision, and purpose unto Hans's own life, and unto the family that shall bear it."
+      },
+      "layout": "list",
+      "entries": [],
+      "placeholders": 0
+    },
+    {
+      "heading": {
+        "en": "The Emblem",
+        "id": "Lambang",
+        "fr": "L'emblème",
+        "ja": "紋章",
+        "shk": "Of the Arms"
+      },
+      "summary": {
+        "en": "An editor's reading of the emblem, element by element. It is one interpretation only; the meaning the family itself gives it comes first.",
+        "id": "Tafsiran redaksi atas lambang ini, unsur demi unsur. Ini hanya satu penafsiran; makna yang diberikan keluarga sendiri tetap yang utama.",
+        "fr": "Une lecture de l'emblème par la rédaction, élément par élément. Ce n'est qu'une interprétation ; le sens que lui donne la famille passe avant tout.",
+        "ja": "編集部による紋章の読み解きを、要素ごとに記す。あくまで一つの解釈であり、一族自身が与える意味が何より優先される。",
+        "shk": "A reading of the arms by the printer's hand, part by part. 'Tis but one interpretation; the meaning the house itself giveth cometh first."
+      },
+      "layout": "list",
+      "expandable": true,
+      "entries": [
+        {
+          "title": {
+            "en": "The Square Kufic Inscription",
+            "id": "Kaligrafi Kufi Persegi",
+            "fr": "L'inscription en coufique carré",
+            "ja": "角型クーフィー体の銘",
+            "shk": "The Square Kufic Inscription"
+          },
+          "note": {
+            "en": "The heart of the emblem",
+            "id": "Jantung lambang",
+            "fr": "Le cœur de l'emblème",
+            "ja": "紋章の中心",
+            "shk": "The heart of the arms"
+          },
+          "body": {
+            "en": "Square Kufic is among the most disciplined forms of Arabic calligraphy: every stroke keeps to a grid. Set at the centre, it reads as an identity held in order and steadfastness, a name built on clear structure rather than flourish.",
+            "id": "Kufi persegi termasuk bentuk kaligrafi Arab yang paling disiplin: setiap goresannya tunduk pada kisi. Diletakkan di tengah, ia terbaca sebagai identitas yang dijaga dalam keteraturan dan keteguhan, sebuah nama yang dibangun di atas struktur yang jelas, bukan hiasan.",
+            "fr": "Le coufique carré est l'une des formes les plus rigoureuses de la calligraphie arabe : chaque trait suit une grille. Placé au centre, il se lit comme une identité tenue dans l'ordre et la constance, un nom bâti sur une structure claire plutôt que sur l'ornement.",
+            "ja": "角型クーフィー体は、すべての線が格子に従う、アラビア書道の中でも最も規律ある書体の一つである。中央に置かれたそれは、秩序と不動の中に保たれた自己、装飾ではなく明快な構造の上に築かれた名として読める。",
+            "shk": "Square Kufic is among the most disciplined of the Arabic hands: each stroke keepeth to a grid. Set at the centre, it readeth as a self held in order and steadfastness, a name built upon plain structure and not upon flourish."
+          }
+        },
+        {
+          "title": {
+            "en": "The Eight-Pointed Star",
+            "id": "Bintang Bersudut Delapan",
+            "fr": "L'étoile à huit branches",
+            "ja": "八芒星",
+            "shk": "The Star of Eight Points"
+          },
+          "note": {
+            "en": "A square crossed with a diamond",
+            "id": "Persegi yang bertumpuk dengan belah ketupat",
+            "fr": "Un carré croisé d'un losange",
+            "ja": "正方形と菱形の重なり",
+            "shk": "A square crossed with a lozenge"
+          },
+          "body": {
+            "en": "Behind the calligraphy, a square and a turned square overlap into an eight-pointed star, a figure long loved in Islamic art and recalling the Rub el Hizb. It suggests balance in every direction, and faith as the frame that holds the name in place.",
+            "id": "Di balik kaligrafi, sebuah persegi dan persegi yang diputar saling bertumpuk membentuk bintang bersudut delapan, bentuk yang lama dicintai dalam seni Islam dan mengingatkan pada Rub el Hizb. Ia menyiratkan keseimbangan ke segala arah, dan iman sebagai bingkai yang menjaga nama itu tetap pada tempatnya.",
+            "fr": "Derrière la calligraphie, un carré et un carré pivoté se superposent en une étoile à huit branches, figure chère à l'art islamique qui rappelle le Rub el Hizb. Elle évoque l'équilibre en toutes directions, et la foi comme le cadre qui maintient le nom à sa place.",
+            "ja": "書の背後で、正方形と45度回した正方形が重なり、八芒星をなしている。イスラーム美術で古くから好まれ、ルブ・アル＝ヒズブを思わせる形だ。あらゆる方向への均衡と、名をあるべき場所に留める枠としての信仰を示唆している。",
+            "shk": "Behind the writing, a square and a turned square do overlap into a star of eight points, a figure long beloved in Islamic art and calling to mind the Rub el Hizb. It speaketh of balance in every quarter, and of faith as the frame that holdeth the name in its place."
+          }
+        },
+        {
+          "title": {
+            "en": "The Eight-Petalled Lotus",
+            "id": "Teratai Berkelopak Delapan",
+            "fr": "Le lotus à huit pétales",
+            "ja": "八弁の蓮",
+            "shk": "The Lotus of Eight Petals"
+          },
+          "note": {
+            "en": "Blooming through hardship",
+            "id": "Mekar melewati kesulitan",
+            "fr": "Fleurir à travers l'épreuve",
+            "ja": "苦難を経て咲く",
+            "shk": "Blooming through hardship"
+          },
+          "body": {
+            "en": "Around the star opens a flower of eight petals. The lotus rises clean out of muddy water, an apt picture of the patience of the Prophet Ayyub: what blooms is what endured. Its eight petals answer the eight points of the star.",
+            "id": "Di sekeliling bintang mekar bunga berkelopak delapan. Teratai tumbuh bersih dari air yang berlumpur, gambaran yang pas bagi kesabaran Nabi Ayyub: yang mekar adalah yang bertahan. Delapan kelopaknya menjawab delapan sudut bintang.",
+            "fr": "Autour de l'étoile s'ouvre une fleur à huit pétales. Le lotus s'élève, pur, d'une eau boueuse : belle image de la patience du prophète Ayyoub, car ce qui fleurit est ce qui a tenu bon. Ses huit pétales répondent aux huit branches de l'étoile.",
+            "ja": "星の周りには八弁の花が開く。蓮は泥水から清らかに伸びる。預言者アイユーブの忍耐を表すのにふさわしい姿であり、咲くのは耐え抜いたものだ。八枚の花弁は星の八つの先端に呼応している。",
+            "shk": "Around the star openeth a flower of eight petals. The lotus riseth clean out of muddy water, a fit picture of the patience of the Prophet Ayyub: that which bloometh is that which endured. Its eight petals answer the eight points of the star."
+          }
+        },
+        {
+          "title": {
+            "en": "The Double Circle",
+            "id": "Lingkaran Ganda",
+            "fr": "Le double cercle",
+            "ja": "二重の円",
+            "shk": "The Double Ring"
+          },
+          "note": {
+            "en": "Unity and continuity",
+            "id": "Kesatuan dan kesinambungan",
+            "fr": "Unité et continuité",
+            "ja": "結束と継承",
+            "shk": "Unity and continuance"
+          },
+          "body": {
+            "en": "A double ring encloses the whole: the family as one circle, and the name passing unbroken from one generation to the next.",
+            "id": "Sebuah cincin ganda melingkupi semuanya: keluarga sebagai satu lingkaran, dan nama yang diwariskan tanpa terputus dari satu generasi ke generasi berikutnya.",
+            "fr": "Un double anneau enserre l'ensemble : la famille comme un seul cercle, et le nom transmis sans rupture d'une génération à l'autre.",
+            "ja": "二重の輪が全体を包む。一つの円としての家族、そして世代から世代へと途切れずに受け継がれる名である。",
+            "shk": "A double ring encloseth the whole: the house as one circle, and the name passing unbroken from one generation unto the next."
+          }
+        },
+        {
+          "title": {
+            "en": "The Books",
+            "id": "Deretan Buku",
+            "fr": "Les livres",
+            "ja": "書物",
+            "shk": "The Books"
+          },
+          "note": {
+            "en": "Knowledge as the foundation",
+            "id": "Ilmu sebagai fondasi",
+            "fr": "Le savoir pour fondement",
+            "ja": "礎としての知",
+            "shk": "Learning as the foundation"
+          },
+          "body": {
+            "en": "Books stand on either side like pillars. Knowledge is the ground the family stands on and the means of the renewal its mission calls for, echoing the first word revealed: Iqra', read.",
+            "id": "Buku-buku berdiri di kedua sisi bagaikan pilar. Ilmu adalah pijakan keluarga sekaligus sarana pembaharuan yang diamanatkan misinya, selaras dengan wahyu pertama: Iqra', bacalah.",
+            "fr": "Des livres se dressent de part et d'autre comme des piliers. Le savoir est le sol sur lequel se tient la famille et l'instrument du renouveau que sa mission appelle, en écho au premier mot révélé : Iqra', lis.",
+            "ja": "両側には書物が柱のように立つ。知は一族が立つ大地であり、その使命が求める刷新の手段でもある。最初に啓示された言葉「イクラア（読め）」にも響き合う。",
+            "shk": "Books stand upon either side like pillars. Learning is the ground the house standeth on, and the means of the renewal its purpose calleth for, echoing the first word revealed: Iqra', read."
+          }
+        },
+        {
+          "title": {
+            "en": "The Colours",
+            "id": "Warna",
+            "fr": "Les couleurs",
+            "ja": "色",
+            "shk": "The Colours"
+          },
+          "note": {
+            "en": "Restraint and dignity",
+            "id": "Kesahajaan dan martabat",
+            "fr": "Retenue et dignité",
+            "ja": "節度と品格",
+            "shk": "Restraint and dignity"
+          },
+          "body": {
+            "en": "Stone and parchment tones on a deep, dark ground: quiet, unadorned and made to last, more like an engraving than an ornament.",
+            "id": "Warna batu dan perkamen di atas latar gelap yang dalam: tenang, bersahaja, dan dibuat untuk bertahan lama, lebih mirip ukiran daripada hiasan.",
+            "fr": "Des tons de pierre et de parchemin sur un fond sombre et profond : sobres, sans apprêt et faits pour durer, plus proches de la gravure que de l'ornement.",
+            "ja": "深く暗い地に、石と羊皮紙の色。静かで飾らず、長く残るために作られている。装飾というより彫刻に近い。",
+            "shk": "Hues of stone and parchment upon a deep, dark ground: quiet, unadorned, and made to last, liker an engraving than an ornament."
+          }
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Family Members",
+        "id": "Anggota Keluarga",
+        "fr": "Les membres de la famille",
+        "ja": "家族",
+        "shk": "Members of the House"
+      },
+      "summary": {
+        "en": "The family tree of those who carry the Alayyubi name, beginning with its founder.",
+        "id": "Silsilah mereka yang menyandang nama Alayyubi, berawal dari pendirinya.",
+        "fr": "L'arbre généalogique de celles et ceux qui portent le nom Alayyubi, à partir de son fondateur.",
+        "ja": "Alayyubiの名を担う人々の家系図。創始者から始まる。",
+        "shk": "The family tree of those that bear the name of Alayyubi, beginning with its founder."
+      },
+      "layout": "tree",
+      "entries": [
+        {
+          "title": "Siti Walimah (Alayyubi)",
+          "note": {
+            "en": "Mother of the founder",
+            "id": "Ibunda pendiri",
+            "fr": "Mère de Hans",
+            "ja": "創始者の母",
+            "shk": "Mother of the founder"
+          },
+          "id": "walimah"
+        },
+        {
+          "title": "Nurhanif Shiddiq Agustian Alayyubi",
+          "to": "/",
+          "note": {
+            "en": "Founder & Head of the House",
+            "id": "Pendiri & Kepala Keluarga",
+            "fr": "À l'origine du nom & chef de la maison",
+            "ja": "創始者・当主",
+            "shk": "Founder & Head of the House"
+          },
+          "id": "hans",
+          "parent": "walimah",
+          "highlight": true
+        },
+        {
+          "id": "wife",
+          "spouse": "hans",
+          "pending": true,
+          "title": {
+            "en": "Lady of the House of Alayyubi",
+            "id": "Nyonya Rumah Alayyubi",
+            "fr": "Dame de la maison Alayyubi",
+            "ja": "Alayyubi家の奥方",
+            "shk": "Lady of the House of Alayyubi"
+          },
+          "note": {
+            "en": "Wife of the founder",
+            "id": "Istri pendiri",
+            "fr": "Épouse de Hans",
+            "ja": "創始者の妻",
+            "shk": "Wife of the founder"
+          },
+          "body": {
+            "en": "Awaited, in God's good time.",
+            "id": "Dinanti, pada waktu terbaik dari Allah.",
+            "fr": "Attendue, au temps que Dieu voudra.",
+            "ja": "神の定めた良き時を待つ。",
+            "shk": "Awaited, in God's good time."
+          }
+        },
+        {
+          "id": "heirs",
+          "parent": "hans",
+          "pending": true,
+          "title": {
+            "en": "Heirs to come",
+            "id": "Keturunan yang akan datang",
+            "fr": "Les héritiers à venir",
+            "ja": "これから生まれる継承者",
+            "shk": "Heirs yet to come"
+          },
+          "note": {
+            "en": "The generations who will carry the name",
+            "id": "Generasi yang akan menyandang nama ini",
+            "fr": "Les générations qui porteront le nom",
+            "ja": "この名を担う後の世代",
+            "shk": "The generations that shall bear the name"
+          }
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Origins",
+        "id": "Asal-Usul",
+        "fr": "Les origines",
+        "ja": "由来",
+        "shk": "Whence It Cometh"
+      },
+      "summary": {
+        "en": "Two figures stand behind the name. Click each to read why.",
+        "id": "Dua sosok berdiri di balik nama ini. Klik masing-masing untuk membaca alasannya.",
+        "fr": "Deux figures se tiennent derrière ce nom. Cliquez sur chacune pour en lire la raison.",
+        "ja": "この名の背後には二人の人物がいる。それぞれをクリックすると理由が開く。",
+        "shk": "Two figures stand behind the name. Touch each to read the reason thereof."
+      },
+      "layout": "list",
+      "expandable": true,
+      "entries": [
+        {
+          "title": {
+            "en": "Saladin (Ṣalāḥ ad-Dīn al-Ayyūbī)",
+            "id": "Salahuddin Al-Ayyubi",
+            "fr": "Saladin (Ṣalāḥ ad-Dīn al-Ayyūbī)",
+            "ja": "サラーフッディーン（サラディン）",
+            "shk": "Saladin (Ṣalāḥ ad-Dīn al-Ayyūbī)"
+          },
+          "note": {
+            "en": "Founder of the Ayyubid dynasty",
+            "id": "Pendiri Dinasti Ayyubiyah",
+            "fr": "Fondateur de la dynastie ayyoubide",
+            "ja": "アイユーブ朝の創始者",
+            "shk": "Founder of the Ayyubid dynasty"
+          },
+          "body": {
+            "en": "Hans has long been deeply fascinated by Saladin, the sultan who founded the Ayyubid dynasty, a house named after his father, Najm ad-Din Ayyub. The name Alayyubi, “of the Ayyubids”, borrows the name of that dynasty, as a tribute rather than a claim of descent.",
+            "id": "Sejak lama Hans sangat terobsesi pada Salahuddin Al-Ayyubi, sultan pendiri Dinasti Ayyubiyah, wangsa yang dinamai dari ayahnya, Najmuddin Ayyub. Nama Alayyubi, “dari keluarga Ayyubiyah”, meminjam nama dinasti itu, sebagai penghormatan, bukan klaim keturunan.",
+            "fr": "Hans est depuis longtemps profondément fasciné par Saladin, le sultan qui fonda la dynastie ayyoubide, maison nommée d'après son père, Najm ad-Din Ayyoub. Le nom Alayyubi, « des Ayyoubides », emprunte le nom de cette dynastie, en hommage et non comme une revendication de descendance.",
+            "ja": "ハンスは長年、アイユーブ朝を開いたスルタン、サラーフッディーンに深く心を惹かれてきた。アイユーブ朝はその父ナジュムッディーン・アイユーブの名にちなむ。Alayyubi（「アイユーブ家の」）という名はこの王朝の名を借りたもので、血筋を名乗るものではなく敬意の表れである。",
+            "shk": "Hans hath long been most deeply taken with Saladin, the sultan who founded the Ayyubid dynasty, a house named for his father, Najm ad-Din Ayyub. The name Alayyubi, “of the Ayyubids”, doth borrow the name of that dynasty, as a tribute and no claim of descent."
+          }
+        },
+        {
+          "title": {
+            "en": "The Prophet Ayyub (Job)",
+            "id": "Nabi Ayyub",
+            "fr": "Le prophète Ayyoub (Job)",
+            "ja": "預言者アイユーブ（ヨブ）",
+            "shk": "The Prophet Ayyub (Job)"
+          },
+          "note": {
+            "en": "The values in his story",
+            "id": "Nilai-nilai dalam kisahnya",
+            "fr": "Les valeurs de son histoire",
+            "ja": "その物語にある価値",
+            "shk": "The virtues of his tale"
+          },
+          "body": {
+            "en": "The name also honours the values found in the story of the Prophet Ayyub: patience through trial, faith that holds firm when everything is taken away, and gratitude that does not depend on circumstance.",
+            "id": "Nama ini juga menghormati nilai-nilai dalam kisah Nabi Ayyub: kesabaran dalam ujian, iman yang tetap teguh ketika segalanya diambil, dan rasa syukur yang tidak bergantung pada keadaan.",
+            "fr": "Le nom honore aussi les valeurs de l'histoire du prophète Ayyoub : la patience dans l'épreuve, une foi qui tient bon quand tout est retiré, et une gratitude qui ne dépend pas des circonstances.",
+            "ja": "この名は預言者アイユーブの物語にある価値も讃えている。試練の中の忍耐、すべてを失っても揺るがない信仰、境遇に左右されない感謝である。",
+            "shk": "The name doth honour, too, the virtues found in the tale of the Prophet Ayyub: patience in trial, a faith that standeth firm when all is taken, and a thankfulness that hangeth not upon fortune."
+          }
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Vision & Mission",
+        "id": "Visi & Misi",
+        "fr": "Vision & mission",
+        "ja": "ビジョンと使命",
+        "shk": "Vision & Purpose"
+      },
+      "summary": {
+        "en": "What the name asks of those who carry it: the direction Hans has set for his own life and for his family.",
+        "id": "Apa yang diminta nama ini dari penyandangnya: arah yang Hans tetapkan bagi hidupnya sendiri dan bagi keluarganya.",
+        "fr": "Ce que le nom demande à ceux qui le portent : la direction que Hans s'est fixée, pour sa vie et pour sa famille.",
+        "ja": "この名がそれを担う者に求めるもの。ハンスが自らの人生と家族のために定めた方向である。",
+        "shk": "What the name requireth of those who bear it: the course Hans hath set for his own life and for his family."
+      },
+      "layout": "list",
+      "entries": [
+        {
+          "title": {
+            "en": "Vision",
+            "id": "Visi",
+            "fr": "Vision",
+            "ja": "ビジョン",
+            "shk": "Vision"
+          },
+          "note": {
+            "en": "To be part of the renewers of the Islamic world.",
+            "id": "Menjadi bagian dari pembaharu dunia Islam.",
+            "fr": "Faire partie des rénovateurs du monde islamique.",
+            "ja": "イスラーム世界を刷新する者の一員となること。",
+            "shk": "To be counted among the renewers of the Islamic world."
+          }
+        },
+        {
+          "title": {
+            "en": "Mission",
+            "id": "Misi",
+            "fr": "Mission",
+            "ja": "使命",
+            "shk": "Purpose"
+          },
+          "note": {
+            "en": "To bring positive impact for the progress of the Muslim ummah.",
+            "id": "Membawa dampak positif bagi kemajuan umat Islam.",
+            "fr": "Avoir un impact positif sur le progrès de la communauté musulmane.",
+            "ja": "ムスリム共同体（ウンマ）の発展に良い影響をもたらすこと。",
+            "shk": "To bring good effect unto the advancement of the Muslim ummah."
+          }
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "The Family's Works",
+        "id": "Karya Keluarga",
+        "fr": "Les œuvres de la famille",
+        "ja": "一族の営み",
+        "shk": "The Works of the House"
+      },
+      "summary": {
+        "en": "What the Alayyubi family establishes and hands on to those who come after.",
+        "id": "Apa yang didirikan keluarga Alayyubi dan diwariskan kepada generasi sesudahnya.",
+        "fr": "Ce que la famille Alayyubi fonde et transmet à ceux qui viendront après.",
+        "ja": "Alayyubi家が築き、後に続く者へ受け渡していくもの。",
+        "shk": "That which the house of Alayyubi doth establish and hand on to those that come after."
+      },
+      "layout": "list",
+      "entries": [
+        {
+          "title": {
+            "en": "The Family Name",
+            "id": "Nama Marga",
+            "fr": "Le nom de famille",
+            "ja": "家名",
+            "shk": "The Family Name"
+          },
+          "note": {
+            "en": "To be passed down to Hans's descendants, as their surname and as an inheritance of purpose.",
+            "id": "Diwariskan kepada keturunan Hans, sebagai nama marga sekaligus warisan tujuan hidup.",
+            "fr": "Transmis aux descendants de Hans, comme nom de famille et comme héritage de sens.",
+            "ja": "ハンスの子孫へ受け継がれる。姓として、そして生きる目的の遺産として。",
+            "shk": "To be handed down unto Hans's descendants, as their surname and an inheritance of purpose."
+          }
+        },
+        {
+          "title": "Alayyubi Group",
+          "to": "/alayyubi-group",
+          "note": {
+            "en": "One of the family's amal usaha: an enterprise run as a good work, and the house behind Hans's commercial ventures.",
+            "id": "Salah satu amal usaha keluarga, sekaligus rumah bagi usaha-usaha komersial Hans.",
+            "fr": "L'une des amal usaha de la famille, une entreprise menée comme une œuvre de bien, et la maison des projets commerciaux de Hans.",
+            "ja": "一族の「アマル・ウサハ」（善行として営む事業）の一つであり、ハンスの商業プロジェクトを束ねる母体。",
+            "shk": "One of the house's amal usaha, an enterprise kept as a good work, and the roof of Hans's ventures of trade."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -274,6 +274,28 @@
                 }
               }
             ]
+          },
+          {
+            "title": {
+              "en": "Family & Legacy",
+              "id": "Keluarga & Warisan",
+              "fr": "Famille & héritage",
+              "ja": "家族と継承",
+              "shk": "Family & Inheritance"
+            },
+            "items": [
+              {
+                "title": "Alayyubi's Heir",
+                "to": "/alayyubi",
+                "tagline": {
+                  "en": "Living out the family's vision and mission, and preparing the generation that will carry the name.",
+                  "id": "Menjalankan visi dan misi keluarga, serta menyiapkan generasi yang akan menyandang nama ini.",
+                  "fr": "Vivre la vision et la mission de la famille, et préparer la génération qui portera ce nom.",
+                  "ja": "一族のビジョンと使命を生き、この名を継ぐ世代を育てる。",
+                  "shk": "To live out the vision and purpose of the house, and to make ready the generation that shall bear the name."
+                }
+              }
+            ]
           }
         ]
       },
@@ -286,6 +308,7 @@
           "shk": "Works for Commerce"
         },
         "org": "Alayyubi Group",
+        "orgTo": "/alayyubi-group",
         "groups": [
           {
             "title": {

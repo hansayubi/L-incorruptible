@@ -271,5 +271,61 @@
         "shk": "To touch “Anno” in the masthead now openeth a calendar, to be viewed by year, month, sennight, three days, or a single day, marking this day and the present hour by the time of Western Indonesia (WIB)."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 6,
+    "date": "2026-11-18",
+    "headline": {
+      "en": "The House and the Name of Alayyubi",
+      "id": "Rumah dan Nama Alayyubi",
+      "fr": "La maison et le nom d'Alayyubi",
+      "ja": "Alayyubiの家と名",
+      "shk": "The House and the Name of Alayyubi"
+    },
+    "items": [
+      {
+        "en": "“Alayyubi Group” beside Commercial Projects now leads to a page of its own, introducing the group and the ventures it runs.",
+        "id": "Tulisan “Alayyubi Group” di samping Proyek Komersial kini menuju halaman khusus yang memperkenalkan grup dan usaha-usaha di bawahnya.",
+        "fr": "« Alayyubi Group », à côté des Projets commerciaux, mène désormais à une page dédiée qui présente le groupe et ses entreprises.",
+        "ja": "「商業プロジェクト」の横の「Alayyubi Group」から、グループとその事業を紹介する専用ページへ移れるようにした。",
+        "shk": "“Alayyubi Group”, beside the Works for Commerce, now leadeth to a page of its own, setting forth the house and the ventures it keepeth."
+      },
+      {
+        "en": "“Alayyubi” in the byline now opens a page on the family name: its origins in Saladin and the Prophet Ayyub, the vision and mission it carries, and the family's works: the name itself, handed down to descendants, and Alayyubi Group as one of its amal usaha.",
+        "id": "Tulisan “Alayyubi” pada baris penulis kini membuka halaman tentang nama marga itu: asal-usulnya dari Salahuddin Al-Ayyubi dan Nabi Ayyub, visi dan misi yang diembannya, serta karya keluarga: nama marga itu sendiri yang diwariskan kepada keturunan, dan Alayyubi Group sebagai salah satu amal usahanya.",
+        "fr": "« Alayyubi » dans la signature ouvre désormais une page consacrée à ce nom de famille : ses origines, de Saladin au prophète Ayyoub, la vision et la mission qu'il porte, et les œuvres de la famille : le nom lui-même, transmis aux descendants, et Alayyubi Group, l'une de ses amal usaha.",
+        "ja": "署名欄の「Alayyubi」から、この家名を紹介するページへ移れるようにした。サラーフッディーンと預言者アイユーブに由来すること、この名が担うビジョンと使命、そして一族の営み（子孫へ受け継ぐ家名と、アマル・ウサハの一つであるAlayyubi Group）を記している。",
+        "shk": "“Alayyubi” in the byline now openeth a page upon the family name: its springs in Saladin and the Prophet Ayyub, the vision and purpose it beareth, and the works of the house: the name itself, handed down unto descendants, and Alayyubi Group as one of its amal usaha."
+      },
+      {
+        "en": "Personal Projects gains a Family & Legacy column with “Alayyubi's Heir”: living out the family's vision and mission.",
+        "id": "Proyek Pribadi mendapat kolom Keluarga & Warisan dengan “Alayyubi's Heir”: menjalankan visi dan misi keluarga.",
+        "fr": "Les Projets personnels s'enrichissent d'une rubrique Famille & héritage avec « Alayyubi's Heir » : vivre la vision et la mission de la famille.",
+        "ja": "「個人プロジェクト」に「家族と継承」欄を設け、「Alayyubi's Heir」（一族のビジョンと使命を生きること）を加えた。",
+        "shk": "The Works of Mine Own Hand gain a column of Family & Inheritance, with “Alayyubi's Heir”: the living out of the house's vision and purpose."
+      },
+      {
+        "en": "The Alayyubi emblem now crowns the family-name page, with an editor's reading of each of its elements.",
+        "id": "Lambang Alayyubi kini menghiasi halaman nama marga, disertai tafsiran redaksi atas setiap unsurnya.",
+        "fr": "L'emblème des Alayyubi couronne désormais la page du nom de famille, avec une lecture de chacun de ses éléments par la rédaction.",
+        "ja": "家名のページにAlayyubiの紋章を掲げ、各要素についての編集部の読み解きを添えた。",
+        "shk": "The Arms of Alayyubi now crown the page of the family name, with a reading of each part by the printer's hand."
+      },
+      {
+        "en": "The family-name page now shows the Alayyubi family tree: the founder's mother, the founder and head of the house, a place kept for the Lady of the House, and the heirs to come.",
+        "id": "Halaman nama marga kini menampilkan silsilah keluarga Alayyubi: ibunda pendiri, sang pendiri sekaligus kepala keluarga, tempat bagi Nyonya Rumah Alayyubi, dan keturunan yang akan datang.",
+        "fr": "La page du nom de famille présente désormais l'arbre généalogique des Alayyubi : la mère de Hans, Hans, à l'origine du nom et chef de la maison, une place réservée à la Dame de la maison, et les héritiers à venir.",
+        "ja": "家名のページにAlayyubi家の家系図を載せた。創始者の母、創始者にして当主、奥方のための席、そしてこれから生まれる継承者。",
+        "shk": "The page of the family name now showeth the tree of the house of Alayyubi: the founder's mother, the founder and head of the house, a place kept for the Lady of the House, and the heirs yet to come."
+      },
+      {
+        "en": "A new Settings page, linked in the footer, lets each reader tune the sounds: the clock bell (pendulum clock, tower bell or music box, with pitch, tempo, ring length and volume) and the Pomodoro ticking. Big Ben now chimes like a pendulum clock by default.",
+        "id": "Halaman Pengaturan baru, ditautkan di footer, memungkinkan setiap pembaca menyetel bunyi: bel jam (jam pendulum, lonceng menara, atau kotak musik, dengan tinggi nada, tempo, panjang gema, dan volume) serta detik Pomodoro. Big Ben kini secara bawaan berbunyi seperti jam pendulum.",
+        "fr": "Une nouvelle page Réglages, en pied de page, permet à chaque lecteur d'accorder les sons : la cloche de l'horloge (horloge à balancier, cloche de tour ou boîte à musique, avec hauteur, tempo, durée de résonance et volume) et le tic-tac du Pomodoro. Big Ben sonne désormais par défaut comme une horloge à balancier.",
+        "ja": "フッターから開ける設定ページを新設し、時計の鐘（振り子時計・塔の鐘・オルゴール、音の高さ・テンポ・余韻・音量）とポモドーロの秒の音を読者ごとに調整できるようにした。ビッグ・ベンの既定の音色は振り子時計になった。",
+        "shk": "A new page of Settings, linked at the foot, doth let each reader tune the sounds: the bell of the clock (pendulum clock, tower bell, or music box, with pitch, pace, length of ringing, and loudness) and the ticking of the Pomodoro. Big Ben now chimeth by default after the fashion of a pendulum clock."
+      }
+    ]
   }
 ]

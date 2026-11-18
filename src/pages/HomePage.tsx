@@ -1,5 +1,7 @@
 import { Link } from "react-router";
 import { L, LParagraphs, T } from "@/components/i18n/LangProvider";
+import { useLang } from "@/components/i18n/lang-context";
+import { DICT } from "@/lib/i18n";
 import { Masthead } from "@/components/Masthead";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
 import { Dispatch } from "@/components/Dispatch";
@@ -10,14 +12,20 @@ import { usePageTitle } from "@/lib/meta";
 
 // Menulis bagian `script` dari nama dengan huruf tulisan tangan.
 function ScriptName({ name, script }: { name: string; script?: string }) {
+  const { lang } = useLang();
   const at = script ? name.lastIndexOf(script) : -1;
   if (!script || at < 0) return <>{name}</>;
   return (
     <>
       {name.slice(0, at)}
-      <span className="font-script font-normal text-[1.5em] leading-none align-[-0.12em] text-brass px-0.5">
+      {/* nama marga (tulisan tangan) → halaman /alayyubi */}
+      <Link
+        to="/alayyubi"
+        title={DICT[lang]["family.visit"]}
+        className="font-script font-normal text-[1.5em] leading-none align-[-0.12em] text-brass px-0.5 underline decoration-brass/40 decoration-1 underline-offset-[0.15em] hover:text-ink hover:decoration-ink"
+      >
         {script}
-      </span>
+      </Link>
       {name.slice(at + script.length)}
     </>
   );
