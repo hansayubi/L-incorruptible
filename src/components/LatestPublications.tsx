@@ -25,12 +25,13 @@ const fmt = (iso: string, lang: Lang, opts: Intl.DateTimeFormatOptions) =>
 
 function Card({ kicker, title, children }: { kicker: DictKey; title: DictKey; children: ReactNode }) {
   return (
-    <div className="border border-ink bg-paper shadow-[4px_4px_0_rgb(31_30_24_/_0.15)] p-4 sm:p-5">
-      <div className="border-y-[3px] border-double border-ink py-1.5 text-center">
+    // Kertas berasio A4 (210 × 297); kepala tetap, isi yang tak muat digulir di dalam kartu.
+    <div className="aspect-[210/297] flex flex-col border border-ink bg-paper shadow-[4px_4px_0_rgb(31_30_24_/_0.15)] p-4 sm:p-5">
+      <div className="shrink-0 border-y-[3px] border-double border-ink py-1.5 text-center">
         <p className="kicker !text-[0.62rem]"><T k={kicker} /></p>
         <p className="font-display font-black text-xl leading-tight"><T k={title} /></p>
       </div>
-      <div className="mt-3">{children}</div>
+      <div className="paper-scroll mt-3 min-h-0 flex-1 overflow-y-auto pr-1">{children}</div>
     </div>
   );
 }

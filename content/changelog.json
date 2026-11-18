@@ -530,5 +530,26 @@
         "shk": "The right margin of the front page now beareth two notices that scroll with the paper. The Latest Publications set forth the author’s own writings by their kind, newest first: Writings for the Journal, the cases of ENTJ and of the thesis among them, and Opinions, yet to come. The Proclamations, a letter to the readers, tell this month’s holidays and feasts from the calendar of Indonesia, and the next to come."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 13,
+    "date": "2026-11-19",
+    "headline": {
+      "en": "Notices Cut to A4",
+      "id": "Pengumuman Berukuran A4",
+      "fr": "Des encarts au format A4",
+      "ja": "A4判のお知らせ",
+      "shk": "Notices Cut to A4"
+    },
+    "items": [
+      {
+        "en": "Latest Publications and Announcements are now printed on sheets in A4 proportion; when a notice runs long, its contents scroll within the sheet.",
+        "id": "Publikasi Terbaru dan Surat Pengumuman kini dicetak di lembar berproporsi A4; bila isinya panjang, isinya dapat digulir di dalam lembar.",
+        "fr": "« Dernières publications » et « Annonces » sont désormais imprimées sur des feuilles au format A4 ; quand un encart s’allonge, son contenu défile à l’intérieur de la feuille.",
+        "ja": "「最新の刊行物」と「お知らせ」をA4の比率の紙に刷るようにした。内容が長い場合は紙の中でスクロールする。",
+        "shk": "The Latest Publications and the Proclamations are now printed upon sheets in the measure of A4; when a notice runneth long, its matter scrolleth within the sheet."
+      }
+    ]
   }
 ]
