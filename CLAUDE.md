@@ -125,6 +125,11 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   Ilustrasi → tautan luar Art Flows ON (`href` pada entri = tab baru, ↗). Mengajar → Dapodik & PIP (fakta dari cv.json).
 - Prerender & judul tab ("Portfolio: <bidang>") otomatis dari JSON. Bidang baru = cukup tambah entri.
 
+## Hall of Fame (`/hall-of-fame`)
+- Tautan "— Hall of Fame —" tepat di bawah judul besar masthead (`Masthead.tsx`). Data `content/hall-of-fame.json` (struktur Hobby):
+  "The Laurels" (penghargaan, placeholder) & "Milestones" (No. I = Sarjana Manajemen UMB 2025, tautan ke studi kasus skripsi).
+  Halaman `HallOfFamePage` (HobbyPage.tsx, kicker "The Honours Roll"). Isi hanya pencapaian nyata dari user — JANGAN mengarang.
+
 ## Halaman Sertifikat (`/certificates`)
 - Data `content/certificates.json` (struktur Hobby, layout gallery): "Diplomas" (ijazah) & "Certifications". Halaman
   `CertificatesPage` (HobbyPage.tsx, kicker "Credentials on Record"), tautan di Footer. Gambar di `public/img/certificates/`.

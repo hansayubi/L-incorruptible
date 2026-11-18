@@ -1,0 +1,95 @@
+{
+  "slug": "hall-of-fame",
+  "title": {
+    "en": "Hall of Fame",
+    "id": "Hall of Fame",
+    "fr": "Panthéon",
+    "ja": "殿堂",
+    "shk": "The Hall of Fame"
+  },
+  "intro": {
+    "en": "The achievements worth hanging on the wall: honours, milestones and work that made its mark.",
+    "id": "Pencapaian yang layak dipajang di dinding: penghargaan, tonggak, dan karya yang meninggalkan jejak.",
+    "fr": "Les réussites dignes d’être accrochées au mur : distinctions, étapes marquantes et travaux qui ont laissé leur empreinte.",
+    "ja": "壁に掲げるに値する成果。受賞、節目、そして足跡を残した仕事。",
+    "shk": "The feats worthy to hang upon the wall: honours, milestones, and works that left their mark."
+  },
+  "sections": [
+    {
+      "heading": {
+        "en": "The Laurels",
+        "id": "Penghargaan",
+        "fr": "Les lauriers",
+        "ja": "栄誉",
+        "shk": "The Laurels"
+      },
+      "summary": {
+        "en": "Awards, prizes and recognitions, each with its year and, where there is one, proof.",
+        "id": "Penghargaan, juara, dan pengakuan, masing-masing dengan tahun dan, bila ada, buktinya.",
+        "fr": "Prix, distinctions et reconnaissances, chacun avec son année et, s’il y en a une, sa preuve.",
+        "ja": "受賞や表彰。それぞれに年と、あれば証拠を添える。",
+        "shk": "Honours, prizes, and acknowledgements, each with its year and, where such there be, its proof."
+      },
+      "layout": "list",
+      "expandable": true,
+      "entries": [],
+      "placeholders": 3
+    },
+    {
+      "heading": {
+        "en": "Milestones",
+        "id": "Tonggak",
+        "fr": "Étapes marquantes",
+        "ja": "節目",
+        "shk": "Milestones"
+      },
+      "summary": {
+        "en": "The turning points on the road so far.",
+        "id": "Titik-titik penting di sepanjang jalan sejauh ini.",
+        "fr": "Les tournants du chemin parcouru jusqu’ici.",
+        "ja": "これまでの道のりの転機。",
+        "shk": "The turnings of the road thus far."
+      },
+      "layout": "list",
+      "expandable": true,
+      "entries": [
+        {
+          "title": {
+            "en": "Bachelor of Management",
+            "id": "Sarjana Manajemen",
+            "fr": "Licence en management",
+            "ja": "経営学士",
+            "shk": "Bachelor of Management"
+          },
+          "note": {
+            "en": "Universitas Muhammadiyah Bandung · 2025",
+            "id": "Universitas Muhammadiyah Bandung · 2025",
+            "fr": "Universitas Muhammadiyah Bandung · 2025",
+            "ja": "ムハマディヤ・バンドン大学 · 2025年",
+            "shk": "Universitas Muhammadiyah Bandung · 2025"
+          },
+          "body": {
+            "en": "Graduated with a concentration in human resource management; the thesis studied organisational culture, work motivation and teacher performance.",
+            "id": "Lulus dengan konsentrasi manajemen sumber daya manusia; skripsinya meneliti budaya organisasi, motivasi kerja, dan kinerja guru.",
+            "fr": "Diplômé avec une spécialisation en gestion des ressources humaines ; le mémoire portait sur la culture organisationnelle, la motivation au travail et la performance des enseignants.",
+            "ja": "人的資源管理を専攻して卒業した。卒業論文では組織文化、ワークモチベーション、教員のパフォーマンスを研究した。",
+            "shk": "Graduated in the governance of folk; the thesis studied the culture of the house, the will to labour, and the performance of teachers."
+          },
+          "links": [
+            {
+              "label": {
+                "en": "Read the case study",
+                "id": "Baca studi kasusnya",
+                "fr": "Lire l’étude de cas",
+                "ja": "ケーススタディを読む",
+                "shk": "Read the study of the case"
+              },
+              "href": "/articles/thesis-teacher-performance"
+            }
+          ]
+        }
+      ],
+      "placeholders": 2
+    }
+  ]
+}

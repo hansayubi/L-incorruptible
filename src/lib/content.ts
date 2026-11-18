@@ -6,6 +6,7 @@ import learningJson from "../../content/learning.json";
 import portfolioJson from "../../content/portfolio.json";
 import certificatesJson from "../../content/certificates.json";
 import articlesJson from "../../content/articles.json";
+import hallOfFameJson from "../../content/hall-of-fame.json";
 import timelineJson from "../../content/timeline.json";
 import { DEFAULT_LANG, pick } from "./i18n";
 import type { Article, Hobby, HobbyEntry, Profile, TimelineYear } from "./types";
@@ -40,6 +41,12 @@ export function getArticles(): Article[] {
 }
 export function getArticle(slug: string | undefined): Article | undefined {
   return articles.find((a) => a.slug === slug);
+}
+
+// Halaman Hall of Fame (/hall-of-fame): sorotan pencapaian, struktur Hobby. Tautan di bawah judul masthead.
+const hallOfFamePage = hallOfFameJson as unknown as Hobby;
+export function getHallOfFamePage(): Hobby {
+  return hallOfFamePage;
 }
 
 // Halaman sertifikat (/certificates): ijazah & sertifikasi, struktur Hobby (layout gallery).

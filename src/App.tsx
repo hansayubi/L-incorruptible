@@ -11,7 +11,7 @@ import ArticlePage from "@/pages/ArticlePage";
 import CalendarPage from "@/pages/CalendarPage";
 import ChangelogPage from "@/pages/ChangelogPage";
 import ContactPage from "@/pages/ContactPage";
-import HobbyPage, { CertificatesPage, FamilyPage, GroupPage, LearningPage, PortfolioPage } from "@/pages/HobbyPage";
+import HobbyPage, { CertificatesPage, HallOfFamePage, FamilyPage, GroupPage, LearningPage, PortfolioPage } from "@/pages/HobbyPage";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import SettingsPage from "@/pages/SettingsPage";
@@ -46,6 +46,7 @@ export function App() {
               <Route path="/alayyubi-group" element={<GroupPage />} />
               <Route path="/alayyubi" element={<FamilyPage />} />
               <Route path="/certificates" element={<CertificatesPage />} />
+              <Route path="/hall-of-fame" element={<HallOfFamePage />} />
               <Route path="/articles/:slug" element={<ArticlePage />} />
               <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/portfolio/:slug" element={<PortfolioPage />} />

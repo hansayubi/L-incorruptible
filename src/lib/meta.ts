@@ -28,6 +28,7 @@ const TITLES: Record<string, string | undefined> = {
   "/alayyubi-group": "Alayyubi Group",
   "/alayyubi": "Alayyubi",
   "/certificates": "Certificates",
+  "/hall-of-fame": "Hall of Fame",
 };
 
 export function titleForPath(pathname: string): string {

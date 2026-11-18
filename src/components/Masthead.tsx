@@ -47,9 +47,18 @@ export function Masthead({ title, motto, location }: Props) {
         </Link>
       </div>
       <div className="rule-double" />
-      <h1 className="font-masthead text-[clamp(2.4rem,12vw,6rem)] leading-none py-4 sm:py-6 break-words">
+      <h1 className="font-masthead text-[clamp(2.4rem,12vw,6rem)] leading-none pt-4 sm:pt-6 pb-1 break-words">
         {title}
       </h1>
+      {/* "— Hall of Fame —" → sorotan pencapaian */}
+      <p className="pb-3 sm:pb-4">
+        <Link
+          to="/hall-of-fame"
+          className="kicker !text-[0.7rem] sm:!text-xs hover:!text-ink underline-offset-4 decoration-brass hover:underline"
+        >
+          — <T k="hof.link" /> —
+        </Link>
+      </p>
       <div className="rule-thin" />
       <p className="py-2 italic text-sm sm:text-base text-olive">
         “<L v={motto} />”

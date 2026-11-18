@@ -11,6 +11,7 @@ import {
   getLearningPage,
   getLearningPages,
   getCertificatesPage,
+  getHallOfFamePage,
   getPortfolio,
   getPortfolios,
 } from "@/lib/content";
@@ -89,21 +90,24 @@ function Credit({ credit }: { credit: NonNullable<HobbyEntry["credit"]> }) {
   );
 }
 
-/** Tautan luar di rincian entri (mis. repositori kode), dibuka di tab baru. */
+/** Tautan di rincian entri: path "/..." = halaman website (›), selain itu situs luar di tab baru (↗). */
 function EntryLinks({ links }: { links: NonNullable<HobbyEntry["links"]> }) {
+  const cls = "font-bold underline decoration-brass/40 underline-offset-4 hover:text-brass hover:decoration-brass";
   return (
     <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
       {links.map((l) => (
         <li key={l.href}>
-          <a
-            href={l.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-bold underline decoration-brass/40 underline-offset-4 hover:text-brass hover:decoration-brass"
-          >
-            <L v={l.label} />
-            <span aria-hidden className="ml-1 text-brass">↗</span>
-          </a>
+          {l.href.startsWith("/") ? (
+            <Link to={l.href} className={cls}>
+              <L v={l.label} />
+              <span aria-hidden className="ml-1 text-brass">›</span>
+            </Link>
+          ) : (
+            <a href={l.href} target="_blank" rel="noopener noreferrer" className={cls}>
+              <L v={l.label} />
+              <span aria-hidden className="ml-1 text-brass">↗</span>
+            </a>
+          )}
           {l.note && (
             <span className="ml-2 italic text-umber">
               <L v={l.note} />
@@ -554,6 +558,11 @@ export function GroupPage() {
 /** /alayyubi — halaman nama marga Alayyubi (content/alayyubi.json). */
 export function FamilyPage() {
   return <TopicPage page={getFamilyPage()} all={[]} base="" kicker="family.kicker" others="hobby.others" />;
+}
+
+/** /hall-of-fame — sorotan pencapaian (content/hall-of-fame.json), dibuka dari bawah judul masthead. */
+export function HallOfFamePage() {
+  return <TopicPage page={getHallOfFamePage()} all={[]} base="" kicker="hof.kicker" others="hobby.others" />;
 }
 
 /** /certificates — ijazah & sertifikasi (content/certificates.json). */
