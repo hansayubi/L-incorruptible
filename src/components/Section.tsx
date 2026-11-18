@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { L, T } from "@/components/i18n/LangProvider";
 import type { DictKey, Localized } from "@/lib/i18n";
+import { learningProgress } from "@/lib/content";
 import type { Item, ItemGroup } from "@/lib/types";
 
 export function Section({
@@ -26,7 +27,7 @@ export function Section({
   );
 }
 
-export function ItemList({ items }: { items: Item[] }) {
+export function ItemList({ items, progress = false }: { items: Item[]; progress?: boolean }) {
   if (items.length === 0) {
     return <p className="italic text-umber"><T k="list.empty" /></p>;
   }
@@ -48,14 +49,39 @@ export function ItemList({ items }: { items: Item[] }) {
           {item.note && (
             <p className="text-sm text-olive leading-relaxed"><L v={item.note} /></p>
           )}
+          {progress && item.to?.startsWith("/learning/") && <PathProgress slug={item.to.slice("/learning/".length)} />}
         </li>
       ))}
     </ul>
   );
 }
 
+/** Progres learning path (topik dicentang) + tahap yang sedang berjalan, di bawah item kolom Learning Path. */
+function PathProgress({ slug }: { slug: string }) {
+  const p = learningProgress(slug);
+  if (!p) return null;
+  return (
+    <div className="mt-1.5">
+      <div className="h-1 bg-fog/70" role="progressbar" aria-valuenow={p.pct} aria-valuemin={0} aria-valuemax={100}>
+        <div className="h-full bg-brass" style={{ width: `${p.pct}%` }} />
+      </div>
+      <p className="mt-1 flex justify-between gap-3 text-[0.68rem] uppercase tracking-[0.12em] text-umber">
+        <span className="truncate">
+          {p.current && (
+            <>
+              <T k="learning.now" />: <L v={p.current.title} />
+            </>
+          )}
+        </span>
+        <span className="tabular-nums shrink-0">{p.pct}%</span>
+      </p>
+    </div>
+  );
+}
+
 /** Daftar item per kategori: subjudul kecil berwarna brass di atas tiap kelompok. */
-export function GroupedItemList({ groups }: { groups: ItemGroup[] }) {
+/** `progress` = tampilkan progress bar learning path (kolom Learning Path saja). */
+export function GroupedItemList({ groups, progress = false }: { groups: ItemGroup[]; progress?: boolean }) {
   if (groups.length === 0) return <ItemList items={[]} />;
   return (
     <div className="space-y-6">
@@ -64,7 +90,7 @@ export function GroupedItemList({ groups }: { groups: ItemGroup[] }) {
           <p className="font-display font-bold italic text-brass text-sm border-b border-fog pb-1 mb-2.5">
             <L v={g.category} />
           </p>
-          <ItemList items={g.items} />
+          <ItemList items={g.items} progress={progress} />
         </div>
       ))}
     </div>

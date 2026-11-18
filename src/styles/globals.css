@@ -18,8 +18,9 @@ html:lang(ja) i {
 
 /* Palet: klasik abad 20 — era Victoria & revolusi industri */
 @theme inline {
-  --color-paper: #fcfcfc;
-  --color-fog: #d1d0d0;
+  --color-paper: #f5eedc; /* kertas koran: krem sepia terang */
+  --color-parchment: #ebdfc4; /* latar di luar lembar koran: sepia sedikit lebih tua */
+  --color-fog: #d6cab2;
   --color-brass: #775735;
   --color-ink: #1f1e18;
   --color-olive: #39372a;
@@ -160,7 +161,13 @@ html::-webkit-scrollbar {
    Garis tipis hitam + bayangan 10% hanya di sisi kiri & kanan (y-offset 0, spread negatif → atas/bawah bersih).
    Di layar selebar kolom (mobile) garis & bayangan disembunyikan karena menempel ke tepi layar. */
 .page-sheet {
-  /* tanpa latar sendiri: serat kertas di <body> tetap menyambung */
+  /* lembar koran: krem sepia terang di atas latar parchment, serat kertas tetap halus */
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(rgb(31 30 24 / 0.03) 1px, transparent 1px),
+    radial-gradient(rgb(119 87 53 / 0.03) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
   border-inline: 1px solid var(--color-ink);
   box-shadow:
     -10px 0 18px -10px rgb(0 0 0 / 0.1),
@@ -260,6 +267,10 @@ html::-webkit-scrollbar {
   }
 }
 @media print {
+  body::before,
+  .page-sheet::before {
+    display: none;
+  }
   .bigben {
     display: none !important;
   }
@@ -274,11 +285,11 @@ html::-webkit-scrollbar {
 }
 
 body {
-  background-color: var(--color-paper);
-  /* serat kertas koran yang sangat halus */
+  background-color: var(--color-parchment);
+  /* serat kertas yang sangat halus */
   background-image:
     radial-gradient(rgb(31 30 24 / 0.035) 1px, transparent 1px),
-    radial-gradient(rgb(119 87 53 / 0.03) 1px, transparent 1px);
+    radial-gradient(rgb(119 87 53 / 0.035) 1px, transparent 1px);
   background-size: 3px 3px, 7px 7px;
   background-position: 0 0, 1px 2px;
   color: var(--color-ink);
@@ -532,23 +543,59 @@ body {
    (md/lg) membaca lebar desktop. Di kertas A4 biasa (~720px) website jatuh ke layout tablet.
    Hanya elemen melayang yang disembunyikan: scrollbar halaman & popover musik. */
 /* ---- Tampilan: berwarna / hitam-putih (/settings → Tampilan, src/lib/display-settings.ts) ---- */
-/* Logo media sosial berwarna merek; ikut warna teks saat hover. */
-.social-btn .social-icon {
+/* Logo media sosial berwarna merek (var --brand diset per logo). */
+.social-icon {
   color: var(--brand);
-}
-.social-btn:hover .social-icon {
-  color: currentColor;
 }
 /* Foto, gambar & ikon hitam-putih */
 html[data-display="mono-media"] :is(img, video, canvas, svg) {
   filter: grayscale(1);
 }
-html[data-display="mono-media"] .social-btn .social-icon {
+html[data-display="mono-media"] .social-icon {
   color: currentColor;
 }
 /* Seluruh halaman hitam-putih (filter di <html> tidak mengganggu elemen position:fixed) */
 html[data-display="mono-all"] {
   filter: grayscale(1);
+}
+
+/* ---- Efek buku tua (halus): granul kertas, tepi menguning, bercak noda waktu ----
+   Lapisan fixed di belakang konten (z-index -1 di atas latar <body>), tidak menangkap klik dan tidak ikut dicetak. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 95% at 50% 45%, transparent 62%, rgb(120 84 40 / 0.16) 100%),
+    radial-gradient(circle at 12% 18%, rgb(150 105 50 / 0.07) 0, transparent 7%),
+    radial-gradient(circle at 86% 72%, rgb(150 105 50 / 0.06) 0, transparent 6%),
+    radial-gradient(circle at 70% 12%, rgb(150 105 50 / 0.05) 0, transparent 4%),
+    radial-gradient(circle at 24% 84%, rgb(150 105 50 / 0.05) 0, transparent 5%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.12 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto, auto, auto, auto, auto, 220px 220px;
+  opacity: 0.9;
+}
+/* Lembar koran ikut sedikit menguning di tepinya */
+.page-sheet {
+  position: relative;
+}
+.page-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgb(130 92 45 / 0.07), transparent 4%, transparent 96%, rgb(130 92 45 / 0.07)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.12 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: auto, 220px 220px;
+  opacity: 0.3;
+}
+.page-sheet > * {
+  position: relative;
+  z-index: 1;
 }
 
 @media print {

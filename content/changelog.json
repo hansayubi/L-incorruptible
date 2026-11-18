@@ -460,5 +460,40 @@
         "shk": "The Settings gain a panel of Display: readers may keep the paper in full colour, turn likenesses and icons black and white, or print the whole page in shades of grey."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 11,
+    "date": "2026-11-19",
+    "headline": {
+      "en": "Sepia Pages, Learning Paths, and the CV Brought Up to Date",
+      "id": "Halaman Sepia, Jalur Belajar, dan CV Diperbarui",
+      "fr": "Pages sépia, parcours d’apprentissage et CV mis à jour",
+      "ja": "セピアの紙面、学びの道、刷新した履歴書",
+      "shk": "Pages of Sepia, Paths of Learning, and the CV Brought Up to Date"
+    },
+    "items": [
+      {
+        "en": "The paper is now printed on light sepia stock over a slightly deeper parchment, with a gentle old-book finish: fine grain, faintly yellowed edges and the odd foxing spot.",
+        "id": "Surat kabar ini kini dicetak di atas kertas sepia terang dengan latar perkamen yang sedikit lebih tua, dan sentuhan buku tua yang lembut: serat halus, tepi yang sedikit menguning, dan bercak noda waktu yang samar.",
+        "fr": "Le journal est désormais imprimé sur un papier sépia clair, posé sur un parchemin un peu plus soutenu, avec une discrète patine de vieux livre : grain fin, bords légèrement jaunis et quelques rousseurs.",
+        "ja": "本紙を淡いセピアの紙に刷り、少し濃い羊皮紙色の地に載せた。細かな紙の粒、わずかに黄ばんだ縁、かすかなしみなど、古書の風合いを控えめに加えている。",
+        "shk": "The paper is now printed upon light sepia stock, laid over a parchment somewhat deeper, with a gentle finish of an old book: fine grain, edges faintly yellowed, and here and there a spot of foxing."
+      },
+      {
+        "en": "Currently Learning becomes Learning Path, and every path now has its own page and roadmap with a progress bar on the front page: AI & Data Science, HR Analytics (now separate), Full Stack Web Development from roadmap.sh, and Digital Illustration.",
+        "id": "Sedang Dipelajari kini menjadi Jalur Belajar, dan setiap jalur punya halaman serta peta jalannya sendiri dengan progress bar di halaman depan: AI & Data Science, HR Analytics (kini terpisah), Full Stack Web Development dari roadmap.sh, dan Ilustrasi Digital.",
+        "fr": "« En cours d’apprentissage » devient « Parcours d’apprentissage », et chaque parcours a désormais sa page et sa feuille de route, avec une barre de progression en une : IA et science des données, Analyse RH (désormais à part), Développement web full stack d’après roadmap.sh, et Illustration numérique.",
+        "ja": "「いま学んでいること」を「学びの道」に改め、各分野に専用のページとロードマップを設け、一面に進捗バーを表示した。AIとデータサイエンス、HRアナリティクス（分離）、roadmap.shに基づくフルスタック・ウェブ開発、デジタルイラストである。",
+        "shk": "Now a-Learning becometh the Path of Learning, and every path hath now its own page and map, with a bar of progress upon the front page: AI & Data Science, HR Analytics (now set apart), the Whole Craft of Web Building from roadmap.sh, and Illustration by Digital Means."
+      },
+      {
+        "en": "The CVs on the Contact page now match the portfolio: a new Web Development version that states plainly how the sites are built with AI assistance, the undergraduate thesis and its results in the HR Analytics, Data Scientist and Teacher versions, and Art Flow’s ON in the Illustrator version.",
+        "id": "CV di halaman Kontak kini sejalan dengan portofolio: versi baru Pengembangan Web yang menyatakan terus terang bahwa situs-situsnya dibangun dengan bantuan AI, skripsi beserta hasilnya di versi HR Analytics, Data Scientist, dan Guru, serta Art Flow’s ON di versi Ilustrator.",
+        "fr": "Les CV de la page Contact suivent désormais le portfolio : une nouvelle version Développement web qui dit franchement que les sites sont construits avec l’aide de l’IA, le mémoire de licence et ses résultats dans les versions Analyse RH, Data Scientist et Enseignement, et Art Flow’s ON dans la version Illustrateur.",
+        "ja": "連絡先ページの履歴書を作品集にそろえた。サイトをAIの支援で作っていることを率直に記したウェブ開発版を新設し、HRアナリティクス・データサイエンティスト・教師の各版には学士論文とその結果を、イラストレーター版にはArt Flow’s ONを加えた。",
+        "shk": "The CVs upon the page of Contact now accord with the portfolio: a new version for the Building of Web Pages that saith plainly how the sites are wrought with the aid of AI, the bachelor’s thesis and its fruits in the versions for HR Analytics, the Data Scientist, and the Teacher, and Art Flow’s ON in the version for the Illustrator."
+      }
+    ]
   }
 ]

@@ -50,8 +50,11 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 ## Halaman Contact & CV
 - `/contact` (`src/pages/ContactPage.tsx`): kanal kontak bisnis + pratinjau CV (`CvPreview`) + tombol unduh PDF.
 - Data: `content/cv.json`. Bersama: nama, kontak, pendidikan, bahasa. Per versi (`variants`: HR Analytics,
-  Data Scientist, Ilustrator Digital, Guru): label, headline, ringkasan, pengalaman, proyek (opsional), keahlian.
+  Data Scientist, Web Development, Ilustrator Digital, Guru — sejalan dengan bidang Portfolio): label, headline, ringkasan, pengalaman, proyek (opsional), keahlian.
   Tipe & helper: `src/lib/cv.ts`. Halaman: tab versi (baris 1) di atas tab bahasa + tombol unduh (baris 2).
+- Versi Web Development WAJIB jujur: situs dibangun lewat AI-assisted development (Claude Code), user belum menulis kode
+  produksi sendiri, sedang belajar HTML/CSS/JS. Skripsi (hasil regresi) ada di versi HR, Data Scientist, Guru.
+  Tahun masuk kuliah 2021 disimpulkan dari NIM; ilustrator sejak 2021 dari bio situs Art Flow’s ON.
 - CV hanya EN & ID (`CV_LANGS`); website FR/JP → CV EN (Helvetica di PDF tidak punya huruf Jepang). Judul bagian standar ATS di `CV_HEADINGS`.
 - PDF dibuat dengan pdfkit di `src/lib/cv-pdf.ts` (KHUSUS NODE — jangan di-import kode browser):
   saat build ditulis ke `dist/cv/<Nama>-CV-<Versi>-<EN|ID>.pdf` (`cvFiles()`) oleh prerender; saat dev dilayani `server/cv-dev.ts`.
@@ -163,7 +166,13 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - Bagian "The Family's Works" (karya/produk keluarga): (1) nama marga yang diwariskan ke keturunan, (2) Alayyubi Group sebagai
   salah satu AMAL USAHA keluarga (tautan `to`). Halaman grup menautkan balik ke /alayyubi. Entri hobi/halaman mendukung `to` (judul jadi Link).
 
-## Halaman belajar (`/learning/:slug`)
+## Halaman belajar (`/learning/:slug`) = Learning Path
+- Kolom halaman depan "Learning Path" (dulu Currently Learning; kunci `home.learning.lead/word/tail`, kata `word` = tombol Meja Belajar).
+  Item dengan `to: /learning/<slug>` otomatis mendapat progress bar + tahap berjalan (`learningProgress()` di content.ts, `PathProgress` di Section.tsx).
+- Path (urutan learning.json): `data-science` (judul "AI & Data Science", roadmap.sh AI & Data Scientist) · `hr-analytics` (8 tahap,
+  kurikulum usulan redaksi; tanda selesai dari skripsi: regresi, reliabilitas, desain kuesioner) · `fullstack-web` (roadmap.sh Full Stack
+  dari user, 7 tahap + checkpoint; HTML/CSS/JS = progress, sisanya belum — kode situs selama ini ditulis AI) · `digital-illustration`
+  (7 tahap usulan redaksi; Art Flow's ON & commission = selesai). Psikometri tetap item biasa tanpa halaman.
 - Data: `content/learning.json` (struktur sama dengan hobbies.json, tipe `Hobby`); helper `getLearningPages/getLearningPage`.
   Halaman: `LearningPage` di `src/pages/HobbyPage.tsx` — hobi & belajar memakai kerangka `TopicPage` yang sama (kicker beda).
   Prerender & judul tab otomatis dari JSON. Item di "Currently Learning"/"Interests" dengan `to` → judul jadi tautan.
@@ -253,7 +262,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 
 ## Media sosial (halaman Contact) & Tampilan (Settings)
 - `contact.socials` di cv.json (platform, label, handle, url) → kolom "Social Media" di bawah "Open To" (ContactPage.tsx),
-  tombol logo + teks. Logo = path SVG Simple Icons (CC0) di `src/lib/social-icons.ts` (+ warna merek, CSS `.social-btn`).
+  tautan teks (gaya sama dengan kanal kontak) + logo kecil. Logo = path SVG Simple Icons (CC0) di `src/lib/social-icons.ts` (+ warna merek, CSS `.social-icon` / `--brand`).
   Akun diambil dari situs Art Flow's ON milik user (hansayyubi; LinkedIn hansalayyubi).
 - Panel "Display/Tampilan" di /settings (paling atas): `src/lib/display-settings.ts` (localStorage `display-settings`,
   useSyncExternalStore, snapshot server "color") → `<html data-display>`: `color` | `mono-media` (img/svg/video/canvas
@@ -309,9 +318,11 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - `public/` — file statis (favicon)
 
 ## Desain
-- Palet (token Tailwind di `src/styles/globals.css`): `paper #fcfcfc`, `fog #d1d0d0`, `brass #775735`,
+- Palet (token Tailwind di `src/styles/globals.css`): `paper #f5eedc` (lembar koran, sepia terang), `parchment #ebdfc4` (latar luar), `fog #d6cab2`, `brass #775735`,
   `ink #1f1e18`, `olive #39372a`, `olive-deep #2d2c22`, `umber #544b3d`, `moss #454d32` (navbar),
   `gold #d4a72c` (bintang timeline).
+  Efek buku tua (halus): `body::before` fixed (granul feTurbulence, vinyet tepi, bercak foxing) + `.page-sheet::before`;
+  `.page-sheet` kini berlatar paper di atas body parchment. Tidak dicetak saat Ctrl+P.
   Daftar yang sama ada di `src/lib/palette.ts` (ditampilkan di footer) — jaga tetap sinkron
   (catatan: user menulis `544b3`, diasumsikan `#544b3d`).
 - Font (self-host via paket `@fontsource/*`, di-import di `src/main.tsx`; nama family dipetakan di `:root` globals.css):

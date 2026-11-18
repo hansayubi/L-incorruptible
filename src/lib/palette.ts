@@ -1,7 +1,8 @@
 // Palet warna website. Harus sama dengan token di src/app/globals.css.
 export const PALETTE = [
-  { name: "Paper", hex: "#fcfcfc" },
-  { name: "Fog", hex: "#d1d0d0" },
+  { name: "Paper", hex: "#f5eedc" },
+  { name: "Parchment", hex: "#ebdfc4" },
+  { name: "Fog", hex: "#d6cab2" },
   { name: "Brass", hex: "#775735" },
   { name: "Gold", hex: "#d4a72c" },
   { name: "Moss", hex: "#454d32" },

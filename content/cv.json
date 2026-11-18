@@ -85,18 +85,18 @@
   "education": [
     {
       "degree": {
-        "en": "Bachelor's Degree, [Study Program]",
-        "id": "Sarjana (S1), [Program Studi]"
+        "en": "Bachelor of Management (S.M.), Human Resource Management concentration",
+        "id": "Sarjana Manajemen (S.M.), konsentrasi Manajemen Sumber Daya Manusia"
       },
       "school": "Universitas Muhammadiyah Bandung",
       "period": {
-        "en": "[Start Year] – 2025",
-        "id": "[Tahun Masuk] – 2025"
+        "en": "2021 – 2025",
+        "id": "2021 – 2025"
       },
       "notes": [
         {
-          "en": "Thesis: [thesis title]",
-          "id": "Tugas akhir: [judul tugas akhir]"
+          "en": "Thesis: The Influence of Organisational Culture and Work Motivation on Teacher Performance (a study of three Muhammadiyah junior high schools in Cianjur).",
+          "id": "Skripsi: Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Guru (studi pada tiga SMP Muhammadiyah di Cianjur)."
         }
       ]
     }
@@ -186,8 +186,8 @@
             "id": "Jarak jauh"
           },
           "period": {
-            "en": "[Year] – Present",
-            "id": "[Tahun] – Sekarang"
+            "en": "2021 – Present",
+            "id": "2021 – Sekarang"
           },
           "bullets": [
             {
@@ -198,6 +198,30 @@
         }
       ],
       "projects": [
+        {
+          "title": {
+            "en": "Undergraduate Thesis: Organisational Culture, Work Motivation and Teacher Performance",
+            "id": "Skripsi: Budaya Organisasi, Motivasi Kerja, dan Kinerja Guru"
+          },
+          "period": {
+            "en": "2025",
+            "id": "2025"
+          },
+          "bullets": [
+            {
+              "en": "Designed and ran a survey of teachers at three private junior high schools (38 of 57 responded), measuring culture (Robbins & Judge), motivation (McClelland) and performance (Whitmore) on Likert scales.",
+              "id": "Merancang dan menjalankan survei terhadap guru di tiga SMP swasta (38 dari 57 merespons), mengukur budaya (Robbins & Judge), motivasi (McClelland), dan kinerja (Whitmore) dengan skala Likert."
+            },
+            {
+              "en": "Tested validity and reliability (Cronbach's alpha 0.82 - 0.97) and classical assumptions, then fitted a multiple linear regression in SPSS: R² = 0.654; organisational culture significant (p < 0.001), work motivation not significant.",
+              "id": "Menguji validitas dan reliabilitas (Cronbach's alpha 0,82 - 0,97) serta asumsi klasik, lalu menyusun regresi linier berganda di SPSS: R² = 0,654; budaya organisasi signifikan (p < 0,001), motivasi kerja tidak signifikan."
+            },
+            {
+              "en": "Published a public case study with an honest review of the study's limitations (small convenience sample, self-reported performance).",
+              "id": "Menerbitkan studi kasus publik beserta tinjauan jujur atas keterbatasannya (sampel kecil seadanya, kinerja dinilai sendiri)."
+            }
+          ]
+        },
         {
           "title": {
             "en": "Personality Test Consistency Study",
@@ -277,8 +301,8 @@
             "id": "Riset"
           },
           "items": {
-            "en": "Critical literature review, cross-source verification",
-            "id": "Kajian literatur kritis, verifikasi lintas sumber"
+            "en": "Survey design, multiple linear regression (SPSS), critical literature review, cross-source verification",
+            "id": "Desain survei, regresi linier berganda (SPSS), telaah pustaka kritis, verifikasi lintas sumber"
           }
         }
       ]
@@ -345,8 +369,8 @@
             "id": "Jarak jauh"
           },
           "period": {
-            "en": "[Year] – Present",
-            "id": "[Tahun] – Sekarang"
+            "en": "2021 – Present",
+            "id": "2021 – Sekarang"
           },
           "bullets": [
             {
@@ -357,6 +381,30 @@
         }
       ],
       "projects": [
+        {
+          "title": {
+            "en": "Undergraduate Thesis: Organisational Culture, Work Motivation and Teacher Performance",
+            "id": "Skripsi: Budaya Organisasi, Motivasi Kerja, dan Kinerja Guru"
+          },
+          "period": {
+            "en": "2025",
+            "id": "2025"
+          },
+          "bullets": [
+            {
+              "en": "Designed and ran a survey of teachers at three private junior high schools (38 of 57 responded), measuring culture (Robbins & Judge), motivation (McClelland) and performance (Whitmore) on Likert scales.",
+              "id": "Merancang dan menjalankan survei terhadap guru di tiga SMP swasta (38 dari 57 merespons), mengukur budaya (Robbins & Judge), motivasi (McClelland), dan kinerja (Whitmore) dengan skala Likert."
+            },
+            {
+              "en": "Tested validity and reliability (Cronbach's alpha 0.82 - 0.97) and classical assumptions, then fitted a multiple linear regression in SPSS: R² = 0.654; organisational culture significant (p < 0.001), work motivation not significant.",
+              "id": "Menguji validitas dan reliabilitas (Cronbach's alpha 0,82 - 0,97) serta asumsi klasik, lalu menyusun regresi linier berganda di SPSS: R² = 0,654; budaya organisasi signifikan (p < 0,001), motivasi kerja tidak signifikan."
+            },
+            {
+              "en": "Published a public case study with an honest review of the study's limitations (small convenience sample, self-reported performance).",
+              "id": "Menerbitkan studi kasus publik beserta tinjauan jujur atas keterbatasannya (sampel kecil seadanya, kinerja dinilai sendiri)."
+            }
+          ]
+        },
         {
           "title": {
             "en": "Data Science Practice Projects",
@@ -415,8 +463,8 @@
             "id": "Statistik & Pengukuran"
           },
           "items": {
-            "en": "Reliability and validity, test norms, test–retest comparison",
-            "id": "Reliabilitas dan validitas, norma tes, perbandingan tes ulang"
+            "en": "Multiple linear regression, hypothesis testing, reliability and validity, test norms, test-retest comparison (SPSS)",
+            "id": "Regresi linier berganda, uji hipotesis, reliabilitas dan validitas, norma tes, perbandingan tes-ulang (SPSS)"
           }
         },
         {
@@ -439,6 +487,172 @@
       ]
     },
     {
+      "id": "web-development",
+      "label": {
+        "en": "Web Development",
+        "id": "Pengembangan Web",
+        "fr": "Développement web",
+        "ja": "ウェブ開発",
+        "shk": "The Building of Web Pages"
+      },
+      "headline": {
+        "en": "AI-Assisted Web Developer | Product & UX Direction | Learning HTML, CSS & JavaScript",
+        "id": "Pengembang Web Berbantuan AI | Arahan Produk & UX | Belajar HTML, CSS & JavaScript"
+      },
+      "summary": {
+        "en": "Builds websites through AI-assisted development: I define the concept, requirements, user experience and content, direct an AI coding assistant (Claude Code) to write the code, then review, test in the browser and iterate until it works. I do not yet write production code unaided; I am learning HTML, CSS and JavaScript to read, adjust and judge the code with growing independence. Two live sites so far, including this portfolio. Bachelor's graduate of Universitas Muhammadiyah Bandung (2025).",
+        "id": "Membangun website lewat pengembangan berbantuan AI: saya menetapkan konsep, kebutuhan, pengalaman pengguna, dan isi, mengarahkan asisten pemrograman AI (Claude Code) untuk menulis kodenya, lalu meninjau, menguji di browser, dan memperbaikinya sampai berjalan. Saya belum menulis kode produksi tanpa bantuan; saya sedang belajar HTML, CSS, dan JavaScript agar makin mandiri membaca, menyesuaikan, dan menilai kode. Sejauh ini dua situs telah tayang, termasuk portofolio ini. Lulusan sarjana Universitas Muhammadiyah Bandung (2025)."
+      },
+      "experience": [
+        {
+          "role": {
+            "en": "Independent Web Builder (AI-assisted)",
+            "id": "Pembuat Web Mandiri (berbantuan AI)"
+          },
+          "org": {
+            "en": "Self-directed projects",
+            "id": "Proyek mandiri"
+          },
+          "place": {
+            "en": "Remote",
+            "id": "Jarak jauh"
+          },
+          "period": {
+            "en": "2026 – Present",
+            "id": "2026 – Sekarang"
+          },
+          "bullets": [
+            {
+              "en": "Plan each site as a product: goals, pages, features, visual direction and copy, written as clear instructions for the AI assistant.",
+              "id": "Merencanakan setiap situs sebagai produk: tujuan, halaman, fitur, arahan visual, dan teks, ditulis sebagai instruksi yang jelas untuk asisten AI."
+            },
+            {
+              "en": "Review the generated changes, test them in the browser on desktop and mobile, report bugs and request fixes until the result matches the brief.",
+              "id": "Meninjau perubahan yang dihasilkan, mengujinya di browser desktop dan seluler, melaporkan bug, dan meminta perbaikan sampai hasilnya sesuai brief."
+            },
+            {
+              "en": "Manage releases with Git and GitHub, keeping private data out of the public repository, and keep a public changelog for every release.",
+              "id": "Mengelola rilis dengan Git dan GitHub, menjaga data pribadi tetap di luar repositori publik, serta mencatat setiap rilis dalam changelog publik."
+            }
+          ]
+        },
+        {
+          "role": {
+            "en": "Teacher & School Operator",
+            "id": "Guru & Operator Sekolah"
+          },
+          "org": "[Nama Sekolah Swasta]",
+          "place": "[Kota], Indonesia",
+          "period": {
+            "en": "[Month Year] – Present",
+            "id": "[Bulan Tahun] – Sekarang"
+          },
+          "bullets": [
+            {
+              "en": "Teach classes at a private school [subject / grade level].",
+              "id": "Mengajar di sekolah swasta [mata pelajaran / jenjang kelas]."
+            },
+            {
+              "en": "Manage school data in Dapodik, the national education database.",
+              "id": "Mengelola data sekolah di Dapodik (Data Pokok Pendidikan)."
+            },
+            {
+              "en": "Administer the Program Indonesia Pintar (PIP) student assistance program.",
+              "id": "Mengurus administrasi Program Indonesia Pintar (PIP) bagi peserta didik."
+            },
+            {
+              "en": "Monitor policy changes and system updates for Dapodik and PIP every week.",
+              "id": "Memantau perubahan kebijakan dan pembaruan sistem Dapodik dan PIP setiap pekan."
+            }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "title": {
+            "en": "L'Incorruptible: Personal Website",
+            "id": "L'Incorruptible: Website Pribadi"
+          },
+          "period": {
+            "en": "2026",
+            "id": "2026"
+          },
+          "bullets": [
+            {
+              "en": "Victorian-newspaper personal site in five languages with a music player, live server-time clock with hourly chimes, Pomodoro study desk, calendar, sound and display settings, PNG page snapshots and PDF CVs generated at build time.",
+              "id": "Website pribadi bergaya surat kabar era Victoria dalam lima bahasa dengan pemutar musik, jam waktu server dengan bel tiap jam, meja belajar Pomodoro, kalender, pengaturan suara dan tampilan, cetak halaman ke PNG, serta CV PDF yang dibuat saat build."
+            },
+            {
+              "en": "Stack: Vite, React, TypeScript, Tailwind CSS; every public page pre-rendered as static HTML.",
+              "id": "Teknologi: Vite, React, TypeScript, Tailwind CSS; setiap halaman publik di-prerender menjadi HTML statis."
+            }
+          ]
+        },
+        {
+          "title": {
+            "en": "Art Flow's ON (artflowson.netlify.app)",
+            "id": "Art Flow's ON (artflowson.netlify.app)"
+          },
+          "period": {
+            "en": "2026",
+            "id": "2026"
+          },
+          "bullets": [
+            {
+              "en": "First web project: showcase and commission site for my digital art brand, with a folder-driven gallery, commission and adoption pages, ratings and comments stored in Supabase, letters exported to PDF, and three languages.",
+              "id": "Proyek web pertama: situs pamer dan commission untuk brand seni digital saya, dengan galeri yang tersusun dari folder, halaman commission dan adopsi, rating dan komentar di Supabase, surat pesanan yang diekspor ke PDF, dan tiga bahasa."
+            },
+            {
+              "en": "Stack: Vite, React, React Router, Tailwind CSS, Supabase; hosted on Netlify.",
+              "id": "Teknologi: Vite, React, React Router, Tailwind CSS, Supabase; di-hosting di Netlify."
+            }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "group": {
+            "en": "AI-Assisted Development",
+            "id": "Pengembangan Berbantuan AI"
+          },
+          "items": {
+            "en": "Claude Code, writing clear requirements and prompts, reviewing and testing generated code",
+            "id": "Claude Code, menulis kebutuhan dan prompt yang jelas, meninjau dan menguji kode hasil AI"
+          }
+        },
+        {
+          "group": {
+            "en": "Product & Design",
+            "id": "Produk & Desain"
+          },
+          "items": {
+            "en": "Product concept, UX and UI direction, multilingual content writing, visual and brand design",
+            "id": "Konsep produk, arahan UX dan UI, penulisan konten multibahasa, desain visual dan brand"
+          }
+        },
+        {
+          "group": {
+            "en": "Stack Worked With",
+            "id": "Teknologi yang Pernah Dipakai"
+          },
+          "items": {
+            "en": "Vite, React, TypeScript, Tailwind CSS, Supabase, Netlify, Git and GitHub",
+            "id": "Vite, React, TypeScript, Tailwind CSS, Supabase, Netlify, Git dan GitHub"
+          }
+        },
+        {
+          "group": {
+            "en": "Currently Learning",
+            "id": "Sedang Dipelajari"
+          },
+          "items": {
+            "en": "HTML, CSS and JavaScript fundamentals",
+            "id": "Dasar HTML, CSS, dan JavaScript"
+          }
+        }
+      ]
+    },
+    {
       "id": "digital-illustrator",
       "label": {
         "en": "Digital Illustrator",
@@ -451,8 +665,8 @@
         "id": "Ilustrator Digital | Freelance"
       },
       "summary": {
-        "en": "Freelance digital illustrator from Indonesia who works independently from home and manages client projects from brief to delivery. Has pictured a career built on independence from the start, with the long-term goal of building an independent business. Balances illustration work with a role as a teacher and school operator, bringing structure and consistency to every project. Bachelor's graduate of Universitas Muhammadiyah Bandung (2025).",
-        "id": "Ilustrator digital freelance dari Indonesia yang bekerja mandiri dari rumah dan mengelola proyek klien dari brief hingga penyerahan hasil. Sejak awal membayangkan karier yang bertumpu pada kemandirian, dengan tujuan jangka panjang membangun usaha sendiri. Menjalankan pekerjaan ilustrasi berdampingan dengan peran sebagai guru dan operator sekolah, sehingga terbiasa bekerja terstruktur dan konsisten. Lulusan sarjana Universitas Muhammadiyah Bandung (2025)."
+        "en": "Freelance digital illustrator from Indonesia, taking art commissions since 2021 and running the digital art brand Art Flow's ON across illustration, graphic design and VTuber models. Works independently from home and manages client projects from brief to delivery. Balances illustration with a role as a teacher and school operator, bringing structure and consistency to every project. Bachelor's graduate of Universitas Muhammadiyah Bandung (2025).",
+        "id": "Ilustrator digital lepas dari Indonesia yang menerima art commission sejak 2021 dan menjalankan brand seni digital Art Flow's ON di bidang ilustrasi, desain grafis, dan model VTuber. Bekerja mandiri dari rumah dan mengelola proyek klien dari brief hingga penyerahan. Menyeimbangkan ilustrasi dengan peran sebagai guru dan operator sekolah, sehingga setiap proyek dikerjakan dengan terstruktur dan konsisten. Lulusan sarjana Universitas Muhammadiyah Bandung (2025)."
       },
       "experience": [
         {
@@ -469,8 +683,8 @@
             "id": "Jarak jauh"
           },
           "period": {
-            "en": "[Year] – Present",
-            "id": "[Tahun] – Sekarang"
+            "en": "2021 – Present",
+            "id": "2021 – Sekarang"
           },
           "bullets": [
             {
@@ -509,17 +723,21 @@
       "projects": [
         {
           "title": {
-            "en": "[Project Title]",
-            "id": "[Judul Proyek]"
+            "en": "Art Flow's ON (artflowson.netlify.app)",
+            "id": "Art Flow's ON (artflowson.netlify.app)"
           },
           "period": {
-            "en": "[Year]",
-            "id": "[Tahun]"
+            "en": "2026",
+            "id": "2026"
           },
           "bullets": [
             {
-              "en": "[Client or personal project: short description, tools, link]",
-              "id": "[Klien atau proyek pribadi: deskripsi singkat, tools, link]"
+              "en": "Founded the brand and its showcase site: logos and posters, landscape, portrait and concept-art illustration, and rig-ready VTuber models, with commission and adoptable-design pages.",
+              "id": "Mendirikan brand dan situs pamerannya: logo dan poster, ilustrasi lanskap, potret, dan concept art, serta model VTuber siap rigging, lengkap dengan halaman commission dan adopsi desain."
+            },
+            {
+              "en": "Site concept, art direction and content by me; built through AI-assisted development.",
+              "id": "Konsep situs, arahan visual, dan isi oleh saya; dibangun lewat pengembangan berbantuan AI."
             }
           ]
         }
@@ -531,8 +749,8 @@
             "id": "Ilustrasi"
           },
           "items": {
-            "en": "Digital illustration, [styles, e.g. character, editorial]",
-            "id": "Ilustrasi digital, [gaya, mis. karakter, editorial]"
+            "en": "Digital illustration (landscape, portrait, concept art), graphic design (logo, poster), VTuber models",
+            "id": "Ilustrasi digital (lanskap, potret, concept art), desain grafis (logo, poster), model VTuber"
           }
         },
         {
@@ -619,8 +837,8 @@
             "id": "Jarak jauh"
           },
           "period": {
-            "en": "[Year] – Present",
-            "id": "[Tahun] – Sekarang"
+            "en": "2021 – Present",
+            "id": "2021 – Sekarang"
           },
           "bullets": [
             {
@@ -657,6 +875,32 @@
             "en": "Illustration, Data Science (in progress)",
             "id": "Ilustrasi, Data Science (sedang dipelajari)"
           }
+        }
+      ],
+      "projects": [
+        {
+          "title": {
+            "en": "Undergraduate Thesis: Organisational Culture, Work Motivation and Teacher Performance",
+            "id": "Skripsi: Budaya Organisasi, Motivasi Kerja, dan Kinerja Guru"
+          },
+          "period": {
+            "en": "2025",
+            "id": "2025"
+          },
+          "bullets": [
+            {
+              "en": "Designed and ran a survey of teachers at three private junior high schools (38 of 57 responded), measuring culture (Robbins & Judge), motivation (McClelland) and performance (Whitmore) on Likert scales.",
+              "id": "Merancang dan menjalankan survei terhadap guru di tiga SMP swasta (38 dari 57 merespons), mengukur budaya (Robbins & Judge), motivasi (McClelland), dan kinerja (Whitmore) dengan skala Likert."
+            },
+            {
+              "en": "Tested validity and reliability (Cronbach's alpha 0.82 - 0.97) and classical assumptions, then fitted a multiple linear regression in SPSS: R² = 0.654; organisational culture significant (p < 0.001), work motivation not significant.",
+              "id": "Menguji validitas dan reliabilitas (Cronbach's alpha 0,82 - 0,97) serta asumsi klasik, lalu menyusun regresi linier berganda di SPSS: R² = 0,654; budaya organisasi signifikan (p < 0,001), motivasi kerja tidak signifikan."
+            },
+            {
+              "en": "Published a public case study with an honest review of the study's limitations (small convenience sample, self-reported performance).",
+              "id": "Menerbitkan studi kasus publik beserta tinjauan jujur atas keterbatasannya (sampel kecil seadanya, kinerja dinilai sendiri)."
+            }
+          ]
         }
       ]
     }

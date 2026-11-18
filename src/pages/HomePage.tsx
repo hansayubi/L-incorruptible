@@ -105,10 +105,11 @@ export default function HomePage() {
                 <StudyDeskButton>
                   <T k="home.learning.word" />
                 </StudyDeskButton>
+                <T k="home.learning.tail" />
               </>
             }
           >
-            <GroupedItemList groups={profile.learning} />
+            <GroupedItemList groups={profile.learning} progress />
           </Section>
         </div>
 

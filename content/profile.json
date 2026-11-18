@@ -336,11 +336,28 @@
       "items": [
         {
           "title": {
-            "en": "Data Science & HR Analytics",
-            "id": "Data Science & HR Analytics",
-            "fr": "Data Science & HR Analytics",
-            "ja": "データサイエンスとHRアナリティクス",
-            "shk": "Data Science & HR Analytics"
+            "en": "AI & Data Science",
+            "id": "AI & Data Science",
+            "fr": "IA et science des données",
+            "ja": "AIとデータサイエンス",
+            "shk": "AI & Data Science"
+          },
+          "note": {
+            "en": "Following the AI & Data Scientist roadmap, from mathematics and statistics to machine learning and MLOps.",
+            "id": "Mengikuti roadmap AI & Data Scientist, dari matematika dan statistik sampai machine learning dan MLOps.",
+            "fr": "Selon la feuille de route AI & Data Scientist, des mathématiques et statistiques à l’apprentissage automatique et au MLOps.",
+            "ja": "AI・データサイエンティストのロードマップに沿い、数学・統計から機械学習、MLOpsまで進む。",
+            "shk": "After the map of the AI & Data Scientist, from mathematics and statistics unto the learning of engines and MLOps."
+          },
+          "to": "/learning/data-science"
+        },
+        {
+          "title": {
+            "en": "HR Analytics",
+            "id": "HR Analytics",
+            "fr": "Analyse RH",
+            "ja": "HRアナリティクス",
+            "shk": "HR Analytics"
           },
           "note": {
             "en": "Weekly hands-on practice in Python (pandas), SQL, statistics, and simple predictive models, applied to HR metrics like turnover and attrition.",
@@ -349,23 +366,24 @@
             "ja": "Python（pandas）、SQL、統計、簡単な予測モデルを毎週実践し、離職率などの人事指標に応用している。",
             "shk": "Weekly practice, hands upon the work, in Python (pandas), SQL, statistics, and simple engines of prediction, applied unto the reckonings of HR, as turnover and attrition."
           },
-          "to": "/learning/data-science"
+          "to": "/learning/hr-analytics"
         },
         {
           "title": {
-            "en": "Coding: HTML, CSS & JavaScript",
-            "id": "Coding: HTML, CSS & JavaScript",
-            "fr": "Programmation : HTML, CSS & JavaScript",
-            "ja": "コーディング：HTML・CSS・JavaScript",
-            "shk": "The Writing of Code: HTML, CSS & JavaScript"
+            "en": "Full Stack Web Development",
+            "id": "Full Stack Web Development",
+            "fr": "Développement web full stack",
+            "ja": "フルスタック・ウェブ開発",
+            "shk": "The Whole Craft of Web Building"
           },
           "note": {
-            "en": "The three building blocks of the web: structure (HTML), style (CSS), and behaviour (JavaScript).",
-            "id": "Tiga fondasi web: struktur (HTML), tampilan (CSS), dan perilaku (JavaScript).",
-            "fr": "Les trois piliers du web : la structure (HTML), le style (CSS) et le comportement (JavaScript).",
-            "ja": "ウェブを支える三つの柱、構造（HTML）、見た目（CSS）、動き（JavaScript）を学んでいる。",
-            "shk": "The three pillars of the web: its frame (HTML), its dress (CSS), and its motion (JavaScript)."
-          }
+            "en": "From HTML, CSS and JavaScript to backend and DevOps, following the roadmap.sh Full Stack path, to write by hand what the AI writes today.",
+            "id": "Dari HTML, CSS, dan JavaScript sampai backend dan DevOps, mengikuti jalur Full Stack roadmap.sh, agar kelak bisa menulis sendiri apa yang kini ditulis AI.",
+            "fr": "Du HTML, CSS et JavaScript au backend et au DevOps, selon le parcours Full Stack de roadmap.sh, pour écrire un jour à la main ce que l’IA écrit aujourd’hui.",
+            "ja": "HTML、CSS、JavaScriptからバックエンド、DevOpsまで、roadmap.shのフルスタックの道に沿って進む。いまAIが書いているものを、いずれ自分の手で書くために。",
+            "shk": "From HTML, CSS, and JavaScript unto the back and DevOps, after the Full Stack path of roadmap.sh, that what the AI writeth today I may one day write by hand."
+          },
+          "to": "/learning/fullstack-web"
         }
       ]
     },
@@ -419,7 +437,8 @@
             "fr": "Progresser en illustration 2D et développer un style de peinture numérique semi-réaliste.",
             "ja": "2Dイラストの腕を磨き、セミリアルなデジタルペイントの画風を育てている。",
             "shk": "The bettering of mine art in two dimensions, and the growing of a painting style half-true to life, by digital means."
-          }
+          },
+          "to": "/learning/digital-illustration"
         }
       ]
     }

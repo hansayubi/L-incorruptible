@@ -26,7 +26,7 @@ export function MusicButton() {
         <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" strokeOpacity="0.3" strokeWidth="0.6" />
         <circle cx="12" cy="12" r="3.6" fill="#775735" />
         <circle cx="12" cy="9.6" r="0.7" fill="#ecd398" />
-        <circle cx="12" cy="12" r="1" fill="#fcfcfc" />
+        <circle cx="12" cy="12" r="1" fill="#f5eedc" />
       </svg>
       {playing && <span aria-hidden className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-gold ring-2 ring-moss" />}
     </button>

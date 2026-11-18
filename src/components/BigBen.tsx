@@ -102,7 +102,7 @@ export function BigBen() {
 
         {/* piringan jam */}
         <circle cx="30" cy="67" r="13.5" fill="#2d2c22" />
-        <circle cx="30" cy="67" r="12.2" fill="#fcfcfc" stroke="#775735" strokeWidth="1" />
+        <circle cx="30" cy="67" r="12.2" fill="#f5eedc" stroke="#775735" strokeWidth="1" />
         {TICKS.map((deg) => (
           <line
             key={deg}
@@ -142,7 +142,7 @@ export function BigBen() {
         {/* tanda lonceng dimatikan */}
         {muted && (
           <g transform="translate(44 150)">
-            <circle r="7" fill="#fcfcfc" stroke="#2d2c22" strokeWidth="0.8" />
+            <circle r="7" fill="#f5eedc" stroke="#2d2c22" strokeWidth="0.8" />
             <path d="M-3 1.5 h6 l-1-1.3 v-2 a2 2 0 0 0-4 0 v2 Z" fill="#544b3d" />
             <line x1="-4.5" y1="4.5" x2="4.5" y2="-4.5" stroke="#9b2c1f" strokeWidth="1" />
           </g>

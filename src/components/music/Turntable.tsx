@@ -127,7 +127,7 @@ export function Turntable({ title, masthead, playing, progress, disabled, label,
           <circle cx={CX} cy={CY} r="52" fill="url(#tt-label)" stroke="#d4a72c" strokeWidth="1.2" />
           <circle cx={CX} cy={CY} r="47" fill="none" stroke="#ecd398" strokeOpacity="0.55" strokeWidth="0.6" />
           <text
-            fill="#fcfcfc"
+            fill="#f5eedc"
             fontSize="8.5"
             letterSpacing="0.6"
             className="font-display"
@@ -140,7 +140,7 @@ export function Turntable({ title, masthead, playing, progress, disabled, label,
           <text x={CX} y={CY + 18} textAnchor="middle" fill="#ecd398" fontSize="10" className="font-masthead">
             {masthead}
           </text>
-          <text x={CX} y={CY + 30} textAnchor="middle" fill="#fcfcfc" fillOpacity="0.75" fontSize="5.5" letterSpacing="1.5">
+          <text x={CX} y={CY + 30} textAnchor="middle" fill="#f5eedc" fillOpacity="0.75" fontSize="5.5" letterSpacing="1.5">
             33⅓ R.P.M.
           </text>
           {/* titik kecil supaya putaran label terlihat */}

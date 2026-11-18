@@ -2,18 +2,18 @@
   {
     "slug": "data-science",
     "title": {
-      "en": "Data Science & HR Analytics",
-      "id": "Data Science & HR Analytics",
-      "fr": "Data Science & HR Analytics",
-      "ja": "データサイエンスとHRアナリティクス",
-      "shk": "Data Science & HR Analytics"
+      "en": "AI & Data Science",
+      "id": "AI & Data Science",
+      "fr": "IA et science des données",
+      "ja": "AIとデータサイエンス",
+      "shk": "AI & Data Science"
     },
     "intro": {
-      "en": "Learning progress and practice projects.",
-      "id": "Progres belajar dan proyek latihan.",
-      "fr": "Progression de l'apprentissage et projets d'entraînement.",
-      "ja": "学習の進み具合と練習プロジェクト。",
-      "shk": "The progress of study, and works of practice."
+      "en": "From mathematics to machine learning and MLOps, following the AI & Data Scientist roadmap.",
+      "id": "Dari matematika sampai machine learning dan MLOps, mengikuti roadmap AI & Data Scientist.",
+      "fr": "Des mathématiques à l’apprentissage automatique et au MLOps, selon la feuille de route AI & Data Scientist.",
+      "ja": "数学から機械学習、MLOpsまで。AI・データサイエンティストのロードマップに沿って進む。",
+      "shk": "From mathematics unto the learning of engines and MLOps, after the map of the AI & Data Scientist."
     },
     "sections": [
       {
@@ -25,11 +25,11 @@
           "shk": "The Map of the Road"
         },
         "summary": {
-          "en": "The eight stages of the AI & Data Scientist roadmap from roadmap.sh, from mathematics to MLOps, studied with HR analytics as the field of application. Each stage lists its topics as a checklist, with the recommended courses, books and papers. Click a stage to open it.",
-          "id": "Delapan tahap dari roadmap AI & Data Scientist di roadmap.sh, dari matematika hingga MLOps, dipelajari dengan HR analytics sebagai bidang penerapan. Tiap tahap berisi daftar topik berupa checklist, lengkap dengan kursus, buku, dan paper yang direkomendasikan. Klik sebuah tahap untuk membukanya.",
-          "fr": "Les huit étapes de la feuille de route AI & Data Scientist de roadmap.sh, des mathématiques au MLOps, étudiées avec l'analyse RH comme champ d'application. Chaque étape présente ses sujets sous forme de liste à cocher, avec les cours, livres et articles recommandés. Cliquez sur une étape pour l'ouvrir.",
-          "ja": "roadmap.shの「AI & Data Scientist」ロードマップにある八つの段階。数学からMLOpsまでを、HRアナリティクスを応用分野として学ぶ。各段階にはトピックのチェックリストと、推奨される講座・書籍・論文を載せた。段階をクリックすると開く。",
-          "shk": "The eight stages of the AI & Data Scientist roadmap of roadmap.sh, from mathematics unto MLOps, studied with the reckoning of HR as their field of use. Each stage setteth forth its matters as a list to be ticked, with the courses, books, and papers commended. Touch a stage to open it."
+          "en": "The eight stages of the AI & Data Scientist roadmap from roadmap.sh, from mathematics to MLOps. Each stage lists its topics as a checklist, with the recommended courses, books and papers. Click a stage to open it.",
+          "id": "Delapan tahap dari roadmap AI & Data Scientist di roadmap.sh, dari matematika hingga MLOps. Tiap tahap berisi daftar topik berupa checklist, lengkap dengan kursus, buku, dan paper yang direkomendasikan. Klik sebuah tahap untuk membukanya.",
+          "fr": "Les huit étapes de la feuille de route AI & Data Scientist de roadmap.sh, des mathématiques au MLOps. Chaque étape présente ses thèmes sous forme de liste à cocher, avec les cours, livres et articles recommandés. Cliquez sur une étape pour l’ouvrir.",
+          "ja": "roadmap.shのAI・データサイエンティスト・ロードマップの8段階。数学からMLOpsまで。各段階のトピックをチェックリストにし、推奨される講座・本・論文を添えた。段階をクリックすると開く。",
+          "shk": "The eight stages of the map of the AI & Data Scientist from roadmap.sh, from mathematics unto MLOps. Each stage setteth down its matters as a list to be ticked, with the courses, books, and papers commended. Touch a stage to open it."
         },
         "layout": "roadmap",
         "entries": [
@@ -522,16 +522,1238 @@
           "shk": "Works of Practice"
         },
         "summary": {
-          "en": "Hands-on exercises that apply each stage to HR data, such as employee turnover and attrition.",
-          "id": "Latihan praktik yang menerapkan tiap tahap pada data SDM, seperti turnover dan attrition karyawan.",
-          "fr": "Exercices pratiques qui appliquent chaque étape aux données RH, comme le turnover et l'attrition des employés.",
-          "ja": "各段階を、従業員の離職などの人事データに当てはめる実践的な演習。",
-          "shk": "Exercises of the hand, applying each stage unto the data of HR, as the coming and going of labourers."
+          "en": "Hands-on projects for each stage: datasets, methods and results.",
+          "id": "Proyek praktik untuk setiap tahap: dataset, metode, dan hasilnya.",
+          "fr": "Des projets pratiques pour chaque étape : jeux de données, méthodes et résultats.",
+          "ja": "各段階の実践プロジェクト。データセット、手法、結果。",
+          "shk": "Works of the hand for each stage: the records, the method, and the fruit."
         },
         "layout": "list",
         "expandable": true,
         "entries": [],
         "placeholders": 3
+      }
+    ]
+  },
+  {
+    "slug": "hr-analytics",
+    "title": {
+      "en": "HR Analytics",
+      "id": "HR Analytics",
+      "fr": "Analyse RH",
+      "ja": "HRアナリティクス",
+      "shk": "HR Analytics"
+    },
+    "intro": {
+      "en": "People analytics from the ground up: HR metrics, data tools, statistics, measurement and the ethics of working with data about people.",
+      "id": "People analytics dari dasar: metrik SDM, perangkat data, statistik, pengukuran, dan etika mengolah data tentang manusia.",
+      "fr": "L’analyse RH depuis la base : indicateurs RH, outils de données, statistiques, mesure et éthique des données sur les personnes.",
+      "ja": "ピープル・アナリティクスを基礎から。人事指標、データの道具、統計、測定、そして人に関するデータを扱う倫理。",
+      "shk": "The reckoning of folk from the ground up: the measures of HR, the tools of data, statistics, measurement, and the ethics of handling records of persons."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "The Roadmap",
+          "id": "Peta Jalan",
+          "fr": "La feuille de route",
+          "ja": "ロードマップ",
+          "shk": "The Map of the Road"
+        },
+        "summary": {
+          "en": "An eight-stage path drawn up by the editor from common people-analytics curricula, with the books and courses behind each stage. Stages already touched by the thesis and weekly practice are marked as begun. Click a stage to open it.",
+          "id": "Jalur delapan tahap yang disusun redaksi dari kurikulum people analytics yang umum, lengkap dengan buku dan kursus untuk tiap tahap. Tahap yang sudah tersentuh oleh skripsi dan latihan mingguan ditandai sudah dimulai. Klik sebuah tahap untuk membukanya.",
+          "fr": "Un parcours en huit étapes établi par la rédaction à partir des programmes courants d’analyse RH, avec les livres et cours de chaque étape. Les étapes déjà abordées par le mémoire et la pratique hebdomadaire sont marquées comme entamées. Cliquez sur une étape pour l’ouvrir.",
+          "ja": "一般的なピープル・アナリティクスのカリキュラムをもとに編集部がまとめた8段階の道筋。各段階に本と講座を添えた。卒業論文と毎週の練習ですでに触れた段階は「着手」と記している。段階をクリックすると開く。",
+          "shk": "A path of eight stages drawn up by the editor from the common schooling of people analytics, with the books and courses of each. Stages already touched by the thesis and the weekly practice are marked as begun. Touch a stage to open it."
+        },
+        "layout": "roadmap",
+        "entries": [
+          {
+            "title": {
+              "en": "HR Fundamentals & Metrics",
+              "id": "Dasar SDM & Metrik",
+              "fr": "Bases RH et indicateurs",
+              "ja": "人事の基礎と指標",
+              "shk": "The Groundwork of HR & Its Measures"
+            },
+            "note": {
+              "en": "The employee lifecycle and core HR metrics.",
+              "id": "Siklus hidup karyawan dan metrik inti SDM.",
+              "fr": "Le cycle de vie du salarié et les indicateurs RH clés.",
+              "ja": "従業員のライフサイクルと主要な人事指標。",
+              "shk": "The life of a labourer in the house, and the chief measures of HR."
+            },
+            "body": {
+              "en": "How HR works from hiring to exit, and the numbers that describe it: turnover, attrition, absenteeism, time-to-hire and cost-per-hire.",
+              "id": "Cara kerja SDM dari rekrutmen sampai keluar, dan angka-angka yang menggambarkannya: turnover, attrition, absensi, time-to-hire, dan cost-per-hire.",
+              "fr": "Le fonctionnement des RH, du recrutement au départ, et les chiffres qui le décrivent : turnover, attrition, absentéisme, délai et coût de recrutement.",
+              "ja": "採用から退職までの人事の仕組みと、それを表す数字。離職率、自然減、欠勤、採用期間、採用単価。",
+              "shk": "How HR worketh from hiring unto parting, and the numbers that tell it: turnover, attrition, absence, time and cost of hiring."
+            },
+            "status": "progress",
+            "topics": [
+              {
+                "title": "Employee lifecycle & HR processes",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Human Resource Management (Gary Dessler)",
+                    "type": "Book"
+                  }
+                ]
+              },
+              {
+                "title": "Turnover, attrition & absenteeism metrics",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "AIHR: People Analytics Certificate Program",
+                    "type": "Course"
+                  }
+                ]
+              },
+              {
+                "title": "Recruitment metrics: time-to-hire, cost-per-hire",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Data Tools",
+              "id": "Perangkat Data",
+              "fr": "Outils de données",
+              "ja": "データの道具",
+              "shk": "The Tools of Data"
+            },
+            "note": {
+              "en": "Spreadsheets, SQL and Python.",
+              "id": "Spreadsheet, SQL, dan Python.",
+              "fr": "Tableur, SQL et Python.",
+              "ja": "表計算、SQL、Python。",
+              "shk": "Spreadsheets, SQL, and Python."
+            },
+            "body": {
+              "en": "Cleaning, joining and summarising HR records, from spreadsheet formulas to SQL queries and pandas.",
+              "id": "Membersihkan, menggabungkan, dan meringkas data SDM, dari rumus spreadsheet sampai kueri SQL dan pandas.",
+              "fr": "Nettoyer, joindre et résumer les données RH, des formules de tableur aux requêtes SQL et à pandas.",
+              "ja": "人事データを整え、結合し、要約する。表計算の数式からSQLのクエリ、pandasまで。",
+              "shk": "The cleansing, joining, and summing of HR records, from the formulas of spreadsheets to SQL and pandas."
+            },
+            "status": "progress",
+            "topics": [
+              {
+                "title": "Excel / Google Sheets for HR data",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "SQL",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Mode: SQL Tutorial",
+                    "type": "Course"
+                  }
+                ]
+              },
+              {
+                "title": "Python & pandas",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Python for Data Analysis (Wes McKinney)",
+                    "type": "Book"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Statistics for People Data",
+              "id": "Statistik untuk Data Manusia",
+              "fr": "Statistiques des données humaines",
+              "ja": "人のデータのための統計",
+              "shk": "Statistics for the Records of Folk"
+            },
+            "note": {
+              "en": "Description, testing and regression.",
+              "id": "Deskripsi, pengujian, dan regresi.",
+              "fr": "Description, tests et régression.",
+              "ja": "記述、検定、回帰。",
+              "shk": "Description, trial, and regression."
+            },
+            "body": {
+              "en": "Summarising groups, testing differences and modelling what drives an outcome, as in the thesis on teacher performance.",
+              "id": "Meringkas kelompok, menguji perbedaan, dan memodelkan apa yang mendorong suatu hasil, seperti dalam skripsi tentang kinerja guru.",
+              "fr": "Résumer des groupes, tester des différences et modéliser ce qui explique un résultat, comme dans le mémoire sur la performance des enseignants.",
+              "ja": "集団を要約し、差を検定し、結果を左右する要因をモデル化する。教員のパフォーマンスを扱った卒業論文のように。",
+              "shk": "The summing of companies, the trial of differences, and the modelling of what driveth an outcome, as in the thesis upon teachers’ performance."
+            },
+            "topics": [
+              {
+                "title": "Descriptive statistics",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Hypothesis testing (t, F, chi-square)",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Discovering Statistics (Andy Field)",
+                    "type": "Book"
+                  }
+                ]
+              },
+              {
+                "title": "Multiple linear regression (SPSS)",
+                "done": true,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Measurement & Psychometrics",
+              "id": "Pengukuran & Psikometri",
+              "fr": "Mesure et psychométrie",
+              "ja": "測定と心理測定",
+              "shk": "Measurement & the Measuring of Minds"
+            },
+            "note": {
+              "en": "Reliability, validity and scale building.",
+              "id": "Reliabilitas, validitas, dan penyusunan skala.",
+              "fr": "Fidélité, validité et construction d’échelles.",
+              "ja": "信頼性、妥当性、尺度づくり。",
+              "shk": "Steadiness, truth, and the building of scales."
+            },
+            "body": {
+              "en": "Making sure an instrument measures what it claims, consistently: classical test theory, norms, factor analysis and item response theory.",
+              "id": "Memastikan instrumen mengukur apa yang diklaimnya secara konsisten: teori tes klasik, norma, analisis faktor, dan teori respons butir.",
+              "fr": "S’assurer qu’un instrument mesure bien ce qu’il prétend, de façon constante : théorie classique des tests, normes, analyse factorielle et théorie de la réponse à l’item.",
+              "ja": "尺度が主張どおりのものを一貫して測っているかを確かめる。古典的テスト理論、ノルム、因子分析、項目反応理論。",
+              "shk": "The making sure an instrument measureth what it claimeth, and steadily: the classical theory of tests, norms, the analysis of factors, and the theory of answers to items."
+            },
+            "topics": [
+              {
+                "title": "Reliability: Cronbach’s alpha, test-retest",
+                "done": true,
+                "resources": [
+                  {
+                    "title": "Psychometrics: An Introduction (R. Michael Furr)",
+                    "type": "Book"
+                  }
+                ]
+              },
+              {
+                "title": "Validity & test norms",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Exploratory & confirmatory factor analysis",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Item response theory",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Surveys & Engagement",
+              "id": "Survei & Keterikatan",
+              "fr": "Enquêtes et engagement",
+              "ja": "調査とエンゲージメント",
+              "shk": "Surveys & the Bond of the Workers"
+            },
+            "note": {
+              "en": "Questionnaires, culture and engagement.",
+              "id": "Kuesioner, budaya, dan keterikatan.",
+              "fr": "Questionnaires, culture et engagement.",
+              "ja": "質問紙、文化、エンゲージメント。",
+              "shk": "Questionnaires, culture, and the bond of labour."
+            },
+            "body": {
+              "en": "Designing questionnaires that people answer honestly and reading Likert data with care, for culture, motivation and engagement.",
+              "id": "Merancang kuesioner yang dijawab dengan jujur dan membaca data Likert dengan cermat, untuk budaya, motivasi, dan keterikatan kerja.",
+              "fr": "Concevoir des questionnaires auxquels on répond honnêtement et lire les données de Likert avec soin, pour la culture, la motivation et l’engagement.",
+              "ja": "正直に答えてもらえる質問紙を設計し、リッカートのデータを慎重に読む。文化、モチベーション、エンゲージメントのために。",
+              "shk": "The devising of questionnaires that men answer honestly, and the careful reading of Likert’s numbers, for culture, motivation, and the bond of labour."
+            },
+            "topics": [
+              {
+                "title": "Questionnaire design & Likert scales",
+                "done": true,
+                "resources": []
+              },
+              {
+                "title": "Measuring organisational culture & motivation",
+                "done": true,
+                "resources": []
+              },
+              {
+                "title": "Engagement surveys & response bias",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Predictive Analytics",
+              "id": "Analitik Prediktif",
+              "fr": "Analyse prédictive",
+              "ja": "予測分析",
+              "shk": "The Foretelling of Numbers"
+            },
+            "note": {
+              "en": "Attrition models and workforce planning.",
+              "id": "Model attrition dan perencanaan tenaga kerja.",
+              "fr": "Modèles d’attrition et planification des effectifs.",
+              "ja": "離職予測モデルと要員計画。",
+              "shk": "Models of parting, and the planning of the workforce."
+            },
+            "body": {
+              "en": "Predicting who may leave and planning the workforce ahead, with logistic regression, decision trees and survival analysis.",
+              "id": "Memprediksi siapa yang mungkin keluar dan merencanakan tenaga kerja ke depan, dengan regresi logistik, pohon keputusan, dan analisis survival.",
+              "fr": "Prédire qui risque de partir et planifier les effectifs, avec la régression logistique, les arbres de décision et l’analyse de survie.",
+              "ja": "誰が辞めそうかを予測し、先の要員を計画する。ロジスティック回帰、決定木、生存分析を使う。",
+              "shk": "The foretelling of who may depart, and the planning of the workforce to come, by logistic regression, trees of decision, and the analysis of survival."
+            },
+            "topics": [
+              {
+                "title": "Logistic regression for attrition",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Predictive HR Analytics (Martin R. Edwards & Kirsten Edwards)",
+                    "type": "Book"
+                  }
+                ]
+              },
+              {
+                "title": "Decision trees & random forests",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Survival analysis & workforce planning",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Visualisation & Storytelling",
+              "id": "Visualisasi & Bercerita",
+              "fr": "Visualisation et récit",
+              "ja": "可視化とストーリーテリング",
+              "shk": "The Picturing & Telling of Numbers"
+            },
+            "note": {
+              "en": "Dashboards and reports for decision-makers.",
+              "id": "Dasbor dan laporan bagi pengambil keputusan.",
+              "fr": "Tableaux de bord et rapports pour les décideurs.",
+              "ja": "意思決定者向けのダッシュボードと報告。",
+              "shk": "Dashboards and reports for those who decide."
+            },
+            "body": {
+              "en": "Turning analysis into clear charts and short stories that managers can act on.",
+              "id": "Mengubah analisis menjadi grafik yang jelas dan cerita singkat yang bisa ditindaklanjuti manajer.",
+              "fr": "Transformer l’analyse en graphiques clairs et en récits courts sur lesquels les managers peuvent agir.",
+              "ja": "分析を、管理職が行動に移せる明快なグラフと短い物語に変える。",
+              "shk": "The turning of reckoning into plain pictures and short tales whereon governors may act."
+            },
+            "topics": [
+              {
+                "title": "Charts & dashboards (Power BI / Looker Studio)",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Data storytelling",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Storytelling with Data (Cole Nussbaumer Knaflic)",
+                    "type": "Book"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Ethics & Strategy",
+              "id": "Etika & Strategi",
+              "fr": "Éthique et stratégie",
+              "ja": "倫理と戦略",
+              "shk": "Ethics & Policy"
+            },
+            "note": {
+              "en": "Privacy, fairness and the business case.",
+              "id": "Privasi, keadilan, dan nilai bisnis.",
+              "fr": "Vie privée, équité et intérêt pour l’organisation.",
+              "ja": "プライバシー、公正さ、事業への価値。",
+              "shk": "Privacy, fairness, and the profit to the house."
+            },
+            "body": {
+              "en": "Using people data lawfully and fairly, including Indonesia’s Personal Data Protection Law, and tying analytics to real HR decisions.",
+              "id": "Menggunakan data manusia secara sah dan adil, termasuk UU Pelindungan Data Pribadi, serta mengaitkan analitik dengan keputusan SDM yang nyata.",
+              "fr": "Utiliser les données humaines de façon légale et équitable, dont la loi indonésienne sur la protection des données personnelles, et relier l’analyse aux vraies décisions RH.",
+              "ja": "インドネシアの個人データ保護法を含め、人のデータを合法かつ公正に使い、分析を実際の人事判断につなげる。",
+              "shk": "The using of folk’s records lawfully and fairly, the law of Indonesia upon personal data withal, and the binding of reckoning to true decisions of HR."
+            },
+            "topics": [
+              {
+                "title": "Data privacy & UU PDP (Law No. 27 of 2022)",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Fairness & bias in people analytics",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Linking analytics to HR strategy",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "The Power of People (Nigel Guenole, Jonathan Ferrar & Sheri Feinzig)",
+                    "type": "Book"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Practice Projects",
+          "id": "Proyek Latihan",
+          "fr": "Projets d'entraînement",
+          "ja": "練習プロジェクト",
+          "shk": "Works of Practice"
+        },
+        "summary": {
+          "en": "Hands-on exercises on HR data, such as employee turnover and attrition. Full write-ups go to the HR Analytics portfolio.",
+          "id": "Latihan praktik pada data SDM, seperti turnover dan attrition karyawan. Laporan lengkapnya masuk ke portofolio HR Analytics.",
+          "fr": "Exercices pratiques sur des données RH, comme le turnover et l’attrition. Les comptes rendus complets vont au portfolio Analyse RH.",
+          "ja": "離職などの人事データを使った実践演習。まとまった報告はHRアナリティクスの作品集に載せる。",
+          "shk": "Exercises of the hand upon the records of HR, as the coming and going of labourers. The full accounts go to the portfolio of HR Analytics."
+        },
+        "layout": "list",
+        "expandable": true,
+        "entries": [],
+        "placeholders": 3
+      }
+    ]
+  },
+  {
+    "slug": "fullstack-web",
+    "title": {
+      "en": "Full Stack Web Development",
+      "id": "Full Stack Web Development",
+      "fr": "Développement web full stack",
+      "ja": "フルスタック・ウェブ開発",
+      "shk": "The Whole Craft of Web Building"
+    },
+    "intro": {
+      "en": "From HTML to servers and deployment, learnt step by step so that the code behind these pages can one day be written by hand.",
+      "id": "Dari HTML sampai server dan deployment, dipelajari bertahap agar kode di balik halaman-halaman ini suatu hari bisa ditulis sendiri.",
+      "fr": "Du HTML aux serveurs et au déploiement, appris pas à pas pour qu’un jour le code de ces pages puisse être écrit à la main.",
+      "ja": "HTMLからサーバー、デプロイまで。このページの裏のコードをいつか自分の手で書けるよう、一歩ずつ学ぶ。",
+      "shk": "From HTML unto servers and the sending forth of sites, learnt step by step, that the code behind these pages may one day be writ by mine own hand."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "The Roadmap",
+          "id": "Peta Jalan",
+          "fr": "La feuille de route",
+          "ja": "ロードマップ",
+          "shk": "The Map of the Road"
+        },
+        "summary": {
+          "en": "The Full Stack roadmap from roadmap.sh in seven stages, from frontend through backend to DevOps, with a checkpoint project at every step. Until now these sites were coded by an AI assistant; this path is about learning to write and judge that code myself. Click a stage to open it.",
+          "id": "Roadmap Full Stack dari roadmap.sh dalam tujuh tahap, dari frontend, backend, sampai DevOps, dengan proyek checkpoint di setiap langkah. Sejauh ini kode situs-situs saya ditulis asisten AI; jalur ini tentang belajar menulis dan menilai kode itu sendiri. Klik sebuah tahap untuk membukanya.",
+          "fr": "La feuille de route Full Stack de roadmap.sh en sept étapes, du frontend au backend puis au DevOps, avec un projet de contrôle à chaque pas. Jusqu’ici, le code de mes sites a été écrit par un assistant IA ; ce parcours vise à apprendre à l’écrire et à le juger moi-même. Cliquez sur une étape pour l’ouvrir.",
+          "ja": "roadmap.shのフルスタック・ロードマップを、フロントエンドからバックエンド、DevOpsまで7段階で進む。各段階にチェックポイントの課題がある。これまでサイトのコードはAIアシスタントが書いてきた。この道は、そのコードを自分で書き、判断できるようになるためのものだ。段階をクリックすると開く。",
+          "shk": "The Full Stack map of roadmap.sh in seven stages, from the front through the back unto DevOps, with a work of proof at every step. Hitherto the code of my sites was writ by an assistant of AI; this path is the learning to write and to judge that code myself. Touch a stage to open it."
+        },
+        "layout": "roadmap",
+        "entries": [
+          {
+            "title": {
+              "en": "Frontend Basics",
+              "id": "Dasar Frontend",
+              "fr": "Bases du frontend",
+              "ja": "フロントエンドの基礎",
+              "shk": "The Groundwork of the Front"
+            },
+            "note": {
+              "en": "HTML, CSS and JavaScript.",
+              "id": "HTML, CSS, dan JavaScript.",
+              "fr": "HTML, CSS et JavaScript.",
+              "ja": "HTML、CSS、JavaScript。",
+              "shk": "HTML, CSS, and JavaScript."
+            },
+            "body": {
+              "en": "The three building blocks of every web page: structure, style and behaviour, practised by building static pages first and then making them interactive.",
+              "id": "Tiga fondasi setiap halaman web: struktur, tampilan, dan perilaku, dilatih dengan membuat halaman statis lalu membuatnya interaktif.",
+              "fr": "Les trois piliers de toute page web : structure, style et comportement, pratiqués en construisant d’abord des pages statiques, puis en les rendant interactives.",
+              "ja": "あらゆるウェブページの三つの柱、構造・見た目・動き。まず静的なページを作り、次に動きをつけて練習する。",
+              "shk": "The three pillars of every page: frame, dress, and motion, practised by building still pages first and then giving them life."
+            },
+            "status": "progress",
+            "topics": [
+              {
+                "title": "HTML",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "MDN Web Docs: HTML",
+                    "type": "Docs"
+                  },
+                  {
+                    "title": "freeCodeCamp: Responsive Web Design",
+                    "type": "Course"
+                  }
+                ]
+              },
+              {
+                "title": "CSS",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "MDN Web Docs: CSS",
+                    "type": "Docs"
+                  }
+                ]
+              },
+              {
+                "title": "JavaScript",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "javascript.info: The Modern JavaScript Tutorial",
+                    "type": "Book"
+                  }
+                ]
+              },
+              {
+                "title": "Checkpoint: Static Webpages",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Checkpoint: Interactivity",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Tools & Collaboration",
+              "id": "Alat & Kolaborasi",
+              "fr": "Outils et collaboration",
+              "ja": "道具と共同作業",
+              "shk": "Tools & Fellowship"
+            },
+            "note": {
+              "en": "npm, Git and GitHub.",
+              "id": "npm, Git, dan GitHub.",
+              "fr": "npm, Git et GitHub.",
+              "ja": "npm、Git、GitHub。",
+              "shk": "npm, Git, and GitHub."
+            },
+            "body": {
+              "en": "Using other people’s packages and keeping one’s own code under version control, alone and in a team.",
+              "id": "Memakai paket buatan orang lain dan mengelola versi kode sendiri, baik sendirian maupun dalam tim.",
+              "fr": "Utiliser les paquets des autres et versionner son propre code, seul ou en équipe.",
+              "ja": "他人のパッケージを使い、自分のコードをバージョン管理する。一人でも、チームでも。",
+              "shk": "The using of other men’s packages, and the keeping of one’s own code under ward of versions, alone or in company."
+            },
+            "topics": [
+              {
+                "title": "npm",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "npm Docs",
+                    "type": "Docs"
+                  }
+                ]
+              },
+              {
+                "title": "Checkpoint: External Packages",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Git",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Pro Git (Scott Chacon & Ben Straub)",
+                    "type": "Book"
+                  }
+                ]
+              },
+              {
+                "title": "GitHub",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "GitHub Docs",
+                    "type": "Docs"
+                  }
+                ]
+              },
+              {
+                "title": "Checkpoint: Collaborative Work",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Frontend Apps",
+              "id": "Aplikasi Frontend",
+              "fr": "Applications frontend",
+              "ja": "フロントエンド・アプリ",
+              "shk": "Engines of the Front"
+            },
+            "note": {
+              "en": "React and Tailwind CSS.",
+              "id": "React dan Tailwind CSS.",
+              "fr": "React et Tailwind CSS.",
+              "ja": "ReactとTailwind CSS。",
+              "shk": "React and Tailwind CSS."
+            },
+            "body": {
+              "en": "Building whole interfaces out of components and styling them quickly with utility classes, the stack this paper itself runs on.",
+              "id": "Membangun antarmuka utuh dari komponen dan menatanya cepat dengan kelas utilitas, teknologi yang juga menjalankan surat kabar ini.",
+              "fr": "Construire des interfaces entières à partir de composants et les styliser vite avec des classes utilitaires, la pile qui fait tourner ce journal.",
+              "ja": "コンポーネントで画面全体を組み立て、ユーティリティクラスで素早く装う。本紙もこの技術で動いている。",
+              "shk": "The building of whole faces of engines from components, dressed swiftly by classes of utility, the very craft this paper runneth upon."
+            },
+            "topics": [
+              {
+                "title": "React",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "react.dev: Learn React",
+                    "type": "Docs"
+                  }
+                ]
+              },
+              {
+                "title": "Tailwind CSS",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Tailwind CSS Docs",
+                    "type": "Docs"
+                  }
+                ]
+              },
+              {
+                "title": "Checkpoint: Frontend Apps",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Backend Basics",
+              "id": "Dasar Backend",
+              "fr": "Bases du backend",
+              "ja": "バックエンドの基礎",
+              "shk": "The Groundwork of the Back"
+            },
+            "note": {
+              "en": "Node.js and PostgreSQL.",
+              "id": "Node.js dan PostgreSQL.",
+              "fr": "Node.js et PostgreSQL.",
+              "ja": "Node.jsとPostgreSQL。",
+              "shk": "Node.js and PostgreSQL."
+            },
+            "body": {
+              "en": "Running JavaScript on the server, then storing and querying data in a relational database.",
+              "id": "Menjalankan JavaScript di server, lalu menyimpan dan mengambil data di basis data relasional.",
+              "fr": "Exécuter JavaScript côté serveur, puis stocker et interroger les données dans une base relationnelle.",
+              "ja": "サーバーでJavaScriptを動かし、リレーショナルデータベースにデータを保存・検索する。",
+              "shk": "The running of JavaScript upon the server, then the storing and seeking of records in a database of relations."
+            },
+            "topics": [
+              {
+                "title": "Node.js",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Node.js: Learn",
+                    "type": "Docs"
+                  }
+                ]
+              },
+              {
+                "title": "Checkpoint: CLI Apps",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "PostgreSQL",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "PostgreSQL Tutorial (official documentation)",
+                    "type": "Docs"
+                  }
+                ]
+              },
+              {
+                "title": "Checkpoint: Simple CRUD Apps",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "APIs & Authentication",
+              "id": "API & Autentikasi",
+              "fr": "API et authentification",
+              "ja": "APIと認証",
+              "shk": "Gateways & the Proving of Persons"
+            },
+            "note": {
+              "en": "RESTful APIs, JWT and Redis.",
+              "id": "RESTful API, JWT, dan Redis.",
+              "fr": "API REST, JWT et Redis.",
+              "ja": "RESTful API、JWT、Redis。",
+              "shk": "RESTful APIs, JWT, and Redis."
+            },
+            "body": {
+              "en": "Designing APIs that other programs can call, signing users in safely, and caching data for speed, ending in a complete app.",
+              "id": "Merancang API yang bisa dipanggil program lain, memasukkan pengguna dengan aman, dan menyimpan cache data agar cepat, berujung pada satu aplikasi utuh.",
+              "fr": "Concevoir des API appelables par d’autres programmes, connecter les utilisateurs en sécurité et mettre les données en cache, jusqu’à une application complète.",
+              "ja": "他のプログラムから呼べるAPIを設計し、利用者を安全にログインさせ、データをキャッシュして速くする。最後に完成したアプリを作る。",
+              "shk": "The devising of gateways that other engines may call, the safe admitting of users, and the keeping of records near at hand for speed, ending in an engine entire."
+            },
+            "topics": [
+              {
+                "title": "RESTful APIs",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "JWT Auth",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Redis",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Redis Docs",
+                    "type": "Docs"
+                  }
+                ]
+              },
+              {
+                "title": "Checkpoint: Complete App",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Deployment",
+              "id": "Deployment",
+              "fr": "Déploiement",
+              "ja": "デプロイ",
+              "shk": "The Sending Forth"
+            },
+            "note": {
+              "en": "Linux and basic AWS services.",
+              "id": "Linux dan layanan dasar AWS.",
+              "fr": "Linux et services AWS de base.",
+              "ja": "LinuxとAWSの基本サービス。",
+              "shk": "Linux and the plain services of AWS."
+            },
+            "body": {
+              "en": "Putting an app on a real server: the Linux command line, and AWS EC2, VPC, S3, Route 53 and SES.",
+              "id": "Menaruh aplikasi di server sungguhan: baris perintah Linux, serta AWS EC2, VPC, S3, Route 53, dan SES.",
+              "fr": "Mettre une application sur un vrai serveur : la ligne de commande Linux, et AWS EC2, VPC, S3, Route 53 et SES.",
+              "ja": "アプリを本物のサーバーに載せる。Linuxのコマンドライン、AWSのEC2、VPC、S3、Route 53、SES。",
+              "shk": "The setting of an engine upon a true server: the command line of Linux, and AWS EC2, VPC, S3, Route 53, and SES."
+            },
+            "topics": [
+              {
+                "title": "Linux Basics",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "The Linux Command Line (William Shotts)",
+                    "type": "Course"
+                  }
+                ]
+              },
+              {
+                "title": "Basic AWS Services: EC2, VPC, S3, Route 53, SES",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "AWS Documentation",
+                    "type": "Docs"
+                  }
+                ]
+              },
+              {
+                "title": "Checkpoint: Deployment",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "DevOps",
+              "id": "DevOps",
+              "fr": "DevOps",
+              "ja": "DevOps",
+              "shk": "DevOps"
+            },
+            "note": {
+              "en": "Monitoring, CI/CD, automation and infrastructure.",
+              "id": "Pemantauan, CI/CD, otomasi, dan infrastruktur.",
+              "fr": "Supervision, CI/CD, automatisation et infrastructure.",
+              "ja": "監視、CI/CD、自動化、インフラ。",
+              "shk": "Watching, CI/CD, the working of things by engine, and infrastructure."
+            },
+            "body": {
+              "en": "Keeping an app healthy and repeatable: watching it with Monit, testing and shipping with GitHub Actions, configuring servers with Ansible and describing infrastructure as code with Terraform.",
+              "id": "Menjaga aplikasi tetap sehat dan bisa diulang: memantaunya dengan Monit, menguji dan merilis dengan GitHub Actions, mengatur server dengan Ansible, dan menuliskan infrastruktur sebagai kode dengan Terraform.",
+              "fr": "Garder une application saine et reproductible : la surveiller avec Monit, tester et livrer avec GitHub Actions, configurer les serveurs avec Ansible et décrire l’infrastructure en code avec Terraform.",
+              "ja": "アプリを健全で再現可能に保つ。Monitで監視し、GitHub Actionsでテストとリリースを行い、Ansibleでサーバーを設定し、Terraformでインフラをコードとして記述する。",
+              "shk": "The keeping of an engine hale and repeatable: watched by Monit, tried and shipped by GitHub Actions, its servers ordered by Ansible, and its whole frame writ as code by Terraform."
+            },
+            "topics": [
+              {
+                "title": "Monit",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Checkpoint: Monitoring",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "GitHub Actions",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "GitHub Actions Docs",
+                    "type": "Docs"
+                  }
+                ]
+              },
+              {
+                "title": "Checkpoint: CI / CD",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Ansible",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Checkpoint: Automation",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Terraform",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Terraform Tutorials (HashiCorp)",
+                    "type": "Docs"
+                  }
+                ]
+              },
+              {
+                "title": "Checkpoint: Infrastructure",
+                "done": false,
+                "resources": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Practice Projects",
+          "id": "Proyek Latihan",
+          "fr": "Projets d'entraînement",
+          "ja": "練習プロジェクト",
+          "shk": "Works of Practice"
+        },
+        "summary": {
+          "en": "Small projects written by hand at each checkpoint, without the AI writing the code.",
+          "id": "Proyek kecil yang ditulis sendiri di setiap checkpoint, tanpa AI yang menulis kodenya.",
+          "fr": "De petits projets écrits à la main à chaque étape de contrôle, sans que l’IA écrive le code.",
+          "ja": "各チェックポイントで、AIにコードを書かせず自分の手で作る小さな課題。",
+          "shk": "Small works writ by hand at every checkpoint, the AI writing none of the code."
+        },
+        "layout": "list",
+        "expandable": true,
+        "entries": [],
+        "placeholders": 3
+      }
+    ]
+  },
+  {
+    "slug": "digital-illustration",
+    "title": {
+      "en": "Digital Illustration",
+      "id": "Ilustrasi Digital",
+      "fr": "Illustration numérique",
+      "ja": "デジタルイラスト",
+      "shk": "Illustration by Digital Means"
+    },
+    "intro": {
+      "en": "Levelling up 2D illustration towards a semi-realistic painting style, one fundamental at a time.",
+      "id": "Meningkatkan ilustrasi 2D menuju gaya lukis semi-realis, satu dasar demi satu dasar.",
+      "fr": "Progresser en illustration 2D vers un style de peinture semi-réaliste, un fondamental à la fois.",
+      "ja": "2Dイラストを、基礎を一つずつ固めながらセミリアルな画風へ高めていく。",
+      "shk": "The bettering of drawing in two dimensions toward a manner half-true to life, one groundwork at a time."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "The Roadmap",
+          "id": "Peta Jalan",
+          "fr": "La feuille de route",
+          "ja": "ロードマップ",
+          "shk": "The Map of the Road"
+        },
+        "summary": {
+          "en": "A seven-stage path drawn up by the editor from widely used art-fundamentals curricula, with the books and courses behind each stage. Stages are revisited deliberately, even after years of commissions. Click a stage to open it.",
+          "id": "Jalur tujuh tahap yang disusun redaksi dari kurikulum dasar seni yang banyak dipakai, lengkap dengan buku dan kursus untuk tiap tahap. Tiap tahap dipelajari ulang dengan sengaja, meski sudah bertahun-tahun menerima commission. Klik sebuah tahap untuk membukanya.",
+          "fr": "Un parcours en sept étapes établi par la rédaction à partir de programmes de fondamentaux artistiques très répandus, avec les livres et cours de chaque étape. Chaque étape est reprise volontairement, même après des années de commandes. Cliquez sur une étape pour l’ouvrir.",
+          "ja": "広く使われている美術の基礎カリキュラムをもとに編集部がまとめた7段階の道筋。各段階に本と講座を添えた。何年も依頼を受けてきた今も、あえて一つずつ学び直す。段階をクリックすると開く。",
+          "shk": "A path of seven stages drawn up by the editor from the common schooling of the art’s groundwork, with the books and courses of each. Each stage is walked again of purpose, even after years of commissions. Touch a stage to open it."
+        },
+        "layout": "roadmap",
+        "entries": [
+          {
+            "title": {
+              "en": "Drawing Fundamentals",
+              "id": "Dasar Menggambar",
+              "fr": "Bases du dessin",
+              "ja": "描画の基礎",
+              "shk": "The Groundwork of Drawing"
+            },
+            "note": {
+              "en": "Line, shape, form and gesture.",
+              "id": "Garis, bentuk, volume, dan gestur.",
+              "fr": "Trait, forme, volume et geste.",
+              "ja": "線、形、立体、ジェスチャー。",
+              "shk": "Line, shape, form, and gesture."
+            },
+            "body": {
+              "en": "Confident lines and simple forms drawn in space, the base of everything after.",
+              "id": "Garis yang mantap dan bentuk sederhana yang digambar dalam ruang, dasar dari semua tahap berikutnya.",
+              "fr": "Des traits sûrs et des formes simples dessinées dans l’espace, la base de tout le reste.",
+              "ja": "迷いのない線と、空間に描く単純な立体。以降すべての土台だ。",
+              "shk": "Sure lines and plain forms drawn in space, the ground of all that followeth."
+            },
+            "topics": [
+              {
+                "title": "Lines, ellipses & boxes",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Drawabox (Irshad Karim)",
+                    "type": "Course"
+                  }
+                ]
+              },
+              {
+                "title": "Gesture drawing",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Anatomy & Figure",
+              "id": "Anatomi & Figur",
+              "fr": "Anatomie et figure",
+              "ja": "解剖学と人体",
+              "shk": "The Body & Its Figure"
+            },
+            "note": {
+              "en": "The human body in proportion and motion.",
+              "id": "Tubuh manusia dalam proporsi dan gerak.",
+              "fr": "Le corps humain en proportions et en mouvement.",
+              "ja": "比率と動きのある人体。",
+              "shk": "The body of man in measure and in motion."
+            },
+            "body": {
+              "en": "Proportions, the skeleton and muscles beneath the skin, and figures that move believably.",
+              "id": "Proporsi, kerangka dan otot di balik kulit, serta figur yang bergerak secara meyakinkan.",
+              "fr": "Proportions, squelette et muscles sous la peau, et des figures qui bougent de façon crédible.",
+              "ja": "比率、皮膚の下の骨格と筋肉、そして説得力のある動きの人物。",
+              "shk": "Proportions, the bones and sinews beneath the skin, and figures that move as living things."
+            },
+            "topics": [
+              {
+                "title": "Proportions & landmarks",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Figure Drawing: Design and Invention (Michael Hampton)",
+                    "type": "Book"
+                  }
+                ]
+              },
+              {
+                "title": "Muscles & structure",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Proko: Anatomy for Artists",
+                    "type": "Course"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Perspective & Composition",
+              "id": "Perspektif & Komposisi",
+              "fr": "Perspective et composition",
+              "ja": "パースと構図",
+              "shk": "Perspective & the Ordering of the Picture"
+            },
+            "note": {
+              "en": "Space, framing and the reader’s eye.",
+              "id": "Ruang, pembingkaian, dan arah mata pembaca.",
+              "fr": "Espace, cadrage et regard du lecteur.",
+              "ja": "空間、フレーミング、見る人の視線。",
+              "shk": "Space, framing, and the beholder’s eye."
+            },
+            "body": {
+              "en": "One-, two- and three-point perspective, and arranging a picture so the eye goes where it should.",
+              "id": "Perspektif satu, dua, dan tiga titik, serta menata gambar agar mata tertuju ke tempat yang semestinya.",
+              "fr": "Perspective à un, deux et trois points, et organisation de l’image pour guider le regard.",
+              "ja": "一点・二点・三点透視と、視線が行くべき所へ向かう画面づくり。",
+              "shk": "Perspective of one, two, and three points, and the ordering of a picture that the eye go whither it should."
+            },
+            "topics": [
+              {
+                "title": "1-, 2- & 3-point perspective",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Perspective Made Easy (Ernest R. Norling)",
+                    "type": "Book"
+                  }
+                ]
+              },
+              {
+                "title": "Composition & framing",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Framed Ink (Marcos Mateu-Mestre)",
+                    "type": "Book"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Value, Colour & Light",
+              "id": "Nilai, Warna & Cahaya",
+              "fr": "Valeur, couleur et lumière",
+              "ja": "明暗・色・光",
+              "shk": "Value, Colour & Light"
+            },
+            "note": {
+              "en": "Making forms turn and moods hold.",
+              "id": "Membuat bentuk bervolume dan suasana terasa.",
+              "fr": "Faire tourner les formes et tenir l’ambiance.",
+              "ja": "形に立体感を、画面に空気感を。",
+              "shk": "The making of forms to turn and moods to hold."
+            },
+            "body": {
+              "en": "Light and shadow in grey first, then colour temperature, harmony and atmosphere.",
+              "id": "Cahaya dan bayangan dalam abu-abu terlebih dahulu, lalu suhu warna, harmoni, dan atmosfer.",
+              "fr": "La lumière et l’ombre d’abord en gris, puis la température des couleurs, l’harmonie et l’atmosphère.",
+              "ja": "まずグレーで光と影を、次に色温度、調和、空気感を学ぶ。",
+              "shk": "Light and shadow first in grey, then the warmth of colours, their accord, and the air between."
+            },
+            "topics": [
+              {
+                "title": "Value & light",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Color and Light (James Gurney)",
+                    "type": "Book"
+                  }
+                ]
+              },
+              {
+                "title": "Colour theory & harmony",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Semi-Realistic Painting",
+              "id": "Lukis Semi-Realis",
+              "fr": "Peinture semi-réaliste",
+              "ja": "セミリアルな厚塗り",
+              "shk": "Painting Half-True to Life"
+            },
+            "note": {
+              "en": "Rendering skin, fabric and materials.",
+              "id": "Rendering kulit, kain, dan material.",
+              "fr": "Rendu de la peau, des tissus et des matières.",
+              "ja": "肌、布、素材の描き込み。",
+              "shk": "The rendering of skin, cloth, and stuff."
+            },
+            "body": {
+              "en": "Painting digitally towards a semi-realistic finish: brushwork, edges, textures and believable materials.",
+              "id": "Melukis digital menuju hasil akhir semi-realis: sapuan kuas, tepian, tekstur, dan material yang meyakinkan.",
+              "fr": "Peindre en numérique vers un rendu semi-réaliste : touche, bords, textures et matières crédibles.",
+              "ja": "セミリアルな仕上がりを目指すデジタルペイント。筆致、エッジ、質感、説得力のある素材。",
+              "shk": "The painting by digital means toward a finish half-true to life: the stroke of the brush, edges, textures, and stuffs that convince."
+            },
+            "status": "progress",
+            "topics": [
+              {
+                "title": "Brushwork & edges",
+                "done": false,
+                "resources": [
+                  {
+                    "title": "Imaginative Realism (James Gurney)",
+                    "type": "Book"
+                  }
+                ]
+              },
+              {
+                "title": "Skin, hair & fabric rendering",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Characters & Concept Art",
+              "id": "Karakter & Concept Art",
+              "fr": "Personnages et concept art",
+              "ja": "キャラクターとコンセプトアート",
+              "shk": "Characters & the Art of Conceits"
+            },
+            "note": {
+              "en": "Designing people, places and things.",
+              "id": "Merancang tokoh, tempat, dan benda.",
+              "fr": "Concevoir personnages, lieux et objets.",
+              "ja": "人物、場所、物のデザイン。",
+              "shk": "The devising of persons, places, and things."
+            },
+            "body": {
+              "en": "Designing characters and settings that tell a story at a glance, from silhouettes to final sheets.",
+              "id": "Merancang karakter dan latar yang bercerita sekilas pandang, dari siluet sampai lembar final.",
+              "fr": "Concevoir des personnages et des décors qui racontent une histoire d’un coup d’œil, de la silhouette à la planche finale.",
+              "ja": "一目で物語が伝わるキャラクターと舞台を、シルエットから完成シートまでデザインする。",
+              "shk": "The devising of characters and settings that tell a tale at a glance, from shadow-shapes unto the final sheet."
+            },
+            "topics": [
+              {
+                "title": "Character design & silhouettes",
+                "done": false,
+                "resources": []
+              },
+              {
+                "title": "Environment & prop concepts",
+                "done": false,
+                "resources": []
+              }
+            ]
+          },
+          {
+            "title": {
+              "en": "Portfolio & Practice",
+              "id": "Portofolio & Profesi",
+              "fr": "Portfolio et pratique",
+              "ja": "ポートフォリオと仕事",
+              "shk": "Portfolio & the Trade"
+            },
+            "note": {
+              "en": "Showing the work and working with clients.",
+              "id": "Memamerkan karya dan bekerja dengan klien.",
+              "fr": "Montrer son travail et travailler avec des clients.",
+              "ja": "作品を見せ、依頼主と仕事をする。",
+              "shk": "The showing of works, and the serving of patrons."
+            },
+            "body": {
+              "en": "Curating a portfolio, taking commissions, pricing work and keeping clients happy from brief to delivery.",
+              "id": "Mengkurasi portofolio, menerima commission, menentukan harga, dan menjaga kepuasan klien dari brief sampai penyerahan.",
+              "fr": "Organiser un portfolio, accepter des commandes, fixer ses prix et satisfaire les clients de la demande à la livraison.",
+              "ja": "ポートフォリオを編み、依頼を受け、価格を決め、依頼から納品まで顧客を満足させる。",
+              "shk": "The choosing of works for a portfolio, the taking of commissions, the pricing of labour, and the contenting of patrons from first word to delivery."
+            },
+            "topics": [
+              {
+                "title": "Online portfolio: Art Flow’s ON",
+                "done": true,
+                "resources": []
+              },
+              {
+                "title": "Client commissions",
+                "done": true,
+                "resources": []
+              },
+              {
+                "title": "Pricing & contracts",
+                "done": false,
+                "resources": []
+              }
+            ]
+          }
+        ]
       }
     ]
   }

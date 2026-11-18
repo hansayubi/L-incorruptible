@@ -99,24 +99,30 @@ export default function ContactPage() {
 
           {cv.contact.socials && cv.contact.socials.length > 0 && (
             <Section kicker="contact.social.kicker" title="contact.social.title">
-              <ul className="grid gap-2">
+              {/* Gaya teks seperti kanal kontak di atas: logo kecil + nama bergaris bawah, akun di sampingnya. */}
+              <ul className="space-y-2">
                 {cv.contact.socials.map((s) => {
                   const icon = SOCIAL_ICONS[s.platform];
                   return (
-                    <li key={s.platform}>
+                    <li key={s.platform} className="flex items-center gap-2.5">
+                      <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden
+                        className="social-icon size-4 shrink-0"
+                        fill="currentColor"
+                        style={{ "--brand": icon.color } as CSSProperties}
+                      >
+                        <path d={icon.path} />
+                      </svg>
                       <a
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="social-btn group flex items-center gap-3 border border-ink px-3 py-2 transition-colors hover:bg-ink hover:text-paper"
-                        style={{ "--brand": icon.color } as CSSProperties}
+                        className="font-bold underline decoration-fog underline-offset-4 hover:text-brass hover:decoration-brass"
                       >
-                        <svg viewBox="0 0 24 24" aria-hidden className="social-icon size-5 shrink-0" fill="currentColor">
-                          <path d={icon.path} />
-                        </svg>
-                        <span className="font-bold">{s.label}</span>
-                        <span className="ml-auto text-sm italic text-umber group-hover:text-fog truncate">{s.handle}</span>
+                        {s.label}
                       </a>
+                      <span className="text-sm italic text-umber truncate">{s.handle}</span>
                     </li>
                   );
                 })}

@@ -64,6 +64,23 @@ export function getPortfolio(slug: string | undefined): Hobby | undefined {
   return slug === undefined ? portfolio[0] : portfolio.find((h) => h.slug === slug);
 }
 
+/** Progres sebuah learning path dari bagian roadmap-nya: topik dicentang / semua topik, plus tahap yang sedang berjalan. */
+export function learningProgress(slug: string): { pct: number; current?: HobbyEntry } | undefined {
+  const roadmap = getLearningPage(slug)?.sections.find((s) => s.layout === "roadmap");
+  if (!roadmap) return undefined;
+  const status = (e: HobbyEntry) => {
+    const topics = e.topics ?? [];
+    const checked = topics.filter((tp) => tp.done).length;
+    if (topics.length > 0 && checked === topics.length) return "done";
+    if (checked > 0) return "progress";
+    return e.status ?? "planned";
+  };
+  const all = roadmap.entries.flatMap((e) => e.topics ?? []);
+  const pct = all.length ? Math.round((all.filter((tp) => tp.done).length / all.length) * 100) : 0;
+  const current = roadmap.entries.find((e) => status(e) === "progress") ?? roadmap.entries.find((e) => status(e) === "planned");
+  return { pct, current };
+}
+
 // Halaman belajar (/learning/:slug), struktur sama dengan halaman hobi.
 const learning = learningJson as Hobby[];
 
