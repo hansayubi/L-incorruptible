@@ -10,7 +10,7 @@ $out = Join-Path $root "L'Incorruptible.exe"
 $icon = Join-Path $root "public\favicon.ico"
 
 & $csc /nologo /target:winexe /optimize+ "/out:$out" "/win32icon:$icon" `
-  /reference:System.Windows.Forms.dll `
+  /reference:System.Windows.Forms.dll /reference:System.Management.dll `
   (Join-Path $here "Launcher.cs")
 if ($LASTEXITCODE -ne 0) { throw "Kompilasi gagal." }
 Write-Output "OK: $out"

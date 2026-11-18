@@ -151,8 +151,13 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 ## Peluncur 1-klik (L'Incorruptible.exe)
 - Sumber `tools/launcher/Launcher.cs`, kompilasi: `powershell -ExecutionPolicy Bypass -File tools/launcher/build.ps1`
   (csc.exe bawaan .NET Framework, ikon dari `public/favicon.ico`) → `L'Incorruptible.exe` di root (di .gitignore).
-- Jalankan `npm run dev` di jendela cmd yang di-minimize bila port 411 belum aktif, tunggu siap (≤ 90 dtk), lalu buka
-  browser. Shortcut di Desktop pengguna. Mematikan server = tutup jendela "L'Incorruptible - dev server".
+- Bila port 411 belum aktif: jalankan `npm run dev` TANPA jendela (log → `%LOCALAPPDATA%\LIncorruptible\dev-server.log`),
+  tunggu siap (≤ 90 dtk). Lalu buka website di JENDELA APLIKASI sendiri: Edge (cadangan Chrome) `--app=http://localhost:411/`
+  dengan profil terpisah `%LOCALAPPDATA%\LIncorruptible\app-profile` (tanpa tab/kolom alamat, tidak bercampur dengan
+  browser biasa; localStorage pemutar/Pomodoro/Big Ben tersimpan di profil ini).
+- Peluncur menunggu sampai semua proses berprofil itu tertutup (WMI, System.Management) lalu `taskkill /T` server yang
+  ia nyalakan → tutup jendela aplikasi = server mati. Server yang sudah menyala sebelumnya tidak dimatikan.
+- Shortcut di Desktop pengguna (`L'Incorruptible.lnk`).
 
 ## Meja Belajar (Study Desk)
 - Kata kunci judul "Currently Learning" (`home.learning.lead` + `home.learning.word`, hanya `word` yang jadi tombol)
