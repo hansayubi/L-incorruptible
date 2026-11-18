@@ -7,8 +7,9 @@ import portfolioJson from "../../content/portfolio.json";
 import certificatesJson from "../../content/certificates.json";
 import articlesJson from "../../content/articles.json";
 import hallOfFameJson from "../../content/hall-of-fame.json";
+import holidaysJson from "../../content/holidays.json";
 import timelineJson from "../../content/timeline.json";
-import { DEFAULT_LANG, pick } from "./i18n";
+import { DEFAULT_LANG, pick, type Localized } from "./i18n";
 import type { Article, Hobby, HobbyEntry, Profile, TimelineYear } from "./types";
 
 // Konten publik: ikut di-commit ke git, dibundel saat build, dan tampil di website online.
@@ -38,6 +39,19 @@ export function getHobby(slug: string | undefined): Hobby | undefined {
 const articles = articlesJson as Article[];
 export function getArticles(): Article[] {
   return articles;
+}
+/** Hari libur & perayaan Indonesia (kalender publik Google, scripts/fetch-holidays.mjs), urut tanggal. */
+export type Holiday = { date: string; kind: "holiday" | "observance"; title: Localized };
+const holidays = holidaysJson as Holiday[];
+export function getHolidays(): Holiday[] {
+  return holidays;
+}
+
+/** Publikasi sendiri (kind "own" + category + date), terbaru di atas. */
+export function getPublications(): Article[] {
+  return articles
+    .filter((a) => a.kind === "own" && a.category && a.date)
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 }
 export function getArticle(slug: string | undefined): Article | undefined {
   return articles.find((a) => a.slug === slug);

@@ -294,11 +294,11 @@
         "shk": "Whence It Cometh"
       },
       "summary": {
-        "en": "Two figures stand behind the name. Click each to read why.",
-        "id": "Dua sosok berdiri di balik nama ini. Klik masing-masing untuk membaca alasannya.",
-        "fr": "Deux figures se tiennent derrière ce nom. Cliquez sur chacune pour en lire la raison.",
-        "ja": "この名の背後には二人の人物がいる。それぞれをクリックすると理由が開く。",
-        "shk": "Two figures stand behind the name. Touch each to read the reason thereof."
+        "en": "Two figures stand behind the name. Click each to read why. The folded page beside Saladin opens his full biography in Encyclopædia Britannica.",
+        "id": "Dua sosok berdiri di balik nama ini. Klik masing-masing untuk membaca alasannya. Ikon kertas di samping Salahuddin membuka biografi lengkapnya di Encyclopædia Britannica.",
+        "fr": "Deux figures se tiennent derrière ce nom. Cliquez sur chacune pour en lire la raison. La page pliée à côté de Saladin ouvre sa biographie complète dans l’Encyclopædia Britannica.",
+        "ja": "この名の背後には二人の人物がいる。それぞれをクリックすると理由が開く。サラディンの横の折れた紙のアイコンから、ブリタニカ百科事典の伝記全文が開く。",
+        "shk": "Two figures stand behind the name. Touch each to read the reason thereof. The folded page beside Saladin openeth his whole life in the Encyclopædia Britannica."
       },
       "layout": "list",
       "expandable": true,
@@ -324,7 +324,37 @@
             "fr": "Hans est depuis longtemps profondément fasciné par Saladin, le sultan qui fonda la dynastie ayyoubide, maison nommée d'après son père, Najm ad-Din Ayyoub. Le nom Alayyubi, « des Ayyoubides », emprunte le nom de cette dynastie, en hommage et non comme une revendication de descendance.",
             "ja": "ハンスは長年、アイユーブ朝を開いたスルタン、サラーフッディーンに深く心を惹かれてきた。アイユーブ朝はその父ナジュムッディーン・アイユーブの名にちなむ。Alayyubi（「アイユーブ家の」）という名はこの王朝の名を借りたもので、血筋を名乗るものではなく敬意の表れである。",
             "shk": "Hans hath long been most deeply taken with Saladin, the sultan who founded the Ayyubid dynasty, a house named for his father, Najm ad-Din Ayyub. The name Alayyubi, “of the Ayyubids”, doth borrow the name of that dynasty, as a tribute and no claim of descent."
-          }
+          },
+          "read": "https://www.britannica.com/biography/Saladin",
+          "links": [
+            {
+              "label": {
+                "en": "His biography in Encyclopædia Britannica",
+                "id": "Biografinya di Encyclopædia Britannica",
+                "fr": "Sa biographie dans l’Encyclopædia Britannica",
+                "ja": "ブリタニカ百科事典の伝記",
+                "shk": "His life in the Encyclopædia Britannica"
+              },
+              "href": "https://www.britannica.com/biography/Saladin",
+              "note": {
+                "en": "by Paul E. Walker",
+                "id": "oleh Paul E. Walker",
+                "fr": "par Paul E. Walker",
+                "ja": "ポール・E・ウォーカー著",
+                "shk": "by Paul E. Walker"
+              }
+            },
+            {
+              "label": {
+                "en": "Summary in the Reading Room",
+                "id": "Ringkasannya di Ruang Baca",
+                "fr": "Résumé dans la salle de lecture",
+                "ja": "閲覧室の要約",
+                "shk": "The summary in the Reading Room"
+              },
+              "href": "/hobbies/reading"
+            }
+          ]
         },
         {
           "title": {

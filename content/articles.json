@@ -496,6 +496,1693 @@
           }
         ]
       }
-    ]
+    ],
+    "category": "journal",
+    "date": "2025-09-19"
+  },
+  {
+    "slug": "why-entj",
+    "kind": "own",
+    "sourceLang": "id",
+    "kicker": {
+      "id": "The Character Study · MBTI",
+      "en": "The Character Study · MBTI",
+      "fr": "L’étude de caractère · MBTI",
+      "ja": "性格研究 · MBTI",
+      "shk": "The Character Study · MBTI"
+    },
+    "back": {
+      "to": "/hobbies/reading",
+      "label": {
+        "id": "Kembali ke Membaca",
+        "en": "Back to Reading",
+        "fr": "Retour à Lecture",
+        "ja": "「読書」に戻る",
+        "shk": "Back unto Reading"
+      }
+    },
+    "title": {
+      "id": "Mengapa Hans Dapat Ditipekan sebagai ENTJ",
+      "en": "Why Hans Can Be Typed as ENTJ",
+      "fr": "Pourquoi Hans peut être typé ENTJ",
+      "ja": "ハンスはなぜENTJと類型化されうるのか",
+      "shk": "Wherefore Hans May Be Typed ENTJ"
+    },
+    "subtitle": {
+      "id": "Studi kasus kualitatif N=1 dengan catatan skeptis",
+      "en": "A qualitative N=1 case study, with sceptical notes",
+      "fr": "Étude de cas qualitative N=1, avec réserves sceptiques",
+      "ja": "懐疑的な注記つきN=1の質的事例研究",
+      "shk": "A study of a single case, with notes of doubt"
+    },
+    "author": "Nurhanif Shiddiq Agustian Alayyubi",
+    "year": 2026,
+    "dateline": {
+      "id": "19 November 2026. Studi kasus atas diri penulis sendiri, ditulis dengan sudut pandang orang ketiga (“subjek”). Kode [D1–D9] merujuk sumber data di Bagian 3.2.",
+      "en": "19 November 2026. A case study of the author himself, written in the third person (“the subject”). Codes [D1–D9] refer to the data sources in Section 3.2.",
+      "fr": "19 novembre 2026. Étude de cas portant sur l’auteur lui-même, rédigée à la troisième personne (« le sujet »). Les codes [D1–D9] renvoient aux sources de données de la section 3.2.",
+      "ja": "2026年11月19日。著者自身を対象とし、三人称（「対象者」）で書いた事例研究である。コード [D1–D9] は3.2節のデータの出所を指す。",
+      "shk": "The 19th of November 2026. A study of the author’s own self, writ in the third person (“the subject”). The marks [D1–D9] point to the fountains of data in Section 3.2."
+    },
+    "summary": {
+      "id": "ENTJ layak dipertahankan sebagai hipotesis kerja: bukti terkuat ada pada Te dominan (perilaku menata sejak kecil, pengamat luar, 13 dari 14 tes Sakinorva), tetapi huruf E dan J lemah menurut Big Five, dan INTJ (ILI) belum gugur. Disertai catatan skeptis tentang validitas MBTI.",
+      "en": "ENTJ is worth keeping as a working hypothesis: the strongest evidence is for dominant Te (organising others since childhood, an outside observer, 13 of 14 Sakinorva tests), but the E and J are weak on the Big Five, and INTJ (ILI) has not been ruled out. With sceptical notes on the validity of the MBTI.",
+      "fr": "ENTJ mérite d’être gardé comme hypothèse de travail : les preuves les plus solides portent sur une Te dominante (organiser les autres depuis l’enfance, un observateur extérieur, 13 tests Sakinorva sur 14), mais le E et le J sont faibles au Big Five et INTJ (ILI) n’est pas écarté. Avec des réserves sceptiques sur la validité du MBTI.",
+      "ja": "ENTJは作業仮説として保持する価値がある。最も強い証拠はTe優位にある（幼少期からの取り仕切り、外部観察者、Sakinorva 14回中13回）。ただしビッグファイブではEとJが弱く、INTJ（ILI）も退けられていない。MBTIの妥当性への懐疑的な注記つき。",
+      "shk": "ENTJ deserveth keeping as a working hypothesis: the stoutest proof is for Te ruling (ordering others since childhood, an observer from without, thirteen of fourteen Sakinorva tests), yet E and J are weak by the Big Five, and INTJ (ILI) is not yet overthrown. With notes of doubt upon the truth of the MBTI."
+    },
+    "sections": [
+      {
+        "heading": {
+          "id": "Abstrak",
+          "en": "Abstract",
+          "fr": "Résumé",
+          "ja": "要旨",
+          "shk": "The Abstract"
+        },
+        "blocks": [
+          {
+            "p": {
+              "id": "Label ENTJ untuk subjek layak dipertahankan sebagai hipotesis kerja, terutama pada tingkat fungsi penilaian (Extraverted Thinking, Te), tetapi lemah pada huruf E dan J. Studi kasus kualitatif N=1 ini menelusuri mengapa subjek (H., guru dan pekerja lepas di Indonesia) dapat ditipekan sebagai ENTJ menurut teori fungsi Jung–Myers, serta seberapa kuat dasar penipean itu [D2].",
+              "en": "The ENTJ label for the subject is worth keeping as a working hypothesis, especially at the level of the judging function (Extraverted Thinking, Te), but it is weak on the letters E and J. This qualitative N=1 case study traces why the subject (H., a teacher and freelancer in Indonesia) can be typed as ENTJ under the Jung–Myers theory of functions, and how firm the grounds for that typing are [D2].",
+              "fr": "L’étiquette ENTJ attribuée au sujet mérite d’être conservée comme hypothèse de travail, surtout au niveau de la fonction de jugement (Pensée extravertie, Te), mais elle est faible sur les lettres E et J. Cette étude de cas qualitative N=1 examine pourquoi le sujet (H., enseignant et indépendant en Indonésie) peut être typé ENTJ selon la théorie des fonctions de Jung–Myers, et sur quelles bases solides repose ce typage [D2].",
+              "ja": "対象者へのENTJというラベルは、作業仮説として保持する価値がある。とくに判断機能（外向的思考、Te）の水準ではそうだが、EとJの文字については弱い。本N=1の質的事例研究は、対象者（H.、インドネシアの教員兼フリーランス）がユング＝マイヤーズの機能論でなぜENTJと類型化されうるのか、その根拠がどれほど確かなのかをたどる [D2]。",
+              "shk": "The label ENTJ for the subject deserveth to be kept as a working hypothesis, chiefly at the level of the judging function (Extraverted Thinking, Te), yet it is weak upon the letters E and J. This study of a single case (N=1) traceth why the subject (H., a teacher and free labourer in Indonesia) may be typed ENTJ after the Jung–Myers doctrine of functions, and how firm the ground of that typing be [D2]."
+            }
+          },
+          {
+            "p": {
+              "id": "Data terdiri atas hasil tes daring (Sakinorva, 16Personalities, IPIP-NEO-300, Le Musée du Caractère), catatan autobiografis, satu laporan pengamat sebaya, dan pernyataan subjek dalam diskusi Oktober–November 2026 [D1–D9]. Setiap bukti diberi bobot menurut jarak sumbernya dari pengaruh label tipologi.",
+              "en": "The data consist of online test results (Sakinorva, 16Personalities, IPIP-NEO-300, Le Musée du Caractère), autobiographical notes, one peer observer’s report, and the subject’s statements in discussions from October–November 2026 [D1–D9]. Each piece of evidence is weighted by how far its source stands from the influence of the typology label.",
+              "fr": "Les données comprennent des résultats de tests en ligne (Sakinorva, 16Personalities, IPIP-NEO-300, Le Musée du Caractère), des notes autobiographiques, le rapport d’un pair observateur et les déclarations du sujet lors de discussions d’octobre–novembre 2026 [D1–D9]. Chaque élément est pondéré selon la distance de sa source à l’influence de l’étiquette typologique.",
+              "ja": "データは、オンライン検査の結果（Sakinorva、16Personalities、IPIP-NEO-300、Le Musée du Caractère）、自伝的な記録、同輩の観察者による報告1件、2026年10〜11月の議論での対象者の発言からなる [D1–D9]。各証拠には、その出所が類型ラベルの影響からどれだけ離れているかに応じて重みをつけた。",
+              "shk": "The data be the results of tests taken upon the web (Sakinorva, 16Personalities, IPIP-NEO-300, Le Musée du Caractère), notes of the subject’s own life, one report of a fellow who observed him, and the subject’s sayings in discourses of October–November 2026 [D1–D9]. Each proof is weighed by how far its fountain standeth from the sway of the typology label."
+            }
+          },
+          {
+            "p": {
+              "id": "Temuan utama: dominasi Te didukung oleh konvergensi tes fungsi (Te tertinggi pada 13 dari 14 tes Sakinorva) dan oleh bukti perilaku yang mendahului pengenalan subjek pada tipologi, yaitu kebiasaan mengatur sejak usia lima tahun [D3; D6]. Pengamat luar juga menggambarkan pola menata, menggerakkan kelompok, dan menilai dari hasil [D5]. Sebaliknya, Extraversion Big Five subjek berada di persentil 27 dan facet Orderliness di persentil 17, sehingga huruf E dan J tidak didukung data sifat [D4]. Pesaing terdekat adalah INTJ (padanan Socionics ILI), yang konsisten muncul pada instrumen Model K [D1].",
+              "en": "Main findings: Te dominance is supported by converging function tests (Te highest in 13 of 14 Sakinorva tests) and by behavioural evidence that predates the subject’s acquaintance with typology, namely a habit of organising others from the age of five [D3; D6]. An outside observer also describes a pattern of ordering things, moving the group and judging by results [D5]. By contrast, the subject’s Big Five Extraversion sits at the 27th percentile and the Orderliness facet at the 17th, so the letters E and J are not supported by trait data [D4]. The closest rival is INTJ (Socionics equivalent ILI), which appears consistently on the Model K instruments [D1].",
+              "fr": "Principaux résultats : la dominance de Te est étayée par la convergence des tests de fonctions (Te en tête dans 13 des 14 tests Sakinorva) et par des preuves comportementales antérieures à la découverte de la typologie, à savoir l’habitude d’organiser dès l’âge de cinq ans [D3 ; D6]. Un observateur extérieur décrit aussi une tendance à ordonner, à entraîner le groupe et à juger sur les résultats [D5]. En revanche, l’Extraversion Big Five du sujet se situe au 27e centile et la facette Ordre au 17e : les lettres E et J ne sont pas soutenues par les données de traits [D4]. Le concurrent le plus proche est INTJ (équivalent socionique ILI), qui apparaît régulièrement dans les instruments du Modèle K [D1].",
+              "ja": "主な結果は次のとおりだ。Teの優位は、機能検査の収束（Sakinorvaの14回中13回でTeが最高）と、対象者が類型論を知る以前の行動証拠、すなわち5歳から人を取り仕切る習慣によって支持される [D3; D6]。外部の観察者も、整え、集団を動かし、結果で判断する傾向を描いている [D5]。一方、対象者のビッグファイブの外向性は27パーセンタイル、秩序性のファセットは17パーセンタイルであり、EとJの文字は特性データに支持されない [D4]。最も近い対抗仮説はINTJ（ソシオニクスのILIに相当）で、モデルKの尺度に一貫して現れる [D1]。",
+              "shk": "The chief findings: the rule of Te is upheld by tests of function that agree (Te highest in thirteen of fourteen Sakinorva tests), and by deeds that came before the subject knew aught of typology, namely the custom of ordering others from the age of five [D3; D6]. An observer from without likewise describeth a habit of setting things in order, moving the company, and judging by fruits [D5]. Contrariwise, the subject’s Extraversion in the Big Five standeth at the 27th percentile and the facet of Orderliness at the 17th, so the letters E and J are not upheld by the data of traits [D4]. The nearest rival is INTJ (in Socionics, ILI), which appeareth steadily upon the instruments of Model K [D1]."
+            }
+          },
+          {
+            "p": {
+              "id": "Keterbatasan: hampir semua data adalah laporan diri, instrumen yang dipakai sebagian besar belum tervalidasi, dan teori tipe MBTI sendiri dipersoalkan secara empiris (McCrae & Costa, 1989; Pittenger, 2005; Stein & Swan, 2019). Kesimpulan karena itu bersifat tafsiran, bukan diagnosis.",
+              "en": "Limitations: almost all the data are self-reports, most instruments used are unvalidated, and MBTI type theory itself is empirically contested (McCrae & Costa, 1989; Pittenger, 2005; Stein & Swan, 2019). The conclusion is therefore an interpretation, not a diagnosis.",
+              "fr": "Limites : presque toutes les données sont autodéclarées, la plupart des instruments ne sont pas validés et la théorie des types du MBTI est elle-même contestée empiriquement (McCrae & Costa, 1989 ; Pittenger, 2005 ; Stein & Swan, 2019). La conclusion est donc une interprétation, non un diagnostic.",
+              "ja": "限界として、データのほぼすべてが自己報告であり、用いた尺度の多くは妥当性が確認されておらず、MBTIの類型論そのものが実証的に疑問視されている（McCrae & Costa, 1989; Pittenger, 2005; Stein & Swan, 2019）。したがって結論は解釈であり、診断ではない。",
+              "shk": "Its bounds: well-nigh all the data be the subject’s own report, the most part of the instruments are unproven, and the type doctrine of the MBTI is itself in question by experiment (McCrae & Costa, 1989; Pittenger, 2005; Stein & Swan, 2019). The conclusion is therefore an interpretation, not a judgement of physic."
+            }
+          },
+          {
+            "p": {
+              "id": "Kata kunci: ENTJ, fungsi kognitif, Extraverted Thinking, studi kasus, validitas tipologi",
+              "en": "Keywords: ENTJ, cognitive functions, Extraverted Thinking, case study, typology validity",
+              "fr": "Mots-clés : ENTJ, fonctions cognitives, pensée extravertie, étude de cas, validité typologique",
+              "ja": "キーワード：ENTJ、認知機能、外向的思考、事例研究、類型論の妥当性",
+              "shk": "Words of note: ENTJ, cognitive functions, Extraverted Thinking, study of a case, truth of typology"
+            }
+          }
+        ]
+      },
+      {
+        "heading": {
+          "id": "1. Pendahuluan",
+          "en": "1. Introduction",
+          "fr": "1. Introduction",
+          "ja": "1. 序論",
+          "shk": "1. The Introduction"
+        },
+        "blocks": [
+          {
+            "h": {
+              "id": "1.1 Latar belakang",
+              "en": "1.1 Background",
+              "fr": "1.1 Contexte",
+              "ja": "1.1 背景",
+              "shk": "1.1 The Ground of It"
+            }
+          },
+          {
+            "p": {
+              "id": "Subjek menyatakan memakai ENTJ sebagai bagian dari “kode psikometri kerja”-nya, bersama LIE-Te (Socionics), ENTJ-A (16Personalities), Enneagram 3w4, dan SLOAN SCOEI [D2]. Ia menyebut keputusan ini sebagai pilihan sadar untuk mengambil nilai-nilai positif ENTJ, “benar atau tidak” [D2]. Di sisi lain, subjek juga menulis bahwa dirinya kira-kira 50:50 antara LIE dan ILI, yang di MBTI kira-kira berpadanan dengan ENTJ dan INTJ [D2].",
+              "en": "The subject states that he uses ENTJ as part of his “working psychometric code”, together with LIE-Te (Socionics), ENTJ-A (16Personalities), Enneagram 3w4 and SLOAN SCOEI [D2]. He calls this a conscious choice to take on ENTJ’s positive values, “whether it is true or not” [D2]. Yet the subject also writes that he is roughly 50:50 between LIE and ILI, which in MBTI correspond roughly to ENTJ and INTJ [D2].",
+              "fr": "Le sujet déclare utiliser ENTJ comme partie de son « code psychométrique de travail », avec LIE-Te (socionique), ENTJ-A (16Personalities), l’Ennéagramme 3w4 et SLOAN SCOEI [D2]. Il qualifie ce choix de décision consciente d’adopter les valeurs positives de l’ENTJ, « que ce soit vrai ou non » [D2]. Pourtant, il écrit aussi qu’il se situe à peu près à 50:50 entre LIE et ILI, qui correspondent grosso modo à ENTJ et INTJ dans le MBTI [D2].",
+              "ja": "対象者は、ENTJを自らの「仕事用の心理測定コード」の一部として、LIE-Te（ソシオニクス）、ENTJ-A（16Personalities）、エニアグラム3w4、SLOAN SCOEIとともに用いていると述べる [D2]。これは「正しいかどうかにかかわらず」ENTJの肯定的な価値を取り入れるという意識的な選択だという [D2]。一方で、対象者は自分がLIEとILIのあいだでおよそ50対50だとも書いており、これはMBTIでおおむねENTJとINTJに当たる [D2]。",
+              "shk": "The subject declareth that he useth ENTJ as part of his “working code of psychometrics”, together with LIE-Te (Socionics), ENTJ-A (16Personalities), Enneagram 3w4, and SLOAN SCOEI [D2]. He calleth it a choice made wittingly, to take up the good values of ENTJ, “be it true or no” [D2]. Yet he writeth too that he standeth near fifty to fifty betwixt LIE and ILI, which in the MBTI answer roughly to ENTJ and INTJ [D2]."
+            }
+          },
+          {
+            "p": {
+              "id": "Ketegangan antara label yang dipilih dan data yang ambigu inilah yang membuat penelusuran ini perlu. Subjek sendiri berminat pada validitas dan reliabilitas psikometri, dan sebelumnya mengutip prinsip bahwa hasil tes adalah hipotesis kerja, bukan identitas tetap [D2; FermatMind, 2026].",
+              "en": "It is this tension between a chosen label and ambiguous data that makes the inquiry necessary. The subject is himself interested in the validity and reliability of psychometrics, and has earlier quoted the principle that a test result is a working hypothesis, not a fixed identity [D2; FermatMind, 2026].",
+              "fr": "C’est cette tension entre une étiquette choisie et des données ambiguës qui rend l’enquête nécessaire. Le sujet s’intéresse lui-même à la validité et à la fidélité en psychométrie, et a déjà cité le principe selon lequel un résultat de test est une hypothèse de travail, non une identité figée [D2 ; FermatMind, 2026].",
+              "ja": "選んだラベルと曖昧なデータとのこの緊張こそが、本調査を必要とする理由だ。対象者自身も心理測定の妥当性と信頼性に関心を持ち、検査結果は固定したアイデンティティではなく作業仮説だという原則を以前引用している [D2; FermatMind, 2026]。",
+              "shk": "’Tis this strain betwixt a label chosen and data uncertain that maketh the inquiry needful. The subject himself careth for the truth and steadiness of psychometrics, and hath before cited the rule that a test’s result is a working hypothesis, not a fixed self [D2; FermatMind, 2026]."
+            }
+          },
+          {
+            "h": {
+              "id": "1.2 Rumusan masalah",
+              "en": "1.2 Research questions",
+              "fr": "1.2 Questions de recherche",
+              "ja": "1.2 研究課題",
+              "shk": "1.2 The Questions"
+            }
+          },
+          {
+            "list": [
+              {
+                "id": "Bukti apa saja yang mendukung penipean subjek sebagai ENTJ?",
+                "en": "What evidence supports typing the subject as ENTJ?",
+                "fr": "Quelles preuves soutiennent le typage du sujet comme ENTJ ?",
+                "ja": "対象者をENTJと類型化することを支持する証拠は何か。",
+                "shk": "What proofs uphold the typing of the subject as ENTJ?"
+              },
+              {
+                "id": "Seberapa kuat bukti itu bila ditimbang menurut sumber dan kerentanannya terhadap bias?",
+                "en": "How strong is that evidence when weighed by its source and its vulnerability to bias?",
+                "fr": "Quelle est la force de ces preuves, pesées selon leur source et leur vulnérabilité aux biais ?",
+                "ja": "その証拠は、出所と偏りへの弱さで重みづけするとどれほど強いか。",
+                "shk": "How strong be those proofs, weighed by their fountain and their aptness to bias?"
+              },
+              {
+                "id": "Bukti apa yang melemahkan atau menyaingi penipean itu?",
+                "en": "What evidence weakens or rivals that typing?",
+                "fr": "Quelles preuves affaiblissent ou concurrencent ce typage ?",
+                "ja": "その類型化を弱める、あるいは対抗する証拠は何か。",
+                "shk": "What proofs weaken or contend against that typing?"
+              }
+            ],
+            "ordered": true
+          },
+          {
+            "h": {
+              "id": "1.3 Tujuan",
+              "en": "1.3 Aim",
+              "fr": "1.3 Objectif",
+              "ja": "1.3 目的",
+              "shk": "1.3 The Purpose"
+            }
+          },
+          {
+            "p": {
+              "id": "Studi ini menyusun argumen terbaik untuk ENTJ, lalu mengujinya secara skeptis. Tujuannya bukan memastikan tipe, karena kerangka tipe itu sendiri belum terbukti membagi manusia ke dalam kategori yang nyata (McCrae & Costa, 1989; Stein & Swan, 2019).",
+              "en": "This study builds the best case for ENTJ and then tests it sceptically. Its aim is not to settle the type, since the type framework itself has not been shown to divide people into real categories (McCrae & Costa, 1989; Stein & Swan, 2019).",
+              "fr": "Cette étude construit le meilleur argument en faveur d’ENTJ, puis le met à l’épreuve avec scepticisme. Il ne s’agit pas d’arrêter le type, car le cadre typologique lui-même n’a pas démontré qu’il divise les gens en catégories réelles (McCrae & Costa, 1989 ; Stein & Swan, 2019).",
+              "ja": "本研究はENTJを支持する最良の論証を組み立て、それを懐疑的に検証する。類型を確定することは目的ではない。類型の枠組みそのものが、人を実在するカテゴリーに分けると証明されていないからだ（McCrae & Costa, 1989; Stein & Swan, 2019）。",
+              "shk": "This study buildeth the best case for ENTJ, then trieth it with a doubting eye. Its end is not to fix the type, for the frame of types hath not been proven to part mankind into true kinds (McCrae & Costa, 1989; Stein & Swan, 2019)."
+            }
+          }
+        ]
+      },
+      {
+        "heading": {
+          "id": "2. Kerangka Teori",
+          "en": "2. Theoretical Framework",
+          "fr": "2. Cadre théorique",
+          "ja": "2. 理論的枠組み",
+          "shk": "2. The Frame of Theory"
+        },
+        "blocks": [
+          {
+            "h": {
+              "id": "2.1 ENTJ dalam teori fungsi Jung–Myers",
+              "en": "2.1 ENTJ in the Jung–Myers theory of functions",
+              "fr": "2.1 ENTJ dans la théorie des fonctions de Jung–Myers",
+              "ja": "2.1 ユング＝マイヤーズの機能論におけるENTJ",
+              "shk": "2.1 ENTJ in the Jung–Myers Doctrine of Functions"
+            }
+          },
+          {
+            "p": {
+              "id": "Dalam model fungsi, ENTJ disusun sebagai Te dominan, Ni auxiliary, Se tersier, dan Fi inferior (Crystal, t.t.; Simply Psychology, t.t.). Te adalah fungsi penilaian yang menata dunia luar menurut kriteria objektif: hasil, efisiensi, dan apakah sesuatu “berjalan” (Jung, 1921/1971). Ni adalah persepsi batin tentang pola dan arah perkembangan. Deskripsi populer menggambarkan ENTJ sebagai lugas, tegas, dan cepat mengambil kepemimpinan (USC Upstate, t.t.).",
+              "en": "In the function model, ENTJ is arranged as dominant Te, auxiliary Ni, tertiary Se and inferior Fi (Crystal, n.d.; Simply Psychology, n.d.). Te is the judging function that orders the outer world by objective criteria: results, efficiency and whether something “works” (Jung, 1921/1971). Ni is an inner perception of patterns and the direction things are heading. Popular descriptions portray ENTJs as direct, decisive and quick to take the lead (USC Upstate, n.d.).",
+              "fr": "Dans le modèle des fonctions, l’ENTJ s’organise ainsi : Te dominante, Ni auxiliaire, Se tertiaire et Fi inférieure (Crystal, s.d. ; Simply Psychology, s.d.). Te est la fonction de jugement qui ordonne le monde extérieur selon des critères objectifs : résultats, efficacité, et le fait que quelque chose « fonctionne » (Jung, 1921/1971). Ni est une perception intérieure des schémas et de la direction des choses. Les descriptions populaires dépeignent l’ENTJ comme direct, résolu et prompt à prendre la tête (USC Upstate, s.d.).",
+              "ja": "機能モデルでは、ENTJは主機能Te、補助機能Ni、第三機能Se、劣等機能Fiと配列される（Crystal, n.d.; Simply Psychology, n.d.）。Teは外界を客観的な基準、すなわち結果、効率、物事が「うまくいく」かどうかによって整える判断機能である（Jung, 1921/1971）。Niはパターンと物事の行く先についての内的な知覚だ。一般向けの説明では、ENTJは率直で決断力があり、すぐに主導権を取る人として描かれる（USC Upstate, n.d.）。",
+              "shk": "In the model of functions, ENTJ is set as Te ruling, Ni aiding, Se third, and Fi lowest (Crystal, n.d.; Simply Psychology, n.d.). Te is the judging function that ordereth the outer world by measures without the self: fruits, thrift of effort, and whether a thing “worketh” (Jung, 1921/1971). Ni is an inward seeing of patterns and of whither things tend. Common accounts paint the ENTJ as plain, resolute, and swift to take the lead (USC Upstate, n.d.)."
+            }
+          },
+          {
+            "p": {
+              "id": "Susunan fungsi ini adalah tafsiran Myers dan penerusnya atas Jung, bukan temuan empiris. Jung sendiri menyebut tipologinya alat kritis untuk menata bahan pengamatan, bukan alat untuk melabeli orang (European Proceedings, 2022).",
+              "en": "This arrangement of functions is Myers’s and her successors’ reading of Jung, not an empirical finding. Jung himself called his typology a critical tool for ordering observations, not a tool for labelling people (European Proceedings, 2022).",
+              "fr": "Cet agencement des fonctions est la lecture de Jung par Myers et ses successeurs, non un résultat empirique. Jung lui-même voyait dans sa typologie un outil critique pour ordonner les observations, non pour étiqueter les gens (European Proceedings, 2022).",
+              "ja": "この機能の配列は、マイヤーズとその後継者によるユング解釈であって、実証的な発見ではない。ユング自身は自らの類型論を、観察材料を整理する批判的な道具と呼び、人にラベルを貼る道具とはしなかった（European Proceedings, 2022）。",
+              "shk": "This setting of functions is Myers’s reading of Jung, and her followers’, not a thing found by trial. Jung himself called his typology a critical tool to order what is observed, not a tool to label men (European Proceedings, 2022)."
+            }
+          },
+          {
+            "h": {
+              "id": "2.2 Padanan Socionics: LIE",
+              "en": "2.2 The Socionics equivalent: LIE",
+              "fr": "2.2 L’équivalent socionique : LIE",
+              "ja": "2.2 ソシオニクスでの対応：LIE",
+              "shk": "2.2 Its Fellow in Socionics: LIE"
+            }
+          },
+          {
+            "p": {
+              "id": "Dalam Socionics Model A, ENTJ biasanya dipadankan dengan LIE (Logical-Intuitive Extratim), yang juga memimpin dengan Te dan didukung Ni (Augustinavičiūtė, 1980 via Pietrak, 2017). Profil Le Musée du Caractère untuk LIE menempatkan “Practical logic” (Te) dan “Temporal intuition” (Ni) di blok utama [D1]. Padanan ini hanya kira-kira, karena definisi fungsi dan dikotomi E/I serta J/P di kedua sistem berbeda [D9].",
+              "en": "In Socionics Model A, ENTJ is usually matched with LIE (Logical-Intuitive Extratim), which also leads with Te supported by Ni (Augustinavičiūtė, 1980, via Pietrak, 2017). Le Musée du Caractère’s LIE profile places “Practical logic” (Te) and “Temporal intuition” (Ni) in the main block [D1]. The match is only approximate, because the two systems define the functions and the E/I and J/P dichotomies differently [D9].",
+              "fr": "Dans le Modèle A de la socionique, l’ENTJ est généralement associé au LIE (extratim logico-intuitif), qui mène aussi par Te soutenue par Ni (Augustinavičiūtė, 1980, via Pietrak, 2017). Le profil LIE du Musée du Caractère place « logique pratique » (Te) et « intuition temporelle » (Ni) dans le bloc principal [D1]. La correspondance n’est qu’approximative, car les deux systèmes définissent différemment les fonctions et les dichotomies E/I et J/P [D9].",
+              "ja": "ソシオニクスのモデルAでは、ENTJはふつうLIE（論理直観外向）に対応づけられる。LIEもTeで主導し、Niがそれを支える（Augustinavičiūtė, 1980, Pietrak, 2017経由）。Le Musée du CaractèreのLIEのプロフィールは、「実践的論理」（Te）と「時間の直観」（Ni）を主要ブロックに置く [D1]。ただし両体系では機能の定義やE/I、J/Pの二分法が異なるため、この対応はおおよそにすぎない [D9]。",
+              "shk": "In Model A of Socionics, ENTJ is commonly matched with LIE (the Logical-Intuitive Extratim), which likewise leadeth with Te, upheld by Ni (Augustinavičiūtė, 1980, by way of Pietrak, 2017). The LIE profile of Le Musée du Caractère setteth “Practical logic” (Te) and “Temporal intuition” (Ni) in the chief block [D1]. The match is but rough, for the two systems define the functions, and the twain divisions E/I and J/P, otherwise [D9]."
+            }
+          },
+          {
+            "h": {
+              "id": "2.3 Pembanding: Big Five",
+              "en": "2.3 A benchmark: the Big Five",
+              "fr": "2.3 Point de comparaison : le Big Five",
+              "ja": "2.3 比較対象：ビッグファイブ",
+              "shk": "2.3 A Measure to Compare: the Big Five"
+            }
+          },
+          {
+            "p": {
+              "id": "Big Five dipakai sebagai pembanding karena paling kuat dukungan risetnya. McCrae dan Costa (1989) menemukan bahwa empat indeks MBTI memang mengukur aspek dari empat dimensi Big Five, tetapi tidak menunjukkan tipe yang terpisah secara kualitatif. Jadi data Big Five dapat dipakai untuk menguji huruf-huruf ENTJ, terutama E dan J, secara lebih terukur.",
+              "en": "The Big Five serves as the benchmark because it has the strongest research support. McCrae and Costa (1989) found that the four MBTI indices do measure aspects of four Big Five dimensions, but do not show qualitatively distinct types. Big Five data can therefore test the ENTJ letters, especially E and J, in a more measurable way.",
+              "fr": "Le Big Five sert de point de comparaison parce qu’il bénéficie du meilleur soutien empirique. McCrae et Costa (1989) ont montré que les quatre indices du MBTI mesurent bien des aspects de quatre dimensions du Big Five, sans révéler de types qualitativement distincts. Les données du Big Five permettent donc d’éprouver plus précisément les lettres ENTJ, surtout E et J.",
+              "ja": "ビッグファイブを比較対象とするのは、研究上の裏づけが最も強いからだ。McCraeとCosta（1989）は、MBTIの4つの指標がビッグファイブの4次元の側面を確かに測っているものの、質的に分かれた類型は示さないことを見いだした。したがってビッグファイブのデータは、ENTJの文字、とくにEとJを、より測定可能な形で検証するのに使える。",
+              "shk": "The Big Five serveth as the measure to compare, for it hath the stoutest support of research. McCrae and Costa (1989) found that the four indices of the MBTI do measure sides of four dimensions of the Big Five, yet show no types sundered in kind. The data of the Big Five may thus try the letters of ENTJ, chiefly E and J, in a manner more measured."
+            }
+          }
+        ]
+      },
+      {
+        "heading": {
+          "id": "3. Metode",
+          "en": "3. Method",
+          "fr": "3. Méthode",
+          "ja": "3. 方法",
+          "shk": "3. The Method"
+        },
+        "blocks": [
+          {
+            "h": {
+              "id": "3.1 Desain",
+              "en": "3.1 Design",
+              "fr": "3.1 Plan",
+              "ja": "3.1 デザイン",
+              "shk": "3.1 The Design"
+            }
+          },
+          {
+            "p": {
+              "id": "Studi ini memakai desain studi kasus kualitatif tunggal (N=1) dengan analisis dokumen dan triangulasi sumber. Tidak ada wawancara terstruktur atau instrumen baru; semua data adalah data sekunder yang sudah ada.",
+              "en": "The study uses a single qualitative case design (N=1) with document analysis and source triangulation. There are no structured interviews or new instruments; all data are existing secondary data.",
+              "fr": "L’étude adopte un plan d’étude de cas qualitative unique (N=1), avec analyse documentaire et triangulation des sources. Aucun entretien structuré ni nouvel instrument : toutes les données sont des données secondaires existantes.",
+              "ja": "本研究は、文書分析と出所の三角測量による単一の質的事例研究（N=1）のデザインをとる。構造化面接や新たな尺度はなく、データはすべて既存の二次データである。",
+              "shk": "This study useth the design of a single case of quality (N=1), with the reading of writings and the triangling of fountains. There be no ordered interviews nor new instruments; all data are such as were already to hand."
+            }
+          },
+          {
+            "h": {
+              "id": "3.2 Sumber data",
+              "en": "3.2 Data sources",
+              "fr": "3.2 Sources de données",
+              "ja": "3.2 データの出所",
+              "shk": "3.2 The Fountains of Data"
+            }
+          },
+          {
+            "table": {
+              "head": [
+                {
+                  "id": "Kode",
+                  "en": "Code",
+                  "fr": "Code",
+                  "ja": "コード",
+                  "shk": "Mark"
+                },
+                {
+                  "id": "Sumber",
+                  "en": "Source",
+                  "fr": "Source",
+                  "ja": "出所",
+                  "shk": "Fountain"
+                },
+                {
+                  "id": "Jenis",
+                  "en": "Type",
+                  "fr": "Type",
+                  "ja": "種類",
+                  "shk": "Kind"
+                },
+                {
+                  "id": "Waktu",
+                  "en": "When",
+                  "fr": "Date",
+                  "ja": "時期",
+                  "shk": "When"
+                }
+              ],
+              "rows": [
+                [
+                  "D1",
+                  {
+                    "id": "Hasil Le Musée du Caractère (Model K): inti ILI-Q, subtipe LIE-Q, aksen LSE-D; tes ke-4: ILI-D / ILI-D / LSE-Q",
+                    "en": "Le Musée du Caractère results (Model K): core ILI-Q, subtype LIE-Q, accent LSE-D; 4th test: ILI-D / ILI-D / LSE-Q",
+                    "fr": "Résultats du Musée du Caractère (Modèle K) : noyau ILI-Q, sous-type LIE-Q, accent LSE-D ; 4e test : ILI-D / ILI-D / LSE-Q",
+                    "ja": "Le Musée du Caractèreの結果（モデルK）：中核ILI-Q、サブタイプLIE-Q、アクセントLSE-D。4回目：ILI-D / ILI-D / LSE-Q",
+                    "shk": "Results of Le Musée du Caractère (Model K): core ILI-Q, subtype LIE-Q, accent LSE-D; the fourth test: ILI-D / ILI-D / LSE-Q"
+                  },
+                  {
+                    "id": "Tes, laporan diri",
+                    "en": "Test, self-report",
+                    "fr": "Test, autodéclaration",
+                    "ja": "検査・自己報告",
+                    "shk": "Test, own report"
+                  },
+                  {
+                    "id": "Okt 2026",
+                    "en": "Oct 2026",
+                    "fr": "oct. 2026",
+                    "ja": "2026年10月",
+                    "shk": "Oct. 2026"
+                  }
+                ],
+                [
+                  "D2",
+                  {
+                    "id": "Pernyataan subjek dalam proyek “Self-Knowing”",
+                    "en": "The subject’s statements in the “Self-Knowing” project",
+                    "fr": "Déclarations du sujet dans le projet « Self-Knowing »",
+                    "ja": "プロジェクト「Self-Knowing」での対象者の発言",
+                    "shk": "The subject’s sayings in the “Self-Knowing” project"
+                  },
+                  {
+                    "id": "Refleksi diri",
+                    "en": "Self-reflection",
+                    "fr": "Autoréflexion",
+                    "ja": "自己省察",
+                    "shk": "Self-reflection"
+                  },
+                  {
+                    "id": "Okt–Nov 2026",
+                    "en": "Oct–Nov 2026",
+                    "fr": "oct.–nov. 2026",
+                    "ja": "2026年10〜11月",
+                    "shk": "Oct.–Nov. 2026"
+                  }
+                ],
+                [
+                  "D3",
+                  {
+                    "id": "Lembar skor Sakinorva (14 tes) dan satu tes tambahan (Te 43, Si 22)",
+                    "en": "Sakinorva score sheet (14 tests) and one extra test (Te 43, Si 22)",
+                    "fr": "Feuille de scores Sakinorva (14 tests) et un test supplémentaire (Te 43, Si 22)",
+                    "ja": "Sakinorvaのスコア表（14回）と追加の1回（Te 43、Si 22）",
+                    "shk": "The score sheet of Sakinorva (14 tests) and one test besides (Te 43, Si 22)"
+                  },
+                  {
+                    "id": "Tes, laporan diri",
+                    "en": "Test, self-report",
+                    "fr": "Test, autodéclaration",
+                    "ja": "検査・自己報告",
+                    "shk": "Test, own report"
+                  },
+                  {
+                    "id": "s.d. Nov 2026",
+                    "en": "to Nov 2026",
+                    "fr": "jusqu’à nov. 2026",
+                    "ja": "2026年11月まで",
+                    "shk": "until Nov. 2026"
+                  }
+                ],
+                [
+                  "D4",
+                  "IPIP-NEO-300, bigfive-test.com",
+                  {
+                    "id": "Tes sifat, laporan diri",
+                    "en": "Trait test, self-report",
+                    "fr": "Test de traits, autodéclaration",
+                    "ja": "特性検査・自己報告",
+                    "shk": "Test of traits, own report"
+                  },
+                  {
+                    "id": "21 Okt 2026",
+                    "en": "21 Oct 2026",
+                    "fr": "21 oct. 2026",
+                    "ja": "2026年10月21日",
+                    "shk": "21 Oct. 2026"
+                  }
+                ],
+                [
+                  "D5",
+                  {
+                    "id": "Dokumen “Subjek F” oleh teman (Subjek Z), mengenal subjek sejak 2023",
+                    "en": "“Subject F” document by a friend (Subject Z), who has known the subject since 2023",
+                    "fr": "Document « Sujet F » rédigé par un ami (Sujet Z), qui connaît le sujet depuis 2023",
+                    "ja": "友人（対象者Z）による文書「対象者F」。2023年から対象者を知る",
+                    "shk": "The writing “Subject F” by a friend (Subject Z), who hath known the subject since 2023"
+                  },
+                  {
+                    "id": "Pengamat luar",
+                    "en": "Outside observer",
+                    "fr": "Observateur extérieur",
+                    "ja": "外部観察者",
+                    "shk": "Observer from without"
+                  },
+                  "2026"
+                ],
+                [
+                  "D6",
+                  {
+                    "id": "Autobiografi dan catatan lepas subjek (masa kecil sampai kuliah)",
+                    "en": "The subject’s autobiography and loose notes (childhood to university)",
+                    "fr": "Autobiographie et notes éparses du sujet (de l’enfance à l’université)",
+                    "ja": "対象者の自伝とメモ（幼少期から大学まで）",
+                    "shk": "The subject’s account of his own life and loose notes (from childhood unto the university)"
+                  },
+                  {
+                    "id": "Ingatan retrospektif",
+                    "en": "Retrospective memory",
+                    "fr": "Mémoire rétrospective",
+                    "ja": "回想",
+                    "shk": "Memory looking back"
+                  },
+                  "2026"
+                ],
+                [
+                  "D7",
+                  {
+                    "id": "“Laporan Hasil Observasi Mandiri” yang ditulis subjek",
+                    "en": "“Self-Observation Report” written by the subject",
+                    "fr": "« Rapport d’auto-observation » rédigé par le sujet",
+                    "ja": "対象者が書いた「自己観察報告」",
+                    "shk": "The “Report of Self-Observation” writ by the subject"
+                  },
+                  {
+                    "id": "Refleksi diri",
+                    "en": "Self-reflection",
+                    "fr": "Autoréflexion",
+                    "ja": "自己省察",
+                    "shk": "Self-reflection"
+                  },
+                  {
+                    "id": "sebelum Okt 2026",
+                    "en": "before Oct 2026",
+                    "fr": "avant oct. 2026",
+                    "ja": "2026年10月以前",
+                    "shk": "before Oct. 2026"
+                  }
+                ],
+                [
+                  "D8",
+                  {
+                    "id": "16Personalities, dikerjakan berulang, konsisten ENTJ-A sejak Juni 2025",
+                    "en": "16Personalities, taken repeatedly, consistently ENTJ-A since June 2025",
+                    "fr": "16Personalities, passé plusieurs fois, ENTJ-A de façon constante depuis juin 2025",
+                    "ja": "16Personalities。繰り返し受検し、2025年6月以来一貫してENTJ-A",
+                    "shk": "16Personalities, taken oft, steadily ENTJ-A since June 2025"
+                  },
+                  {
+                    "id": "Tes, laporan diri",
+                    "en": "Test, self-report",
+                    "fr": "Test, autodéclaration",
+                    "ja": "検査・自己報告",
+                    "shk": "Test, own report"
+                  },
+                  "2025–2026"
+                ],
+                [
+                  "D9",
+                  {
+                    "id": "Analisis Claude dalam diskusi “LIE/ILI; ENTJ/INTJ” dan “Jurnal akademis analisis karakter”",
+                    "en": "Claude’s analysis in the discussions “LIE/ILI; ENTJ/INTJ” and “Academic journal of character analysis”",
+                    "fr": "Analyse de Claude dans les discussions « LIE/ILI ; ENTJ/INTJ » et « Journal académique d’analyse du caractère »",
+                    "ja": "議論「LIE/ILI; ENTJ/INTJ」と「性格分析の学術ジャーナル」におけるClaudeの分析",
+                    "shk": "Claude’s analysis in the discourses “LIE/ILI; ENTJ/INTJ” and “A learned journal of the reading of character”"
+                  },
+                  {
+                    "id": "Tafsiran AI",
+                    "en": "AI interpretation",
+                    "fr": "Interprétation par IA",
+                    "ja": "AIによる解釈",
+                    "shk": "Reading by AI"
+                  },
+                  {
+                    "id": "Nov 2026",
+                    "en": "Nov 2026",
+                    "fr": "nov. 2026",
+                    "ja": "2026年11月",
+                    "shk": "Nov. 2026"
+                  }
+                ]
+              ]
+            }
+          },
+          {
+            "h": {
+              "id": "3.3 Pembobotan bukti",
+              "en": "3.3 Weighting the evidence",
+              "fr": "3.3 Pondération des preuves",
+              "ja": "3.3 証拠の重みづけ",
+              "shk": "3.3 The Weighing of Proofs"
+            }
+          },
+          {
+            "p": {
+              "id": "Bukti diberi bobot menurut dua pertanyaan: siapa yang mengamati, dan apakah pengamatan itu bisa terpengaruh label ENTJ yang sudah dipegang subjek.",
+              "en": "Evidence is weighted by two questions: who did the observing, and whether that observation could have been influenced by the ENTJ label the subject already holds.",
+              "fr": "Les preuves sont pondérées selon deux questions : qui a observé, et l’observation a-t-elle pu être influencée par l’étiquette ENTJ que le sujet s’attribue déjà ?",
+              "ja": "証拠は二つの問いで重みづけした。誰が観察したのか、そしてその観察が対象者がすでに持つENTJというラベルに影響されえたかどうかである。",
+              "shk": "Proofs are weighed by two questions: who did observe, and whether that observing might be swayed by the label ENTJ the subject already holdeth."
+            }
+          },
+          {
+            "table": {
+              "head": [
+                {
+                  "id": "Bobot",
+                  "en": "Weight",
+                  "fr": "Poids",
+                  "ja": "重み",
+                  "shk": "Weight"
+                },
+                {
+                  "id": "Kriteria",
+                  "en": "Criterion",
+                  "fr": "Critère",
+                  "ja": "基準",
+                  "shk": "Measure"
+                },
+                {
+                  "id": "Contoh",
+                  "en": "Example",
+                  "fr": "Exemple",
+                  "ja": "例",
+                  "shk": "Example"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "id": "A, kuat",
+                    "en": "A, strong",
+                    "fr": "A, fort",
+                    "ja": "A：強い",
+                    "shk": "A, stout"
+                  },
+                  {
+                    "id": "Pengamat luar, atau perilaku yang tercatat sebelum subjek mengenal tipologi",
+                    "en": "An outside observer, or behaviour recorded before the subject knew typology",
+                    "fr": "Observateur extérieur, ou comportement noté avant que le sujet ne connaisse la typologie",
+                    "ja": "外部観察者、または対象者が類型論を知る前に記録された行動",
+                    "shk": "An observer from without, or deeds set down ere the subject knew typology"
+                  },
+                  {
+                    "id": "D5; perilaku masa kecil di D6",
+                    "en": "D5; childhood behaviour in D6",
+                    "fr": "D5 ; comportement d’enfance dans D6",
+                    "ja": "D5、D6の幼少期の行動",
+                    "shk": "D5; deeds of childhood in D6"
+                  }
+                ],
+                [
+                  {
+                    "id": "B, sedang",
+                    "en": "B, moderate",
+                    "fr": "B, moyen",
+                    "ja": "B：中程度",
+                    "shk": "B, middling"
+                  },
+                  {
+                    "id": "Tes kuantitatif laporan diri yang diulang dan konsisten",
+                    "en": "Repeated, consistent quantitative self-report tests",
+                    "fr": "Tests quantitatifs autodéclarés, répétés et cohérents",
+                    "ja": "繰り返され一貫した定量的な自己報告検査",
+                    "shk": "Tests of number, by own report, oft repeated and steady"
+                  },
+                  "D3, D4, D8"
+                ],
+                [
+                  {
+                    "id": "C, lemah",
+                    "en": "C, weak",
+                    "fr": "C, faible",
+                    "ja": "C：弱い",
+                    "shk": "C, weak"
+                  },
+                  {
+                    "id": "Refleksi diri sesudah subjek mengenal tipologi",
+                    "en": "Self-reflection after the subject learned typology",
+                    "fr": "Autoréflexion postérieure à la découverte de la typologie",
+                    "ja": "対象者が類型論を知った後の自己省察",
+                    "shk": "Self-reflection after the subject knew typology"
+                  },
+                  "D2, D7"
+                ],
+                [
+                  {
+                    "id": "D, sangat lemah",
+                    "en": "D, very weak",
+                    "fr": "D, très faible",
+                    "ja": "D：非常に弱い",
+                    "shk": "D, weakest"
+                  },
+                  {
+                    "id": "Tafsiran AI atau deskripsi populer",
+                    "en": "AI interpretation or popular descriptions",
+                    "fr": "Interprétation par IA ou descriptions populaires",
+                    "ja": "AIによる解釈や一般向けの説明",
+                    "shk": "Readings by AI, or common accounts"
+                  },
+                  {
+                    "id": "D9; profil situs tes",
+                    "en": "D9; test-site profiles",
+                    "fr": "D9 ; profils des sites de tests",
+                    "ja": "D9、検査サイトのプロフィール",
+                    "shk": "D9; profiles of the test sites"
+                  }
+                ]
+              ]
+            }
+          },
+          {
+            "p": {
+              "id": "Dasar pembobotan ini adalah model SOKA: orang lain cenderung lebih akurat menilai perilaku yang tampak dan sifat yang bernilai evaluatif, sedangkan diri sendiri lebih akurat untuk keadaan batin (Vazire, 2010). Bobot D6 juga dibatasi karena ingatan masa kecil ditulis ulang saat dewasa, setelah subjek mengenal ENTJ.",
+              "en": "The basis for this weighting is the SOKA model: others tend to judge visible behaviour and evaluative traits more accurately, while the self is more accurate about inner states (Vazire, 2010). The weight of D6 is also capped, because childhood memories were written down in adulthood, after the subject had come to know ENTJ.",
+              "fr": "Cette pondération s’appuie sur le modèle SOKA : autrui juge plus justement les comportements visibles et les traits à forte valeur évaluative, tandis que soi-même est plus juste pour les états intérieurs (Vazire, 2010). Le poids de D6 est aussi limité, car les souvenirs d’enfance ont été rédigés à l’âge adulte, après que le sujet eut connu l’ENTJ.",
+              "ja": "この重みづけの根拠はSOKAモデルである。他者は目に見える行動や評価的な特性をより正確に判断し、本人は内面の状態についてより正確である（Vazire, 2010）。D6の重みも制限した。幼少期の記憶は、対象者がENTJを知った後の成人期に書き直されたものだからだ。",
+              "shk": "The ground of this weighing is the SOKA model: others judge more truly the deeds seen and the traits of praise or blame, whilst the self judgeth truer the states within (Vazire, 2010). The weight of D6 is likewise bounded, for the memories of childhood were writ anew in manhood, after the subject had known ENTJ."
+            }
+          }
+        ]
+      },
+      {
+        "heading": {
+          "id": "4. Temuan",
+          "en": "4. Findings",
+          "fr": "4. Résultats",
+          "ja": "4. 結果",
+          "shk": "4. What Was Found"
+        },
+        "blocks": [
+          {
+            "p": {
+              "id": "Bukti terkuat untuk ENTJ ada pada fungsi pertama (Te); bukti untuk Ni sedang; bukti untuk posisi Se dan Fi campur.",
+              "en": "The strongest evidence for ENTJ lies in the first function (Te); the evidence for Ni is moderate; the evidence for the positions of Se and Fi is mixed.",
+              "fr": "Les preuves les plus solides en faveur d’ENTJ portent sur la première fonction (Te) ; celles pour Ni sont moyennes ; celles pour la place de Se et de Fi sont mitigées.",
+              "ja": "ENTJを支持する最も強い証拠は第一機能（Te）にある。Niの証拠は中程度、SeとFiの位置についての証拠は入り混じっている。",
+              "shk": "The stoutest proof for ENTJ lieth in the first function (Te); the proof for Ni is middling; the proof for the places of Se and Fi is mingled."
+            }
+          },
+          {
+            "h": {
+              "id": "4.1 Te sebagai fungsi dominan",
+              "en": "4.1 Te as the dominant function",
+              "fr": "4.1 Te comme fonction dominante",
+              "ja": "4.1 主機能としてのTe",
+              "shk": "4.1 Te as the Ruling Function"
+            }
+          },
+          {
+            "table": {
+              "head": [
+                {
+                  "id": "Bukti",
+                  "en": "Evidence",
+                  "fr": "Preuve",
+                  "ja": "証拠",
+                  "shk": "Proof"
+                },
+                {
+                  "id": "Sumber",
+                  "en": "Source",
+                  "fr": "Source",
+                  "ja": "出所",
+                  "shk": "Fountain"
+                },
+                {
+                  "id": "Bobot",
+                  "en": "Weight",
+                  "fr": "Poids",
+                  "ja": "重み",
+                  "shk": "Weight"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "id": "Sejak usia lima tahun menentukan permainan, sengaja berteman dengan anak lebih muda karena mudah diatur; ketua murid sejak kelas 4 SD",
+                    "en": "From the age of five decided the games, deliberately befriended younger children because they were easy to direct; class leader from 4th grade",
+                    "fr": "Dès cinq ans, décidait des jeux, se liait exprès avec des enfants plus jeunes, plus faciles à diriger ; chef de classe dès le CM1",
+                    "ja": "5歳から遊びを決め、指示しやすいからと年下の子とあえて友達になった。小学4年から学級委員",
+                    "shk": "From five years of age chose the games, befriended younger children of purpose, being easy to rule; head of his class from the fourth form"
+                  },
+                  "D6",
+                  {
+                    "id": "A− (perilaku pra-label, tetapi ingatan retrospektif)",
+                    "en": "A− (pre-label behaviour, but retrospective memory)",
+                    "fr": "A− (comportement antérieur à l’étiquette, mais souvenir rétrospectif)",
+                    "ja": "A−（ラベル以前の行動だが、回想による）",
+                    "shk": "A− (deeds before the label, yet memory looking back)"
+                  }
+                ],
+                [
+                  {
+                    "id": "Menata hampir semua hal: keuangan, habit tracker, jadwal kerja; stres bila tanggung jawab tak terlaksana; tampak workaholic",
+                    "en": "Organises almost everything: finances, habit tracker, work schedule; stressed when responsibilities go undone; looks like a workaholic",
+                    "fr": "Organise presque tout : finances, suivi d’habitudes, emploi du temps ; stressé quand une responsabilité n’est pas remplie ; paraît bourreau de travail",
+                    "ja": "財務、習慣トラッカー、仕事の予定など、ほとんどすべてを整える。責任が果たされないとストレスを感じ、仕事中毒に見える",
+                    "shk": "Ordereth well-nigh all things: his coin, his tracker of habits, his hours of labour; vexed when a duty goeth undone; seemeth wedded to his work"
+                  },
+                  "D5",
+                  "A"
+                ],
+                [
+                  {
+                    "id": "Mengeluarkan dua anggota tim PKM demi kemajuan tim",
+                    "en": "Removed two members of a PKM (student research grant) team for the team’s progress",
+                    "fr": "A écarté deux membres d’une équipe PKM (projet étudiant) pour faire avancer l’équipe",
+                    "ja": "チームの前進のため、PKM（学生研究助成）チームから2人を外した",
+                    "shk": "Put out two members of a PKM band for the band’s advancement"
+                  },
+                  "D5, D6",
+                  "A"
+                ],
+                [
+                  {
+                    "id": "Lama-lama menjadi penggerak kelompok pertemanan; dinilai lugas dan percaya diri",
+                    "en": "Gradually became the driving force of his circle of friends; seen as direct and self-assured",
+                    "fr": "Est peu à peu devenu le moteur de son cercle d’amis ; jugé direct et sûr de lui",
+                    "ja": "次第に友人グループの推進役となり、率直で自信があると見られている",
+                    "shk": "By degrees became the mover of his fellowship of friends; held plain and sure of himself"
+                  },
+                  "D5",
+                  "A"
+                ],
+                [
+                  {
+                    "id": "Te tertinggi pada 13 dari 14 tes Sakinorva; rata-rata Te 77,2 vs Ti 63,8; tipe fungsi Grant, axis, dan Myers = ENTJ",
+                    "en": "Te highest in 13 of 14 Sakinorva tests; mean Te 77.2 vs Ti 63.8; Grant, axis and Myers function types = ENTJ",
+                    "fr": "Te en tête dans 13 des 14 tests Sakinorva ; Te moyen 77,2 contre Ti 63,8 ; types de fonctions Grant, axes et Myers = ENTJ",
+                    "ja": "Sakinorvaの14回中13回でTeが最高。平均Te 77.2対Ti 63.8。グラント型・軸・マイヤーズ型の機能類型はいずれもENTJ",
+                    "shk": "Te highest in thirteen of fourteen Sakinorva tests; Te 77.2 against Ti 63.8 on the mean; the Grant, axis, and Myers types of function = ENTJ"
+                  },
+                  "D3",
+                  "B"
+                ],
+                [
+                  {
+                    "id": "Model A konsisten LIE; LIE muncul sebagai subtipe di Model K",
+                    "en": "Model A consistently LIE; LIE appears as the subtype in Model K",
+                    "fr": "Modèle A : LIE de façon constante ; LIE apparaît comme sous-type dans le Modèle K",
+                    "ja": "モデルAでは一貫してLIE。モデルKではLIEがサブタイプとして現れる",
+                    "shk": "Model A steadily LIE; LIE appeareth as the subtype in Model K"
+                  },
+                  "D1, D2",
+                  "B−"
+                ],
+                [
+                  {
+                    "id": "Minta maaf dalam bentuk rencana perbaikan (“next time will be better”)",
+                    "en": "Apologises in the form of a plan for improvement (“next time will be better”)",
+                    "fr": "S’excuse sous forme de plan d’amélioration (« next time will be better »)",
+                    "ja": "謝罪を改善計画の形でする（「next time will be better」）",
+                    "shk": "Asketh pardon in the shape of a plan to amend (“next time will be better”)"
+                  },
+                  "D6",
+                  "C"
+                ],
+                [
+                  {
+                    "id": "Lebih yakin pada pernyataan dari sumber yang kredibel; menyimpan informasi, memeriksa silang, lalu mengujinya dalam praktik",
+                    "en": "Trusts statements from credible sources more; stores information, cross-checks it, then tests it in practice",
+                    "fr": "Accorde plus de foi aux sources crédibles ; stocke l’information, la recoupe puis la met à l’épreuve",
+                    "ja": "信頼できる出所の主張をより信じる。情報を蓄え、照合し、実践で試す",
+                    "shk": "Trusteth more the sayings of worthy fountains; storeth knowledge, trieth it against others, then proveth it in practice"
+                  },
+                  "D2",
+                  "C"
+                ],
+                [
+                  {
+                    "id": "Mengejar ambisi untuk membuktikan apakah ia mampu; ingin mewariskan “blueprint” bagi keluarga",
+                    "en": "Pursues ambitions to prove whether he is capable; wants to leave a “blueprint” for his family",
+                    "fr": "Poursuit ses ambitions pour prouver ce dont il est capable ; veut léguer un « plan directeur » à sa famille",
+                    "ja": "自分にできるかを証明するために野心を追う。家族に「設計図」を遺したい",
+                    "shk": "Pursueth ambition to prove whether he be able; would bequeath a “blueprint” unto his house"
+                  },
+                  "D2",
+                  "C"
+                ]
+              ]
+            }
+          },
+          {
+            "p": {
+              "id": "Pola yang berulang adalah penilaian berdasarkan hasil dan kegunaan, diarahkan pada penataan dunia luar. Ini sesuai dengan gambaran Te dalam Jung (1921/1971), yang mengikuti kriteria objektif di luar diri. Kecenderungan menaruh kepercayaan pada otoritas kredibel juga lebih dekat ke Te daripada Ti, karena Te berpegang pada standar eksternal [D2; D9]. Bukti bobot A di tabel ini adalah dasar terkuat penipean ENTJ.",
+              "en": "The recurring pattern is judgement by results and usefulness, directed at ordering the outer world. This fits Jung’s picture of Te (1921/1971), which follows objective criteria outside the self. The tendency to trust credible authorities is also closer to Te than to Ti, since Te holds to external standards [D2; D9]. The weight-A evidence in this table is the strongest basis for typing ENTJ.",
+              "fr": "Le schéma récurrent est un jugement fondé sur les résultats et l’utilité, tourné vers l’organisation du monde extérieur. Cela correspond à la Te décrite par Jung (1921/1971), qui suit des critères objectifs extérieurs au moi. La tendance à se fier aux autorités crédibles est aussi plus proche de Te que de Ti, car Te s’en tient à des normes externes [D2 ; D9]. Les preuves de poids A de ce tableau forment la base la plus solide du typage ENTJ.",
+              "ja": "繰り返し現れるのは、結果と有用性に基づき、外界の整理へ向かう判断の型である。これは、自己の外にある客観的基準に従うというユング（1921/1971）のTe像に合致する。信頼できる権威を信じる傾向も、外部の基準に拠るTeのほうにTiより近い [D2; D9]。この表の重みAの証拠が、ENTJという類型化の最も強い根拠である。",
+              "shk": "The pattern that returneth is judgement by fruits and use, bent upon the ordering of the outer world. This fitteth Jung’s picture of Te (1921/1971), which followeth measures without the self. The bent to trust worthy authorities is likewise nearer Te than Ti, for Te holdeth to outward standards [D2; D9]. The proofs of weight A in this table be the stoutest ground for typing ENTJ."
+            }
+          },
+          {
+            "h": {
+              "id": "4.2 Ni sebagai fungsi pendukung",
+              "en": "4.2 Ni as the auxiliary function",
+              "fr": "4.2 Ni comme fonction auxiliaire",
+              "ja": "4.2 補助機能としてのNi",
+              "shk": "4.2 Ni as the Aiding Function"
+            }
+          },
+          {
+            "list": [
+              {
+                "id": "Subjek menimbang keputusan jangka panjang dengan banyak skenario: biaya renovasi, tempat tinggal, dan kesiapan finansial dalam urusan calon pasangan [D2].",
+                "en": "The subject weighs long-term decisions through many scenarios: renovation costs, where to live, and financial readiness in matters of a future partner [D2].",
+                "fr": "Le sujet pèse les décisions à long terme selon de nombreux scénarios : coût de rénovation, lieu de vie et préparation financière en vue d’un futur conjoint [D2].",
+                "ja": "対象者は、改修費用、住まい、将来の伴侶に関する経済的な準備など、長期的な決断を多くのシナリオで検討する [D2]。",
+                "shk": "The subject weigheth long decisions by many cases: the cost of mending a house, where to dwell, and readiness of purse in the matter of a spouse to come [D2]."
+              },
+              {
+                "id": "Ia memilih menunggu pilihan optimal, misalnya menabung untuk motor yang awet daripada membeli yang murah sekarang [D6].",
+                "en": "He chooses to wait for the best option, for example saving for a durable motorbike rather than buying a cheap one now [D6].",
+                "fr": "Il préfère attendre la meilleure option, par exemple épargner pour une moto durable plutôt qu’en acheter une bon marché tout de suite [D6].",
+                "ja": "最良の選択肢を待つことを選ぶ。たとえば今安いバイクを買うより、長持ちするバイクのために貯金する [D6]。",
+                "shk": "He chooseth to await the best choice, as saving for a lasting motor-cycle rather than buying a cheap one now [D6]."
+              },
+              {
+                "id": "Facet Cautiousness berada di persentil 79 [D4].",
+                "en": "The Cautiousness facet sits at the 79th percentile [D4].",
+                "fr": "La facette Prudence se situe au 79e centile [D4].",
+                "ja": "慎重さのファセットは79パーセンタイルである [D4]。",
+                "shk": "The facet of Cautiousness standeth at the 79th percentile [D4]."
+              }
+            ]
+          },
+          {
+            "p": {
+              "id": "Analisis sebelumnya membaca pola ini sebagai “Te yang memakai Ni”: prosesnya menimbang arah, tetapi ujungnya keputusan dan eksekusi [D9]. Bobotnya sedang, karena sikap hati-hati juga dapat dijelaskan oleh sifat Big Five tanpa konsep Ni.",
+              "en": "Earlier analysis read this pattern as “Te using Ni”: the process weighs direction, but it ends in decision and execution [D9]. Its weight is moderate, because caution can also be explained by Big Five traits without the concept of Ni.",
+              "fr": "Une analyse antérieure lisait ce schéma comme « Te se servant de Ni » : le processus pèse la direction, mais aboutit à la décision et à l’exécution [D9]. Son poids est moyen, car la prudence s’explique aussi par les traits du Big Five sans recourir à la notion de Ni.",
+              "ja": "以前の分析は、この型を「Niを使うTe」と読んだ。過程は方向を見極めるが、行き着く先は決断と実行である [D9]。ただし重みは中程度だ。慎重さはNiという概念なしに、ビッグファイブの特性でも説明できるからである。",
+              "shk": "A former reading took this pattern as “Te that useth Ni”: the process weigheth the way, yet endeth in decision and the doing [D9]. Its weight is middling, for caution may be explained by the traits of the Big Five without the notion of Ni."
+            }
+          },
+          {
+            "h": {
+              "id": "4.3 Se tersier dan Fi inferior",
+              "en": "4.3 Tertiary Se and inferior Fi",
+              "fr": "4.3 Se tertiaire et Fi inférieure",
+              "ja": "4.3 第三機能Seと劣等機能Fi",
+              "shk": "4.3 Se the Third, and Fi the Lowest"
+            }
+          },
+          {
+            "p": {
+              "id": "Fi inferior cukup didukung. Subjek berusaha tidak tampak emosional, menganggap emosi sebagai kerentanan, dan menyebut marah sebagai satu-satunya emosi yang ia tunjukkan [D2]. Data Big Five sejalan: Anger persentil 75, Emotionality persentil 16 [D4]. Dalam satu episode tekanan berat (17 November 2026), reaksi yang muncul adalah rasa tidak dipercaya orang terdekat, pola yang Quenk (2002) kaitkan dengan Fi inferior pada ENTJ [D9]. Pengamat luar juga mencatat bahwa ia memendam kesedihan dan baru menangis saat sendirian [D5].",
+              "en": "Inferior Fi is fairly well supported. The subject tries not to appear emotional, regards emotion as vulnerability, and names anger as the only emotion he shows [D2]. The Big Five data agree: Anger at the 75th percentile, Emotionality at the 16th [D4]. In one episode of severe pressure (17 November 2026), the reaction was a feeling of not being trusted by those closest to him, a pattern Quenk (2002) links to inferior Fi in ENTJs [D9]. The outside observer also notes that he keeps sadness in and cries only when alone [D5].",
+              "fr": "La Fi inférieure est assez bien étayée. Le sujet s’efforce de ne pas paraître émotif, tient l’émotion pour une vulnérabilité et cite la colère comme seule émotion qu’il montre [D2]. Les données du Big Five vont dans le même sens : Colère au 75e centile, Émotivité au 16e [D4]. Lors d’un épisode de forte pression (17 novembre 2026), la réaction fut le sentiment de ne pas être cru par ses proches, schéma que Quenk (2002) associe à la Fi inférieure chez l’ENTJ [D9]. L’observateur extérieur note aussi qu’il garde sa tristesse pour lui et ne pleure que seul [D5].",
+              "ja": "劣等機能Fiはかなり支持される。対象者は感情的に見えないよう努め、感情を弱さとみなし、自分が見せる唯一の感情は怒りだと言う [D2]。ビッグファイブのデータもこれに沿う。怒りは75パーセンタイル、情動性は16パーセンタイルである [D4]。強い重圧がかかった一場面（2026年11月17日）では、身近な人に信じてもらえないという感覚が反応として現れた。Quenk（2002）がENTJの劣等Fiと結びつける型である [D9]。外部の観察者も、彼が悲しみを内にため、一人のときにだけ泣くと記している [D5]。",
+              "shk": "The lowest Fi is fairly upheld. The subject striveth not to seem moved, holdeth feeling a weakness, and nameth wrath the only passion he showeth [D2]. The Big Five agreeth: Anger at the 75th percentile, Emotionality at the 16th [D4]. In one season of heavy strain (17 November 2026), the answer that came was a sense of being untrusted by those nearest him, a pattern Quenk (2002) bindeth to the lowest Fi in the ENTJ [D9]. The observer from without noteth too that he keepeth his sorrow close, and weepeth only alone [D5]."
+            }
+          },
+          {
+            "p": {
+              "id": "Se campur. Profil ENTJ menempatkan Se di posisi tersier: cukup aktif dan berorientasi tindakan. Facet Activity Level (77) dan Adventurousness (77) mendukungnya [D4]. Namun, Excitement-Seeking hanya di persentil 13 [D4], dan subjek mengaku sejak kecil lega bila ada orang tegas yang mengambil alih [D2]. Pola terakhir ini lebih dekat dengan Se sugestif pada ILI (Bagian 5.1).",
+              "en": "Se is mixed. The ENTJ profile places Se third: fairly active and action-oriented. The Activity Level (77) and Adventurousness (77) facets support this [D4]. However, Excitement-Seeking sits only at the 13th percentile [D4], and the subject admits that since childhood he has felt relieved when someone firm takes charge [D2]. This last pattern is closer to the suggestive Se of the ILI (Section 5.1).",
+              "fr": "Se est mitigée. Le profil ENTJ place Se en troisième position : assez actif et tourné vers l’action. Les facettes Niveau d’activité (77) et Goût de l’aventure (77) le confirment [D4]. Mais la Recherche de sensations n’est qu’au 13e centile [D4], et le sujet avoue être soulagé depuis l’enfance quand une personne ferme prend les choses en main [D2]. Ce dernier schéma est plus proche de la Se suggestive de l’ILI (section 5.1).",
+              "ja": "Seは入り混じる。ENTJのプロフィールではSeは第三の位置にあり、ほどほどに活動的で行動志向である。活動水準（77）と冒険心（77）のファセットはこれを支持する [D4]。しかし刺激希求は13パーセンタイルにすぎず [D4]、対象者は幼いころから、毅然とした人が主導権を取ってくれると安心すると認めている [D2]。この最後の型は、ILIの暗示的なSeにより近い（5.1節）。",
+              "shk": "Se is mingled. The ENTJ profile setteth Se third: active enough, and bent upon deeds. The facets of Activity Level (77) and Adventurousness (77) uphold it [D4]. Yet Excitement-Seeking standeth but at the 13th percentile [D4], and the subject confesseth he hath felt eased since childhood when one firm of hand taketh the lead [D2]. This last pattern is nearer the suggestive Se of the ILI (Section 5.1)."
+            }
+          },
+          {
+            "h": {
+              "id": "4.4 Huruf E dan J",
+              "en": "4.4 The letters E and J",
+              "fr": "4.4 Les lettres E et J",
+              "ja": "4.4 EとJの文字",
+              "shk": "4.4 The Letters E and J"
+            }
+          },
+          {
+            "p": {
+              "id": "Kedua huruf ini paling lemah datanya.",
+              "en": "These two letters have the weakest data.",
+              "fr": "Ces deux lettres sont les moins étayées.",
+              "ja": "この二文字はデータが最も弱い。",
+              "shk": "These two letters have the weakest data."
+            }
+          },
+          {
+            "table": {
+              "head": [
+                {
+                  "id": "Huruf",
+                  "en": "Letter",
+                  "fr": "Lettre",
+                  "ja": "文字",
+                  "shk": "Letter"
+                },
+                {
+                  "id": "Data pendukung",
+                  "en": "Supporting data",
+                  "fr": "Données favorables",
+                  "ja": "支持するデータ",
+                  "shk": "Data in favour"
+                },
+                {
+                  "id": "Data yang melemahkan",
+                  "en": "Weakening data",
+                  "fr": "Données défavorables",
+                  "ja": "弱めるデータ",
+                  "shk": "Data against"
+                }
+              ],
+              "rows": [
+                [
+                  "E",
+                  {
+                    "id": "Teman melihatnya ekstrover [D5]; 16Personalities memberi E [D8]; SLOAN lama: S",
+                    "en": "Friend sees him as extraverted [D5]; 16Personalities gives E [D8]; earlier SLOAN: S",
+                    "fr": "Un ami le voit extraverti [D5] ; 16Personalities donne E [D8] ; ancien SLOAN : S",
+                    "ja": "友人は外向的と見る [D5]。16PersonalitiesはE [D8]。以前のSLOAN：S",
+                    "shk": "A friend seeth him outward [D5]; 16Personalities giveth E [D8]; the older SLOAN: S"
+                  },
+                  {
+                    "id": "Extraversion persentil 27, skor mentah 48% (titik tengah) [D4]; SLOAN terbaru: R; subjek sendiri merasa di tengah dan naik-turun sesuai suasana hati [D2]",
+                    "en": "Extraversion at the 27th percentile, raw score 48% (midpoint) [D4]; latest SLOAN: R; the subject himself feels in the middle, rising and falling with mood [D2]",
+                    "fr": "Extraversion au 27e centile, score brut 48 % (milieu) [D4] ; dernier SLOAN : R ; le sujet se sent au milieu, fluctuant selon l’humeur [D2]",
+                    "ja": "外向性は27パーセンタイル、素点48%（中央）[D4]。最新のSLOAN：R。本人も中間にいて気分で上下すると感じる [D2]",
+                    "shk": "Extraversion at the 27th percentile, raw score 48 in the hundred (the midst) [D4]; the latest SLOAN: R; the subject feeleth himself in the midst, rising and falling with his humour [D2]"
+                  }
+                ],
+                [
+                  "J",
+                  {
+                    "id": "Hidup terstruktur menurut pengamat [D5]; Conscientiousness skor mentah 68% (huruf O) [D4]",
+                    "en": "A structured life according to the observer [D5]; Conscientiousness raw score 68% (letter O) [D4]",
+                    "fr": "Vie structurée selon l’observateur [D5] ; Conscience score brut 68 % (lettre O) [D4]",
+                    "ja": "観察者によれば構造化された生活 [D5]。誠実性の素点68%（文字O）[D4]",
+                    "shk": "A life well ordered by the observer’s word [D5]; Conscientiousness raw score 68 in the hundred (letter O) [D4]"
+                  },
+                  {
+                    "id": "Orderliness persentil 17 [D4]; pekerjaan domestik sering terlupa [D2]; tidak suka perintah kaku [D2]; Sakinorva versi huruf memberi ENTP [D3]",
+                    "en": "Orderliness at the 17th percentile [D4]; household chores often forgotten [D2]; dislikes rigid orders [D2]; Sakinorva’s letter version gives ENTP [D3]",
+                    "fr": "Ordre au 17e centile [D4] ; tâches ménagères souvent oubliées [D2] ; n’aime pas les ordres rigides [D2] ; la version par lettres de Sakinorva donne ENTP [D3]",
+                    "ja": "秩序性は17パーセンタイル [D4]。家事をよく忘れる [D2]。硬直した命令を嫌う [D2]。Sakinorvaの文字版はENTP [D3]",
+                    "shk": "Orderliness at the 17th percentile [D4]; the chores of the house oft forgot [D2]; misliketh rigid commands [D2]; Sakinorva by letters giveth ENTP [D3]"
+                  }
+                ]
+              ]
+            }
+          },
+          {
+            "p": {
+              "id": "Dalam teori fungsi, huruf E dan J pada ENTJ tidak harus berarti suka bergaul dan rapi. Keduanya menandai bahwa fungsi penilaian (Te) diarahkan ke luar (Practical Typing, t.t.). Jadi ENTJ tetap mungkin walau data sifatnya di tengah, tetapi hanya bila penipean berdasar fungsi, bukan berdasar huruf.",
+              "en": "In function theory, the E and J in ENTJ need not mean sociable and tidy. Together they mark that the judging function (Te) is directed outward (Practical Typing, n.d.). ENTJ therefore remains possible even with middling trait data, but only if the typing rests on functions rather than letters.",
+              "fr": "Dans la théorie des fonctions, le E et le J d’ENTJ ne signifient pas forcément sociable et ordonné. Ils indiquent que la fonction de jugement (Te) est tournée vers l’extérieur (Practical Typing, s.d.). L’ENTJ reste donc possible malgré des données de traits moyennes, mais seulement si le typage repose sur les fonctions et non sur les lettres.",
+              "ja": "機能論では、ENTJのEとJは社交的で几帳面という意味とは限らない。二つの文字は、判断機能（Te）が外に向いていることを示す（Practical Typing, n.d.）。したがって特性データが中間でもENTJはありうるが、それは文字ではなく機能に基づいて類型化する場合に限られる。",
+              "shk": "In the doctrine of functions, the E and J of ENTJ need not mean sociable and tidy. They mark that the judging function (Te) is turned outward (Practical Typing, n.d.). ENTJ thus remaineth possible though the data of traits be middling, but only if the typing rest upon functions and not upon letters."
+            }
+          },
+          {
+            "h": {
+              "id": "4.5 Ringkasan konvergensi instrumen",
+              "en": "4.5 Summary of instrument convergence",
+              "fr": "4.5 Synthèse de la convergence des instruments",
+              "ja": "4.5 尺度の収束のまとめ",
+              "shk": "4.5 The Agreement of the Instruments, in Brief"
+            }
+          },
+          {
+            "table": {
+              "head": [
+                {
+                  "id": "Instrumen",
+                  "en": "Instrument",
+                  "fr": "Instrument",
+                  "ja": "尺度",
+                  "shk": "Instrument"
+                },
+                {
+                  "id": "Hasil",
+                  "en": "Result",
+                  "fr": "Résultat",
+                  "ja": "結果",
+                  "shk": "Result"
+                },
+                {
+                  "id": "Mendukung ENTJ?",
+                  "en": "Supports ENTJ?",
+                  "fr": "Soutient ENTJ ?",
+                  "ja": "ENTJを支持するか",
+                  "shk": "Upholdeth ENTJ?"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "id": "Sakinorva (fungsi)",
+                    "en": "Sakinorva (functions)",
+                    "fr": "Sakinorva (fonctions)",
+                    "ja": "Sakinorva（機能）",
+                    "shk": "Sakinorva (functions)"
+                  },
+                  {
+                    "id": "ENTJ; Te tertinggi 13/14",
+                    "en": "ENTJ; Te highest 13/14",
+                    "fr": "ENTJ ; Te en tête 13/14",
+                    "ja": "ENTJ。Te最高 13/14",
+                    "shk": "ENTJ; Te highest 13/14"
+                  },
+                  {
+                    "id": "Ya",
+                    "en": "Yes",
+                    "fr": "Oui",
+                    "ja": "はい",
+                    "shk": "Aye"
+                  }
+                ],
+                [
+                  {
+                    "id": "Sakinorva (huruf)",
+                    "en": "Sakinorva (letters)",
+                    "fr": "Sakinorva (lettres)",
+                    "ja": "Sakinorva（文字）",
+                    "shk": "Sakinorva (letters)"
+                  },
+                  "ENTP",
+                  {
+                    "id": "Sebagian (NT)",
+                    "en": "Partly (NT)",
+                    "fr": "En partie (NT)",
+                    "ja": "一部（NT）",
+                    "shk": "In part (NT)"
+                  }
+                ],
+                [
+                  "16Personalities",
+                  {
+                    "id": "ENTJ-A berulang",
+                    "en": "ENTJ-A repeatedly",
+                    "fr": "ENTJ-A à chaque fois",
+                    "ja": "繰り返しENTJ-A",
+                    "shk": "ENTJ-A again and again"
+                  },
+                  {
+                    "id": "Lemah: alatnya berbasis sifat, bukan fungsi [D9]",
+                    "en": "Weak: the tool is trait-based, not function-based [D9]",
+                    "fr": "Faible : l’outil repose sur des traits, non sur des fonctions [D9]",
+                    "ja": "弱い：機能ではなく特性に基づく道具 [D9]",
+                    "shk": "Weak: the tool resteth upon traits, not functions [D9]"
+                  }
+                ],
+                [
+                  {
+                    "id": "Socionics Model A",
+                    "en": "Socionics Model A",
+                    "fr": "Socionique, Modèle A",
+                    "ja": "ソシオニクス・モデルA",
+                    "shk": "Socionics, Model A"
+                  },
+                  "LIE",
+                  {
+                    "id": "Ya, lewat padanan kira-kira",
+                    "en": "Yes, via a rough equivalence",
+                    "fr": "Oui, par équivalence approximative",
+                    "ja": "はい（おおよその対応による）",
+                    "shk": "Aye, by a rough match"
+                  }
+                ],
+                [
+                  {
+                    "id": "Socionics Model K",
+                    "en": "Socionics Model K",
+                    "fr": "Socionique, Modèle K",
+                    "ja": "ソシオニクス・モデルK",
+                    "shk": "Socionics, Model K"
+                  },
+                  {
+                    "id": "Inti ILI; subtipe LIE",
+                    "en": "Core ILI; subtype LIE",
+                    "fr": "Noyau ILI ; sous-type LIE",
+                    "ja": "中核ILI、サブタイプLIE",
+                    "shk": "Core ILI; subtype LIE"
+                  },
+                  {
+                    "id": "Tidak untuk inti",
+                    "en": "Not for the core",
+                    "fr": "Non pour le noyau",
+                    "ja": "中核については否",
+                    "shk": "Nay, for the core"
+                  }
+                ],
+                [
+                  {
+                    "id": "Tes sosiotipe (lembar skor)",
+                    "en": "Sociotype test (score sheet)",
+                    "fr": "Test de sociotype (feuille de scores)",
+                    "ja": "ソシオタイプ検査（スコア表）",
+                    "shk": "Test of sociotype (score sheet)"
+                  },
+                  "LIE 100%, ILI 98%, LII 80%",
+                  {
+                    "id": "Hampir tak membedakan",
+                    "en": "Barely discriminates",
+                    "fr": "Ne discrimine presque pas",
+                    "ja": "ほとんど区別しない",
+                    "shk": "Scarce telleth them apart"
+                  }
+                ],
+                [
+                  "IPIP-NEO-300",
+                  {
+                    "id": "E rendah-tengah, A rendah (persentil 6), O sedang-tinggi",
+                    "en": "E low-to-middle, A low (6th percentile), O moderate-to-high",
+                    "fr": "E faible à moyen, A faible (6e centile), O moyen à élevé",
+                    "ja": "Eは低〜中、Aは低（6パーセンタイル）、Oは中〜高",
+                    "shk": "E low to middling, A low (6th percentile), O middling to high"
+                  },
+                  {
+                    "id": "Netral; mendukung T, tidak mendukung E",
+                    "en": "Neutral; supports T, not E",
+                    "fr": "Neutre ; soutient T, pas E",
+                    "ja": "中立。Tは支持、Eは支持しない",
+                    "shk": "Neither way; upholdeth T, not E"
+                  }
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "heading": {
+          "id": "5. Diskusi",
+          "en": "5. Discussion",
+          "fr": "5. Discussion",
+          "ja": "5. 考察",
+          "shk": "5. The Discourse"
+        },
+        "blocks": [
+          {
+            "p": {
+              "id": "Argumen ENTJ cukup kuat pada fungsi dominan, tetapi rapuh pada beberapa lapis: pesaing INTJ belum gugur, data sifat tidak cocok dengan stereotip ENTJ, dan kerangka teorinya sendiri lemah secara empiris.",
+              "en": "The case for ENTJ is fairly strong on the dominant function but fragile on several layers: the INTJ rival has not been ruled out, the trait data do not fit the ENTJ stereotype, and the theoretical framework itself is empirically weak.",
+              "fr": "L’argument ENTJ est assez solide sur la fonction dominante, mais fragile sur plusieurs plans : le concurrent INTJ n’est pas écarté, les données de traits ne collent pas au stéréotype ENTJ, et le cadre théorique lui-même est empiriquement faible.",
+              "ja": "ENTJの論証は主機能についてはかなり強いが、いくつかの層で脆い。対抗するINTJは退けられておらず、特性データはENTJの典型像に合わず、理論の枠組みそのものが実証的に弱い。",
+              "shk": "The case for ENTJ is stout enough upon the ruling function, yet frail in sundry layers: the rival INTJ is not yet overthrown, the data of traits fit not the common picture of the ENTJ, and the frame of theory is itself weak by trial."
+            }
+          },
+          {
+            "h": {
+              "id": "5.1 Bukti tandingan: INTJ (ILI)",
+              "en": "5.1 Counter-evidence: INTJ (ILI)",
+              "fr": "5.1 Contre-preuves : INTJ (ILI)",
+              "ja": "5.1 反証：INTJ（ILI）",
+              "shk": "5.1 Proofs Against: INTJ (ILI)"
+            }
+          },
+          {
+            "list": [
+              {
+                "id": "Model K konsisten memberi inti ILI pada semua tes yang terdokumentasi [D1]. Subjek juga mengaku cocok dengan deskripsi ILI-Q dan ILI-D [D2].",
+                "en": "Model K consistently gives an ILI core on every documented test [D1]. The subject also says he recognises himself in the ILI-Q and ILI-D descriptions [D2].",
+                "fr": "Le Modèle K donne un noyau ILI à chaque test documenté [D1]. Le sujet dit aussi se reconnaître dans les descriptions ILI-Q et ILI-D [D2].",
+                "ja": "モデルKは記録されたすべての検査で一貫して中核ILIを示す [D1]。対象者もILI-QとILI-Dの説明に当てはまると認める [D2]。",
+                "shk": "Model K steadily giveth a core of ILI on every test recorded [D1]. The subject owneth too that he fitteth the accounts of ILI-Q and ILI-D [D2]."
+              },
+              {
+                "id": "Rasa lega bila orang tegas mengambil alih sejak kecil [D2] cocok dengan Se sugestif ILI, bukan Se tersier ENTJ.",
+                "en": "The relief, since childhood, when a firm person takes over [D2] fits the ILI’s suggestive Se, not the ENTJ’s tertiary Se.",
+                "fr": "Le soulagement, depuis l’enfance, quand une personne ferme prend la main [D2] correspond à la Se suggestive de l’ILI, non à la Se tertiaire de l’ENTJ.",
+                "ja": "幼いころから毅然とした人が主導すると安心すること [D2] は、ENTJの第三機能SeよりILIの暗示的Seに合う。",
+                "shk": "The ease, since childhood, when one firm of hand taketh charge [D2] fitteth the suggestive Se of the ILI, not the third Se of the ENTJ."
+              },
+              {
+                "id": "Subjek tidak merasa cocok dengan Si rentan (vulnerable) LIE, tetapi cocok dengan Se sugestif ILI [D2].",
+                "en": "The subject does not recognise himself in the LIE’s vulnerable Si, but does in the ILI’s suggestive Se [D2].",
+                "fr": "Le sujet ne se reconnaît pas dans la Si vulnérable du LIE, mais bien dans la Se suggestive de l’ILI [D2].",
+                "ja": "対象者はLIEの脆弱なSiには当てはまらないと感じるが、ILIの暗示的Seには当てはまると感じる [D2]。",
+                "shk": "The subject findeth himself not in the vulnerable Si of the LIE, but in the suggestive Se of the ILI [D2]."
+              },
+              {
+                "id": "Pola stres kedua: saat fokus atau tertekan ia lupa makan dan tidur, lalu memanjakan diri berlebihan sesudahnya [D6]. Pola ini lebih dekat ke gambaran Se inferior INTJ dalam literatur grip (MBTIonline, t.t.).",
+                "en": "A second stress pattern: when focused or under pressure he forgets to eat and sleep, then over-indulges afterwards [D6]. This is closer to the INTJ’s inferior Se in the “grip” literature (MBTIonline, n.d.).",
+                "fr": "Second schéma de stress : concentré ou sous pression, il oublie de manger et de dormir, puis se laisse aller aux excès ensuite [D6]. Cela se rapproche de la Se inférieure de l’INTJ dans la littérature sur le « grip » (MBTIonline, s.d.).",
+                "ja": "二つ目のストレスの型。集中したり追い詰められたりすると食事と睡眠を忘れ、その後に過度に自分を甘やかす [D6]。これは「グリップ」の文献にあるINTJの劣等Seの像に近い（MBTIonline, n.d.）。",
+                "shk": "A second pattern of strain: when bent on a task or hard pressed he forgetteth meat and sleep, then indulgeth himself overmuch after [D6]. This is nearer the INTJ’s lowest Se in the writings upon “the grip” (MBTIonline, n.d.)."
+              },
+              {
+                "id": "Gambaran sifat: Extraversion persentil 27, Excitement-Seeking persentil 13, Gregariousness persentil 22 [D4]. Profil ini lebih tenang daripada stereotip ENTJ.",
+                "en": "Trait picture: Extraversion at the 27th percentile, Excitement-Seeking at the 13th, Gregariousness at the 22nd [D4]. This profile is quieter than the ENTJ stereotype.",
+                "fr": "Profil de traits : Extraversion au 27e centile, Recherche de sensations au 13e, Grégarité au 22e [D4]. Ce profil est plus calme que le stéréotype ENTJ.",
+                "ja": "特性像：外向性27、刺激希求13、群居性22パーセンタイル [D4]。このプロフィールはENTJの典型像より穏やかである。",
+                "shk": "The picture of traits: Extraversion at the 27th percentile, Excitement-Seeking at the 13th, Gregariousness at the 22nd [D4]. This profile is quieter than the common picture of the ENTJ."
+              }
+            ]
+          },
+          {
+            "p": {
+              "id": "Analisis sebelumnya menimbang Te dominan sekitar 60–65% berbanding Ni dominan [D9]. Angka ini adalah perkiraan subjektif AI, bukan hasil hitung, sehingga hanya bermakna sebagai arah.",
+              "en": "Earlier analysis weighed Te-dominant at about 60–65% against Ni-dominant [D9]. That figure is the AI’s subjective estimate, not a calculation, so it means no more than a direction.",
+              "fr": "Une analyse antérieure estimait la dominance de Te à environ 60–65 % contre Ni [D9]. Ce chiffre est une estimation subjective de l’IA, non un calcul : il n’indique qu’une tendance.",
+              "ja": "以前の分析は、Ni優位に対しTe優位をおよそ60〜65%と見積もった [D9]。この数字はAIの主観的な推定であって計算結果ではないため、方向を示すにすぎない。",
+              "shk": "A former reading weighed Te ruling at some sixty to sixty-five in the hundred against Ni ruling [D9]. That number is the AI’s own guess, not a reckoning, and meaneth no more than a direction."
+            }
+          },
+          {
+            "h": {
+              "id": "5.2 Data yang tidak cocok dengan stereotip ENTJ",
+              "en": "5.2 Data that do not fit the ENTJ stereotype",
+              "fr": "5.2 Données qui ne collent pas au stéréotype ENTJ",
+              "ja": "5.2 ENTJの典型像に合わないデータ",
+              "shk": "5.2 Data that Fit Not the Common Picture"
+            }
+          },
+          {
+            "p": {
+              "id": "Achievement-Striving subjek hanya di persentil 23 dan Orderliness di persentil 17 [D4]. Keduanya bertentangan dengan gambaran populer ENTJ yang ambisius dan teratur. Penjelasan yang mungkin: dorongan subjek kuat hanya untuk hal yang ia anggap bermakna [D2; D9]. Penjelasan ini masuk akal, tetapi juga merupakan contoh bagaimana data yang tidak cocok bisa “diselamatkan” dengan tafsiran tambahan.",
+              "en": "The subject’s Achievement-Striving is only at the 23rd percentile and Orderliness at the 17th [D4]. Both contradict the popular image of the ambitious, orderly ENTJ. One possible explanation is that the subject’s drive is strong only for things he considers meaningful [D2; D9]. The explanation is plausible, but it is also an example of how ill-fitting data can be “rescued” by an extra interpretation.",
+              "fr": "La Recherche de réussite du sujet n’est qu’au 23e centile et l’Ordre au 17e [D4]. Les deux contredisent l’image populaire de l’ENTJ ambitieux et ordonné. Explication possible : l’élan du sujet n’est fort que pour ce qu’il juge porteur de sens [D2 ; D9]. L’explication est plausible, mais elle illustre aussi comment des données discordantes peuvent être « sauvées » par une interprétation supplémentaire.",
+              "ja": "対象者の達成追求は23パーセンタイル、秩序性は17パーセンタイルにすぎない [D4]。どちらも野心的で几帳面というENTJの一般的な像と矛盾する。考えられる説明は、対象者の意欲が自分にとって意味のあることにだけ強く働くというものだ [D2; D9]。もっともらしい説明だが、合わないデータが追加の解釈で「救われる」例でもある。",
+              "shk": "The subject’s Achievement-Striving standeth but at the 23rd percentile, and Orderliness at the 17th [D4]. Both gainsay the common image of the ENTJ, ambitious and orderly. A likely reason: the subject’s drive is strong only for that which he deemeth of worth [D2; D9]. The reason is plausible, yet ’tis also an example how data ill-fitting may be “saved” by a further reading."
+            }
+          },
+          {
+            "h": {
+              "id": "5.3 Catatan skeptis metodologis",
+              "en": "5.3 Methodological caveats",
+              "fr": "5.3 Réserves méthodologiques",
+              "ja": "5.3 方法論上の懐疑的な注記",
+              "shk": "5.3 Doubts of Method"
+            }
+          },
+          {
+            "list": [
+              {
+                "id": "Validitas teori tipe. McCrae dan Costa (1989) tidak menemukan dukungan bahwa MBTI mengukur tipe yang benar-benar dikotomis; data mereka menyiratkan teori Jung keliru atau tidak dioperasionalkan dengan baik. Stein dan Swan (2019) menyimpulkan teori di balik MBTI tidak sesuai dengan data yang diketahui, sulit diuji, dan mengandung kontradiksi internal.",
+                "en": "Validity of type theory. McCrae and Costa (1989) found no support that the MBTI measures truly dichotomous types; their data imply that Jung’s theory is either wrong or poorly operationalised. Stein and Swan (2019) conclude that the theory behind the MBTI does not fit known data, is hard to test and contains internal contradictions.",
+                "fr": "Validité de la théorie des types. McCrae et Costa (1989) n’ont trouvé aucun appui à l’idée que le MBTI mesure des types réellement dichotomiques ; leurs données suggèrent que la théorie de Jung est fausse ou mal opérationnalisée. Stein et Swan (2019) concluent que la théorie du MBTI ne correspond pas aux données connues, est difficile à tester et contient des contradictions internes.",
+                "ja": "類型論の妥当性。McCraeとCosta（1989）は、MBTIが真に二分的な類型を測るという支持を見いださなかった。そのデータは、ユングの理論が誤りか、うまく操作化されていないことを示唆する。SteinとSwan（2019）は、MBTIの背後の理論は既知のデータに合わず、検証が難しく、内的矛盾を含むと結論した。",
+                "shk": "The truth of type doctrine. McCrae and Costa (1989) found no ground that the MBTI measureth types truly twofold; their data hint that Jung’s doctrine is either false or ill set to work. Stein and Swan (2019) conclude that the doctrine behind the MBTI fitteth not the data known, is hard to try, and holdeth contradictions within."
+              },
+              {
+                "id": "Skor menumpuk di tengah. Distribusi skor MBTI cenderung unimodal, bukan bimodal, sehingga orang di dekat batas mudah berganti huruf (Bess & Harvey, 2002; CASRAI, t.t.). Huruf E dan J subjek tepat berada di wilayah ini [D4].",
+                "en": "Scores pile up in the middle. MBTI score distributions tend to be unimodal, not bimodal, so people near a boundary easily switch letters (Bess & Harvey, 2002; CASRAI, n.d.). The subject’s E and J sit exactly in this zone [D4].",
+                "fr": "Les scores s’entassent au milieu. Les distributions du MBTI tendent à être unimodales et non bimodales, si bien que les personnes proches d’une frontière changent aisément de lettre (Bess & Harvey, 2002 ; CASRAI, s.d.). Le E et le J du sujet se trouvent précisément dans cette zone [D4].",
+                "ja": "得点は中央に集まる。MBTIの得点分布は二峰ではなく単峰になりがちで、境界付近の人は文字が入れ替わりやすい（Bess & Harvey, 2002; CASRAI, n.d.）。対象者のEとJはまさにこの領域にある [D4]。",
+                "shk": "Scores heap in the midst. The spread of MBTI scores tendeth to one peak, not two, so those near a border change letters lightly (Bess & Harvey, 2002; CASRAI, n.d.). The subject’s E and J stand even in this ground [D4]."
+              },
+              {
+                "id": "Reliabilitas uji ulang. Sejumlah studi melaporkan sebagian besar orang bisa mendapat tipe berbeda saat diuji ulang dalam beberapa minggu (Pittenger, 2005). Konsistensi ENTJ-A di 16Personalities lebih mungkin mencerminkan alat berbasis sifat yang stabil, bukan kestabilan tipe fungsi [D8; D9].",
+                "en": "Test–retest reliability. Several studies report that many people can receive a different type when retested within weeks (Pittenger, 2005). The consistency of ENTJ-A on 16Personalities more likely reflects a stable trait-based tool than a stable function type [D8; D9].",
+                "fr": "Fidélité test–retest. Plusieurs études rapportent que beaucoup obtiennent un type différent lors d’un nouveau test à quelques semaines (Pittenger, 2005). La constance d’ENTJ-A sur 16Personalities reflète plus probablement un outil fondé sur des traits stables qu’un type de fonctions stable [D8 ; D9].",
+                "ja": "再検査信頼性。数週間以内に再検査すると多くの人が別の類型になりうると報告する研究がいくつかある（Pittenger, 2005）。16PersonalitiesでENTJ-Aが一貫しているのは、機能類型の安定性よりも、特性に基づく安定した道具であることを反映している可能性が高い [D8; D9]。",
+                "shk": "Steadiness on trying again. Sundry studies report that many may receive another type when tried again within weeks (Pittenger, 2005). The steadiness of ENTJ-A upon 16Personalities more likely showeth a tool of steady traits than a steady type of function [D8; D9]."
+              },
+              {
+                "id": "Instrumen tanpa validasi. Sakinorva dan Le Musée du Caractère tidak mempublikasikan data reliabilitas dan validitas yang dapat diperiksa [D9]. Socionics secara umum dinilai kurang bukti empiris dan jarang diteliti di luar bekas Uni Soviet (Wikipedia, “Socionics”).",
+                "en": "Unvalidated instruments. Sakinorva and Le Musée du Caractère publish no checkable reliability or validity data [D9]. Socionics is generally judged to lack empirical evidence and is rarely studied outside the former Soviet Union (Wikipedia, “Socionics”).",
+                "fr": "Instruments non validés. Sakinorva et le Musée du Caractère ne publient aucune donnée de fidélité ou de validité vérifiable [D9]. La socionique est généralement jugée pauvre en preuves empiriques et peu étudiée hors de l’ex-URSS (Wikipédia, « Socionics »).",
+                "ja": "妥当性の確認されていない尺度。SakinorvaとLe Musée du Caractèreは、検証可能な信頼性・妥当性のデータを公表していない [D9]。ソシオニクスは一般に実証的証拠に乏しいとされ、旧ソ連圏の外ではほとんど研究されていない（Wikipedia「Socionics」）。",
+                "shk": "Instruments unproven. Sakinorva and Le Musée du Caractère publish no data of steadiness or truth that may be checked [D9]. Socionics is commonly judged wanting in proof by trial, and is seldom studied beyond the lands of the former Soviet Union (Wikipedia, “Socionics”)."
+              },
+              {
+                "id": "Efek Barnum. Orang cenderung menilai deskripsi kepribadian umum sebagai sangat akurat bagi dirinya (Forer, 1949). Rasa “ini aku banget” saat membaca profil ENTJ atau LIE-Q [D1] bukan bukti validitas.",
+                "en": "The Barnum effect. People tend to rate generic personality descriptions as highly accurate for themselves (Forer, 1949). The feeling of “that’s so me” when reading the ENTJ or LIE-Q profiles [D1] is not evidence of validity.",
+                "fr": "L’effet Barnum. On juge volontiers très exactes pour soi des descriptions de personnalité génériques (Forer, 1949). Le sentiment de « c’est tout moi » en lisant les profils ENTJ ou LIE-Q [D1] n’est pas une preuve de validité.",
+                "ja": "バーナム効果。人は一般的な性格の説明を、自分にとても当てはまると評価しがちだ（Forer, 1949）。ENTJやLIE-Qのプロフィールを読んで「まさに自分だ」と感じること [D1] は、妥当性の証拠ではない。",
+                "shk": "The Barnum effect. Men are apt to deem common accounts of character most true of themselves (Forer, 1949). The feeling of “’tis I to the life” in reading the profiles of ENTJ or LIE-Q [D1] is no proof of truth."
+              },
+              {
+                "id": "Bias konfirmasi dan efek label. Subjek sudah memutuskan memakai label ENTJ dan nilai-nilainya [D2]. Sesudah itu, jawaban tes dan ingatan diri bisa bergeser mengikuti label. Itu sebabnya refleksi diri pascalabel diberi bobot C.",
+                "en": "Confirmation bias and labelling effects. The subject has already decided to adopt the ENTJ label and its values [D2]. After that, test answers and self-memory can drift towards the label. That is why post-label self-reflection is given weight C.",
+                "fr": "Biais de confirmation et effet d’étiquette. Le sujet a déjà décidé d’adopter l’étiquette ENTJ et ses valeurs [D2]. Dès lors, ses réponses aux tests et ses souvenirs peuvent glisser vers l’étiquette. C’est pourquoi l’autoréflexion postérieure reçoit le poids C.",
+                "ja": "確証バイアスとラベル効果。対象者はすでにENTJのラベルとその価値を採用すると決めている [D2]。それ以後、検査の回答や自己の記憶がラベルに合わせて動きうる。ラベル以後の自己省察を重みCとしたのはこのためだ。",
+                "shk": "The bias of confirming, and the sway of the label. The subject hath already resolved to take the label ENTJ and its values [D2]. Thereafter his answers to tests and his memory of himself may drift after the label. Hence self-reflection after the label hath weight C."
+              },
+              {
+                "id": "Variasi dalam diri. Fleeson (2001) menunjukkan bahwa satu orang secara rutin menampilkan hampir semua tingkat suatu sifat dalam keseharian. Pengakuan subjek bahwa ia tampil seperti LSE di kantor dan LIE/ILI di rumah [D2] sejalan dengan ini; satu label tidak menangkap variasi tersebut.",
+                "en": "Within-person variation. Fleeson (2001) showed that a single person routinely displays almost every level of a trait in daily life. The subject’s admission that he comes across as LSE at work and LIE/ILI at home [D2] is in line with this; a single label does not capture that variation.",
+                "fr": "Variation intra-individuelle. Fleeson (2001) a montré qu’une même personne manifeste couramment presque tous les niveaux d’un trait au quotidien. L’aveu du sujet, qui se montre LSE au bureau et LIE/ILI à la maison [D2], va dans ce sens ; une seule étiquette ne saisit pas cette variation.",
+                "ja": "個人内の変動。Fleeson（2001）は、一人の人が日常のなかで、ある特性のほぼすべての水準を日常的に示すことを明らかにした。職場ではLSEのように、家ではLIE/ILIのように振る舞うという対象者の自認 [D2] はこれに沿う。一つのラベルではその変動を捉えられない。",
+                "shk": "Variety within a man. Fleeson (2001) showed that one person showeth in his daily round well-nigh every degree of a trait. The subject’s confession that he appeareth an LSE at his office and an LIE/ILI at home [D2] accordeth with this; one label catcheth not such variety."
+              },
+              {
+                "id": "Lingkaran tafsiran AI. Sebagian argumen (D9) disusun oleh Claude dalam diskusi sebelumnya, lalu dipakai lagi di sini. Ini berisiko menjadi penalaran melingkar, karena AI yang sama menilai bukti yang ia tafsirkan sendiri.",
+                "en": "The AI interpretation loop. Part of the argument (D9) was built by Claude in earlier discussions and reused here. This risks circular reasoning, since the same AI is judging evidence it interpreted itself.",
+                "fr": "La boucle d’interprétation par IA. Une partie de l’argument (D9) a été construite par Claude lors de discussions antérieures puis reprise ici. Cela risque un raisonnement circulaire, la même IA jugeant des preuves qu’elle a elle-même interprétées.",
+                "ja": "AIによる解釈の循環。論証の一部（D9）は以前の議論でClaudeが組み立て、ここで再利用された。同じAIが自ら解釈した証拠を評価するため、循環論法になるおそれがある。",
+                "shk": "The circle of the AI’s reading. Part of the argument (D9) was built by Claude in former discourses, and used here again. This hazardeth reasoning in a circle, for the same AI judgeth proofs it hath itself interpreted."
+              },
+              {
+                "id": "Satu pengamat luar. D5 adalah satu-satunya sumber bobot A dari orang lain. Satu pengamat bisa bias oleh konteks pertemanannya, dan ia juga mungkin sudah mengenal istilah tipologi.",
+                "en": "A single outside observer. D5 is the only weight-A source from another person. One observer can be biased by the context of friendship, and may also already know typology terms.",
+                "fr": "Un seul observateur extérieur. D5 est la seule source de poids A provenant d’autrui. Un observateur unique peut être biaisé par le contexte amical et connaître déjà le vocabulaire typologique.",
+                "ja": "外部観察者が一人だけ。D5は他者による唯一の重みAの出所である。一人の観察者は友人関係という文脈に偏りうるし、類型論の用語をすでに知っている可能性もある。",
+                "shk": "But one observer from without. D5 is the only fountain of weight A from another. One observer may be biased by the bonds of friendship, and may already know the terms of typology."
+              }
+            ],
+            "ordered": true
+          }
+        ]
+      },
+      {
+        "heading": {
+          "id": "6. Kesimpulan",
+          "en": "6. Conclusion",
+          "fr": "6. Conclusion",
+          "ja": "6. 結論",
+          "shk": "6. The Conclusion"
+        },
+        "blocks": [
+          {
+            "p": {
+              "id": "Subjek dapat ditipekan sebagai ENTJ secara wajar, dengan alasan utama bahwa Te tampak sebagai fungsi yang memimpin. Dasar terkuatnya adalah perilaku menata dan menggerakkan orang yang tercatat sejak masa kecil [D6] dan dilihat oleh pengamat luar [D5], diperkuat oleh tes fungsi yang konsisten [D3].",
+              "en": "The subject can reasonably be typed as ENTJ, mainly because Te appears to be the leading function. The strongest basis is the behaviour of ordering things and moving people, recorded since childhood [D6] and seen by an outside observer [D5], reinforced by consistent function tests [D3].",
+              "fr": "Le sujet peut raisonnablement être typé ENTJ, surtout parce que Te semble être la fonction directrice. La base la plus solide est le comportement d’organisation et d’entraînement des autres, attesté depuis l’enfance [D6] et constaté par un observateur extérieur [D5], renforcé par des tests de fonctions cohérents [D3].",
+              "ja": "対象者は、主にTeが主導する機能に見えるという理由で、ENTJと類型化するのが妥当である。最も強い根拠は、幼少期から記録され [D6]、外部の観察者にも見られている [D5]、物事を整え人を動かす行動であり、一貫した機能検査がそれを補強する [D3]。",
+              "shk": "The subject may fairly be typed ENTJ, chiefly for that Te appeareth the leading function. The stoutest ground is his custom of ordering things and moving men, recorded since childhood [D6] and seen by an observer from without [D5], strengthened by tests of function that agree [D3]."
+            }
+          },
+          {
+            "p": {
+              "id": "Tingkat keyakinan per komponen:",
+              "en": "Confidence by component:",
+              "fr": "Niveau de confiance par composante :",
+              "ja": "要素ごとの確信度：",
+              "shk": "Assurance in each part:"
+            }
+          },
+          {
+            "table": {
+              "head": [
+                {
+                  "id": "Komponen",
+                  "en": "Component",
+                  "fr": "Composante",
+                  "ja": "要素",
+                  "shk": "Part"
+                },
+                {
+                  "id": "Keyakinan",
+                  "en": "Confidence",
+                  "fr": "Confiance",
+                  "ja": "確信度",
+                  "shk": "Assurance"
+                },
+                {
+                  "id": "Alasan singkat",
+                  "en": "Brief reason",
+                  "fr": "Raison",
+                  "ja": "理由",
+                  "shk": "The reason, in brief"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "id": "T (penilaian logis)",
+                    "en": "T (logical judgement)",
+                    "fr": "T (jugement logique)",
+                    "ja": "T（論理的判断）",
+                    "shk": "T (judgement by logic)"
+                  },
+                  {
+                    "id": "Tinggi",
+                    "en": "High",
+                    "fr": "Élevée",
+                    "ja": "高",
+                    "shk": "High"
+                  },
+                  {
+                    "id": "Konsisten di semua instrumen dan pengamatan; Agreeableness rendah [D3; D4; D5]",
+                    "en": "Consistent across all instruments and observations; low Agreeableness [D3; D4; D5]",
+                    "fr": "Cohérent dans tous les instruments et observations ; Agréabilité faible [D3 ; D4 ; D5]",
+                    "ja": "すべての尺度と観察で一貫。協調性が低い [D3; D4; D5]",
+                    "shk": "Steady in all instruments and observings; Agreeableness low [D3; D4; D5]"
+                  }
+                ],
+                [
+                  "N",
+                  {
+                    "id": "Sedang–tinggi",
+                    "en": "Moderate–high",
+                    "fr": "Moyenne–élevée",
+                    "ja": "中〜高",
+                    "shk": "Middling to high"
+                  },
+                  {
+                    "id": "NT konsisten; Openness sedang-tinggi [D3; D4]",
+                    "en": "NT consistent; Openness moderate-to-high [D3; D4]",
+                    "fr": "NT constant ; Ouverture moyenne à élevée [D3 ; D4]",
+                    "ja": "NTは一貫。開放性は中〜高 [D3; D4]",
+                    "shk": "NT steady; Openness middling to high [D3; D4]"
+                  }
+                ],
+                [
+                  {
+                    "id": "Te dominan (bukan Ni)",
+                    "en": "Te dominant (not Ni)",
+                    "fr": "Te dominante (et non Ni)",
+                    "ja": "Te優位（Niではなく）",
+                    "shk": "Te ruling (not Ni)"
+                  },
+                  {
+                    "id": "Sedang",
+                    "en": "Moderate",
+                    "fr": "Moyenne",
+                    "ja": "中",
+                    "shk": "Middling"
+                  },
+                  {
+                    "id": "Didukung bukti bobot A, tetapi Model K konsisten ILI [D1; D5; D6]",
+                    "en": "Backed by weight-A evidence, but Model K consistently ILI [D1; D5; D6]",
+                    "fr": "Appuyée par des preuves de poids A, mais le Modèle K donne constamment ILI [D1 ; D5 ; D6]",
+                    "ja": "重みAの証拠に支えられるが、モデルKは一貫してILI [D1; D5; D6]",
+                    "shk": "Upheld by proofs of weight A, yet Model K steadily ILI [D1; D5; D6]"
+                  }
+                ],
+                [
+                  "E",
+                  {
+                    "id": "Rendah",
+                    "en": "Low",
+                    "fr": "Faible",
+                    "ja": "低",
+                    "shk": "Low"
+                  },
+                  {
+                    "id": "Extraversion di tengah dan berfluktuasi [D2; D4]",
+                    "en": "Extraversion middling and fluctuating [D2; D4]",
+                    "fr": "Extraversion moyenne et fluctuante [D2 ; D4]",
+                    "ja": "外向性は中間で変動する [D2; D4]",
+                    "shk": "Extraversion in the midst, and wavering [D2; D4]"
+                  }
+                ],
+                [
+                  "J",
+                  {
+                    "id": "Rendah–sedang",
+                    "en": "Low–moderate",
+                    "fr": "Faible–moyenne",
+                    "ja": "低〜中",
+                    "shk": "Low to middling"
+                  },
+                  {
+                    "id": "Struktur kerja tinggi, tetapi Orderliness rendah [D4; D5]",
+                    "en": "Highly structured work, but low Orderliness [D4; D5]",
+                    "fr": "Travail très structuré, mais Ordre faible [D4 ; D5]",
+                    "ja": "仕事の構造化は高いが、秩序性は低い [D4; D5]",
+                    "shk": "Labour well ordered, yet Orderliness low [D4; D5]"
+                  }
+                ]
+              ]
+            }
+          },
+          {
+            "p": {
+              "id": "Karena itu, label yang paling jujur menurut data adalah ENTJ sebagai hipotesis kerja, dengan INTJ sebagai alternatif yang belum gugur. Penulisan seperti xNTJ dengan Te kemungkinan dominan lebih dekat dengan bukti daripada ENTJ yang pasti.",
+              "en": "The most honest label the data allow is therefore ENTJ as a working hypothesis, with INTJ as an alternative not yet ruled out. A notation such as xNTJ, with Te probably dominant, is closer to the evidence than a definite ENTJ.",
+              "fr": "L’étiquette la plus honnête au vu des données est donc ENTJ comme hypothèse de travail, avec INTJ comme alternative non écartée. Une notation comme xNTJ, avec Te probablement dominante, est plus proche des preuves qu’un ENTJ catégorique.",
+              "ja": "したがって、データに照らして最も誠実なラベルは、作業仮説としてのENTJであり、INTJはまだ退けられていない代替案である。Teがおそらく優位なxNTJという書き方のほうが、断定的なENTJより証拠に近い。",
+              "shk": "Therefore the honestest label the data allow is ENTJ as a working hypothesis, with INTJ a rival not yet overthrown. A writing such as xNTJ, with Te likely ruling, standeth nearer the proofs than an ENTJ made certain."
+            }
+          },
+          {
+            "p": {
+              "id": "Saran untuk menguji lebih lanjut: (1) meminta penilaian dari dua atau tiga pengamat lain yang tidak tahu label subjek; (2) mengulang IPIP-NEO-300 sekitar Januari 2027 sesuai rencana subjek [D2]; (3) mencatat reaksi pertama saat tertekan berat, apakah berupa luapan perasaan (Fi) atau dorongan indrawi impulsif (Se) [D9]. Sesuai prinsip yang subjek kutip sendiri, label ini tidak dipakai untuk keputusan berisiko tinggi seperti memilih pasangan [D2; FermatMind, 2026].",
+              "en": "Suggestions for further testing: (1) ask two or three other observers who do not know the subject’s label for their ratings; (2) retake the IPIP-NEO-300 around January 2027, as the subject plans [D2]; (3) record the first reaction under heavy stress, whether an outpouring of feeling (Fi) or an impulsive sensory urge (Se) [D9]. In keeping with a principle the subject himself quotes, this label is not used for high-stakes decisions such as choosing a partner [D2; FermatMind, 2026].",
+              "fr": "Pistes pour aller plus loin : (1) recueillir l’avis de deux ou trois autres observateurs ignorant l’étiquette du sujet ; (2) refaire l’IPIP-NEO-300 vers janvier 2027, comme le sujet le prévoit [D2] ; (3) noter la première réaction en cas de forte pression : débordement affectif (Fi) ou élan sensoriel impulsif (Se) [D9]. Conformément à un principe que le sujet cite lui-même, cette étiquette ne sert pas aux décisions à fort enjeu, comme le choix d’un conjoint [D2 ; FermatMind, 2026].",
+              "ja": "さらなる検証への提案：(1) 対象者のラベルを知らない別の観察者2、3人に評価を求める。(2) 対象者の予定どおり、2027年1月ごろにIPIP-NEO-300を再受検する [D2]。(3) 強い重圧下での最初の反応が、感情のあふれ（Fi）か衝動的な感覚的欲求（Se）かを記録する [D9]。対象者自身が引用する原則に従い、このラベルは伴侶選びのような重大な決定には用いない [D2; FermatMind, 2026]。",
+              "shk": "Counsel for further trial: (1) ask the judgement of two or three other observers who know not the subject’s label; (2) take the IPIP-NEO-300 again about January 2027, as the subject purposeth [D2]; (3) set down the first answer under heavy strain, whether an overflowing of feeling (Fi) or a sudden hunger of the senses (Se) [D9]. After a rule the subject himself citeth, this label is not used for weighty choices, as the choosing of a spouse [D2; FermatMind, 2026]."
+            }
+          }
+        ]
+      },
+      {
+        "heading": {
+          "id": "Daftar Pustaka",
+          "en": "References",
+          "fr": "Bibliographie",
+          "ja": "参考文献",
+          "shk": "The Books Cited"
+        },
+        "blocks": [
+          {
+            "h": {
+              "id": "Literatur",
+              "en": "Literature",
+              "fr": "Littérature",
+              "ja": "文献",
+              "shk": "Learned Writings"
+            }
+          },
+          {
+            "list": [
+              {
+                "id": "Bess, T. L., & Harvey, R. J. (2002). Bimodal score distributions and the Myers-Briggs Type Indicator: Fact or artifact? Journal of Personality Assessment, 78(1), 176–186. [Judul terkonfirmasi lewat rujukan EBSCO; volume dan halaman dari ingatan.]",
+                "en": "Bess, T. L., & Harvey, R. J. (2002). Bimodal score distributions and the Myers-Briggs Type Indicator: Fact or artifact? Journal of Personality Assessment, 78(1), 176–186. [Title confirmed via an EBSCO reference; volume and pages from memory.]",
+                "fr": "Bess, T. L., & Harvey, R. J. (2002). Bimodal score distributions and the Myers-Briggs Type Indicator: Fact or artifact? Journal of Personality Assessment, 78(1), 176–186. [Titre confirmé via une référence EBSCO ; volume et pages de mémoire.]",
+                "ja": "Bess, T. L., & Harvey, R. J. (2002). Bimodal score distributions and the Myers-Briggs Type Indicator: Fact or artifact? Journal of Personality Assessment, 78(1), 176–186.［題名はEBSCOの参照で確認。巻と頁は記憶による］",
+                "shk": "Bess, T. L., & Harvey, R. J. (2002). Bimodal score distributions and the Myers-Briggs Type Indicator: Fact or artifact? Journal of Personality Assessment, 78(1), 176–186. [Title confirmed by an EBSCO reference; volume and pages from memory.]"
+              },
+              {
+                "id": "Forer, B. R. (1949). The fallacy of personal validation: A classroom demonstration of gullibility. Journal of Abnormal and Social Psychology, 44(1), 118–123.",
+                "en": "Forer, B. R. (1949). The fallacy of personal validation: A classroom demonstration of gullibility. Journal of Abnormal and Social Psychology, 44(1), 118–123.",
+                "fr": "Forer, B. R. (1949). The fallacy of personal validation: A classroom demonstration of gullibility. Journal of Abnormal and Social Psychology, 44(1), 118–123.",
+                "ja": "Forer, B. R. (1949). The fallacy of personal validation: A classroom demonstration of gullibility. Journal of Abnormal and Social Psychology, 44(1), 118–123.",
+                "shk": "Forer, B. R. (1949). The fallacy of personal validation: A classroom demonstration of gullibility. Journal of Abnormal and Social Psychology, 44(1), 118–123."
+              },
+              {
+                "id": "Fleeson, W. (2001). Toward a structure- and process-integrated view of personality: Traits as density distributions of states. Journal of Personality and Social Psychology, 80(6), 1011–1027.",
+                "en": "Fleeson, W. (2001). Toward a structure- and process-integrated view of personality: Traits as density distributions of states. Journal of Personality and Social Psychology, 80(6), 1011–1027.",
+                "fr": "Fleeson, W. (2001). Toward a structure- and process-integrated view of personality: Traits as density distributions of states. Journal of Personality and Social Psychology, 80(6), 1011–1027.",
+                "ja": "Fleeson, W. (2001). Toward a structure- and process-integrated view of personality: Traits as density distributions of states. Journal of Personality and Social Psychology, 80(6), 1011–1027.",
+                "shk": "Fleeson, W. (2001). Toward a structure- and process-integrated view of personality: Traits as density distributions of states. Journal of Personality and Social Psychology, 80(6), 1011–1027."
+              },
+              {
+                "id": "Jung, C. G. (1971). Psychological types (Collected Works Vol. 6). Princeton University Press. (Karya asli 1921.) [Dari ingatan; bagian tipe pemikir ekstravert pernah dibahas bersama subjek.]",
+                "en": "Jung, C. G. (1971). Psychological types (Collected Works Vol. 6). Princeton University Press. (Original work 1921.) [From memory; the section on the extraverted thinking type was once discussed with the subject.]",
+                "fr": "Jung, C. G. (1971). Psychological types (Collected Works Vol. 6). Princeton University Press. (Œuvre originale 1921.) [De mémoire ; la partie sur le type pensée extravertie a été discutée avec le sujet.]",
+                "ja": "Jung, C. G. (1971). Psychological types (Collected Works Vol. 6). Princeton University Press.（原著1921年）［記憶による。外向的思考型の部分は対象者と論じたことがある］",
+                "shk": "Jung, C. G. (1971). Psychological types (Collected Works Vol. 6). Princeton University Press. (First writ 1921.) [From memory; the part upon the extraverted thinking type was once discoursed with the subject.]"
+              },
+              {
+                "id": "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57(1), 17–40.",
+                "en": "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57(1), 17–40.",
+                "fr": "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57(1), 17–40.",
+                "ja": "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57(1), 17–40.",
+                "shk": "McCrae, R. R., & Costa, P. T., Jr. (1989). Reinterpreting the Myers-Briggs Type Indicator from the perspective of the five-factor model of personality. Journal of Personality, 57(1), 17–40."
+              },
+              {
+                "id": "Pietrak, K. (2017). Review of the socionic model of information metabolism at individual, interpersonal and societal levels. ResearchGate. [Tahun diperkirakan dari nomor publikasi.]",
+                "en": "Pietrak, K. (2017). Review of the socionic model of information metabolism at individual, interpersonal and societal levels. ResearchGate. [Year estimated from the publication number.]",
+                "fr": "Pietrak, K. (2017). Review of the socionic model of information metabolism at individual, interpersonal and societal levels. ResearchGate. [Année estimée d’après le numéro de publication.]",
+                "ja": "Pietrak, K. (2017). Review of the socionic model of information metabolism at individual, interpersonal and societal levels. ResearchGate.［年は掲載番号から推定］",
+                "shk": "Pietrak, K. (2017). Review of the socionic model of information metabolism at individual, interpersonal and societal levels. ResearchGate. [Year guessed from the number of publication.]"
+              },
+              {
+                "id": "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210–221. [Volume dan halaman dari ingatan.]",
+                "en": "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210–221. [Volume and pages from memory.]",
+                "fr": "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210–221. [Volume et pages de mémoire.]",
+                "ja": "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210–221.［巻と頁は記憶による］",
+                "shk": "Pittenger, D. J. (2005). Cautionary comments regarding the Myers-Briggs Type Indicator. Consulting Psychology Journal: Practice and Research, 57(3), 210–221. [Volume and pages from memory.]"
+              },
+              {
+                "id": "Quenk, N. L. (2002). Was that really me? How everyday stress brings out our hidden personality. Davies-Black. [Dari ingatan, dirujuk lewat D9.]",
+                "en": "Quenk, N. L. (2002). Was that really me? How everyday stress brings out our hidden personality. Davies-Black. [From memory, cited via D9.]",
+                "fr": "Quenk, N. L. (2002). Was that really me? How everyday stress brings out our hidden personality. Davies-Black. [De mémoire, cité via D9.]",
+                "ja": "Quenk, N. L. (2002). Was that really me? How everyday stress brings out our hidden personality. Davies-Black.［記憶による。D9経由で参照］",
+                "shk": "Quenk, N. L. (2002). Was that really me? How everyday stress brings out our hidden personality. Davies-Black. [From memory, cited by way of D9.]"
+              },
+              {
+                "id": "Stein, R., & Swan, A. B. (2019). Evaluating the validity of Myers-Briggs Type Indicator theory: A teaching tool and window into intuitive psychology. Social and Personality Psychology Compass, 13(2), e12434.",
+                "en": "Stein, R., & Swan, A. B. (2019). Evaluating the validity of Myers-Briggs Type Indicator theory: A teaching tool and window into intuitive psychology. Social and Personality Psychology Compass, 13(2), e12434.",
+                "fr": "Stein, R., & Swan, A. B. (2019). Evaluating the validity of Myers-Briggs Type Indicator theory: A teaching tool and window into intuitive psychology. Social and Personality Psychology Compass, 13(2), e12434.",
+                "ja": "Stein, R., & Swan, A. B. (2019). Evaluating the validity of Myers-Briggs Type Indicator theory: A teaching tool and window into intuitive psychology. Social and Personality Psychology Compass, 13(2), e12434.",
+                "shk": "Stein, R., & Swan, A. B. (2019). Evaluating the validity of Myers-Briggs Type Indicator theory: A teaching tool and window into intuitive psychology. Social and Personality Psychology Compass, 13(2), e12434."
+              },
+              {
+                "id": "Vazire, S. (2010). Who knows what about a person? The self–other knowledge asymmetry (SOKA) model. Journal of Personality and Social Psychology, 98(2), 281–300.",
+                "en": "Vazire, S. (2010). Who knows what about a person? The self–other knowledge asymmetry (SOKA) model. Journal of Personality and Social Psychology, 98(2), 281–300.",
+                "fr": "Vazire, S. (2010). Who knows what about a person? The self–other knowledge asymmetry (SOKA) model. Journal of Personality and Social Psychology, 98(2), 281–300.",
+                "ja": "Vazire, S. (2010). Who knows what about a person? The self–other knowledge asymmetry (SOKA) model. Journal of Personality and Social Psychology, 98(2), 281–300.",
+                "shk": "Vazire, S. (2010). Who knows what about a person? The self–other knowledge asymmetry (SOKA) model. Journal of Personality and Social Psychology, 98(2), 281–300."
+              }
+            ]
+          },
+          {
+            "h": {
+              "id": "Sumber populer dan sekunder (bobot rendah)",
+              "en": "Popular and secondary sources (low weight)",
+              "fr": "Sources populaires et secondaires (poids faible)",
+              "ja": "一般向け・二次的な出所（低い重み）",
+              "shk": "Common and secondary fountains (of light weight)"
+            }
+          },
+          {
+            "list": [
+              {
+                "id": "Crystal: ENTJ · Simply Psychology: ENTJ · USC Upstate: ENTJ · Practical Typing: ENTJ",
+                "en": "Crystal: ENTJ · Simply Psychology: ENTJ · USC Upstate: ENTJ · Practical Typing: ENTJ",
+                "fr": "Crystal : ENTJ · Simply Psychology : ENTJ · USC Upstate : ENTJ · Practical Typing : ENTJ",
+                "ja": "Crystal: ENTJ · Simply Psychology: ENTJ · USC Upstate: ENTJ · Practical Typing: ENTJ",
+                "shk": "Crystal: ENTJ · Simply Psychology: ENTJ · USC Upstate: ENTJ · Practical Typing: ENTJ"
+              },
+              {
+                "id": "MBTIonline: The “in the grip” phenomenon",
+                "en": "MBTIonline: The “in the grip” phenomenon",
+                "fr": "MBTIonline : The “in the grip” phenomenon",
+                "ja": "MBTIonline: The “in the grip” phenomenon",
+                "shk": "MBTIonline: The “in the grip” phenomenon"
+              },
+              {
+                "id": "CASRAI: A measurement-science critique of the MBTI",
+                "en": "CASRAI: A measurement-science critique of the MBTI",
+                "fr": "CASRAI : A measurement-science critique of the MBTI",
+                "ja": "CASRAI: A measurement-science critique of the MBTI",
+                "shk": "CASRAI: A measurement-science critique of the MBTI"
+              },
+              {
+                "id": "Wikipedia: Socionics · European Proceedings (2022): Jungian psychological types theory",
+                "en": "Wikipedia: Socionics · European Proceedings (2022): Jungian psychological types theory",
+                "fr": "Wikipédia : Socionics · European Proceedings (2022) : Jungian psychological types theory",
+                "ja": "Wikipedia: Socionics · European Proceedings (2022): Jungian psychological types theory",
+                "shk": "Wikipedia: Socionics · European Proceedings (2022): Jungian psychological types theory"
+              },
+              {
+                "id": "FermatMind (2026). Assessment Methods and Usage Boundaries, 8 Mei 2026. [Dikutip subjek; tidak dibuka ulang.]",
+                "en": "FermatMind (2026). Assessment Methods and Usage Boundaries, 8 May 2026. [Quoted by the subject; not reopened.]",
+                "fr": "FermatMind (2026). Assessment Methods and Usage Boundaries, 8 mai 2026. [Cité par le sujet ; non rouvert.]",
+                "ja": "FermatMind (2026). Assessment Methods and Usage Boundaries, 2026年5月8日.［対象者による引用。再確認していない］",
+                "shk": "FermatMind (2026). Assessment Methods and Usage Boundaries, 8 May 2026. [Cited by the subject; not opened again.]"
+              }
+            ]
+          },
+          {
+            "h": {
+              "id": "Catatan sumber data",
+              "en": "Note on data sources",
+              "fr": "Note sur les sources de données",
+              "ja": "データの出所についての注記",
+              "shk": "A Note upon the Fountains of Data"
+            }
+          },
+          {
+            "p": {
+              "id": "D1–D9 dijelaskan di Bagian 3.2. Data D1 tersimpan sebagai dokumen di proyek “Self-Knowing”; D3–D8 dirujuk lewat diskusi sebelumnya dan tidak dibuka ulang untuk studi ini, sehingga angka-angkanya sebaiknya dicek ke berkas aslinya sebelum dipakai di karya resmi.",
+              "en": "D1–D9 are described in Section 3.2. D1 is stored as a document in the “Self-Knowing” project; D3–D8 are cited through earlier discussions and were not reopened for this study, so their figures should be checked against the original files before use in formal work.",
+              "fr": "D1–D9 sont décrits à la section 3.2. D1 est conservé comme document dans le projet « Self-Knowing » ; D3–D8 sont cités à partir de discussions antérieures et n’ont pas été rouverts pour cette étude : leurs chiffres doivent être vérifiés dans les fichiers d’origine avant tout usage officiel.",
+              "ja": "D1〜D9は3.2節で説明した。D1はプロジェクト「Self-Knowing」に文書として保存されている。D3〜D8は以前の議論を通じて参照したもので、本研究のために再確認していない。正式な著作で使う前に、数値を元のファイルと照合すべきである。",
+              "shk": "D1–D9 are set forth in Section 3.2. D1 is kept as a writing in the “Self-Knowing” project; D3–D8 are cited by way of former discourses and were not opened again for this study, so their numbers ought be checked against the first files ere they be used in any formal work."
+            }
+          }
+        ]
+      }
+    ],
+    "category": "journal",
+    "date": "2026-11-19"
   }
 ]

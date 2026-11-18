@@ -130,8 +130,10 @@ export type HobbyEntry = {
   to?: string;
   /** Tautan ke situs luar (dibuka di tab baru), mis. portofolio seni. */
   href?: string;
+  /** Tombol kertas terlipat di samping › (baris expandable): buka artikel penuh. "/..." = halaman website, selain itu situs luar. */
+  read?: string;
   /** Tulisan orang lain yang dimuat ulang: penulis asli + sumber. Tampil sebagai disclaimer "bukan tulisan saya". */
-  credit?: { author: string; source?: string; href?: string };
+  credit?: { author: string; source?: string; href?: string; /** isi entri = ringkasan redaksi, bukan teks asli */ summary?: boolean };
   /** Tautan tambahan di rincian entri yang dibuka (mis. repositori GitHub); `note` = keterangan kecil. */
   links?: { label: Localized; href: string; note?: Localized }[];
   /** Silsilah (layout tree): id simpul & id orang tua. Tanpa `parent` = akar pohon. */
@@ -167,6 +169,9 @@ export type Article = {
   back?: { to: string; label: Localized };
   /** Ringkasan pendek (dipakai di daftar portofolio). */
   summary?: Localized;
+  /** Tulisan sendiri yang tampil di "Publikasi Terbaru" (halaman depan): kategori + tanggal terbit (YYYY-MM-DD). */
+  category?: "journal" | "opinion";
+  date?: string;
   title: Localized;
   subtitle?: Localized;
   author: string;
@@ -176,8 +181,15 @@ export type Article = {
   source?: { name: string; href: string };
   original?: { name: string; href: string };
   license?: { name: string; href: string };
-  sections: { heading?: Localized; paragraphs: Localized[] }[];
+  sections: { heading?: Localized; paragraphs?: Localized[]; blocks?: ArticleBlock[] }[];
 };
+
+/** Blok isi artikel: paragraf, subjudul, daftar, atau tabel (sel = Localized). */
+export type ArticleBlock =
+  | { p: Localized }
+  | { h: Localized }
+  | { list: Localized[]; ordered?: boolean }
+  | { table: { head: Localized[]; rows: Localized[][] } };
 
 export type TimelineEntry = { title: Localized; description: Localized };
 export type TimelineYear = { year: number; entries: TimelineEntry[] };

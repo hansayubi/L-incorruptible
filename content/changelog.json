@@ -495,5 +495,40 @@
         "shk": "The CVs upon the page of Contact now accord with the portfolio: a new version for the Building of Web Pages that saith plainly how the sites are wrought with the aid of AI, the bachelor’s thesis and its fruits in the versions for HR Analytics, the Data Scientist, and the Teacher, and Art Flow’s ON in the version for the Illustrator."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 12,
+    "date": "2026-11-19",
+    "headline": {
+      "id": "Ruang Baca Dibuka, dan Kasus ENTJ",
+      "en": "The Reading Room Opens, and the Case for ENTJ",
+      "fr": "La salle de lecture ouvre, et le cas ENTJ",
+      "ja": "閲覧室、開く。そしてENTJの事例",
+      "shk": "The Reading Room Openeth, and the Case for ENTJ"
+    },
+    "items": [
+      {
+        "en": "A Reading Room joins the Reading page, beginning with Saladin from Encyclopædia Britannica. Each article now opens to an editor’s summary, clearly marked as another author’s work, and a folded-page button beside it leads to the full article. The socionics articles follow the same pattern. The same biography is linked from Origins on the Alayyubi page.",
+        "id": "Ruang Baca hadir di halaman Membaca, dimulai dengan artikel Saladin dari Encyclopædia Britannica. Setiap artikel kini terbuka ke ringkasan redaksi yang ditandai jelas sebagai karya penulis lain, dan tombol kertas terlipat di sampingnya mengantar ke artikel penuh. Artikel-artikel socionics mengikuti pola yang sama. Biografi yang sama juga ditautkan dari bagian Asal-Usul di halaman Alayyubi.",
+        "fr": "Une salle de lecture rejoint la page Lecture, à commencer par Saladin, de l’Encyclopædia Britannica. Chaque article s’ouvre désormais sur un résumé de la rédaction, clairement signalé comme l’œuvre d’un autre auteur, et un bouton en forme de page pliée mène à l’article complet. Les articles de socionique suivent le même modèle. La même biographie est liée depuis la rubrique Origines de la page Alayyubi.",
+        "ja": "「読書」ページに閲覧室を設け、ブリタニカ百科事典の「サラディン」から始めた。各記事を開くと他の著者の作品であることを明記した編集部の要約が現れ、横の折れた紙のボタンから全文へ進める。ソシオニクスの記事も同じ形式にした。同じ伝記はアライユービのページの「由来」からもリンクしている。",
+        "shk": "A Reading Room joineth the page of Reading, beginning with Saladin out of the Encyclopædia Britannica. Each article now openeth upon the editor’s summary, plainly marked as another’s work, and a button like a folded page beside it leadeth to the article entire. The articles upon socionics follow the same pattern. The selfsame life is linked from Origins upon the page of Alayyubi."
+      },
+      {
+        "en": "In The Character Study, ENTJ now opens to a summary and leads to a full-length case study, “Why Hans Can Be Typed as ENTJ”, a sceptical N=1 inquiry with its tables and references, in all five languages.",
+        "id": "Di Studi Karakter, ENTJ kini terbuka ke sebuah ringkasan dan mengantar ke studi kasus lengkap, “Mengapa Hans Dapat Ditipekan sebagai ENTJ”, sebuah telaah N=1 yang skeptis lengkap dengan tabel dan daftar pustakanya, dalam kelima bahasa.",
+        "fr": "Dans l’étude de caractère, ENTJ s’ouvre désormais sur un résumé et mène à une étude de cas complète, « Pourquoi Hans peut être typé ENTJ », enquête N=1 sceptique avec ses tableaux et sa bibliographie, dans les cinq langues.",
+        "ja": "「性格研究」のENTJを開くと要約が現れ、全文の事例研究「ハンスはなぜENTJと類型化されうるのか」へ進めるようにした。表と参考文献をそろえた懐疑的なN=1の考察で、五言語で読める。",
+        "shk": "In The Character Study, ENTJ now openeth upon a summary and leadeth to a whole study of the case, “Wherefore Hans May Be Typed ENTJ”, an inquiry of one with a doubting eye, with its tables and books cited, in all five tongues."
+      },
+      {
+        "en": "The right margin of the front page now carries two notices that scroll with the paper. Latest Publications lists the author’s own writing by category, newest first: Journal Writing, including the ENTJ and thesis case studies, and Opinion, to come. Announcements, a letter to readers, reports this month’s national holidays and observances from the calendar of Indonesia, and the next one ahead.",
+        "id": "Margin kanan halaman depan kini memuat dua pengumuman yang ikut bergulir bersama koran. Publikasi Terbaru memuat tulisan penulis sendiri per kategori dari yang terbaru: Tulisan Jurnal, termasuk studi kasus ENTJ dan skripsi, serta Jurnal Opini yang segera menyusul. Surat Pengumuman, sepucuk surat untuk pembaca, mengabarkan hari libur nasional dan perayaan bulan ini dari kalender Indonesia, serta acara berikutnya.",
+        "fr": "La marge droite de la une porte désormais deux encarts qui défilent avec le journal. « Dernières publications » recense les écrits de l’auteur par catégorie, du plus récent au plus ancien : Écrits de revue, dont les études de cas ENTJ et du mémoire, et Tribunes, à venir. « Annonces », une lettre aux lecteurs, signale les jours fériés et célébrations du mois selon le calendrier indonésien, ainsi que le prochain.",
+        "ja": "一面の右余白に、紙面とともにスクロールする二つの案内を設けた。「最新の刊行物」は著者自身の文章を分類別・新しい順に並べる。「論文」にはENTJと卒業論文の事例研究を収め、「オピニオン」は今後掲載する。「お知らせ」は読者への手紙として、インドネシアの暦から今月の祝日と記念日、そして次の予定を伝える。",
+        "shk": "The right margin of the front page now beareth two notices that scroll with the paper. The Latest Publications set forth the author’s own writings by their kind, newest first: Writings for the Journal, the cases of ENTJ and of the thesis among them, and Opinions, yet to come. The Proclamations, a letter to the readers, tell this month’s holidays and feasts from the calendar of Indonesia, and the next to come."
+      }
+    ]
   }
 ]

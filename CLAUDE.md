@@ -106,11 +106,18 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   studi kasus skripsi user (`thesis-teacher-performance`, sumber bahasa Indonesia) di Portfolio → HR Analytics → Case Studies.
   Isinya ringkasan, bukan naskah penuh; JANGAN muat NIM, tanggal/tempat lahir, alamat, email, atau nama orang dari skripsi.
   Bagian "Catatan Jujur" = kekurangan skripsi menurut user ("versi flawed") — boleh diperbarui bila user merevisi. Entri hobi juga mendukung `credit` (kotak disclaimer di baris expandable).
+  The Reading Room (setelah Socionics Reader): artikel umum dari terbitan lain (#1 Saladin, Paul E. Walker, Encyclopædia Britannica).
+  Pola baris artikel (Socionics Reader & Reading Room): expandable → klik = ringkasan redaksi (`body`, 5 bahasa) + kotak `credit`
+  (`summary: true` → "Ringkasan oleh redaksi"); tombol kertas terlipat (`read`, komponen `ReadFull`) di samping › = artikel penuh
+  ("/articles/..." internal, atau situs sumber di tab baru). Britannica = hak cipta penuh → HANYA ringkasan + tautan, jangan muat teksnya.
   Hak cipta: muat utuh hanya bila lisensinya mengizinkan (mis. CC BY-SA wikisocion) atau ada izin; selain itu cukup ringkasan/kutipan + tautan.
 - Progress baca (layout books): bar = `chaptersRead / chapters` (per BAB, bukan halaman — halaman beda tiap edisi).
   `chaptersRead` diisi user; kosong → "— / N bab" + bar kosong; penuh → "Selesai". Jumlah bab hasil riset (bab bernomor saja,
   tanpa pendahuluan/lampiran): Lieberman 7 (review Gramedia, belum pasti) · Osborne 16 (+ lampiran matematika) · Jung 11 · Nunchi 9
   · Housel 20 · Carnegie 30 · Goleman 16 · Erikson 21 · Peterson 12 · Talking to Strangers 12 · David and Goliath 9 · Tarhan 6 (daftar isi penerbit Qaf) · Hazleton 21 (3 bagian; dari analisis akademik, belum pasti) · Haekal 31 (Bab I–XXXI).
+- Artikel boleh berisi `blocks` (p / h / list / table; `ArticleBlock` di types.ts, `Block` di ArticlePage.tsx; tabel `.article-table`
+  = selebar halaman). Artikel sendiri #2: `why-entj` (studi kasus N=1 ENTJ, sumber bahasa Indonesia, tulisan user), dibuka dari entri
+  ENTJ di The Character Study (`to` + `read` + ringkasan `body`).
 - The Character Study (Reading): MBTI ENTJ · Enneagram 3w4 (tritype 358) · Socionics Model A LIE (sub LIE-Te) · Model K ILI-Q
   (sub LIE-Q, aksen LSE-Q) · Big Five RCOEI (skor & persentil di `points`). Alasan memilih tiap tipe = `body`, diisi user nanti. Tipe `Hobby` di types.ts, helper `getHobbies/getHobby` di content.ts.
 - Halaman `src/pages/HobbyPage.tsx`; slug tak dikenal → NotFoundPage. Prerender membuat rutenya otomatis dari hobbies.json
@@ -152,6 +159,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   sendiri oleh Hans (bukan warisan); terinspirasi Salahuddin Al-Ayyubi (Dinasti Ayyubiyah, dinamai dari ayahnya Najmuddin Ayyub)
   dan nilai-nilai kisah Nabi Ayyub; visi = bagian dari pembaharu dunia Islam, misi = dampak positif bagi kemajuan umat.
   Tegaskan PENGHORMATAN, bukan klaim keturunan.
+  Origins → entri Saladin punya `read` (tombol kertas → Britannica) + `links` (Britannica, ringkasan di Reading Room).
 - Lambang keluarga: `public/img/alayyubi-emblem.png` (900px, dipotong dari file asli user 5767px; kaligrafi Kufi persegi,
   teratai 8 kelopak, deretan buku). Bagian "The Emblem" (setelah "The Name") = TAFSIRAN REDAKSI per unsur
   (Kufi persegi, bintang 8 sudut/Rub el Hizb, teratai 8 kelopak ↔ kesabaran Nabi Ayyub, lingkaran ganda, buku ↔ Iqra', warna),
@@ -245,6 +253,17 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   pindah halaman, sisa waktu tampil di samping tombol. Detak tiap detik → `tick()` (bisa dimatikan: `settings.ticking`).
   Pergantian sesi → `ding("break")` 3 dentang (fokus selesai) / `ding("focus")` 2 dentang (istirahat selesai), chime.ts.
   Data di localStorage (`study-*`).
+
+## Margin kanan halaman depan: Publikasi Terbaru + Surat Pengumuman
+- `src/components/LatestPublications.tsx`, dipasang di HomePage: dua kartu bertumpuk di margin kanan, DI LUAR lembar koran,
+  `position: absolute` di dalam <main> → IKUT TER-SCROLL (bukan fixed). Lebar = margin kanan − 2 × `--gap` (jarak kiri ke koran =
+  jarak kanan ke tepi layar), CSS `.front-margin` di globals.css. Layar ≥ 106rem selalu tampil; md–106rem = tab vertikal
+  "Publications" di tepi kanan atas (klik buka/tutup); mobile disembunyikan.
+- Surat Pengumuman: acara bulan berjalan (WIB, `useServerNow`) dari `content/holidays.json` = kalender PUBLIK Google "Hari Libur
+  di Indonesia" (id + en), dibuat `node scripts/fetch-holidays.mjs` (2026–2027; jalankan ulang awal tahun). Kalender pribadi user
+  TIDAK PERNAH dipakai di sini. Bulan kosong → "tidak ada hari libur/perayaan" + acara berikutnya.
+- Isi = `getPublications()` (content.ts): artikel `kind: "own"` yang punya `category` ("journal" = Tulisan Jurnal | "opinion" = Jurnal Opini)
+  + `date`, terbaru di atas. Kini: why-entj (2026-11-19), thesis-teacher-performance (2025-09-19). Opini masih kosong ("segera terbit").
 
 ## Lembar koran (kolom utama)
 - App.tsx membungkus <main> + Footer dalam `.page-sheet` (max-w-6xl): garis tipis hitam + bayangan 10% di sisi kiri/kanan

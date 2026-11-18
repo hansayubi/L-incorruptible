@@ -542,6 +542,35 @@ body {
    Kuncinya ukuran kertas: lebarnya dibuat 1280px (proporsi A4) sehingga media query Tailwind
    (md/lg) membaca lebar desktop. Di kertas A4 biasa (~720px) website jatuh ke layout tablet.
    Hanya elemen melayang yang disembunyikan: scrollbar halaman & popover musik. */
+/* Margin kanan halaman depan (Publikasi Terbaru + Surat Pengumuman): absolute di dalam <main> (= lebar lembar koran),
+   jadi ikut ter-scroll. Lebar = margin kanan dikurangi dua jarak yang sama (kiri ke koran, kanan ke tepi layar). */
+.front-margin {
+  --gap: 1.75rem;
+  --margin: calc((100vw - 100%) / 2);
+}
+.front-margin .margin-wide {
+  display: none;
+  left: calc(100% + var(--gap));
+  width: calc(var(--margin) - 2 * var(--gap));
+}
+.front-margin .margin-narrow {
+  right: calc(-1 * var(--margin));
+}
+@media (width >= 106rem) {
+  .front-margin .margin-wide {
+    display: block;
+  }
+  .front-margin .margin-narrow {
+    display: none;
+  }
+}
+
+/* Tabel di artikel: selebar halaman, tidak terpotong di antara kolom koran */
+.article-table {
+  column-span: all;
+  break-inside: avoid;
+}
+
 /* ---- Tampilan: berwarna / hitam-putih (/settings → Tampilan, src/lib/display-settings.ts) ---- */
 /* Logo media sosial berwarna merek (var --brand diset per logo). */
 .social-icon {

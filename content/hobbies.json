@@ -287,11 +287,11 @@
           "shk": "The Socionics Reader"
         },
         "summary": {
-          "en": "Articles on socionics I have read, kept here for reference. None of them is my own writing: each is credited to its author and original source. Click a title to read it.",
-          "id": "Artikel-artikel socionics yang sudah saya baca, disimpan di sini sebagai rujukan. Tidak satu pun tulisan saya sendiri: masing-masing mencantumkan penulis dan sumber aslinya. Klik judul untuk membacanya.",
-          "fr": "Des articles de socionique que j’ai lus, conservés ici pour référence. Aucun n’est de ma plume : chacun est crédité à son auteur et à sa source d’origine. Cliquez sur un titre pour le lire.",
-          "ja": "読んだソシオニクスの記事を、参照用にここに収める。いずれも筆者自身の文章ではなく、それぞれ著者と原典を明記している。題名をクリックすると読める。",
-          "shk": "Articles upon socionics that I have read, kept here for reference. Not one is of mine own writing: each is credited to its author and its first source. Touch a title to read it."
+          "en": "Articles on socionics I have read. None of them is my own writing: each is credited to its author and source. Click a title for a summary, or the folded page beside it to read the full article.",
+          "id": "Artikel-artikel socionics yang sudah saya baca. Tidak satu pun tulisan saya sendiri: masing-masing mencantumkan penulis dan sumbernya. Klik judul untuk ringkasannya, atau ikon kertas di sampingnya untuk membaca artikel penuh.",
+          "fr": "Des articles de socionique que j’ai lus. Aucun n’est de ma plume : chacun est crédité à son auteur et à sa source. Cliquez sur un titre pour un résumé, ou sur la page pliée à côté pour lire l’article complet.",
+          "ja": "読んだソシオニクスの記事。いずれも筆者自身の文章ではなく、著者と出典を明記している。題名をクリックすると要約が、横の折れた紙のアイコンで全文が読める。",
+          "shk": "Articles upon socionics that I have read. Not one is of mine own writing: each is credited to its author and source. Touch a title for a summary, or the folded page beside it to read the article entire."
         },
         "layout": "list",
         "entries": [
@@ -304,10 +304,68 @@
               "shk": "The Clock of the Socion"
             },
             "note": "Victor V. Gulenko · 2009",
-            "to": "/articles/clock-of-the-socion"
+            "read": "/articles/clock-of-the-socion",
+            "credit": {
+              "author": "Victor V. Gulenko",
+              "source": "Wikisocion (GNU FDL)",
+              "href": "https://wikisocion.net/en/index.php/The_Clock_of_the_Socion:_Energy_Dynamics_of_Quadra_and_Benefit_Rings",
+              "summary": true
+            },
+            "body": {
+              "en": "Gulenko looks at socionics from the level of the whole socion. Driven by the benefit rings, each quadra rises, peaks and fades in four stages: a leader, an implementer, a stabiliser and a corrector.\n\nAlpha (ILE, ESE, SEI, LII) invents, Beta (EIE, SLE, LSI, IEI) organises by force, Gamma (SEE, LIE, ILI, ESI) brings markets and liberal democracy, and Delta (LSE, IEE, EII, SLI) brings humane, decentralised order until its energy runs out. The fourth type of each quadra is the point of bifurcation that decides whether the system ends or moves on.",
+              "id": "Gulenko memandang socionics dari tingkat sosion secara utuh. Digerakkan oleh cincin manfaat, setiap kuadra muncul, memuncak, lalu memudar dalam empat tahap: pemimpin, pelaksana, penstabil, dan korektor.\n\nAlpha (ILE, ESE, SEI, LII) mencipta, Beta (EIE, SLE, LSI, IEI) mengorganisasi dengan kekuatan, Gamma (SEE, LIE, ILI, ESI) membawa pasar dan demokrasi liberal, dan Delta (LSE, IEE, EII, SLI) membawa tatanan yang manusiawi dan terdesentralisasi sampai energinya habis. Tipe keempat setiap kuadra adalah titik bifurkasi yang menentukan apakah sistem berakhir atau berlanjut.",
+              "fr": "Gulenko considère la socionique à l’échelle du socion entier. Mue par les anneaux de bénéfice, chaque quadra naît, culmine puis s’éteint en quatre étapes : un chef, un réalisateur, un stabilisateur et un correcteur.\n\nAlpha (ILE, ESE, SEI, LII) invente, Bêta (EIE, SLE, LSI, IEI) organise par la force, Gamma (SEE, LIE, ILI, ESI) apporte le marché et la démocratie libérale, et Delta (LSE, IEE, EII, SLI) un ordre humain et décentralisé jusqu’à l’épuisement de son énergie. Le quatrième type de chaque quadra est le point de bifurcation qui décide si le système s’achève ou se poursuit.",
+              "ja": "グレンコはソシオニクスをソシオン全体の水準から眺める。利益の環に動かされ、各クアドラは指導者・実行者・安定化役・修正者の四段階で興り、盛り、衰える。\n\nアルファ（ILE、ESE、SEI、LII）は発明し、ベータ（EIE、SLE、LSI、IEI）は力で組織し、ガンマ（SEE、LIE、ILI、ESI）は市場と自由民主主義をもたらし、デルタ（LSE、IEE、EII、SLI）はエネルギーが尽きるまで人間的で分権的な秩序をもたらす。各クアドラの第四のタイプが、システムが終わるか次へ進むかを決める分岐点である。",
+              "shk": "Gulenko vieweth socionics from the height of the whole socion. Driven by the rings of benefit, each quadra riseth, peaketh, and fadeth in four stages: a leader, a doer, a steadier, and a mender.\n\nAlpha (ILE, ESE, SEI, LII) inventeth, Beta (EIE, SLE, LSI, IEI) ordereth by force, Gamma (SEE, LIE, ILI, ESI) bringeth markets and liberty, and Delta (LSE, IEE, EII, SLI) bringeth a humane order spread abroad, till its vigour be spent. The fourth type of each quadra is the point of bifurcation that judgeth whether the system end or go on."
+            }
           }
         ],
-        "placeholders": 3
+        "placeholders": 3,
+        "expandable": true
+      },
+      {
+        "heading": {
+          "en": "The Reading Room",
+          "id": "Ruang Baca",
+          "fr": "La salle de lecture",
+          "ja": "閲覧室",
+          "shk": "The Reading Room"
+        },
+        "summary": {
+          "en": "Articles from other publications that I have read, on history and beyond. None is my own writing, and their texts belong to their publishers, so only the editor’s summary appears here. Click a title for the summary, or the folded page beside it to read the full article at its source.",
+          "id": "Artikel dari terbitan lain yang sudah saya baca, tentang sejarah dan lainnya. Tidak satu pun tulisan saya, dan teksnya milik penerbitnya, jadi di sini hanya dimuat ringkasan redaksi. Klik judul untuk ringkasannya, atau ikon kertas di sampingnya untuk membaca artikel penuh di sumber aslinya.",
+          "fr": "Des articles d’autres publications que j’ai lus, d’histoire et d’ailleurs. Aucun n’est de ma plume et leurs textes appartiennent à leurs éditeurs : seul le résumé de la rédaction figure ici. Cliquez sur un titre pour le résumé, ou sur la page pliée à côté pour lire l’article complet à sa source.",
+          "ja": "歴史などについて、他の媒体で読んだ記事。いずれも筆者の文章ではなく、本文の権利は各発行元にあるため、ここには編集部の要約のみを載せる。題名をクリックすると要約が、横の折れた紙のアイコンで出典の全文が読める。",
+          "shk": "Articles of other presses that I have read, upon history and beyond. None is of mine own writing, and their texts belong unto their printers, so here standeth but the editor’s summary. Touch a title for the summary, or the folded page beside it to read the article entire at its source."
+        },
+        "layout": "list",
+        "expandable": true,
+        "entries": [
+          {
+            "title": "Saladin",
+            "note": {
+              "en": "Paul E. Walker · Encyclopædia Britannica",
+              "id": "Paul E. Walker · Encyclopædia Britannica",
+              "fr": "Paul E. Walker · Encyclopædia Britannica",
+              "ja": "ポール・E・ウォーカー · ブリタニカ百科事典",
+              "shk": "Paul E. Walker · Encyclopædia Britannica"
+            },
+            "read": "https://www.britannica.com/biography/Saladin",
+            "credit": {
+              "author": "Paul E. Walker",
+              "source": "Encyclopædia Britannica",
+              "href": "https://www.britannica.com/biography/Saladin",
+              "summary": true
+            },
+            "body": {
+              "en": "Saladin (Ṣalāḥ al-Dīn Yūsuf ibn Ayyūb, c. 1137/38–1193), born in Tikrit to a Kurdish family, became sultan of Egypt, Syria, Yemen and Palestine and founded the Ayyubid dynasty. In 1169 he succeeded his uncle Shirkuh as vizier of Fatimid Egypt, and in 1171 he abolished the Shiʿi Fatimid caliphate and restored Sunni Islam there.\n\nFrom 1174 he worked to unite the Muslim lands of Syria, northern Mesopotamia, Palestine and Egypt, chiefly by diplomacy and by force when needed. When the Crusader lord Reginald of Châtillon broke a truce, Saladin went to war: he destroyed the Crusader army at the Horns of Hattin on 4 July 1187, and Jerusalem surrendered to him on 2 October 1187. Rather than repeat the massacre of 1099, he let its Christians ransom their freedom, and his troops behaved courteously.\n\nThe Third Crusade (1189–92), led by Richard I of England, Philip II of France and Frederick I, won back much of the coast but not Jerusalem; it ended in a three-year truce between Richard and Saladin on 2 September 1192. Saladin died in Damascus on 4 March 1193. Many Muslims regard him as a model of piety and virtue, and he was long admired in the West for his generosity and chivalry.",
+              "id": "Saladin (Ṣalāḥ al-Dīn Yūsuf ibn Ayyūb, sekitar 1137/38–1193), lahir di Tikrit dari keluarga Kurdi, menjadi sultan Mesir, Suriah, Yaman, dan Palestina serta mendirikan Dinasti Ayyubiyah. Pada 1169 ia menggantikan pamannya, Syirkuh, sebagai wazir Mesir di bawah Kekhalifahan Fatimiyah, dan pada 1171 ia menghapus kekhalifahan Syiah Fatimiyah serta memulihkan Islam Sunni di sana.\n\nSejak 1174 ia berupaya menyatukan negeri-negeri Muslim di Suriah, Mesopotamia utara, Palestina, dan Mesir, terutama lewat diplomasi dan dengan kekuatan bila perlu. Ketika bangsawan Tentara Salib Reginald dari Châtillon melanggar gencatan senjata, Saladin menyatakan perang: ia menghancurkan pasukan Salib di Tanduk Hattin pada 4 Juli 1187, dan Yerusalem menyerah kepadanya pada 2 Oktober 1187. Alih-alih mengulang pembantaian tahun 1099, ia mengizinkan penduduk Kristennya menebus kebebasan mereka, dan pasukannya bersikap santun.\n\nPerang Salib Ketiga (1189–92), dipimpin Richard I dari Inggris, Philippe II dari Prancis, dan Friedrich I, merebut kembali sebagian besar pesisir tetapi tidak Yerusalem; perang itu berakhir dengan gencatan senjata tiga tahun antara Richard dan Saladin pada 2 September 1192. Saladin wafat di Damaskus pada 4 Maret 1193. Banyak Muslim memandangnya sebagai teladan kesalehan dan kebajikan, dan ia lama dikagumi di Barat karena kemurahan hati dan kesatriaannya.",
+              "fr": "Saladin (Ṣalāḥ al-Dīn Yūsuf ibn Ayyūb, v. 1137/38–1193), né à Tikrit dans une famille kurde, devint sultan d’Égypte, de Syrie, du Yémen et de Palestine et fonda la dynastie ayyoubide. En 1169, il succéda à son oncle Chirkouh comme vizir de l’Égypte fatimide ; en 1171, il abolit le califat chiite fatimide et y rétablit l’islam sunnite.\n\nÀ partir de 1174, il s’employa à unir les terres musulmanes de Syrie, de haute Mésopotamie, de Palestine et d’Égypte, surtout par la diplomatie et, au besoin, par la force. Lorsque le seigneur croisé Renaud de Châtillon rompit une trêve, Saladin entra en guerre : il anéantit l’armée croisée aux Cornes de Hattin le 4 juillet 1187, et Jérusalem se rendit à lui le 2 octobre 1187. Plutôt que de répéter le massacre de 1099, il permit aux chrétiens de racheter leur liberté, et ses troupes se conduisirent avec courtoisie.\n\nLa troisième croisade (1189–92), menée par Richard Ier d’Angleterre, Philippe II de France et Frédéric Ier, reprit une grande partie de la côte mais pas Jérusalem ; elle s’acheva par une trêve de trois ans entre Richard et Saladin le 2 septembre 1192. Saladin mourut à Damas le 4 mars 1193. Beaucoup de musulmans voient en lui un modèle de piété et de vertu, et l’Occident l’a longtemps admiré pour sa générosité et sa chevalerie.",
+              "ja": "サラディン（サラーフッディーン・ユースフ・イブン・アイユーブ、1137/38年頃–1193年）は、ティクリートのクルド人の家に生まれ、エジプト、シリア、イエメン、パレスチナのスルタンとなり、アイユーブ朝を開いた。1169年に叔父シール・クーフの後を継いでファーティマ朝エジプトの宰相となり、1171年にはシーア派のファーティマ朝カリフ制を廃してスンナ派の信仰を回復した。\n\n1174年以降、シリア、メソポタミア北部、パレスチナ、エジプトのムスリムの地を、主に外交により、必要なときは武力で統一しようと努めた。十字軍の領主ルノー・ド・シャティヨンが休戦を破ると、サラディンは開戦し、1187年7月4日にヒッティーンの角で十字軍を壊滅させ、同年10月2日にエルサレムは彼に降伏した。1099年の虐殺を繰り返すことなく、キリスト教徒には身代金による解放を認め、兵も礼節を守った。\n\nイングランドのリチャード1世、フランスのフィリップ2世、フリードリヒ1世が率いた第3回十字軍（1189–92年）は沿岸の多くを奪い返したがエルサレムは取れず、1192年9月2日のリチャードとサラディンの3年間の休戦で終わった。サラディンは1193年3月4日にダマスカスで没した。多くのムスリムは彼を敬虔と徳の模範と仰ぎ、西洋でも長くその寛大さと騎士道ぶりが称えられてきた。",
+              "shk": "Saladin (Ṣalāḥ al-Dīn Yūsuf ibn Ayyūb, about 1137/38–1193), born at Tikrit of a Kurdish house, became sultan of Egypt, Syria, Yemen, and Palestine, and founded the Ayyubid line. In 1169 he followed his uncle Shirkuh as vizier of Fatimid Egypt, and in 1171 he put down the Shiʿi caliphate of the Fatimids and restored the Sunni faith therein.\n\nFrom 1174 he laboured to join the Muslim lands of Syria, northern Mesopotamia, Palestine, and Egypt, chiefly by policy, and by force at need. When the Crusader lord Reginald of Châtillon broke a truce, Saladin made war: he overthrew the Crusader host at the Horns of Hattin on the fourth of July 1187, and Jerusalem yielded to him on the second of October 1187. Rather than repeat the slaughter of 1099, he suffered its Christians to ransom their freedom, and his soldiers bore themselves with courtesy.\n\nThe Third Crusade (1189–92), led by Richard I of England, Philip II of France, and Frederick I, won back much of the coast but not Jerusalem, and ended in a truce of three years betwixt Richard and Saladin on the second of September 1192. Saladin died at Damascus on the fourth of March 1193. Many Muslims hold him a pattern of piety and virtue, and the West long admired his largesse and his chivalry."
+            }
+          }
+        ]
       },
       {
         "heading": {
@@ -322,7 +380,16 @@
         "entries": [
           {
             "title": "ENTJ",
-            "note": "MBTI"
+            "note": "MBTI",
+            "to": "/articles/why-entj",
+            "read": "/articles/why-entj",
+            "body": {
+              "en": "ENTJ is worth keeping as a working hypothesis: the strongest evidence is for dominant Te (organising others since childhood, an outside observer, 13 of 14 Sakinorva tests), but the E and J are weak on the Big Five, and INTJ (ILI) has not been ruled out. With sceptical notes on the validity of the MBTI.",
+              "id": "ENTJ layak dipertahankan sebagai hipotesis kerja: bukti terkuat ada pada Te dominan (perilaku menata sejak kecil, pengamat luar, 13 dari 14 tes Sakinorva), tetapi huruf E dan J lemah menurut Big Five, dan INTJ (ILI) belum gugur. Disertai catatan skeptis tentang validitas MBTI.",
+              "fr": "ENTJ mérite d’être gardé comme hypothèse de travail : les preuves les plus solides portent sur une Te dominante (organiser les autres depuis l’enfance, un observateur extérieur, 13 tests Sakinorva sur 14), mais le E et le J sont faibles au Big Five et INTJ (ILI) n’est pas écarté. Avec des réserves sceptiques sur la validité du MBTI.",
+              "ja": "ENTJは作業仮説として保持する価値がある。最も強い証拠はTe優位にある（幼少期からの取り仕切り、外部観察者、Sakinorva 14回中13回）。ただしビッグファイブではEとJが弱く、INTJ（ILI）も退けられていない。MBTIの妥当性への懐疑的な注記つき。",
+              "shk": "ENTJ deserveth keeping as a working hypothesis: the stoutest proof is for Te ruling (ordering others since childhood, an observer from without, thirteen of fourteen Sakinorva tests), yet E and J are weak by the Big Five, and INTJ (ILI) is not yet overthrown. With notes of doubt upon the truth of the MBTI."
+            }
           },
           {
             "title": "3w4",

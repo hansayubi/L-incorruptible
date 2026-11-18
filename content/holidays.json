@@ -1,0 +1,442 @@
+[
+  {
+    "date": "2026-01-01",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Tahun Baru",
+      "en": "New Year's Day"
+    }
+  },
+  {
+    "date": "2026-01-16",
+    "kind": "holiday",
+    "title": {
+      "id": "Isra Mikraj Nabi Muhammad",
+      "en": "Ascension of the Prophet Muhammad"
+    }
+  },
+  {
+    "date": "2026-02-16",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Tahun Baru Imlek",
+      "en": "Chinese New Year Joint Holiday"
+    }
+  },
+  {
+    "date": "2026-02-17",
+    "kind": "holiday",
+    "title": {
+      "id": "Tahun Baru Imlek",
+      "en": "Chinese New Year's Day"
+    }
+  },
+  {
+    "date": "2026-02-19",
+    "kind": "observance",
+    "title": {
+      "id": "1 Ramadan",
+      "en": "Ramadan Start"
+    }
+  },
+  {
+    "date": "2026-03-18",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Hari Suci Nyepi (Tahun Baru Saka)",
+      "en": "Joint Holiday for Bali's Day of Silence and Hindu New Year (Nyepi)"
+    }
+  },
+  {
+    "date": "2026-03-19",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Suci Nyepi (Tahun Baru Saka)",
+      "en": "Bali's Day of Silence and Hindu New Year (Nyepi)"
+    }
+  },
+  {
+    "date": "2026-03-20",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Idul Fitri",
+      "en": "Idul Fitri Joint Holiday"
+    }
+  },
+  {
+    "date": "2026-03-21",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Idul Fitri",
+      "en": "Idul Fitri"
+    }
+  },
+  {
+    "date": "2026-03-22",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Idul Fitri",
+      "en": "Idul Fitri Holiday"
+    }
+  },
+  {
+    "date": "2026-03-23",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Idul Fitri",
+      "en": "Idul Fitri Joint Holiday"
+    }
+  },
+  {
+    "date": "2026-03-24",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Idul Fitri",
+      "en": "Idul Fitri Joint Holiday"
+    }
+  },
+  {
+    "date": "2026-04-03",
+    "kind": "holiday",
+    "title": {
+      "id": "Wafat Isa Almasih",
+      "en": "Good Friday"
+    }
+  },
+  {
+    "date": "2026-04-05",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Paskah",
+      "en": "Easter Sunday"
+    }
+  },
+  {
+    "date": "2026-05-01",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Buruh Internasional / Pekerja",
+      "en": "International Labor Day"
+    }
+  },
+  {
+    "date": "2026-05-14",
+    "kind": "holiday",
+    "title": {
+      "id": "Kenaikan Isa Al Masih",
+      "en": "Ascension Day of Jesus Christ"
+    }
+  },
+  {
+    "date": "2026-05-15",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Kenaikan Isa Al Masih",
+      "en": "Joint Holiday after Ascension Day"
+    }
+  },
+  {
+    "date": "2026-05-27",
+    "kind": "holiday",
+    "title": {
+      "id": "Idul Adha (Lebaran Haji)",
+      "en": "Idul Adha"
+    }
+  },
+  {
+    "date": "2026-05-28",
+    "kind": "holiday",
+    "title": {
+      "id": "Idul Adha (Lebaran Haji)",
+      "en": "Joint Holiday for Idul Adha"
+    }
+  },
+  {
+    "date": "2026-05-31",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Raya Waisak",
+      "en": "Waisak Day (Buddha's Anniversary)"
+    }
+  },
+  {
+    "date": "2026-06-01",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Lahir Pancasila",
+      "en": "Pancasila Day"
+    }
+  },
+  {
+    "date": "2026-06-16",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Kedua Muharram",
+      "en": "Muharram / Islamic New Year Holiday"
+    }
+  },
+  {
+    "date": "2026-06-17",
+    "kind": "observance",
+    "title": {
+      "id": "Satu Muharam / Tahun Baru Hijriah",
+      "en": "Muharram / Islamic New Year"
+    }
+  },
+  {
+    "date": "2026-08-17",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Proklamasi Kemerdekaan R.I.",
+      "en": "Indonesian Independence Day"
+    }
+  },
+  {
+    "date": "2026-08-25",
+    "kind": "holiday",
+    "title": {
+      "id": "Maulid Nabi Muhammad",
+      "en": "Maulid Nabi Muhammad"
+    }
+  },
+  {
+    "date": "2026-12-24",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Natal (Malam Natal)",
+      "en": "Christmas Eve Joint Holiday"
+    }
+  },
+  {
+    "date": "2026-12-25",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Raya Natal",
+      "en": "Christmas Day"
+    }
+  },
+  {
+    "date": "2026-12-31",
+    "kind": "observance",
+    "title": {
+      "id": "Malam Tahun Baru",
+      "en": "New Year's Eve"
+    }
+  },
+  {
+    "date": "2027-01-01",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Tahun Baru",
+      "en": "New Year's Day"
+    }
+  },
+  {
+    "date": "2027-01-05",
+    "kind": "holiday",
+    "title": {
+      "id": "Isra Mikraj Nabi Muhammad (belum pasti)",
+      "en": "Ascension of the Prophet Muhammad (tentative)"
+    }
+  },
+  {
+    "date": "2027-02-05",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Tahun Baru Imlek",
+      "en": "Chinese New Year Joint Holiday"
+    }
+  },
+  {
+    "date": "2027-02-06",
+    "kind": "holiday",
+    "title": {
+      "id": "Tahun Baru Imlek",
+      "en": "Chinese New Year's Day"
+    }
+  },
+  {
+    "date": "2027-02-09",
+    "kind": "observance",
+    "title": {
+      "id": "1 Ramadan (belum pasti)",
+      "en": "Ramadan Start (tentative)"
+    }
+  },
+  {
+    "date": "2027-03-08",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Suci Nyepi (Tahun Baru Saka)",
+      "en": "Bali's Day of Silence and Hindu New Year (Nyepi)"
+    }
+  },
+  {
+    "date": "2027-03-09",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Idul Fitri",
+      "en": "Idul Fitri Joint Holiday"
+    }
+  },
+  {
+    "date": "2027-03-10",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Idul Fitri (belum pasti)",
+      "en": "Idul Fitri (tentative)"
+    }
+  },
+  {
+    "date": "2027-03-11",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Idul Fitri (belum pasti)",
+      "en": "Idul Fitri Holiday (tentative)"
+    }
+  },
+  {
+    "date": "2027-03-12",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Idul Fitri",
+      "en": "Idul Fitri Joint Holiday"
+    }
+  },
+  {
+    "date": "2027-03-15",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Idul Fitri",
+      "en": "Idul Fitri Joint Holiday"
+    }
+  },
+  {
+    "date": "2027-03-25",
+    "kind": "holiday",
+    "title": {
+      "id": "Joint Holiday for Good Friday",
+      "en": "Joint Holiday for Good Friday"
+    }
+  },
+  {
+    "date": "2027-03-26",
+    "kind": "holiday",
+    "title": {
+      "id": "Wafat Isa Almasih",
+      "en": "Good Friday"
+    }
+  },
+  {
+    "date": "2027-03-28",
+    "kind": "observance",
+    "title": {
+      "id": "Hari Paskah",
+      "en": "Easter Sunday"
+    }
+  },
+  {
+    "date": "2027-05-01",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Buruh Internasional / Pekerja",
+      "en": "International Labor Day"
+    }
+  },
+  {
+    "date": "2027-05-06",
+    "kind": "holiday",
+    "title": {
+      "id": "Kenaikan Isa Al Masih",
+      "en": "Ascension Day of Jesus Christ"
+    }
+  },
+  {
+    "date": "2027-05-17",
+    "kind": "holiday",
+    "title": {
+      "id": "Idul Adha (Lebaran Haji) (belum pasti)",
+      "en": "Idul Adha (tentative)"
+    }
+  },
+  {
+    "date": "2027-05-18",
+    "kind": "holiday",
+    "title": {
+      "id": "Idul Adha (Lebaran Haji)",
+      "en": "Joint Holiday for Idul Adha"
+    }
+  },
+  {
+    "date": "2027-05-19",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Waisak",
+      "en": "Joint Holiday for Waisak Day"
+    }
+  },
+  {
+    "date": "2027-05-20",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Raya Waisak",
+      "en": "Waisak Day (Buddha's Anniversary)"
+    }
+  },
+  {
+    "date": "2027-06-01",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Lahir Pancasila",
+      "en": "Pancasila Day"
+    }
+  },
+  {
+    "date": "2027-06-06",
+    "kind": "holiday",
+    "title": {
+      "id": "Satu Muharam / Tahun Baru Hijriah (belum pasti)",
+      "en": "Muharram / Islamic New Year (tentative)"
+    }
+  },
+  {
+    "date": "2027-08-15",
+    "kind": "holiday",
+    "title": {
+      "id": "Maulid Nabi Muhammad (belum pasti)",
+      "en": "Maulid Nabi Muhammad (tentative)"
+    }
+  },
+  {
+    "date": "2027-08-17",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Proklamasi Kemerdekaan R.I.",
+      "en": "Indonesian Independence Day"
+    }
+  },
+  {
+    "date": "2027-12-24",
+    "kind": "holiday",
+    "title": {
+      "id": "Cuti Bersama Natal (Malam Natal)",
+      "en": "Christmas Eve Joint Holiday"
+    }
+  },
+  {
+    "date": "2027-12-25",
+    "kind": "holiday",
+    "title": {
+      "id": "Hari Raya Natal",
+      "en": "Christmas Day"
+    }
+  },
+  {
+    "date": "2027-12-31",
+    "kind": "observance",
+    "title": {
+      "id": "Malam Tahun Baru",
+      "en": "New Year's Eve"
+    }
+  }
+]

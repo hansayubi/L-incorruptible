@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { L, LParagraphs, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { DICT } from "@/lib/i18n";
+import { LatestPublications } from "@/components/LatestPublications";
 import { Masthead } from "@/components/Masthead";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
 import { Dispatch } from "@/components/Dispatch";
@@ -39,6 +40,7 @@ export default function HomePage() {
 
   return (
     <article>
+      <LatestPublications />
       <Masthead
         title={profile.masthead}
         motto={profile.motto}

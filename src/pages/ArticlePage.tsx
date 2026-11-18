@@ -2,9 +2,9 @@ import { Link, useParams } from "react-router";
 import { L, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { getArticle } from "@/lib/content";
-import { DEFAULT_LANG, pick } from "@/lib/i18n";
+import { DEFAULT_LANG, pick, type Localized } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
-import type { Article } from "@/lib/types";
+import type { Article, ArticleBlock } from "@/lib/types";
 import NotFoundPage from "./NotFoundPage";
 
 // /articles/:slug — artikel (content/articles.json), tata letak ala halaman depan: kicker, judul besar, byline,
@@ -42,6 +42,63 @@ function ArticleCredit({ a }: { a: Article }) {
         </>
       )}
     </aside>
+  );
+}
+
+/** Sel pendek (kode, huruf, label singkat) → tebal & tak terpotong di kolom pertama tabel. */
+const isShort = (c: Localized) => (typeof c === "string" ? c : (c.en ?? "")).length <= 24;
+
+/** Satu blok isi: paragraf (menjorok kecuali pertama), subjudul, daftar, atau tabel selebar halaman. */
+function Block({ b, first }: { b: ArticleBlock; first: boolean }) {
+  if ("p" in b)
+    return (
+      <p className={"mb-2 " + (first ? "" : "indent-6")}>
+        <L v={b.p} />
+      </p>
+    );
+  if ("h" in b)
+    return (
+      <h3 className="font-display font-bold italic text-base leading-snug mt-4 mb-1.5 break-after-avoid text-olive [text-align:left]">
+        <L v={b.h} />
+      </h3>
+    );
+  if ("list" in b) {
+    const Tag = b.ordered ? "ol" : "ul";
+    return (
+      <Tag className={`mb-3 pl-6 space-y-1.5 ${b.ordered ? "list-decimal" : "list-disc"} marker:text-brass`}>
+        {b.list.map((it, i) => (
+          <li key={i}>
+            <L v={it} />
+          </li>
+        ))}
+      </Tag>
+    );
+  }
+  return (
+    <div className="article-table my-4 overflow-x-auto">
+      <table className="w-full border-collapse text-[0.82rem] leading-snug [text-align:left]">
+        <thead>
+          <tr>
+            {b.table.head.map((c, i) => (
+              <th key={i} className="border-y-2 border-ink px-2 py-1.5 font-display font-bold text-left align-bottom">
+                <L v={c} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {b.table.rows.map((row, r) => (
+            <tr key={r} className="border-b border-fog">
+              {row.map((c, i) => (
+                <td key={i} className={"px-2 py-1.5 align-top " + (i === 0 && isShort(c) ? "font-bold whitespace-nowrap" : "")}>
+                  <L v={c} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -92,10 +149,8 @@ export default function ArticlePage() {
                 <L v={s.heading} />
               </h2>
             )}
-            {s.paragraphs.map((p, pi) => (
-              <p key={pi} className={"mb-2 " + (pi === 0 ? "" : "indent-6")}>
-                <L v={p} />
-              </p>
+            {(s.blocks ?? (s.paragraphs ?? []).map((p): ArticleBlock => ({ p }))).map((b, bi, all) => (
+              <Block key={bi} b={b} first={bi === 0 || !("p" in (all[bi - 1] ?? {}))} />
             ))}
           </section>
         ))}

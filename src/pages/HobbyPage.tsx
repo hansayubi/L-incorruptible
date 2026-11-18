@@ -62,11 +62,40 @@ function EntryHead({ e }: { e: HobbyEntry }) {
   );
 }
 
+/** Tombol "baca artikel penuh": ikon kertas dengan sudut terlipat, di samping ›. Klik tidak membuka/menutup baris. */
+function ReadFull({ href }: { href: string }) {
+  const { lang } = useLang();
+  const label = DICT[lang]["reading.full"];
+  const cls =
+    "shrink-0 mt-0.5 grid size-7 place-items-center border border-transparent text-umber transition-colors hover:border-ink hover:text-brass";
+  const icon = (
+    <svg viewBox="0 0 24 24" aria-hidden className="size-[1.15rem]" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round">
+      <path d="M6 2.75h8.5l4.5 4.5v14H6z" />
+      <path d="M14.5 2.75v4.5H19" />
+      <path d="M8.75 12h7.5M8.75 15h7.5M8.75 18h5" strokeLinecap="round" />
+    </svg>
+  );
+  return href.startsWith("/") ? (
+    <Link to={href} className={cls} title={label} aria-label={label} onClick={(ev) => ev.stopPropagation()}>
+      {icon}
+    </Link>
+  ) : (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls} title={label} aria-label={label} onClick={(ev) => ev.stopPropagation()}>
+      {icon}
+    </a>
+  );
+}
+
 /** Disclaimer untuk tulisan orang lain: bukan tulisan pemilik website, penulis & sumber aslinya. */
 function Credit({ credit }: { credit: NonNullable<HobbyEntry["credit"]> }) {
   return (
     <aside className="mb-4 border-l-2 border-brass bg-fog/25 px-3 py-2 text-sm italic text-umber">
       <span className="not-italic font-bold text-ink"><T k="reading.notmine" /></span>{" "}
+      {credit.summary && (
+        <>
+          <T k="reading.summaryBy" />{" "}
+        </>
+      )}
       <T k="reading.by" /> {credit.author}
       {credit.source && (
         <>
@@ -135,6 +164,7 @@ function ListLayout({ section }: { section: HobbySection }) {
                 <summary className="flex items-start gap-3 sm:gap-5 py-3 px-1 cursor-pointer list-none select-none hover:bg-fog/25">
                   <span className={`${NO} pt-1.5`}>No. {toRoman(i + 1)}</span>
                   <EntryHead e={e} />
+                  {e.read && <ReadFull href={e.read} />}
                   <span
                     aria-hidden
                     className="shrink-0 pt-1 font-display text-xl leading-none text-umber transition-transform duration-200 group-open:rotate-90"
