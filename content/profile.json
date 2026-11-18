@@ -426,20 +426,122 @@
   ],
   "nextUp": [
     {
-      "title": {
-        "en": "Master's degree abroad",
-        "id": "Studi magister di luar negeri",
-        "fr": "Master à l'étranger",
-        "ja": "海外での修士課程",
-        "shk": "A master's degree abroad"
+      "category": {
+        "en": "Scholarship",
+        "id": "Beasiswa",
+        "fr": "Bourse",
+        "ja": "奨学金",
+        "shk": "The Scholarship"
       },
-      "note": {
-        "en": "Fully funded scholarship — Kyoto or Edinburgh.",
-        "id": "Beasiswa fully funded — Kyoto atau Edinburgh.",
-        "fr": "Bourse entièrement financée — Kyoto ou Édimbourg.",
-        "ja": "全額給付型奨学金 — 京都またはエディンバラ。",
-        "shk": "A scholarship fully paid — Kyoto or Edinburgh."
-      }
+      "items": [
+        {
+          "title": {
+            "en": "Master's degree abroad",
+            "id": "Studi magister di luar negeri",
+            "fr": "Master à l'étranger",
+            "ja": "海外での修士課程",
+            "shk": "A master's degree abroad"
+          },
+          "note": {
+            "en": "Fully funded scholarship — Kyoto or Edinburgh.",
+            "id": "Beasiswa fully funded — Kyoto atau Edinburgh.",
+            "fr": "Bourse entièrement financée — Kyoto ou Édimbourg.",
+            "ja": "全額給付型奨学金 — 京都またはエディンバラ。",
+            "shk": "A scholarship fully paid — Kyoto or Edinburgh."
+          }
+        }
+      ]
+    },
+    {
+      "category": {
+        "en": "Education",
+        "id": "Pendidikan",
+        "fr": "Études",
+        "ja": "学業",
+        "shk": "Schooling"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Bachelor's in Data Science",
+            "id": "S1 Data Science",
+            "fr": "Licence en science des données",
+            "ja": "データサイエンス学士",
+            "shk": "A Bachelor's in Data Science"
+          },
+          "note": {
+            "en": "The technical grounding for HR analytics.",
+            "id": "Landasan teknis untuk HR analytics.",
+            "fr": "Les bases techniques de l’analyse RH.",
+            "ja": "HRアナリティクスの技術的な土台。",
+            "shk": "The grounding in craft for the reckoning of HR."
+          }
+        },
+        {
+          "title": {
+            "en": "Bachelor of Laws",
+            "id": "S1 Hukum",
+            "fr": "Licence en droit",
+            "ja": "法学士",
+            "shk": "A Bachelor's in the Law"
+          },
+          "note": {
+            "en": "The rules that govern work, business and society.",
+            "id": "Aturan yang mengatur dunia kerja, bisnis, dan masyarakat.",
+            "fr": "Les règles qui régissent le travail, les affaires et la société.",
+            "ja": "仕事、ビジネス、社会を律するルール。",
+            "shk": "The statutes that govern labour, commerce, and the commonwealth."
+          }
+        },
+        {
+          "title": {
+            "en": "Master's in Human Resource Management",
+            "id": "S2 Manajemen HR",
+            "fr": "Master en gestion des ressources humaines",
+            "ja": "人的資源管理修士",
+            "shk": "A Master's in the Governance of Folk (HR)"
+          },
+          "note": {
+            "en": "Where people, organisations and data meet.",
+            "id": "Titik temu manusia, organisasi, dan data.",
+            "fr": "Là où se rencontrent les personnes, les organisations et les données.",
+            "ja": "人と組織とデータが交わるところ。",
+            "shk": "Where folk, fellowships, and records do meet."
+          }
+        },
+        {
+          "title": {
+            "en": "Master's in Applied Psychology",
+            "id": "S2 Psikologi Terapan",
+            "fr": "Master en psychologie appliquée",
+            "ja": "応用心理学修士",
+            "shk": "A Master's in Applied Psychology"
+          },
+          "note": {
+            "en": "Psychology put to work: assessment, behaviour and wellbeing.",
+            "id": "Psikologi yang diterapkan: asesmen, perilaku, dan kesejahteraan.",
+            "fr": "La psychologie mise en pratique : évaluation, comportement et bien-être.",
+            "ja": "実践のための心理学。アセスメント、行動、ウェルビーイング。",
+            "shk": "The study of the mind set to labour: assessment, conduct, and wellbeing."
+          }
+        },
+        {
+          "title": {
+            "en": "MBA",
+            "id": "MBA",
+            "fr": "MBA",
+            "ja": "MBA（経営学修士）",
+            "shk": "A Master's in the Business Arts (MBA)"
+          },
+          "note": {
+            "en": "Business leadership, for building ventures.",
+            "id": "Kepemimpinan bisnis, untuk membangun usaha.",
+            "fr": "Le leadership d’entreprise, pour bâtir des projets.",
+            "ja": "事業を築くための経営のリーダーシップ。",
+            "shk": "The leading of commerce, for the raising of ventures."
+          }
+        }
+      ]
     }
   ],
   "projects": {

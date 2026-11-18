@@ -5,7 +5,7 @@ import { DICT } from "@/lib/i18n";
 import { Masthead } from "@/components/Masthead";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
 import { Dispatch } from "@/components/Dispatch";
-import { GroupedItemList, ItemList, Section, TagList } from "@/components/Section";
+import { GroupedItemList, Section, TagList } from "@/components/Section";
 import { StudyDeskButton } from "@/components/study/StudyDesk";
 import { getHobbies, getProfile, getTimeline } from "@/lib/content";
 import { usePageTitle } from "@/lib/meta";
@@ -114,7 +114,7 @@ export default function HomePage() {
 
         <div className="md:pl-8">
           <Section kicker="home.next.kicker" title="home.next.title">
-            <ItemList items={profile.nextUp} />
+            <GroupedItemList groups={profile.nextUp} />
           </Section>
           <div className="mt-10 bg-ink text-paper p-5">
             <p className="kicker !text-fog"><T k="home.archive.kicker" /></p>

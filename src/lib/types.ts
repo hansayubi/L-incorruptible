@@ -1,4 +1,4 @@
-import type { Localized } from "./i18n";
+import type { Lang, Localized } from "./i18n";
 
 /** `to` (opsional) = judul jadi tautan ke halamannya sendiri, mis. "/learning/data-science". */
 export type Item = { title: Localized; note?: Localized; to?: string };
@@ -33,7 +33,7 @@ export type Profile = {
   /** Minat: judul + penjelasan singkat (ditampilkan seperti daftar "Currently Learning"). */
   interests: ItemGroup[];
   learning: ItemGroup[];
-  nextUp: Item[];
+  nextUp: ItemGroup[];
   projects: Dispatch;
   education: Dispatch;
   experience: Dispatch;
@@ -130,6 +130,8 @@ export type HobbyEntry = {
   to?: string;
   /** Tautan ke situs luar (dibuka di tab baru), mis. portofolio seni. */
   href?: string;
+  /** Tulisan orang lain yang dimuat ulang: penulis asli + sumber. Tampil sebagai disclaimer "bukan tulisan saya". */
+  credit?: { author: string; source?: string; href?: string };
   /** Tautan tambahan di rincian entri yang dibuka (mis. repositori GitHub); `note` = keterangan kecil. */
   links?: { label: Localized; href: string; note?: Localized }[];
   /** Silsilah (layout tree): id simpul & id orang tua. Tanpa `parent` = akar pohon. */
@@ -149,6 +151,32 @@ export type RoadmapTopic = {
   done?: boolean;
   /** Sumber belajar: judul + jenis (Course, Article, Paper, Book, eBook, …). */
   resources?: { title: string; type: string }[];
+};
+
+/** Artikel tulisan orang lain yang dimuat ulang (content/articles.json, halaman /articles/:slug).
+ *  Semua teks Localized: `en` = teks sumber, bahasa lain = terjemahan redaksi (WAJIB lengkap 5 bahasa). */
+export type Article = {
+  slug: string;
+  /** "reprint" (bawaan) = tulisan orang lain → kotak "bukan tulisan saya" + sumber; "own" = tulisan pemilik website. */
+  kind?: "reprint" | "own";
+  /** Bahasa teks sumber (bawaan "en"); bahasa lain diberi keterangan terjemahan. */
+  sourceLang?: Lang;
+  /** Kicker di atas judul (bawaan "The Socionics Reader"). */
+  kicker?: Localized;
+  /** Tautan kembali di kaki halaman (bawaan: halaman Reading). */
+  back?: { to: string; label: Localized };
+  /** Ringkasan pendek (dipakai di daftar portofolio). */
+  summary?: Localized;
+  title: Localized;
+  subtitle?: Localized;
+  author: string;
+  year?: number;
+  /** Keterangan asal-usul tulisan (mis. transkrip konferensi), tampil miring di atas isi. */
+  dateline?: Localized;
+  source?: { name: string; href: string };
+  original?: { name: string; href: string };
+  license?: { name: string; href: string };
+  sections: { heading?: Localized; paragraphs: Localized[] }[];
 };
 
 export type TimelineEntry = { title: Localized; description: Localized };

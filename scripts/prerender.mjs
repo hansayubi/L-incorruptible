@@ -19,6 +19,7 @@ const ROUTES = [
   { url: "/settings", file: "settings/index.html" },
   { url: "/alayyubi-group", file: "alayyubi-group/index.html" },
   { url: "/alayyubi", file: "alayyubi/index.html" },
+  { url: "/certificates", file: "certificates/index.html" },
   // halaman hobi: satu per entri di content/hobbies.json
   ...JSON.parse(await readFile(path.join(root, "content/hobbies.json"), "utf-8")).map((h) => ({
     url: `/hobbies/${h.slug}`,
@@ -28,6 +29,11 @@ const ROUTES = [
   ...JSON.parse(await readFile(path.join(root, "content/learning.json"), "utf-8")).map((h) => ({
     url: "/learning/" + h.slug,
     file: "learning/" + h.slug + "/index.html",
+  })),
+  // artikel: satu per entri di content/articles.json
+  ...JSON.parse(await readFile(path.join(root, "content/articles.json"), "utf-8")).map((a) => ({
+    url: "/articles/" + a.slug,
+    file: "articles/" + a.slug + "/index.html",
   })),
   // portofolio: /portfolio (= bidang pertama) + satu per entri di content/portfolio.json
   { url: "/portfolio", file: "portfolio/index.html" },

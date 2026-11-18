@@ -1,0 +1,57 @@
+{
+  "slug": "certificates",
+  "title": {
+    "en": "Certificates",
+    "id": "Sertifikat",
+    "fr": "Certificats",
+    "ja": "証書",
+    "shk": "Certificates"
+  },
+  "intro": {
+    "en": "Diplomas and certifications on record, shown with personal details covered.",
+    "id": "Ijazah dan sertifikasi yang tercatat, ditampilkan dengan data pribadi ditutup.",
+    "fr": "Diplômes et certifications, présentés avec les données personnelles masquées.",
+    "ja": "取得した学位記と資格。個人情報は伏せて掲載している。",
+    "shk": "Diplomas and certifications upon the record, shown with private particulars covered."
+  },
+  "sections": [
+    {
+      "heading": {
+        "en": "Diplomas",
+        "id": "Ijazah",
+        "fr": "Diplômes",
+        "ja": "学位記",
+        "shk": "Diplomas"
+      },
+      "summary": {
+        "en": "Academic degrees conferred.",
+        "id": "Gelar akademik yang telah diraih.",
+        "fr": "Diplômes universitaires obtenus.",
+        "ja": "授与された学位。",
+        "shk": "Degrees of learning conferred."
+      },
+      "layout": "gallery",
+      "entries": [],
+      "placeholders": 1
+    },
+    {
+      "heading": {
+        "en": "Certifications",
+        "id": "Sertifikasi",
+        "fr": "Certifications",
+        "ja": "資格・修了証",
+        "shk": "Certifications"
+      },
+      "summary": {
+        "en": "Professional certificates and completed courses, with verification links where available.",
+        "id": "Sertifikat profesional dan kursus yang telah diselesaikan, dengan tautan verifikasi bila tersedia.",
+        "fr": "Certificats professionnels et formations suivies, avec lien de vérification lorsqu’il existe.",
+        "ja": "専門資格と修了した講座。確認用リンクがあれば添える。",
+        "shk": "Certificates of the trades and courses completed, with links for their proving where such there be."
+      },
+      "layout": "gallery",
+      "entries": [],
+      "placeholders": 6
+    }
+  ]
+}

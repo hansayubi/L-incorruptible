@@ -173,14 +173,40 @@
             "cover": "/img/books/the-psychology-of-love.png",
             "chapters": 6,
             "chaptersRead": 4
+          },
+          {
+            "title": "The First Muslim",
+            "note": {
+              "en": "The Story of Muhammad",
+              "id": "Muslim Pertama",
+              "fr": "The Story of Muhammad",
+              "ja": "ムハンマドの物語",
+              "shk": "The Story of Muhammad"
+            },
+            "author": "Lesley Hazleton",
+            "cover": "/img/books/the-first-muslim.jpg",
+            "chapters": 21
+          },
+          {
+            "title": "Sejarah Hidup Muhammad",
+            "note": {
+              "en": "Hayat Muhammad, translated by Ali Audah",
+              "id": "Hayat Muhammad, terjemahan Ali Audah",
+              "fr": "Hayat Muhammad, traduit par Ali Audah",
+              "ja": "『ムハンマド伝』アリ・アウダ訳",
+              "shk": "Hayat Muhammad, turned from the Arabic by Ali Audah"
+            },
+            "author": "Muhammad Husain Haekal",
+            "cover": "/img/books/sejarah-hidup-muhammad.jpg",
+            "chapters": 31
           }
         ],
         "summary": {
-          "en": "Books read so far, on emotion, strategy, money, personality and the art of dealing with people.",
-          "id": "Buku-buku yang sudah dibaca, tentang emosi, strategi, uang, kepribadian, dan seni berhubungan dengan orang lain.",
-          "fr": "Livres lus jusqu'ici, sur l'émotion, la stratégie, l'argent, la personnalité et l'art de traiter avec les autres.",
-          "ja": "これまでに読んだ本。感情、戦略、お金、性格、そして人との付き合い方について。",
-          "shk": "Books already read, upon the passions, stratagem, money, temperament, and the art of dealing with one's fellows."
+          "en": "Books read so far, on emotion, strategy, money, personality, the art of dealing with people, and the life of the Prophet.",
+          "id": "Buku-buku yang sudah dibaca, tentang emosi, strategi, uang, kepribadian, seni bergaul dengan orang, dan sirah Nabi.",
+          "fr": "Les livres lus jusqu’ici, sur l’émotion, la stratégie, l’argent, la personnalité, l’art de traiter avec autrui et la vie du Prophète.",
+          "ja": "これまでに読んだ本。感情、戦略、お金、性格、人付き合いの術、そして預言者の生涯について。",
+          "shk": "Books read thus far, on the passions, on strategy, on coin, on temperament, on the art of dealing with folk, and on the life of the Prophet."
         }
       },
       {
@@ -192,15 +218,95 @@
           "shk": "The Periodicals Room"
         },
         "summary": {
-          "en": "Journal articles and research papers read along the way, chiefly on psychometrics, personality and HR analytics.",
-          "id": "Artikel jurnal dan makalah penelitian yang dibaca, terutama tentang psikometri, kepribadian, dan HR analytics.",
-          "fr": "Articles de revues et travaux de recherche lus au fil du temps, surtout en psychométrie, personnalité et analyse RH.",
-          "ja": "読んできた学術論文や研究報告。主に心理測定学、性格、HRアナリティクスに関するもの。",
-          "shk": "Articles of the learned journals and papers of research, read along the way, chiefly upon psychometrics, temperament, and the reckoning of HR."
+          "en": "Journal articles and research papers read along the way, chiefly on personality typology and its critics.",
+          "id": "Artikel jurnal dan makalah penelitian yang dibaca sepanjang jalan, terutama tentang tipologi kepribadian dan kritiknya.",
+          "fr": "Articles de revues et travaux de recherche lus en chemin, surtout sur la typologie de la personnalité et ses critiques.",
+          "ja": "折にふれて読んだ論文。主に性格類型論とその批判について。",
+          "shk": "Papers of learned journals read along the way, chiefly upon the typology of temperaments and its gainsayers."
         },
         "layout": "list",
         "expandable": true,
-        "entries": [],
+        "entries": [
+          {
+            "title": {
+              "en": "Basic Concepts of Socionics: Socionic Types",
+              "id": "Konsep Dasar Sokionika: Tipe-Tipe Sokionik",
+              "fr": "Concepts fondamentaux de la socionique : les types socioniques",
+              "ja": "ソシオニクスの基本概念：ソシオニクスのタイプ",
+              "shk": "The Ground of Socionics: Its Types"
+            },
+            "note": {
+              "en": "A. V. Bukalov",
+              "id": "A. V. Bukalov",
+              "fr": "A. V. Boukalov",
+              "ja": "A・V・ブカロフ",
+              "shk": "A. V. Bukalov"
+            }
+          },
+          {
+            "title": {
+              "en": "Once More on the Conceptual Difference between Socionics and Myers–Briggs Typology",
+              "id": "Tinjauan Kembali atas Perbedaan Konseptual antara Sosionika dan Tipologi Myers–Briggs",
+              "fr": "Encore sur la différence conceptuelle entre la socionique et la typologie de Myers–Briggs",
+              "ja": "ソシオニクスとマイヤーズ＝ブリッグス類型論の概念的相違、再論",
+              "shk": "Once More upon the Difference in Conceit betwixt Socionics and the Typology of Myers–Briggs"
+            },
+            "note": {
+              "en": "A. V. Boukalov",
+              "id": "A. V. Boukalov",
+              "fr": "A. V. Boukalov",
+              "ja": "A・V・ブカロフ",
+              "shk": "A. V. Boukalov"
+            }
+          },
+          {
+            "title": {
+              "en": "Measuring the MBTI… and Coming Up Short",
+              "id": "Mengukur MBTI… dan Hasilnya Mengecewakan",
+              "fr": "Mesurer le MBTI… et rester sur sa faim",
+              "ja": "MBTIを測る……そして期待外れに終わる",
+              "shk": "Measuring the MBTI… and Falling Short"
+            },
+            "note": {
+              "en": "David J. Pittenger · Journal of Career Planning and Employment, 1993",
+              "id": "David J. Pittenger · Journal of Career Planning and Employment, 1993",
+              "fr": "David J. Pittenger · Journal of Career Planning and Employment, 1993",
+              "ja": "デイヴィッド・J・ピッテンジャー · Journal of Career Planning and Employment, 1993年",
+              "shk": "David J. Pittenger · Journal of Career Planning and Employment, 1993"
+            }
+          }
+        ],
+        "placeholders": 3
+      },
+      {
+        "heading": {
+          "en": "The Socionics Reader",
+          "id": "Bacaan Socionics",
+          "fr": "Lectures de socionique",
+          "ja": "ソシオニクス読本",
+          "shk": "The Socionics Reader"
+        },
+        "summary": {
+          "en": "Articles on socionics I have read, kept here for reference. None of them is my own writing: each is credited to its author and original source. Click a title to read it.",
+          "id": "Artikel-artikel socionics yang sudah saya baca, disimpan di sini sebagai rujukan. Tidak satu pun tulisan saya sendiri: masing-masing mencantumkan penulis dan sumber aslinya. Klik judul untuk membacanya.",
+          "fr": "Des articles de socionique que j’ai lus, conservés ici pour référence. Aucun n’est de ma plume : chacun est crédité à son auteur et à sa source d’origine. Cliquez sur un titre pour le lire.",
+          "ja": "読んだソシオニクスの記事を、参照用にここに収める。いずれも筆者自身の文章ではなく、それぞれ著者と原典を明記している。題名をクリックすると読める。",
+          "shk": "Articles upon socionics that I have read, kept here for reference. Not one is of mine own writing: each is credited to its author and its first source. Touch a title to read it."
+        },
+        "layout": "list",
+        "entries": [
+          {
+            "title": {
+              "en": "The Clock of the Socion",
+              "id": "Jam Sosion",
+              "fr": "L’Horloge du socion",
+              "ja": "ソシオンの時計",
+              "shk": "The Clock of the Socion"
+            },
+            "note": "Victor V. Gulenko · 2009",
+            "to": "/articles/clock-of-the-socion"
+          }
+        ],
         "placeholders": 3
       },
       {

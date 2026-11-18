@@ -4,9 +4,11 @@ import profileJson from "../../content/profile.json";
 import hobbiesJson from "../../content/hobbies.json";
 import learningJson from "../../content/learning.json";
 import portfolioJson from "../../content/portfolio.json";
+import certificatesJson from "../../content/certificates.json";
+import articlesJson from "../../content/articles.json";
 import timelineJson from "../../content/timeline.json";
 import { DEFAULT_LANG, pick } from "./i18n";
-import type { Hobby, HobbyEntry, Profile, TimelineYear } from "./types";
+import type { Article, Hobby, HobbyEntry, Profile, TimelineYear } from "./types";
 
 // Konten publik: ikut di-commit ke git, dibundel saat build, dan tampil di website online.
 // Saat dev, menyimpan dari halaman admin menulis ulang file JSON → Vite memuat ulang otomatis.
@@ -29,6 +31,21 @@ export function getHobbies(): Hobby[] {
 
 export function getHobby(slug: string | undefined): Hobby | undefined {
   return hobbies.find((h) => h.slug === slug);
+}
+
+// Artikel orang lain yang dimuat ulang (/articles/:slug), ditautkan dari The Socionics Reader di halaman Reading.
+const articles = articlesJson as Article[];
+export function getArticles(): Article[] {
+  return articles;
+}
+export function getArticle(slug: string | undefined): Article | undefined {
+  return articles.find((a) => a.slug === slug);
+}
+
+// Halaman sertifikat (/certificates): ijazah & sertifikasi, struktur Hobby (layout gallery).
+const certificatesPage = certificatesJson as unknown as Hobby;
+export function getCertificatesPage(): Hobby {
+  return certificatesPage;
 }
 
 // Halaman portofolio (/portfolio/:slug), satu per bidang; /portfolio = bidang pertama.

@@ -362,5 +362,54 @@
         "shk": "The Interests and the Present Studies upon the front page are now set in order under headings (Data & the Mechanical Arts, the Humanities, Trade & Commerce, and more), with new entries: the writing of code, the building of web pages, UI/UX, the mind, society, statecraft, the economy, commerce, and the study of HTML, CSS, and JavaScript."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 8,
+    "date": "2026-11-18",
+    "headline": {
+      "en": "Studies Ahead, Credentials on Record",
+      "id": "Rencana Studi dan Kredensial Tercatat",
+      "fr": "Études à venir, titres consignés",
+      "ja": "これからの学びと資格の記録",
+      "shk": "Studies Ahead, and Credentials upon the Record"
+    },
+    "items": [
+      {
+        "en": "Up Next on the front page now lists the degrees ahead, in order: a Bachelor's in Data Science, a Bachelor of Laws, Master's degrees in Human Resource Management and in Applied Psychology, and an MBA, beneath the scholarship goal.",
+        "id": "Kolom Berikutnya di halaman depan kini memuat rencana studi secara berurutan: S1 Data Science, S1 Hukum, S2 Manajemen HR, S2 Psikologi Terapan, dan MBA, di bawah target beasiswa.",
+        "fr": "La rubrique « À suivre » de la une présente désormais, dans l’ordre, les diplômes visés : une licence en science des données, une licence en droit, des masters en gestion des ressources humaines et en psychologie appliquée, puis un MBA, sous l’objectif de bourse.",
+        "ja": "一面の「次の一手」に、今後の学位を順に掲載した。データサイエンス学士、法学士、人的資源管理修士、応用心理学修士、そしてMBA。奨学金の目標の下に並べている。",
+        "shk": "Up Next upon the front page now nameth the degrees to come, in their order: a Bachelor's in Data Science, a Bachelor's in the Law, Master's degrees in the governance of folk and in applied psychology, and an MBA, beneath the aim of the scholarship."
+      },
+      {
+        "en": "A new Certificates page, linked in the footer, sets out diplomas and certifications, with personal details covered.",
+        "id": "Halaman Sertifikat baru, ditautkan di footer, memajang ijazah dan sertifikasi dengan data pribadi ditutup.",
+        "fr": "Une nouvelle page Certificats, accessible en pied de page, présente diplômes et certifications, données personnelles masquées.",
+        "ja": "フッターから開ける証書ページを新設し、学位記と資格を個人情報を伏せて掲載する。",
+        "shk": "A new page of Certificates, linked at the foot, setteth forth diplomas and certifications, with private particulars covered."
+      },
+      {
+        "en": "On the Reading page, the Bookshelf gains The First Muslim (Lesley Hazleton) and Sejarah Hidup Muhammad (Haekal), and the Periodicals Room opens with three papers on socionics and the MBTI by Bukalov and Pittenger.",
+        "id": "Di halaman Membaca, Rak Buku bertambah The First Muslim (Lesley Hazleton) dan Sejarah Hidup Muhammad (Haekal), dan Ruang Berkala dibuka dengan tiga makalah tentang sosionika dan MBTI karya Bukalov dan Pittenger.",
+        "fr": "Sur la page Lecture, la bibliothèque accueille The First Muslim (Lesley Hazleton) et Sejarah Hidup Muhammad (Haekal), et le salon des revues s’ouvre avec trois articles de Boukalov et Pittenger sur la socionique et le MBTI.",
+        "ja": "「読書」ページの本棚に『The First Muslim』（レスリー・ヘイズルトン）と『Sejarah Hidup Muhammad』（ハイカル）を加え、定期刊行物の間をブカロフとピッテンジャーによるソシオニクスとMBTIの論文三本で開いた。",
+        "shk": "Upon the page of Reading, the Bookshelf gaineth The First Muslim (Lesley Hazleton) and Sejarah Hidup Muhammad (Haekal), and the Periodicals Room openeth with three papers upon socionics and the MBTI, by Bukalov and Pittenger."
+      },
+      {
+        "en": "A new section, The Socionics Reader, gathers socionics articles read along the way, each set on its own page in the manner of the front page and clearly marked as another author's writing, with its source and licence. First in: The Clock of the Socion by Victor V. Gulenko. Every article is offered in all five languages of this paper.",
+        "id": "Bagian baru, Bacaan Socionics, menghimpun artikel socionics yang telah dibaca. Masing-masing dimuat di halaman tersendiri bergaya halaman depan dan ditandai jelas sebagai tulisan penulis lain, lengkap dengan sumber dan lisensinya. Yang pertama: The Clock of the Socion karya Victor V. Gulenko. Setiap artikel tersedia dalam kelima bahasa surat kabar ini.",
+        "fr": "Une nouvelle rubrique, Lectures de socionique, réunit les articles de socionique lus en chemin, chacun publié sur sa propre page à la manière de la une et clairement signalé comme l’œuvre d’un autre auteur, avec sa source et sa licence. Premier arrivé : The Clock of the Socion de Victor V. Gulenko. Chaque article est proposé dans les cinq langues de ce journal.",
+        "ja": "新設の「ソシオニクス読本」に、これまで読んだソシオニクスの記事を収める。各記事は一面にならった専用ページに掲載し、他の著者の文章であることと出典・ライセンスを明記する。第一弾はヴィクトル・V・グレンコの「The Clock of the Socion」だ。どの記事も本紙の五言語すべてで読める。",
+        "shk": "A new section, The Socionics Reader, gathereth articles upon socionics read along the way, each set upon a page of its own after the fashion of the front page, and plainly marked as another's writing, with its source and licence. The first: The Clock of the Socion, by Victor V. Gulenko. Every article is offered in all five tongues of this paper."
+      },
+      {
+        "en": "The HR Analytics portfolio opens its Case Studies with an undergraduate thesis on organisational culture, work motivation and teacher performance, set as a full newspaper article in five languages, complete with an honest account of its shortcomings.",
+        "id": "Portofolio HR Analytics membuka Studi Kasus dengan skripsi tentang budaya organisasi, motivasi kerja, dan kinerja guru, dimuat sebagai artikel koran utuh dalam lima bahasa, lengkap dengan catatan jujur tentang kekurangannya.",
+        "fr": "Le portfolio Analyse RH ouvre ses études de cas avec un mémoire de licence sur la culture organisationnelle, la motivation au travail et la performance des enseignants, présenté en article de journal complet en cinq langues, avec un bilan honnête de ses lacunes.",
+        "ja": "HRアナリティクスの作品集のケーススタディに、組織文化・ワークモチベーション・教員のパフォーマンスを扱った学士論文を加えた。五言語の新聞記事として全文を掲載し、欠点についての率直な反省も添えている。",
+        "shk": "The portfolio of HR Analytics openeth its Studies of Cases with a bachelor's thesis upon the culture of the house, the will to labour, and the performance of teachers, set forth as a whole article of the paper in five tongues, with an honest reckoning of its faults."
+      }
+    ]
   }
 ]

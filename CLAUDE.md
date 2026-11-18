@@ -71,7 +71,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - Isi pendidikan/pekerjaan hanya fakta yang sudah ada di profil — JANGAN salin placeholder `[...]` dari cv.json.
 
 ## Interests & Currently Learning (halaman depan)
-- `interests` & `learning` di profile.json = `ItemGroup[]` (`{ category, items: Item[] }`) → `GroupedItemList` (Section.tsx):
+- `interests`, `learning` & `nextUp` (kolom Up Next) di profile.json = `ItemGroup[]` (`{ category, items: Item[] }`) → `GroupedItemList` (Section.tsx):
   subjudul kategori miring brass. Kategori: Data & Technology · Humanities · Economy & Business · Arts & Media/Arts · Education.
   Item baru masuk ke kategori yang cocok; `to` = judul jadi tautan.
 
@@ -88,10 +88,26 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   (Morgan Housel) · How to Win Friends and Influence People (Dale Carnegie) · Emotional Intelligence (Daniel Goleman) ·
   Surrounded by Idiots (Thomas Erikson) · 12 Rules for Life (Jordan B. Peterson) · Talking to Strangers & David and Goliath
   (Malcolm Gladwell) · The Psychology of Love (Nevzat Tarhan, edisi Indonesia Penerbit Qaf, ISBN 978-623-6219-93-5).
+  · The First Muslim (Lesley Hazleton; sampul edisi Riverhead, edisi Indonesia "Muslim Pertama" belum ketemu) · Sejarah Hidup
+  Muhammad (M. H. Haekal, terj. Ali Audah; sampul Pustaka Jaya dari luk.staff.ugm.ac.id).
+  The Periodicals Room: Bukalov (Konsep Dasar Sokionika), Boukalov (Once More on Conceptual Difference between Socionics and
+  Myers-Briggs Typology), Pittenger 1993 (Measuring the MBTI… and Coming Up Short). Judul `id` = judul yang dibaca user.
+  The Socionics Reader (setelah Periodicals Room): daftar tautan (`to: /articles/<slug>`) ke artikel socionics yang dibaca user.
+  Artikel di `content/articles.json` (tipe `Article`: title, subtitle, author, year, dateline, source, original, license,
+  sections[{heading, paragraphs}]), halaman `src/pages/ArticlePage.tsx` gaya halaman depan (kolom koran + dropcap) dengan kotak
+  "Bukan tulisan saya" + sumber + lisensi (WAJIB). SETIAP artikel WAJIB diterjemahkan ke kelima bahasa
+  (title, subtitle, dateline, heading, tiap paragraf = Localized; `en` = teks sumber; ja gaya だ・である, shk Early Modern English);
+  di bahasa selain EN tampil keterangan "diterjemahkan redaksi dengan bantuan AI, teks Inggris yang berlaku". Prerender & judul tab otomatis.
+  Artikel #1: Gulenko, The Clock of the Socion (Wikisocion, GNU FDL).
+  Artikel juga bisa tulisan SENDIRI (`kind: "own"`, tanpa kotak "bukan tulisan saya", `sourceLang`, `kicker`, `back`, `summary`):
+  studi kasus skripsi user (`thesis-teacher-performance`, sumber bahasa Indonesia) di Portfolio → HR Analytics → Case Studies.
+  Isinya ringkasan, bukan naskah penuh; JANGAN muat NIM, tanggal/tempat lahir, alamat, email, atau nama orang dari skripsi.
+  Bagian "Catatan Jujur" = kekurangan skripsi menurut user ("versi flawed") — boleh diperbarui bila user merevisi. Entri hobi juga mendukung `credit` (kotak disclaimer di baris expandable).
+  Hak cipta: muat utuh hanya bila lisensinya mengizinkan (mis. CC BY-SA wikisocion) atau ada izin; selain itu cukup ringkasan/kutipan + tautan.
 - Progress baca (layout books): bar = `chaptersRead / chapters` (per BAB, bukan halaman — halaman beda tiap edisi).
   `chaptersRead` diisi user; kosong → "— / N bab" + bar kosong; penuh → "Selesai". Jumlah bab hasil riset (bab bernomor saja,
   tanpa pendahuluan/lampiran): Lieberman 7 (review Gramedia, belum pasti) · Osborne 16 (+ lampiran matematika) · Jung 11 · Nunchi 9
-  · Housel 20 · Carnegie 30 · Goleman 16 · Erikson 21 · Peterson 12 · Talking to Strangers 12 · David and Goliath 9 · Tarhan 6 (daftar isi penerbit Qaf).
+  · Housel 20 · Carnegie 30 · Goleman 16 · Erikson 21 · Peterson 12 · Talking to Strangers 12 · David and Goliath 9 · Tarhan 6 (daftar isi penerbit Qaf) · Hazleton 21 (3 bagian; dari analisis akademik, belum pasti) · Haekal 31 (Bab I–XXXI).
 - The Character Study (Reading): MBTI ENTJ · Enneagram 3w4 (tritype 358) · Socionics Model A LIE (sub LIE-Te) · Model K ILI-Q
   (sub LIE-Q, aksen LSE-Q) · Big Five RCOEI (skor & persentil di `points`). Alasan memilih tiap tipe = `body`, diisi user nanti. Tipe `Hobby` di types.ts, helper `getHobbies/getHobby` di content.ts.
 - Halaman `src/pages/HobbyPage.tsx`; slug tak dikenal → NotFoundPage. Prerender membuat rutenya otomatis dari hobbies.json
@@ -108,6 +124,12 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - Bagian karya masih placeholder (`placeholders`) — isi dengan karya nyata dari user, JANGAN mengarang.
   Ilustrasi → tautan luar Art Flows ON (`href` pada entri = tab baru, ↗). Mengajar → Dapodik & PIP (fakta dari cv.json).
 - Prerender & judul tab ("Portfolio: <bidang>") otomatis dari JSON. Bidang baru = cukup tambah entri.
+
+## Halaman Sertifikat (`/certificates`)
+- Data `content/certificates.json` (struktur Hobby, layout gallery): "Diplomas" (ijazah) & "Certifications". Halaman
+  `CertificatesPage` (HobbyPage.tsx, kicker "Credentials on Record"), tautan di Footer. Gambar di `public/img/certificates/`.
+- Ijazah/sertifikat WAJIB disensor dulu sebelum dipajang: tanggal/tempat lahir, NIK/NIM, nomor seri/PIN ijazah, foto,
+  tanda tangan & stempel (atau perkecil resolusi + watermark). Jangan pajang file asli resolusi penuh.
 
 ## Halaman Alayyubi Group (`/alayyubi-group`)
 - Dibuka dari "Alayyubi Group ›" di judul Commercial Projects (`section.orgTo` di profile.json → Link di Dispatch.tsx).

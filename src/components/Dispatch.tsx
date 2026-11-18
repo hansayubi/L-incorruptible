@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { L, T } from "@/components/i18n/LangProvider";
+import { L, LParagraphs, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { toRoman } from "@/lib/format";
 import { DICT, type Localized } from "@/lib/i18n";
@@ -28,9 +28,9 @@ export function EntryBody({
   return (
     <>
       {body && (
-        <p className="leading-relaxed text-news [text-align-last:start]">
-          <L v={body} />
-        </p>
+        <div className="space-y-3">
+          <LParagraphs v={body} className="leading-relaxed text-news [text-align-last:start]" />
+        </div>
       )}
       {hasPoints && (
         <ul className="mt-3 space-y-2.5 text-[0.95rem] leading-relaxed">

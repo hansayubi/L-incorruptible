@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getHobby, getLearningPage, getPortfolio, getProfile } from "./content";
+import { getArticle, getHobby, getLearningPage, getPortfolio, getProfile } from "./content";
 import { DEFAULT_LANG, pick } from "./i18n";
 
 // Nama website di tab browser: "Alias · Masthead" (mis. "Hans Ayyubi · L'Incorruptible").
@@ -27,6 +27,7 @@ const TITLES: Record<string, string | undefined> = {
   "/settings": "Settings",
   "/alayyubi-group": "Alayyubi Group",
   "/alayyubi": "Alayyubi",
+  "/certificates": "Certificates",
 };
 
 export function titleForPath(pathname: string): string {
@@ -34,6 +35,8 @@ export function titleForPath(pathname: string): string {
   if (hobby) return pageTitle(pick(hobby.title, DEFAULT_LANG));
   const learn = pathname.startsWith("/learning/") ? getLearningPage(pathname.slice("/learning/".length)) : undefined;
   if (learn) return pageTitle(pick(learn.title, DEFAULT_LANG));
+  const article = pathname.startsWith("/articles/") ? getArticle(pathname.slice("/articles/".length)) : undefined;
+  if (article) return pageTitle(pick(article.title, DEFAULT_LANG));
   const porto =
     pathname === "/portfolio" || pathname.startsWith("/portfolio/")
       ? getPortfolio(pathname === "/portfolio" ? undefined : pathname.slice("/portfolio/".length))

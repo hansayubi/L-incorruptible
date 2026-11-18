@@ -10,6 +10,7 @@ import {
   getHobby,
   getLearningPage,
   getLearningPages,
+  getCertificatesPage,
   getPortfolio,
   getPortfolios,
 } from "@/lib/content";
@@ -57,6 +58,34 @@ function EntryHead({ e }: { e: HobbyEntry }) {
         </p>
       )}
     </div>
+  );
+}
+
+/** Disclaimer untuk tulisan orang lain: bukan tulisan pemilik website, penulis & sumber aslinya. */
+function Credit({ credit }: { credit: NonNullable<HobbyEntry["credit"]> }) {
+  return (
+    <aside className="mb-4 border-l-2 border-brass bg-fog/25 px-3 py-2 text-sm italic text-umber">
+      <span className="not-italic font-bold text-ink"><T k="reading.notmine" /></span>{" "}
+      <T k="reading.by" /> {credit.author}
+      {credit.source && (
+        <>
+          {" · "}
+          {credit.href ? (
+            <a
+              href={credit.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-brass/40 underline-offset-4 hover:text-brass hover:decoration-brass"
+            >
+              {credit.source}
+              <span aria-hidden className="ml-1 text-brass not-italic">↗</span>
+            </a>
+          ) : (
+            credit.source
+          )}
+        </>
+      )}
+    </aside>
   );
 }
 
@@ -110,6 +139,7 @@ function ListLayout({ section }: { section: HobbySection }) {
                   </span>
                 </summary>
                 <div className="pb-5 pl-1 sm:pl-[8.25rem] pr-1 sm:pr-10 max-w-[64rem]">
+                  {e.credit && <Credit credit={e.credit} />}
                   <EntryBody body={e.body} points={e.points} />
                   {e.links && e.links.length > 0 && <EntryLinks links={e.links} />}
                 </div>
@@ -524,6 +554,11 @@ export function GroupPage() {
 /** /alayyubi — halaman nama marga Alayyubi (content/alayyubi.json). */
 export function FamilyPage() {
   return <TopicPage page={getFamilyPage()} all={[]} base="" kicker="family.kicker" others="hobby.others" />;
+}
+
+/** /certificates — ijazah & sertifikasi (content/certificates.json). */
+export function CertificatesPage() {
+  return <TopicPage page={getCertificatesPage()} all={[]} base="" kicker="certs.kicker" others="hobby.others" />;
 }
 
 /** /portfolio dan /portfolio/:slug — portofolio per bidang (content/portfolio.json), dengan tombol ganti bidang. */

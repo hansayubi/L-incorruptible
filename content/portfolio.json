@@ -32,7 +32,32 @@
           "shk": "Inquiries into matters of HR, as turnover and attrition, from raw records unto counsel."
         },
         "layout": "list",
-        "entries": [],
+        "entries": [
+          {
+            "title": {
+              "id": "Budaya Organisasi, Motivasi Kerja, dan Kinerja Guru",
+              "en": "Organisational Culture, Work Motivation and Teacher Performance",
+              "fr": "Culture organisationnelle, motivation au travail et performance des enseignants",
+              "ja": "組織文化・ワークモチベーションと教員のパフォーマンス",
+              "shk": "Of the Culture of the House, the Will to Labour, and the Performance of Teachers"
+            },
+            "note": {
+              "en": "Undergraduate thesis · Universitas Muhammadiyah Bandung · 2025",
+              "id": "Skripsi S1 · Universitas Muhammadiyah Bandung · 2025",
+              "fr": "Mémoire de licence · Universitas Muhammadiyah Bandung · 2025",
+              "ja": "学士論文 · ムハマディヤ・バンドン大学 · 2025年",
+              "shk": "A bachelor's thesis · Universitas Muhammadiyah Bandung · 2025"
+            },
+            "to": "/articles/thesis-teacher-performance",
+            "body": {
+              "id": "Survei terhadap 38 guru di tiga SMP Muhammadiyah di Cianjur: budaya organisasi berpengaruh signifikan terhadap kinerja guru, motivasi kerja positif tetapi tidak signifikan; bersama-sama menjelaskan 65,4% variasi kinerja. Dilengkapi catatan jujur tentang kekurangannya.",
+              "en": "A survey of 38 teachers at three Muhammadiyah junior high schools in Cianjur: organisational culture significantly affects teacher performance, work motivation is positive but not significant; together they explain 65.4% of the variation. With an honest post-mortem of its flaws.",
+              "fr": "Enquête auprès de 38 enseignants de trois collèges Muhammadiyah de Cianjur : la culture organisationnelle influence significativement la performance, la motivation est positive mais non significative ; ensemble, elles expliquent 65,4 % de la variation. Avec un bilan honnête de ses défauts.",
+              "ja": "チアンジュールのムハマディヤ系中学校3校の教員38人への調査。組織文化は教員のパフォーマンスに有意に影響し、ワークモチベーションは正だが有意ではない。両者で変動の65.4%を説明する。欠点についての率直な反省つき。",
+              "shk": "A survey of eight-and-thirty teachers in three Muhammadiyah schools of Cianjur: the culture of the house weigheth upon performance, the will to labour leaneth well yet weigheth not; together they explain 65.4 in the hundred. With an honest reckoning of its faults."
+            }
+          }
+        ],
         "expandable": true,
         "placeholders": 3
       },
