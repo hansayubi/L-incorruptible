@@ -593,5 +593,26 @@
         "shk": "The scrollbar within the sheets of Latest Publications and Proclamations is now fine as a hair, seen just enough to show there is more to read."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 16,
+    "date": "2026-11-19",
+    "headline": {
+      "en": "A First Certificate on the Wall",
+      "id": "Sertifikat Pertama Terpajang",
+      "fr": "Un premier certificat au mur",
+      "ja": "最初の修了証を掲げる",
+      "shk": "A First Certificate upon the Wall"
+    },
+    "items": [
+      {
+        "en": "The Certificates page shows its first certification: the Certified Independent Study (MSIB Batch 6, Kampus Merdeka) in Full Stack Web Development at Celerates, with personal identifiers covered. Certificates are now shown whole rather than cropped. The CVs now list this programme (February–June 2024), and the Web Development CV records the training alongside the AI-assisted work. Beneath the certificate, all 37 modules studied are listed by topic, from HTML to Express and UI/UX design, and the Full Stack learning path ticks the topics already covered.",
+        "id": "Halaman Sertifikat memajang sertifikasi pertamanya: Studi Independen Bersertifikat Angkatan 6 (MSIB, Kampus Merdeka) bidang Full Stack Web Development di Celerates, dengan data identitas pribadi ditutup. Sertifikat kini ditampilkan utuh, tidak terpotong. CV kini mencantumkan program ini (Februari–Juni 2024), dan CV Pengembangan Web mencatat pelatihan tersebut di samping kerja berbantuan AI. Di bawah sertifikat, ke-37 materi yang dipelajari kini tercantum per topik, dari HTML sampai Express dan desain UI/UX, dan jalur belajar Full Stack mencentang topik yang sudah ditempuh.",
+        "fr": "La page Certificats présente sa première certification : les Études indépendantes certifiées (MSIB promotion 6, Kampus Merdeka) en développement web full stack chez Celerates, identifiants personnels masqués. Les certificats sont désormais affichés en entier, sans recadrage. Les CV mentionnent désormais ce programme (février–juin 2024), et le CV Développement web consigne cette formation aux côtés du travail assisté par l’IA. Sous le certificat, les 37 modules étudiés sont listés par thème, du HTML à Express et au design UI/UX, et le parcours Full Stack coche les thèmes déjà vus.",
+        "ja": "証書ページに最初の資格を掲げた。Celeratesでのフルスタック・ウェブ開発の認定インディペンデント・スタディ（MSIB第6期、Kampus Merdeka）で、個人を特定する情報は伏せている。証書は切り取らず全体を表示するようにした。履歴書にもこのプログラム（2024年2〜6月）を記し、ウェブ開発版にはAI支援の制作とあわせてこの研修を明記した。証書の下には、HTMLからExpress、UI/UXデザインまで、学んだ37の内容を分野別に並べた。フルスタックの学びの道でも、学習済みのトピックにチェックを入れた。",
+        "shk": "The page of Certificates showeth its first: the Certified Independent Study (MSIB, the sixth company, Kampus Merdeka) in the Whole Craft of Web Building at Celerates, with all marks of the person covered. Certificates are now shown whole, not cut. The CVs now name this schooling (February to June 2024), and the CV for the Building of Web Pages setteth it down beside the work aided by AI. Beneath the certificate all 37 matters studied are set down by their kind, from HTML unto Express and the craft of UI/UX, and the Full Stack path of learning ticketh the matters already learnt."
+      }
+    ]
   }
 ]

@@ -52,8 +52,9 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - Data: `content/cv.json`. Bersama: nama, kontak, pendidikan, bahasa. Per versi (`variants`: HR Analytics,
   Data Scientist, Web Development, Ilustrator Digital, Guru — sejalan dengan bidang Portfolio): label, headline, ringkasan, pengalaman, proyek (opsional), keahlian.
   Tipe & helper: `src/lib/cv.ts`. Halaman: tab versi (baris 1) di atas tab bahasa + tombol unduh (baris 2).
-- Versi Web Development WAJIB jujur: situs dibangun lewat AI-assisted development (Claude Code), user belum menulis kode
-  produksi sendiri, sedang belajar HTML/CSS/JS. Skripsi (hasil regresi) ada di versi HR, Data Scientist, Guru.
+- Versi Web Development WAJIB jujur: situs dibangun lewat AI-assisted development (Claude Code); user pernah ikut pelatihan full stack
+  MSIB Angkatan 6 di Celerates (16 Feb–30 Jun 2024; project manager tim + front-end & back-end), kini memperkuat HTML/CSS/JS.
+  MSIB juga ada di `education` (berlaku untuk semua versi CV). Skripsi (hasil regresi) ada di versi HR, Data Scientist, Guru.
   Tahun masuk kuliah 2021 disimpulkan dari NIM; ilustrator sejak 2021 dari bio situs Art Flow’s ON.
 - CV hanya EN & ID (`CV_LANGS`); website FR/JP → CV EN (Helvetica di PDF tidak punya huruf Jepang). Judul bagian standar ATS di `CV_HEADINGS`.
 - PDF dibuat dengan pdfkit di `src/lib/cv-pdf.ts` (KHUSUS NODE — jangan di-import kode browser):
@@ -145,6 +146,12 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   `CertificatesPage` (HobbyPage.tsx, kicker "Credentials on Record"), tautan di Footer. Gambar di `public/img/certificates/`.
 - Ijazah/sertifikat WAJIB disensor dulu sebelum dipajang: tanggal/tempat lahir, NIK/NIM, nomor seri/PIN ijazah, foto,
   tanda tangan & stempel (atau perkecil resolusi + watermark). Jangan pajang file asli resolusi penuh.
+- Bagian sertifikat `fit: "contain"` → gambar utuh (tidak dipotong 4:3). Sertifikat #1: MSIB Angkatan 6 (Kampus Merdeka), Full Stack
+  Web Development di Celerates (kursus; peran user: project manager + front-end + back-end). File `msib-6-celerates-fullstack.jpg`
+  1200px; disensor: NIM/ID kegiatan, kedua QR (tanda tangan & verifikasi), NIP pejabat. Entri punya `syllabus` (37 modul:
+  Orientasi, Front-End, JavaScript, React, Back-End, UI/UX) → lipatan "Materi yang dipelajari" (`Syllabus` di HobbyPage.tsx).
+  Topik yang dipelajari di MSIB dicentang di Learning Path Full Stack (HTML, CSS, JS, Git, GitHub, React, Tailwind, Node.js +
+  topik tambahan Bootstrap, React Router/Hooks/Axios, MySQL, Express.js); checkpoint BELUM dicentang.
 
 ## Halaman Alayyubi Group (`/alayyubi-group`)
 - Dibuka dari "Alayyubi Group ›" di judul Commercial Projects (`section.orgTo` di profile.json → Link di Dispatch.tsx).

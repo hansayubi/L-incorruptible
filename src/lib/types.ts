@@ -101,6 +101,8 @@ export type HobbySection = {
   entries: HobbyEntry[];
   /** Jumlah baris/bingkai kosong yang ditampilkan selama `entries` masih kosong. */
   placeholders?: number;
+  /** layout gallery: "contain" = gambar utuh (dokumen/sertifikat), bawaan "cover" = dipotong pas bingkai 4:3 (foto). */
+  fit?: "cover" | "contain";
   /** Isi `entries` otomatis dari proyek komersial milik org ini (profile.json → projects, `section.org`). */
   fromProfile?: string;
 };
@@ -134,6 +136,8 @@ export type HobbyEntry = {
   read?: string;
   /** Tulisan orang lain yang dimuat ulang: penulis asli + sumber. Tampil sebagai disclaimer "bukan tulisan saya". */
   credit?: { author: string; source?: string; href?: string; /** isi entri = ringkasan redaksi, bukan teks asli */ summary?: boolean };
+  /** Daftar materi/modul (mis. silabus kursus di halaman Sertifikat), dikelompokkan; tampil sebagai lipatan di bawah keterangan. */
+  syllabus?: { group: Localized; items: string[] }[];
   /** Tautan tambahan di rincian entri yang dibuka (mis. repositori GitHub); `note` = keterangan kecil. */
   links?: { label: Localized; href: string; note?: Localized }[];
   /** Silsilah (layout tree): id simpul & id orang tua. Tanpa `parent` = akar pohon. */

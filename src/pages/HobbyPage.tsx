@@ -205,6 +205,37 @@ const HATCH = {
     "radial-gradient(ellipse at center, transparent 45%, rgb(31 30 24 / 0.18))",
 };
 
+/** Daftar modul kursus di bawah sertifikat: lipatan "Materi (N)", dikelompokkan per topik. */
+function Syllabus({ groups }: { groups: NonNullable<HobbyEntry["syllabus"]> }) {
+  const n = groups.reduce((sum, g) => sum + g.items.length, 0);
+  return (
+    <details className="group mt-2 border-t border-fog pt-1.5 text-xs">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-umber hover:text-ink">
+        <span className="kicker !text-[0.62rem]">
+          <T k="certs.modules" /> ({n})
+        </span>
+        <span aria-hidden className="font-display text-base leading-none transition-transform group-open:rotate-90">
+          ›
+        </span>
+      </summary>
+      <div className="mt-2 space-y-2.5">
+        {groups.map((g, i) => (
+          <div key={i}>
+            <p className="font-display font-bold italic text-brass">
+              <L v={g.group} />
+            </p>
+            <ol className="mt-0.5 list-decimal pl-5 text-olive marker:text-umber/70">
+              {g.items.map((it) => (
+                <li key={it}>{it}</li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 function GalleryLayout({ section }: { section: HobbySection }) {
   const empty = section.entries.length === 0;
   const frames = empty ? Array.from({ length: section.placeholders ?? 6 }) : section.entries;
@@ -219,7 +250,7 @@ function GalleryLayout({ section }: { section: HobbySection }) {
                 <img
                   src={e.src}
                   alt={pick(e.title, DEFAULT_LANG)}
-                  className="block w-full aspect-[4/3] object-cover"
+                  className={`block w-full aspect-[4/3] ${section.fit === "contain" ? "object-contain bg-white" : "object-cover"}`}
                   loading="lazy"
                 />
               ) : (
@@ -247,6 +278,7 @@ function GalleryLayout({ section }: { section: HobbySection }) {
                 </>
               ) : null}
             </figcaption>
+            {e?.syllabus && <Syllabus groups={e.syllabus} />}
           </figure>
         );
       })}

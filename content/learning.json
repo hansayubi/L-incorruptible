@@ -986,11 +986,11 @@
           "shk": "The Map of the Road"
         },
         "summary": {
-          "en": "The Full Stack roadmap from roadmap.sh in seven stages, from frontend through backend to DevOps, with a checkpoint project at every step. Until now these sites were coded by an AI assistant; this path is about learning to write and judge that code myself. Click a stage to open it.",
-          "id": "Roadmap Full Stack dari roadmap.sh dalam tujuh tahap, dari frontend, backend, sampai DevOps, dengan proyek checkpoint di setiap langkah. Sejauh ini kode situs-situs saya ditulis asisten AI; jalur ini tentang belajar menulis dan menilai kode itu sendiri. Klik sebuah tahap untuk membukanya.",
-          "fr": "La feuille de route Full Stack de roadmap.sh en sept étapes, du frontend au backend puis au DevOps, avec un projet de contrôle à chaque pas. Jusqu’ici, le code de mes sites a été écrit par un assistant IA ; ce parcours vise à apprendre à l’écrire et à le juger moi-même. Cliquez sur une étape pour l’ouvrir.",
-          "ja": "roadmap.shのフルスタック・ロードマップを、フロントエンドからバックエンド、DevOpsまで7段階で進む。各段階にチェックポイントの課題がある。これまでサイトのコードはAIアシスタントが書いてきた。この道は、そのコードを自分で書き、判断できるようになるためのものだ。段階をクリックすると開く。",
-          "shk": "The Full Stack map of roadmap.sh in seven stages, from the front through the back unto DevOps, with a work of proof at every step. Hitherto the code of my sites was writ by an assistant of AI; this path is the learning to write and to judge that code myself. Touch a stage to open it."
+          "en": "The Full Stack roadmap from roadmap.sh in seven stages, from frontend through backend to DevOps, with a checkpoint project at every step. Topics covered in the Certified Independent Study at Celerates (MSIB Batch 6, 2024) are ticked; the checkpoint projects are still to be built by hand. Click a stage to open it.",
+          "id": "Roadmap Full Stack dari roadmap.sh dalam tujuh tahap, dari frontend, backend, sampai DevOps, dengan proyek checkpoint di setiap langkah. Topik yang sudah dipelajari di Studi Independen Bersertifikat Celerates (MSIB Angkatan 6, 2024) dicentang; proyek checkpoint masih harus dibuat sendiri. Klik sebuah tahap untuk membukanya.",
+          "fr": "La feuille de route Full Stack de roadmap.sh en sept étapes, du frontend au backend puis au DevOps, avec un projet de contrôle à chaque pas. Les thèmes vus pendant les Études indépendantes certifiées chez Celerates (MSIB promotion 6, 2024) sont cochés ; les projets de contrôle restent à réaliser à la main. Cliquez sur une étape pour l’ouvrir.",
+          "ja": "roadmap.shのフルスタック・ロードマップを、フロントエンドからバックエンド、DevOpsまで7段階で進む。各段階にチェックポイントの課題がある。Celeratesでの認定インディペンデント・スタディ（MSIB第6期、2024年）で学んだトピックにはチェックを入れた。チェックポイントの課題はこれから自分の手で作る。段階をクリックすると開く。",
+          "shk": "The Full Stack map of roadmap.sh in seven stages, from the front through the back unto DevOps, with a work of proof at every step. The matters learnt in the Certified Independent Study at Celerates (MSIB, the sixth company, 2024) are ticked; the works of proof are yet to be built by hand. Touch a stage to open it."
         },
         "layout": "roadmap",
         "entries": [
@@ -1020,8 +1020,12 @@
             "topics": [
               {
                 "title": "HTML",
-                "done": false,
+                "done": true,
                 "resources": [
+                  {
+                    "title": "MSIB Batch 6, Celerates (2024)",
+                    "type": "Course"
+                  },
                   {
                     "title": "MDN Web Docs: HTML",
                     "type": "Docs"
@@ -1034,8 +1038,12 @@
               },
               {
                 "title": "CSS",
-                "done": false,
+                "done": true,
                 "resources": [
+                  {
+                    "title": "MSIB Batch 6, Celerates (2024)",
+                    "type": "Course"
+                  },
                   {
                     "title": "MDN Web Docs: CSS",
                     "type": "Docs"
@@ -1044,8 +1052,12 @@
               },
               {
                 "title": "JavaScript",
-                "done": false,
+                "done": true,
                 "resources": [
+                  {
+                    "title": "MSIB Batch 6, Celerates (2024)",
+                    "type": "Course"
+                  },
                   {
                     "title": "javascript.info: The Modern JavaScript Tutorial",
                     "type": "Book"
@@ -1104,8 +1116,12 @@
               },
               {
                 "title": "Git",
-                "done": false,
+                "done": true,
                 "resources": [
+                  {
+                    "title": "MSIB Batch 6, Celerates (2024)",
+                    "type": "Course"
+                  },
                   {
                     "title": "Pro Git (Scott Chacon & Ben Straub)",
                     "type": "Book"
@@ -1114,8 +1130,12 @@
               },
               {
                 "title": "GitHub",
-                "done": false,
+                "done": true,
                 "resources": [
+                  {
+                    "title": "MSIB Batch 6, Celerates (2024)",
+                    "type": "Course"
+                  },
                   {
                     "title": "GitHub Docs",
                     "type": "Docs"
@@ -1154,8 +1174,12 @@
             "topics": [
               {
                 "title": "React",
-                "done": false,
+                "done": true,
                 "resources": [
+                  {
+                    "title": "MSIB Batch 6, Celerates (2024)",
+                    "type": "Course"
+                  },
                   {
                     "title": "react.dev: Learn React",
                     "type": "Docs"
@@ -1164,8 +1188,12 @@
               },
               {
                 "title": "Tailwind CSS",
-                "done": false,
+                "done": true,
                 "resources": [
+                  {
+                    "title": "MSIB Batch 6, Celerates (2024)",
+                    "type": "Course"
+                  },
                   {
                     "title": "Tailwind CSS Docs",
                     "type": "Docs"
@@ -1176,6 +1204,26 @@
                 "title": "Checkpoint: Frontend Apps",
                 "done": false,
                 "resources": []
+              },
+              {
+                "title": "Bootstrap",
+                "done": true,
+                "resources": [
+                  {
+                    "title": "MSIB Batch 6, Celerates (2024)",
+                    "type": "Course"
+                  }
+                ]
+              },
+              {
+                "title": "React Router, Hooks & Axios",
+                "done": true,
+                "resources": [
+                  {
+                    "title": "MSIB Batch 6, Celerates (2024)",
+                    "type": "Course"
+                  }
+                ]
               }
             ]
           },
@@ -1204,8 +1252,12 @@
             "topics": [
               {
                 "title": "Node.js",
-                "done": false,
+                "done": true,
                 "resources": [
+                  {
+                    "title": "MSIB Batch 6, Celerates (2024)",
+                    "type": "Course"
+                  },
                   {
                     "title": "Node.js: Learn",
                     "type": "Docs"
@@ -1231,6 +1283,16 @@
                 "title": "Checkpoint: Simple CRUD Apps",
                 "done": false,
                 "resources": []
+              },
+              {
+                "title": "MySQL",
+                "done": true,
+                "resources": [
+                  {
+                    "title": "MSIB Batch 6, Celerates (2024)",
+                    "type": "Course"
+                  }
+                ]
               }
             ]
           },
@@ -1281,6 +1343,16 @@
                 "title": "Checkpoint: Complete App",
                 "done": false,
                 "resources": []
+              },
+              {
+                "title": "Express.js",
+                "done": true,
+                "resources": [
+                  {
+                    "title": "MSIB Batch 6, Celerates (2024)",
+                    "type": "Course"
+                  }
+                ]
               }
             ]
           },

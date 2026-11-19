@@ -99,6 +99,31 @@
           "id": "Skripsi: Pengaruh Budaya Organisasi dan Motivasi Kerja terhadap Kinerja Guru (studi pada tiga SMP Muhammadiyah di Cianjur)."
         }
       ]
+    },
+    {
+      "degree": {
+        "en": "Certified Independent Study (MSIB Batch 6): Full Stack Web Development & UI/UX Design",
+        "id": "Studi Independen Bersertifikat (MSIB Angkatan 6): Full Stack Web Development & Desain UI/UX"
+      },
+      "school": "Celerates · Kampus Merdeka (MBKM)",
+      "period": {
+        "en": "Feb 2024 – Jun 2024",
+        "id": "Feb 2024 – Jun 2024"
+      },
+      "notes": [
+        {
+          "en": "Course role: project manager for the team, and front-end and back-end developer.",
+          "id": "Peran di kursus: project manager tim, sekaligus pengembang front-end dan back-end."
+        },
+        {
+          "en": "Web: HTML, CSS, Bootstrap, Git & GitHub, JavaScript (functions, control flow, exceptions, array and string methods), React (components, props and state, Router, Hooks, Axios), Tailwind CSS, MySQL, Node.js, Express.",
+          "id": "Web: HTML, CSS, Bootstrap, Git & GitHub, JavaScript (function, control flow, exception, method array dan string), React (komponen, props dan state, Router, Hooks, Axios), Tailwind CSS, MySQL, Node.js, Express."
+        },
+        {
+          "en": "UI/UX: design thinking (empathize, define, ideate, prototype, test), user personas, Crazy 8, user flows and journeys, Figma, typography, colour theory, design principles, design systems and handoff.",
+          "id": "UI/UX: design thinking (empathize, define, ideate, prototype, test), user persona, Crazy 8, user flow dan user journey, Figma, tipografi, teori warna, prinsip desain, design system dan handoff."
+        }
+      ]
     }
   ],
   "languages": [
@@ -496,12 +521,12 @@
         "shk": "The Building of Web Pages"
       },
       "headline": {
-        "en": "AI-Assisted Web Developer | Product & UX Direction | Learning HTML, CSS & JavaScript",
-        "id": "Pengembang Web Berbantuan AI | Arahan Produk & UX | Belajar HTML, CSS & JavaScript"
+        "en": "AI-Assisted Web Developer | Full Stack Trained (MSIB, Celerates) | Product & UX Direction",
+        "id": "Pengembang Web Berbantuan AI | Pelatihan Full Stack (MSIB, Celerates) | Arahan Produk & UX"
       },
       "summary": {
-        "en": "Builds websites through AI-assisted development: I define the concept, requirements, user experience and content, direct an AI coding assistant (Claude Code) to write the code, then review, test in the browser and iterate until it works. I do not yet write production code unaided; I am learning HTML, CSS and JavaScript to read, adjust and judge the code with growing independence. Two live sites so far, including this portfolio. Bachelor's graduate of Universitas Muhammadiyah Bandung (2025).",
-        "id": "Membangun website lewat pengembangan berbantuan AI: saya menetapkan konsep, kebutuhan, pengalaman pengguna, dan isi, mengarahkan asisten pemrograman AI (Claude Code) untuk menulis kodenya, lalu meninjau, menguji di browser, dan memperbaikinya sampai berjalan. Saya belum menulis kode produksi tanpa bantuan; saya sedang belajar HTML, CSS, dan JavaScript agar makin mandiri membaca, menyesuaikan, dan menilai kode. Sejauh ini dua situs telah tayang, termasuk portofolio ini. Lulusan sarjana Universitas Muhammadiyah Bandung (2025)."
+        "en": "Trained in full-stack web development through the Certified Independent Study programme (MSIB Batch 6, Kampus Merdeka) at Celerates in 2024, where I served as the team’s project manager and worked on both front-end and back-end. My current sites are built through AI-assisted development: I define the concept, requirements, user experience and content, direct an AI coding assistant (Claude Code) to write the code, then review, test in the browser and iterate until it works. I am strengthening HTML, CSS and JavaScript to write and judge code with growing independence. Bachelor’s graduate of Universitas Muhammadiyah Bandung (2025).",
+        "id": "Mendapat pelatihan full stack web development lewat Studi Independen Bersertifikat (MSIB Angkatan 6, Kampus Merdeka) di Celerates pada 2024, dengan peran sebagai project manager tim sekaligus mengerjakan front-end dan back-end. Situs-situs saya saat ini dibangun lewat pengembangan berbantuan AI: saya menetapkan konsep, kebutuhan, pengalaman pengguna, dan isi, mengarahkan asisten pemrograman AI (Claude Code) untuk menulis kodenya, lalu meninjau, menguji di browser, dan memperbaikinya sampai berjalan. Saya sedang memperkuat HTML, CSS, dan JavaScript agar makin mandiri menulis dan menilai kode. Lulusan sarjana Universitas Muhammadiyah Bandung (2025)."
       },
       "experience": [
         {
@@ -533,6 +558,38 @@
             {
               "en": "Manage releases with Git and GitHub, keeping private data out of the public repository, and keep a public changelog for every release.",
               "id": "Mengelola rilis dengan Git dan GitHub, menjaga data pribadi tetap di luar repositori publik, serta mencatat setiap rilis dalam changelog publik."
+            }
+          ]
+        },
+        {
+          "role": {
+            "en": "Project Manager & Full Stack Developer (training)",
+            "id": "Project Manager & Pengembang Full Stack (pelatihan)"
+          },
+          "org": {
+            "en": "Celerates · MSIB Batch 6, Kampus Merdeka",
+            "id": "Celerates · MSIB Angkatan 6, Kampus Merdeka"
+          },
+          "place": {
+            "en": "Remote",
+            "id": "Jarak jauh"
+          },
+          "period": {
+            "en": "Feb 2024 – Jun 2024",
+            "id": "Feb 2024 – Jun 2024"
+          },
+          "bullets": [
+            {
+              "en": "Served as project manager for the course team, coordinating tasks and the timeline.",
+              "id": "Menjadi project manager tim di kursus, mengoordinasikan pembagian tugas dan jadwal."
+            },
+            {
+              "en": "Worked on both the front-end and the back-end of the team’s web application.",
+              "id": "Mengerjakan sisi front-end dan back-end aplikasi web tim."
+            },
+            {
+              "en": "Studied 37 modules across HTML, CSS, Bootstrap, Git, JavaScript, React, Tailwind CSS, MySQL, Node.js, Express and UI/UX design in Figma.",
+              "id": "Mempelajari 37 modul: HTML, CSS, Bootstrap, Git, JavaScript, React, Tailwind CSS, MySQL, Node.js, Express, dan desain UI/UX dengan Figma."
             }
           ]
         },
@@ -632,18 +689,28 @@
         },
         {
           "group": {
-            "en": "Stack Worked With",
-            "id": "Teknologi yang Pernah Dipakai"
+            "en": "UI/UX Design",
+            "id": "Desain UI/UX"
           },
           "items": {
-            "en": "Vite, React, TypeScript, Tailwind CSS, Supabase, Netlify, Git and GitHub",
-            "id": "Vite, React, TypeScript, Tailwind CSS, Supabase, Netlify, Git dan GitHub"
+            "en": "Design thinking, user personas, user flows and journeys, Figma prototyping, typography, colour theory, design systems",
+            "id": "Design thinking, user persona, user flow dan journey, prototipe Figma, tipografi, teori warna, design system"
           }
         },
         {
           "group": {
-            "en": "Currently Learning",
-            "id": "Sedang Dipelajari"
+            "en": "Stack Worked With",
+            "id": "Teknologi yang Pernah Dipakai"
+          },
+          "items": {
+            "en": "HTML, CSS, JavaScript, React, Tailwind CSS, Bootstrap, Node.js, Express, MySQL, Vite, TypeScript, Supabase, Netlify, Git and GitHub",
+            "id": "HTML, CSS, JavaScript, React, Tailwind CSS, Bootstrap, Node.js, Express, MySQL, Vite, TypeScript, Supabase, Netlify, Git dan GitHub"
+          }
+        },
+        {
+          "group": {
+            "en": "Strengthening",
+            "id": "Sedang Diperkuat"
           },
           "items": {
             "en": "HTML, CSS and JavaScript fundamentals",

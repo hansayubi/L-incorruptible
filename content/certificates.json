@@ -32,7 +32,8 @@
       },
       "layout": "gallery",
       "entries": [],
-      "placeholders": 1
+      "placeholders": 1,
+      "fit": "contain"
     },
     {
       "heading": {
@@ -50,8 +51,132 @@
         "shk": "Certificates of the trades and courses completed, with links for their proving where such there be."
       },
       "layout": "gallery",
-      "entries": [],
-      "placeholders": 6
+      "entries": [
+        {
+          "title": {
+            "en": "Certified Independent Study, MSIB Batch 6: Full Stack Web Development & UI/UX Design",
+            "id": "Studi Independen Bersertifikat Angkatan 6: Full Stack Web Development & Desain UI/UX",
+            "fr": "Études indépendantes certifiées, MSIB promotion 6 : développement web full stack et design UI/UX",
+            "ja": "認定インディペンデント・スタディ（MSIB第6期）：フルスタック・ウェブ開発とUI/UXデザイン",
+            "shk": "Certified Independent Study, MSIB, the Sixth Company: the Whole Craft of Web Building, and UI/UX"
+          },
+          "note": {
+            "en": "Celerates · Kampus Merdeka (MBKM), Feb–Jun 2024. Course role: project manager, front-end and back-end developer",
+            "id": "Celerates · Kampus Merdeka (MBKM), Feb–Jun 2024. Peran di kursus: project manager, pengembang front-end dan back-end",
+            "fr": "Celerates · Kampus Merdeka (MBKM), févr.–juin 2024. Rôle dans la formation : chef de projet, développeur front-end et back-end",
+            "ja": "Celerates · Kampus Merdeka（MBKM）、2024年2〜6月。講座での役割：プロジェクトマネージャー、フロントエンド・バックエンド開発",
+            "shk": "Celerates · Kampus Merdeka (MBKM), Feb.–June 2024. Part in the course: master of the project, builder of the front and of the back"
+          },
+          "src": "/img/certificates/msib-6-celerates-fullstack.jpg",
+          "syllabus": [
+            {
+              "group": {
+                "en": "Orientation",
+                "id": "Orientasi",
+                "fr": "Orientation",
+                "ja": "オリエンテーション",
+                "shk": "The Entering In"
+              },
+              "items": [
+                "Introduction",
+                "Learning Journey",
+                "FUN Challenge"
+              ]
+            },
+            {
+              "group": {
+                "en": "Front-End Foundations",
+                "id": "Dasar Front-End",
+                "fr": "Bases du front-end",
+                "ja": "フロントエンドの基礎",
+                "shk": "The Groundwork of the Front"
+              },
+              "items": [
+                "HTML: img, list, table, form, class, id, div",
+                "HTML: links, web structure and layouting",
+                "CSS: anatomy, styling and layout",
+                "CSS framework: Bootstrap",
+                "Git & GitHub"
+              ]
+            },
+            {
+              "group": {
+                "en": "JavaScript",
+                "id": "JavaScript",
+                "fr": "JavaScript",
+                "ja": "JavaScript",
+                "shk": "JavaScript"
+              },
+              "items": [
+                "JavaScript",
+                "JavaScript Fundamentals",
+                "JavaScript Functions",
+                "JavaScript Control Flow",
+                "JavaScript Exceptions",
+                "JavaScript Array and String Methods"
+              ]
+            },
+            {
+              "group": {
+                "en": "React",
+                "id": "React",
+                "fr": "React",
+                "ja": "React",
+                "shk": "React"
+              },
+              "items": [
+                "React Introduction",
+                "React: functional components, props and state, conditional rendering",
+                "React: Router, Bootstrap, Tailwind",
+                "React: Hooks",
+                "React: Fragment, Axios"
+              ]
+            },
+            {
+              "group": {
+                "en": "Back-End",
+                "id": "Back-End",
+                "fr": "Back-end",
+                "ja": "バックエンド",
+                "shk": "The Back"
+              },
+              "items": [
+                "MySQL and MySQL queries",
+                "Node.js",
+                "Express: introduction, configuration and connection",
+                "Express: advanced"
+              ]
+            },
+            {
+              "group": {
+                "en": "UI/UX Design",
+                "id": "Desain UI/UX",
+                "fr": "Design UI/UX",
+                "ja": "UI/UXデザイン",
+                "shk": "The Craft of UI/UX"
+              },
+              "items": [
+                "Introduction to UI & UX Design",
+                "Figma",
+                "Design Thinking: Empathize",
+                "Define",
+                "User Persona",
+                "Ideate",
+                "Crazy 8 & User Flow",
+                "User Journey",
+                "Prototype",
+                "Test",
+                "Typography",
+                "Color Theory",
+                "Design System and Design Handoff",
+                "Design Principles and Design Guidelines"
+              ]
+            }
+          ]
+        }
+      ],
+      "placeholders": 6,
+      "fit": "contain"
     }
   ]
 }
