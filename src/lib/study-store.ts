@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { ding, tick } from "./chime";
 import { playNoise, setNoiseVolume, type NoiseKind } from "./noise";
+import { onServerSecond, serverNowMs } from "./server-time";
 
 // Meja Belajar (Study Desk): store di luar React supaya timer Pomodoro tetap berjalan walau popup ditutup
 // atau pengunjung pindah halaman. Pengaturan, rekap harian, tugas & suara fokus disimpan di localStorage.
@@ -86,7 +87,18 @@ const SERVER: StudyState = {
 
 let state: StudyState | null = null;
 const listeners = new Set<() => void>();
-let timer: ReturnType<typeof setInterval> | null = null;
+/** Langganan detak jam utama selama timer berjalan (null = berhenti). */
+let stopTicker: (() => void) | null = null;
+
+/**
+ * Waktu selesai yang SEJAJAR dengan detik jam utama: titik mulai dibulatkan ke pergantian detik server terdekat,
+ * sehingga setiap angka detik Pomodoro berganti (dan berdetak) bersamaan dengan jam di masthead & jam dinding.
+ */
+function alignedEnd(ms: number): number {
+  const t = serverNowMs();
+  const offset = t - Date.now();
+  return Math.round(t / 1000) * 1000 - offset + ms;
+}
 
 function init(): StudyState {
   if (state) return state;
@@ -119,13 +131,14 @@ function set(patch: Partial<StudyState>) {
 let lastTickSec = -1;
 
 function ensureTimer() {
-  if (timer) return;
+  if (stopTicker) return;
   lastTickSec = -1;
-  timer = setInterval(() => {
+  // Tidak memakai setInterval sendiri: ikut detak jam utama (server-time) → detik selalu berbarengan.
+  stopTicker = onServerSecond(() => {
     const s = init();
     if (!s.running || s.endsAt == null) {
-      clearInterval(timer!);
-      timer = null;
+      stopTicker?.();
+      stopTicker = null;
       return;
     }
     const left = s.endsAt - Date.now();
@@ -135,12 +148,12 @@ function ensureTimer() {
     if (s.settings.ticking && sec !== lastTickSec) tick(sec % 2 === 0);
     lastTickSec = sec;
     set({});
-  }, 200);
+  });
 }
 
 function startPhase(mode: PomoMode, run: boolean, round = init().round) {
   const ms = minutesOf(init().settings, mode) * 60_000;
-  set({ mode, round, remaining: ms, running: run, endsAt: run ? Date.now() + ms : null });
+  set({ mode, round, remaining: ms, running: run, endsAt: run ? alignedEnd(ms) : null });
   if (run) ensureTimer();
 }
 
@@ -165,7 +178,9 @@ export const study = {
   start() {
     const s = init();
     if (s.running) return;
-    set({ running: true, endsAt: Date.now() + s.remaining });
+    // sisa dibulatkan ke detik penuh (setelah jeda bisa pecahan), lalu mulai sejajar dengan detik jam utama
+    const ms = Math.ceil(s.remaining / 1000) * 1000;
+    set({ running: true, remaining: ms, endsAt: alignedEnd(ms) });
     ensureTimer();
   },
   pause() {
@@ -241,7 +256,8 @@ export function useStudy(): StudyState {
 
 /** Sisa waktu fase (ms) pada saat render. */
 export function remainingMs(s: StudyState): number {
-  return s.running && s.endsAt != null ? Math.max(0, s.endsAt - s.now) : s.remaining;
+  // dibatasi `remaining`: sebelum pergantian detik pertama (menunggu sejajar), angka tidak naik sedetik
+  return s.running && s.endsAt != null ? Math.max(0, Math.min(s.remaining, s.endsAt - s.now)) : s.remaining;
 }
 
 export function phaseMs(s: StudyState): number {

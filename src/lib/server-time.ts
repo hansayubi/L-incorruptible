@@ -41,6 +41,19 @@ function subscribe(listener: () => void) {
   };
 }
 
+/** Waktu server sekarang (ms epoch, presisi milidetik) = jam perangkat + koreksi server. */
+export function serverNowMs(): number {
+  return Date.now() + offset;
+}
+
+/**
+ * Langganan detak detik yang SAMA dengan jam utama (masthead, jam dinding): callback dipanggil tepat setelah
+ * pergantian detik server. Dipakai timer Pomodoro supaya detiknya berganti bersamaan dengan jam utama.
+ */
+export function onServerSecond(cb: () => void): () => void {
+  return subscribe(cb);
+}
+
 /** Waktu server (ms epoch) yang berdetak tiap detik; null sebelum siap / saat prerender. */
 export function useServerNow(): number | null {
   return useSyncExternalStore(

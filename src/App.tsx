@@ -4,9 +4,13 @@ import { Footer } from "@/components/Footer";
 import { LangProvider } from "@/components/i18n/LangProvider";
 import { MusicProvider } from "@/components/music/MusicProvider";
 import { Navbar } from "@/components/Navbar";
-import { BigBen } from "@/components/BigBen";
+import { BackgroundClock } from "@/components/BackgroundClock";
+import { BackgroundImage, Vignette } from "@/components/BackgroundLayers";
 import { PageScrollbar } from "@/components/PageScrollbar";
 import { getProfile } from "@/lib/content";
+import { useApplyAccess } from "@/lib/access-settings";
+import { useApplyBare } from "@/lib/bare-store";
+import { useApplyClockColors } from "@/lib/clock-settings";
 import { useApplyDisplayMode } from "@/lib/display-settings";
 import ArticlePage from "@/pages/ArticlePage";
 import CalendarPage from "@/pages/CalendarPage";
@@ -27,9 +31,15 @@ const JournalPage = import.meta.env.DEV ? lazy(() => import("@/pages/admin/Journ
 export function App() {
   const profile = getProfile();
   useApplyDisplayMode();
+  useApplyClockColors();
+  useApplyBare();
+  useApplyAccess();
   return (
     <LangProvider>
       <MusicProvider>
+        {/* Lapisan latar: warna dasar (body) → gambar pilihan pengunjung → jam dinding & ornamen → lembar koran → vignette */}
+        <BackgroundImage />
+        <BackgroundClock />
         <Navbar masthead={profile.masthead} />
         {/* "Lembar koran": kolom utama berisi semua konten + footer, dibatasi garis tipis hitam dan
             bayangan 10% di sisi kiri-kanan supaya batasnya terlihat di atas latar kertas. */}
@@ -65,7 +75,7 @@ export function App() {
         <Footer masthead={profile.masthead} name={profile.name} since={profile.since} />
         </div>
         <PageScrollbar />
-        <BigBen />
+        <Vignette />
       </MusicProvider>
     </LangProvider>
   );

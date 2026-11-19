@@ -1,35 +1,78 @@
 import { useEffect, useSyncExternalStore } from "react";
 
 // Pengaturan tampilan per pengunjung (/settings → Tampilan), disimpan di localStorage "display-settings".
-// mode: "color" = berwarna (bawaan) · "mono-media" = foto, gambar & ikon hitam-putih · "mono-all" = seluruh halaman.
+// mode: "color" = berwarna (bawaan) · "mono-media" = foto, gambar & ikon hitam-putih · "mono-all" = seluruh halaman
+// hitam-putih · "sepia-all" = seluruh halaman sepia vintage.
 // Diterapkan lewat atribut data-display pada <html> (CSS di globals.css). Snapshot server = "color" → aman untuk hidrasi.
+// ornaments: ornamen sudut melayang (bawaan MATI) · frame: bingkai ornamen jam dinding (bawaan tampil).
+// Semua bawaan = DISPLAY_DEFAULTS (pengaturan pilihan pemilik situs).
+// opacity: kepekatan kertas lembar koran utama (0,3–1; bawaan 0,78) → CSS var --sheet-alpha pada <html>.
+// Makin rendah, jam dinding di latar makin tembus pandang di belakang teks.
 
-export type DisplayMode = "color" | "mono-media" | "mono-all";
+export type DisplayMode = "color" | "mono-media" | "mono-all" | "sepia-all";
 const KEY = "display-settings";
 const listeners = new Set<() => void>();
-let cache: DisplayMode | null = null;
+export const SHEET_OPACITY = { min: 0.3, max: 1, step: 0.01, default: 0.97 };
+/** Bawaan tampilan (= pengaturan pilihan pemilik situs). */
+export const DISPLAY_DEFAULTS = { mode: "color" as DisplayMode, opacity: SHEET_OPACITY.default, ornaments: false, frame: true };
+type DisplayState = { mode: DisplayMode; opacity: number; ornaments: boolean; frame: boolean };
+let cache: DisplayState | null = null;
 
-function read(): DisplayMode {
+function state(): DisplayState {
   if (cache) return cache;
-  let mode: DisplayMode = "color";
+  let mode: DisplayMode = DISPLAY_DEFAULTS.mode;
+  let opacity = DISPLAY_DEFAULTS.opacity;
+  let ornaments = DISPLAY_DEFAULTS.ornaments;
+  let frame = DISPLAY_DEFAULTS.frame;
   try {
-    const v = JSON.parse(localStorage.getItem(KEY) ?? "null")?.mode;
-    if (v === "mono-media" || v === "mono-all") mode = v;
+    const raw = JSON.parse(localStorage.getItem(KEY) ?? "null");
+    if (raw?.mode === "mono-media" || raw?.mode === "mono-all" || raw?.mode === "sepia-all") mode = raw.mode;
+    if (typeof raw?.opacity === "number") opacity = Math.min(SHEET_OPACITY.max, Math.max(SHEET_OPACITY.min, raw.opacity));
+    if (typeof raw?.ornaments === "boolean") ornaments = raw.ornaments;
+    if (typeof raw?.frame === "boolean") frame = raw.frame;
   } catch {
-    /* localStorage tak bisa dibaca → berwarna */
+    /* localStorage tak bisa dibaca → bawaan */
   }
-  cache = mode;
-  return mode;
+  cache = { mode, opacity, ornaments, frame };
+  return cache;
 }
 
-export function setDisplayMode(mode: DisplayMode) {
-  cache = mode;
+function save(next: DisplayState) {
+  cache = next;
   try {
-    localStorage.setItem(KEY, JSON.stringify({ mode }));
+    localStorage.setItem(KEY, JSON.stringify(next));
   } catch {
     /* penyimpanan diblokir — berlaku sampai halaman ditutup */
   }
   listeners.forEach((l) => l());
+}
+
+const read = () => state().mode;
+const readOpacity = () => state().opacity;
+const readOrnaments = () => state().ornaments;
+const readFrame = () => state().frame;
+
+export function setDisplayMode(mode: DisplayMode) {
+  save({ ...state(), mode });
+}
+
+export function setSheetOpacity(opacity: number) {
+  save({ ...state(), opacity });
+}
+
+/** Ornamen sulur melayang di keempat sudut layar (latar). */
+/** Kembalikan semua pengaturan tampilan ke bawaan. */
+export function resetDisplay() {
+  save({ ...DISPLAY_DEFAULTS });
+}
+
+export function setOrnaments(ornaments: boolean) {
+  save({ ...state(), ornaments });
+}
+
+/** Bingkai ornamen luar jam dinding (pita, manik-manik, jambul sulur). */
+export function setClockFrame(frame: boolean) {
+  save({ ...state(), frame });
 }
 
 const subscribe = (l: () => void) => {
@@ -41,10 +84,26 @@ export function useDisplayMode(): DisplayMode {
   return useSyncExternalStore(subscribe, read, () => "color");
 }
 
+export function useOrnaments(): boolean {
+  return useSyncExternalStore(subscribe, readOrnaments, () => DISPLAY_DEFAULTS.ornaments);
+}
+
+export function useClockFrame(): boolean {
+  return useSyncExternalStore(subscribe, readFrame, () => true);
+}
+
+export function useSheetOpacity(): number {
+  return useSyncExternalStore(subscribe, readOpacity, () => SHEET_OPACITY.default);
+}
+
 /** Dipasang sekali di App: menyalin mode ke <html data-display>. */
 export function useApplyDisplayMode() {
   const mode = useDisplayMode();
+  const opacity = useSheetOpacity();
   useEffect(() => {
     document.documentElement.dataset.display = mode;
   }, [mode]);
+  useEffect(() => {
+    document.documentElement.style.setProperty("--sheet-alpha", `${Math.round(opacity * 100)}%`);
+  }, [opacity]);
 }

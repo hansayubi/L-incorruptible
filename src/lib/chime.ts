@@ -18,6 +18,87 @@ function getCtx(): AudioContext | null {
   return ctx;
 }
 
+let limiter: DynamicsCompressorNode | null = null;
+
+/**
+ * Bus keluaran bel & detik: limiter (kompresor rasio tinggi) sebelum speaker. Volume pengaturan boleh sampai 200%
+ * (gain > 1) — puncak yang melewati ambang ditekan limiter, jadi suara lebih keras tanpa pecah/clipping.
+ */
+function bus(c: AudioContext): AudioNode {
+  if (!limiter || limiter.context !== c) {
+    limiter = c.createDynamicsCompressor();
+    limiter.threshold.value = -2;
+    limiter.knee.value = 0;
+    limiter.ratio.value = 20;
+    limiter.attack.value = 0.002;
+    limiter.release.value = 0.12;
+    limiter.connect(c.destination);
+  }
+  return limiter;
+}
+
+// ---------------- Reverb & echo ----------------
+// Satu rantai efek per jenis suara (bel, detik Pomodoro, detik jam dinding), dibuat sekali lalu dipakai ulang:
+//   masuk ─┬─ kering ──────────────────────────┐
+//          ├─ Convolver (gaung ruangan) ─ reverb ┼─ master ─ limiter ─ speaker
+//          └─ Delay ⟲ umpan balik ──── echo ────┘
+// Takaran reverb/echo dibaca dari pengaturan setiap kali berbunyi.
+type FxKind = "bell" | "tick" | "clockTick";
+type FxChain = { input: GainNode; master: GainNode; wet: GainNode; echo: GainNode; feedback: GainNode };
+const chains = new Map<FxKind, FxChain>();
+let impulse: AudioBuffer | null = null;
+
+/** Respons impuls ruangan buatan: derau stereo yang meluruh eksponensial (±2,8 dtk). */
+function roomImpulse(c: AudioContext): AudioBuffer {
+  if (impulse && impulse.sampleRate === c.sampleRate) return impulse;
+  const len = Math.floor(c.sampleRate * 2.8);
+  const buf = c.createBuffer(2, len, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) {
+    const d = buf.getChannelData(ch);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
+  }
+  impulse = buf;
+  return buf;
+}
+
+function fxChain(c: AudioContext, kind: FxKind, fx: { reverb: number; echo: number }): AudioNode {
+  let ch = chains.get(kind);
+  if (!ch || ch.input.context !== c) {
+    const input = c.createGain();
+    const master = c.createGain();
+    const wet = c.createGain();
+    const echo = c.createGain();
+    const feedback = c.createGain();
+    const conv = c.createConvolver();
+    conv.buffer = roomImpulse(c);
+    const delay = c.createDelay(1.5);
+    delay.delayTime.value = kind === "bell" ? 0.34 : 0.22;
+    input.connect(master);
+    input.connect(conv).connect(wet).connect(master);
+    input.connect(delay);
+    delay.connect(feedback).connect(delay);
+    delay.connect(echo).connect(master);
+    master.connect(bus(c));
+    ch = { input, master, wet, echo, feedback };
+    chains.set(kind, ch);
+  }
+  const r = Math.min(1, Math.max(0, fx.reverb));
+  const e = Math.min(1, Math.max(0, fx.echo));
+  ch.wet.gain.value = r * 1.6;
+  ch.echo.gain.value = e * 0.85;
+  ch.feedback.gain.value = e * 0.55; // makin besar → makin banyak pantulan
+  return ch.input;
+}
+
+/** Putus & buang rantai efek (sisa gaung/echo ikut hilang) — dipakai tombol Hentikan bel. */
+function dropChain(c: AudioContext, kind: FxKind) {
+  const ch = chains.get(kind);
+  if (!ch) return;
+  chains.delete(kind);
+  ch.master.gain.setTargetAtTime(0, c.currentTime, 0.02);
+  setTimeout(() => ch.master.disconnect(), 250);
+}
+
 /** AudioContext bersama (juga dipakai suara fokus di Meja Belajar). */
 export function getAudioCtx(): AudioContext | null {
   return getCtx();
@@ -161,6 +242,22 @@ const PRESETS: Record<BellStyle, BellPreset> = {
  * Bunyikan bel jam sesuai pengaturan: (opsional) frasa 2–5 Westminster, lalu dentang sebanyak `hour12`.
  * Mengembalikan lama total (detik) supaya animasi menara bisa disesuaikan; 0 bila audio belum diizinkan.
  */
+/** Keluaran bel yang sedang/akan berbunyi (untuk stopBell). */
+const activeBells = new Set<GainNode>();
+
+/** Hentikan semua bel jam yang sedang berbunyi (tombol Stop di Settings): diredam cepat lalu diputus. */
+export function stopBell() {
+  const c = getCtx();
+  if (!c) return;
+  for (const out of activeBells) {
+    out.gain.cancelScheduledValues(c.currentTime);
+    out.gain.setTargetAtTime(0, c.currentTime, 0.02);
+    setTimeout(() => out.disconnect(), 200);
+  }
+  activeBells.clear();
+  dropChain(c, "bell");
+}
+
 export function ringHour(hour12: number): number {
   const c = getCtx();
   if (!c || c.state !== "running") return 0;
@@ -172,7 +269,8 @@ export function ringHour(hour12: number): number {
 
   const out = c.createGain();
   out.gain.value = p.gain * s.volume;
-  out.connect(c.destination);
+  out.connect(fxChain(c, "bell", s));
+  activeBells.add(out);
 
   let t = c.currentTime + 0.15;
   if (s.melody) {
@@ -192,7 +290,9 @@ export function ringHour(hour12: number): number {
     if (p.clicks) noiseClick(c, out, t + i * gap - 0.015, 0.1);
     struck(c, out, p.hour, p.hourFreq * shift, t + i * gap, p.hourLen * decay, 0.95);
   }
-  return t - c.currentTime + (hour12 - 1) * gap + p.hourLen * decay * 0.8;
+  const total = t - c.currentTime + (hour12 - 1) * gap + p.hourLen * decay * 0.8;
+  setTimeout(() => activeBells.delete(out), (total + 2) * 1000);
+  return total;
 }
 
 /**
@@ -213,11 +313,12 @@ export function ding(kind: "break" | "focus" = "focus") {
 // ---------------- Detak ----------------
 
 /** Satu detak sesuai gaya pengaturan. `tock` = ketukan kedua (sedikit lebih rendah), berselang dengan "tik". */
-function playTick(c: AudioContext, style: TickStyle, pitch: number, volume: number, tock: boolean, at: number) {
+function playTick(c: AudioContext, dest: AudioNode, style: TickStyle, pitch: number, volume: number, tock: boolean, at: number) {
   const shift = semis(pitch) * (tock ? 0.8 : 1);
   const out = c.createGain();
-  out.gain.value = volume;
-  out.connect(c.destination);
+  // detak itu pendek & halus → diberi penguat dasar ×2,5 (100% = setara volume lama ×2,5; limiter menjaga puncak)
+  out.gain.value = volume * 2.5;
+  out.connect(dest);
   const env = (osc: OscillatorNode, peak: number, len: number) => {
     const g = c.createGain();
     g.gain.setValueAtTime(0.0001, at);
@@ -259,7 +360,7 @@ export function tick(tock = false) {
   const c = getCtx();
   if (!c || c.state !== "running") return;
   const s = getSoundSettings().tick;
-  playTick(c, s.style, s.pitch, s.volume, tock, c.currentTime);
+  playTick(c, fxChain(c, "tick", s), s.style, s.pitch, s.volume, tock, c.currentTime);
 }
 
 /** Contoh detak untuk halaman pengaturan: 4 detak (tik-tok-tik-tok). */
@@ -267,5 +368,24 @@ export function previewTicks() {
   const c = getCtx();
   if (!c || c.state !== "running") return;
   const s = getSoundSettings().tick;
-  for (let i = 0; i < 4; i++) playTick(c, s.style, s.pitch, s.volume, i % 2 === 1, c.currentTime + 0.05 + i);
+  const fx = fxChain(c, "tick", s);
+  for (let i = 0; i < 4; i++) playTick(c, fx, s.style, s.pitch, s.volume, i % 2 === 1, c.currentTime + 0.05 + i);
+}
+
+/** Detak jam dinding latar (BackgroundClock, tiap detik) — hanya bila dinyalakan di Settings → Jam Dinding. */
+export function clockTick(tock = false) {
+  const c = getCtx();
+  if (!c || c.state !== "running") return;
+  const s = getSoundSettings().clockTick;
+  if (!s.enabled) return;
+  playTick(c, fxChain(c, "clockTick", s), s.style, s.pitch, s.volume, tock, c.currentTime);
+}
+
+/** Contoh detak jam dinding (4 detak), tetap berbunyi walau detak belum dinyalakan. */
+export function previewClockTicks() {
+  const c = getCtx();
+  if (!c || c.state !== "running") return;
+  const s = getSoundSettings().clockTick;
+  const fx = fxChain(c, "clockTick", s);
+  for (let i = 0; i < 4; i++) playTick(c, fx, s.style, s.pitch, s.volume, i % 2 === 1, c.currentTime + 0.05 + i);
 }

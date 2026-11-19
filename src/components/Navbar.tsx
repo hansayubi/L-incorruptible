@@ -3,9 +3,11 @@ import { T } from "@/components/i18n/LangProvider";
 import { LangSwitcher } from "@/components/i18n/LangSwitcher";
 import { MusicButton } from "@/components/music/MusicButton";
 import { MusicPanel } from "@/components/music/MusicPanel";
+import { NavIcons } from "@/components/NavIcons";
 import type { DictKey } from "@/lib/i18n";
 
-// Menu navbar: Home & Contact. Timeline dan Administrator ada di footer (FooterNav).
+// Menu navbar: Home · Portfolio · Contact, lalu ikon mata (lihat latar saja) & roda gigi (Settings), lalu bahasa.
+// Timeline, Sertifikat dan Administrator ada di footer.
 // Menu berupa tulisan saja (tanpa border):
 // hover = garis bawah tipis, halaman aktif = garis bawah tebal.
 const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -50,6 +52,7 @@ export function Navbar({ masthead }: { masthead: string }) {
           </Link>
           <div className="flex items-center gap-6">
             <NavLinks className="hidden sm:flex items-center gap-6 text-xs uppercase tracking-[0.2em]" />
+            <NavIcons />
             <LangSwitcher />
           </div>
         </div>

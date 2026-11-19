@@ -162,7 +162,7 @@ html::-webkit-scrollbar {
    Di layar selebar kolom (mobile) garis & bayangan disembunyikan karena menempel ke tepi layar. */
 .page-sheet {
   /* lembar koran: krem sepia terang di atas latar parchment, serat kertas tetap halus */
-  background-color: var(--color-paper);
+  background-color: color-mix(in srgb, var(--color-paper) var(--sheet-alpha, 97%), transparent);
   background-image:
     radial-gradient(rgb(31 30 24 / 0.03) 1px, transparent 1px),
     radial-gradient(rgb(119 87 53 / 0.03) 1px, transparent 1px);
@@ -242,36 +242,59 @@ html::-webkit-scrollbar {
   border-left: 1px solid var(--color-ink);
 }
 
-/* ── Big Ben (pojok kanan bawah) ── berayun pelan saat berdentang; tidak ikut dicetak */
-@keyframes bigben-swing {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(-1.5deg);
-  }
-  75% {
-    transform: rotate(1.5deg);
-  }
+/* ── Jam dinding & ornamen latar (src/components/BackgroundClock.tsx) ──
+   Warna dari Settings → Grafis → Jam Dinding (bawaan CLOCK_DEFAULTS), opacity 100%, seukuran layar di bawah navbar; tidak menangkap klik. */
+.bg-clock-face {
+  width: min(96vw, calc(230vh - 4.5rem));
+  height: min(96vw, calc(230vh - 4.5rem));
+  margin-top: 1.75rem;
+  opacity: 1;
 }
-.bigben {
-  transform-origin: 50% 100%;
+.bg-ornaments {
+  opacity: 1;
 }
-.bigben.is-chiming {
-  animation: bigben-swing 2.6s ease-in-out infinite;
+/* Ukuran teks (Settings → Ukuran Teks, access-settings.ts): font-size akar → semua ukuran rem ikut berskala. */
+html {
+  font-size: calc(100% * var(--text-scale, 1));
 }
-@media (prefers-reduced-motion: reduce) {
-  .bigben.is-chiming {
-    animation: none;
-  }
+/* Seluruh halaman sepia vintage (Settings → Display) */
+html[data-display="sepia-all"] {
+  filter: sepia(0.65) saturate(0.9) contrast(1.03);
+}
+/* Aksesibilitas: kurangi gerakan — semua animasi & transisi (termasuk roda gigi, piringan musik) dihentikan */
+html[data-reduce-motion] *,
+html[data-reduce-motion] *::before,
+html[data-reduce-motion] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+/* Aksesibilitas: kontras tinggi — kertas pekat penuh (latar tak tembus ke teks), teks abu-abu jadi tinta */
+html[data-contrast] .page-sheet {
+  background-color: var(--color-paper) !important;
+}
+html[data-contrast] .page-sheet::before {
+  display: none;
+}
+html[data-contrast] .page-sheet :is(.text-umber, .text-olive, .text-umber\/70, .text-umber\/80) {
+  color: var(--color-ink) !important;
+}
+/* Aksesibilitas: semua tautan bergaris bawah */
+html[data-underline] :is(main, footer) a {
+  text-decoration-line: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* Mode "lihat latar saja" (tombol mata di navbar, bare-store.ts): lembar koran & scrollbar disembunyikan, navbar tetap. */
+html[data-bare] .page-sheet,
+html[data-bare] .page-scrollbar {
+  visibility: hidden;
 }
 @media print {
   body::before,
-  .page-sheet::before {
-    display: none;
-  }
-  .bigben {
+  .page-sheet::before,
+  .bg-clock {
     display: none !important;
   }
 }

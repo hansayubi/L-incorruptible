@@ -4,7 +4,7 @@ import { DICT } from "@/lib/i18n";
 import { formatWibTime, useServerNow } from "@/lib/server-time";
 
 // Jam realtime WIB di masthead, mengikuti waktu SERVER (lihat src/lib/server-time.ts).
-// Sekaligus tombol: klik = tampilkan/sembunyikan Big Ben di pojok kanan bawah.
+// Sekaligus tombol: klik = tampilkan/sembunyikan jam dinding latar (BackgroundClock).
 // Saat prerender/hidrasi tampil "--:--:--" supaya HTML server & client sama.
 export function LiveClock() {
   const now = useServerNow();

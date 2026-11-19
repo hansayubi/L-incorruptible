@@ -614,5 +614,131 @@
         "shk": "The page of Certificates showeth its first: the Certified Independent Study (MSIB, the sixth company, Kampus Merdeka) in the Whole Craft of Web Building at Celerates, with all marks of the person covered. Certificates are now shown whole, not cut. The CVs now name this schooling (February to June 2024), and the CV for the Building of Web Pages setteth it down beside the work aided by AI. Beneath the certificate all 37 matters studied are set down by their kind, from HTML unto Express and the craft of UI/UX, and the Full Stack path of learning ticketh the matters already learnt."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 17,
+    "date": "2026-11-19",
+    "headline": {
+      "en": "A Wall Clock Behind the Paper",
+      "id": "Jam Dinding di Balik Koran",
+      "fr": "Une horloge murale derrière le journal",
+      "ja": "紙面の背後に掛け時計",
+      "shk": "A Wall Clock Behind the Paper"
+    },
+    "items": [
+      {
+        "en": "The little Big Ben tower is retired. In its place a great wall clock with Roman numerals, a minute ring and moving hands keeps Western Indonesian Time behind the paper, filling the screen, and brass flourishes now grace the four corners of the background.",
+        "id": "Menara Big Ben kecil dipensiunkan. Sebagai gantinya, jam dinding besar berangka Romawi, bercincin menit, dan berjarum bergerak menunjukkan Waktu Indonesia Barat di balik koran seukuran layar, dan ornamen sulur kuningan kini menghiasi keempat sudut latar.",
+        "fr": "La petite tour de Big Ben prend sa retraite. À sa place, une grande horloge murale à chiffres romains, cercle des minutes et aiguilles mobiles indique l’heure de l’Indonésie occidentale derrière le journal, à la taille de l’écran, et des volutes de laiton ornent désormais les quatre coins du fond.",
+        "ja": "小さなビッグ・ベンの塔を退役させた。代わりに、ローマ数字と分目盛りの輪、動く針を備えた大きな掛け時計が、画面いっぱいに紙面の背後で西部インドネシア時間を刻む。背景の四隅には真鍮色の唐草飾りを添えた。",
+        "shk": "The little tower of Big Ben is put to rest. In its stead a great wall clock with Roman numerals, a ring of minutes, and hands that move keepeth the hour of Western Indonesia behind the paper, filling the screen, and flourishes of brass now grace the four corners of the ground."
+      },
+      {
+        "en": "The hourly bell still rings and can be switched off in Settings; clicking the time in the masthead hides or shows the clock.",
+        "id": "Bel tiap jam tetap berbunyi dan bisa dimatikan di Pengaturan; mengklik jam di masthead menyembunyikan atau menampilkan jam dinding.",
+        "fr": "La cloche des heures sonne toujours et peut être coupée dans les Réglages ; un clic sur l’heure du bandeau masque ou affiche l’horloge.",
+        "ja": "毎正時の鐘は引き続き鳴り、設定で止められる。題字欄の時刻をクリックすると掛け時計の表示・非表示を切り替えられる。",
+        "shk": "The bell of the hours still ringeth, and may be stilled in the Settings; touching the time in the masthead hideth or showeth the clock."
+      },
+      {
+        "en": "A new Display setting, Paper opacity, lets each reader choose how solidly the front page is printed, from a nearly transparent sheet that shows the wall clock to a fully solid one.",
+        "id": "Pengaturan Tampilan baru, Kepekatan kertas, memungkinkan tiap pembaca memilih seberapa pekat lembar halaman depan dicetak, dari lembar hampir tembus pandang yang memperlihatkan jam dinding hingga lembar yang sepenuhnya solid.",
+        "fr": "Un nouveau réglage d’affichage, l’opacité du papier, laisse chaque lecteur choisir la densité d’impression de la une, d’une feuille presque transparente qui laisse voir l’horloge murale à une feuille pleine.",
+        "ja": "表示設定に「紙の濃さ」を加えた。一面の紙の濃さを、掛け時計が透けて見えるほぼ透明なものから完全に不透明なものまで、読者が自由に選べる。",
+        "shk": "A new setting of the Display, the Opacity of the Paper, letteth each reader choose how solidly the front page is printed, from a sheet well-nigh transparent that showeth the wall clock, unto one wholly solid."
+      },
+      {
+        "en": "The wall clock now wears ornate antique hands, a filigree hour hand, a teardrop minute hand and a slender second hand, and a train of meshing brass gears turns inside its dial in step with the passing seconds.",
+        "id": "Jam dinding kini berjarum ornamen antik: jarum jam bersulur, jarum menit berbentuk tetesan, dan jarum detik ramping, sementara rangkaian roda gigi kuningan yang saling berkait berputar di dalam piringan mengikuti detik yang berlalu.",
+        "fr": "L’horloge murale arbore désormais des aiguilles anciennes ornées — heures en filigrane, minutes en goutte, secondes effilées — tandis qu’un train d’engrenages de laiton qui s’engrènent tourne dans son cadran au rythme des secondes.",
+        "ja": "掛け時計の針を、唐草模様の時針、雫形の分針、細い秒針というアンティーク調の意匠に改めた。文字盤の内側では、噛み合う真鍮の歯車が秒の進みに合わせて回る。",
+        "shk": "The wall clock now weareth hands of antique ornament, an hour hand of filigree, a minute hand like unto a teardrop, and a second hand most slender, whilst a train of brass gears, meshed together, turneth within its dial in step with the passing seconds."
+      },
+      {
+        "en": "Settings has moved to a classic gear in the navigation bar and gains a Wall Clock section: readers may paint the dial, the hour hand, the minute hand and the second hand each in its own colour from a scrolling palette or by hex code, and may let the clock tick every second in a sound of their choosing.",
+        "id": "Pengaturan kini dibuka dari roda gigi klasik di bilah navigasi dan memiliki bagian Jam Dinding: pembaca dapat mewarnai piringan, jarum jam, jarum menit, dan jarum detik masing-masing dengan warna sendiri dari palet yang digulir atau lewat kode hex, serta membiarkan jam berdetak setiap detik dengan suara pilihannya.",
+        "fr": "Les Réglages s’ouvrent désormais d’un engrenage classique dans la barre de navigation et gagnent une section « L’horloge murale » : le lecteur peut peindre le cadran, l’aiguille des heures, celle des minutes et la trotteuse chacun de sa propre couleur, depuis une palette défilante ou par code hex, et laisser l’horloge battre chaque seconde dans le son de son choix.",
+        "ja": "設定はナビゲーションバーの古風な歯車から開くようになり、「掛け時計」の項を加えた。文字盤・時針・分針・秒針の色をそれぞれスクロールするパレットや16進コードで自由に選べ、好みの音で毎秒時を刻ませることもできる。",
+        "shk": "The Settings are now opened from a gear of the olden fashion upon the bar of navigation, and gain a part for the Wall Clock: readers may paint the dial, the hour hand, the minute hand and the second hand each in what colour they will, from a palette that scrolleth or by hex code, and may let the clock tick each second in a sound of their choosing."
+      },
+      {
+        "en": "A new eye in the navigation bar hides the whole paper so that only the background clock and its ornaments remain; press it again, or Escape, to bring the paper back.",
+        "id": "Tombol mata baru di bilah navigasi menyembunyikan seluruh koran sehingga hanya jam latar dan ornamennya yang tersisa; tekan lagi, atau Escape, untuk menampilkan koran kembali.",
+        "fr": "Un nouvel œil dans la barre de navigation masque tout le journal pour ne laisser que l’horloge du fond et ses ornements ; un nouveau clic, ou Échap, fait revenir le journal.",
+        "ja": "ナビゲーションバーに目の形のボタンを加えた。押すと紙面全体が隠れ、背景の時計と飾りだけが残る。もう一度押すか Esc キーで紙面が戻る。",
+        "shk": "A new eye upon the bar of navigation hideth the whole paper, that only the clock of the ground and its ornaments remain; press it again, or Escape, to bring the paper back."
+      },
+      {
+        "en": "The six gears of the wall clock now keep true time, the two largest turning with the hour hand, the middle pair with the minute hand and the two smallest stepping with the second hand, and the Pomodoro timer of the Study Desk waits for the next stroke of the paper’s clock before it starts, so that its seconds turn over together with the clock in the masthead.",
+        "id": "Keenam roda gigi jam dinding kini menunjukkan waktu yang sebenarnya: dua terbesar berputar bersama jarum jam, sepasang yang sedang bersama jarum menit, dan dua terkecil melangkah bersama jarum detik, dan timer Pomodoro di Meja Belajar menunggu pergantian detik jam koran sebelum mulai, sehingga detiknya berganti bersamaan dengan jam di masthead.",
+        "fr": "Les six engrenages de l’horloge murale marquent désormais l’heure juste : les deux plus grands tournent avec l’aiguille des heures, la paire moyenne avec celle des minutes et les deux plus petits avancent avec la trotteuse, et le minuteur Pomodoro du bureau d’étude attend le prochain coup de l’horloge du journal avant de démarrer, afin que ses secondes tournent en même temps que l’horloge du bandeau.",
+        "ja": "掛け時計の六つの歯車を正しい時刻に合わせた。大きな二つは時針と、中くらいの二つは分針と、小さな二つは秒針と同じ速さで回る。学習デスクのポモドーロタイマーも、紙面の時計の次の秒の変わり目を待ってから始まるため、秒が題字欄の時計と同時に切り替わる。",
+        "shk": "The six gears of the wall clock now keep true time, the two greatest turning with the hour hand, the middle pair with the minute hand, and the two least stepping with the second hand, and the Pomodoro timer of the Desk of Study awaiteth the next stroke of the paper’s clock ere it begin, that its seconds turn together with the clock in the masthead."
+      },
+      {
+        "en": "The wall clock is now set in an ornamental frame: a finely ruled band and a ring of beads circle the dial, crowned by six crests of scrolling leaves at the top, the bottom and on either side.",
+        "id": "Jam dinding kini berbingkai ornamen: pita bergaris halus dan untaian manik-manik melingkari piringan, dimahkotai enam jambul sulur daun di atas, bawah, dan kedua sisinya.",
+        "fr": "L’horloge murale est désormais sertie d’un cadre orné : une bande finement striée et un rang de perles entourent le cadran, couronnés de six cimiers de feuillages en volutes, en haut, en bas et de part et d’autre.",
+        "ja": "掛け時計を装飾の枠で囲んだ。細かな目盛りの帯と玉飾りの輪が文字盤を巡り、上下と両側の六か所に唐草の飾りを戴く。",
+        "shk": "The wall clock is now set within a frame of ornament: a band finely ruled and a ring of beads do circle the dial, crowned with six crests of scrolling leaves, above, below, and on either side."
+      },
+      {
+        "en": "The bell and the ticking sounds are louder, and their volume may now be raised to 200% in Settings without the sound breaking up.",
+        "id": "Suara bel dan detak kini lebih keras, dan volumenya bisa dinaikkan hingga 200% di Pengaturan tanpa suaranya pecah.",
+        "fr": "La cloche et le tic-tac sont plus sonores, et leur volume peut désormais monter jusqu’à 200 % dans les Réglages sans que le son ne sature.",
+        "ja": "鐘と時を刻む音を大きくした。設定で音量を200%まで上げても音が割れない。",
+        "shk": "The bell and the ticking sound the louder now, and their volume may be raised to two hundred in the hundred within the Settings, and the sound break not."
+      },
+      {
+        "en": "While the bell is being played as a sample in Settings, the button turns into Stop, so the reader need not wait for the last stroke.",
+        "id": "Saat contoh bel diputar di Pengaturan, tombolnya berubah menjadi Hentikan, sehingga pembaca tak perlu menunggu dentang terakhir.",
+        "fr": "Pendant l’écoute de la cloche dans les Réglages, le bouton devient « Arrêter » : nul besoin d’attendre le dernier coup.",
+        "ja": "設定で鐘を試聴している間はボタンが「停止」に変わり、最後の一打まで待たずに止められる。",
+        "shk": "Whilst the bell is played for a sample in the Settings, the button turneth to Cease, that the reader need not tarry for the last stroke."
+      },
+      {
+        "en": "Reverb and echo can now be added to the hour bell, the Pomodoro tick and the wall clock’s tick in Settings.",
+        "id": "Reverb (gaung) dan echo (gema) kini bisa ditambahkan pada bel jam, detak Pomodoro, dan detak jam dinding di Pengaturan.",
+        "fr": "La réverbération et l’écho peuvent désormais s’ajouter à la cloche des heures, au tic-tac du Pomodoro et à celui de l’horloge murale, dans les Réglages.",
+        "ja": "設定で、時の鐘、ポモドーロの刻む音、掛け時計の刻む音に残響とエコーを加えられるようにした。",
+        "shk": "Reverberation and echo may now be added to the bell of the hours, the tick of the Pomodoro, and the tick of the wall clock, within the Settings."
+      },
+      {
+        "en": "New switches in Settings turn on or off the floating corner ornaments, the wall clock itself and its ornamental frame.",
+        "id": "Sakelar baru di Pengaturan menyalakan atau mematikan ornamen sudut yang melayang, jam dinding itu sendiri, dan bingkai ornamennya.",
+        "fr": "De nouveaux interrupteurs dans les Réglages affichent ou masquent les ornements d’angle flottants, l’horloge murale elle-même et son cadre orné.",
+        "ja": "設定に新しいスイッチを加え、四隅に浮かぶ飾り、掛け時計そのもの、その装飾枠をそれぞれ表示・非表示にできるようにした。",
+        "shk": "New switches within the Settings do show or hide the ornaments a-float in the corners, the wall clock itself, and its frame of ornament."
+      },
+      {
+        "en": "Settings is now sorted into five tabs: Display, Graphics, Audio, Accessibility and Text Size.",
+        "id": "Pengaturan kini dibagi menjadi lima tab: Tampilan, Grafis, Audio, Aksesibilitas, dan Ukuran Teks.",
+        "fr": "Les Réglages se répartissent désormais en cinq onglets : Affichage, Graphisme, Audio, Accessibilité et Taille du texte.",
+        "ja": "設定を「表示」「グラフィック」「オーディオ」「アクセシビリティ」「文字サイズ」の五つのタブに分けた。",
+        "shk": "The Settings are now parted into five leaves: Display, Graphics, Sound, Accessibility, and Size of Letters."
+      },
+      {
+        "en": "Under Graphics, readers may set a photo of their own behind the paper, kept only in their browser, with opacity, blur, fit and colour filters such as vintage sepia and black and white, and may darken the screen’s edges with a global vignette. Display gains a whole-page sepia mode.",
+        "id": "Di Grafis, pembaca dapat memasang foto sendiri di balik koran (hanya disimpan di browser mereka) lengkap dengan opacity, blur, cara mengisi layar, dan filter warna seperti sepia vintage dan hitam putih, serta menggelapkan tepi layar dengan vignette global. Tampilan mendapat mode sepia seluruh halaman.",
+        "fr": "Dans Graphisme, le lecteur peut placer sa propre photo derrière le journal, gardée dans son seul navigateur, avec opacité, flou, ajustement et filtres de couleur tels que sépia ancien et noir et blanc, et assombrir les bords de l’écran d’un vignettage global. L’Affichage gagne un mode sépia pour toute la page.",
+        "ja": "「グラフィック」では、自分の写真を紙面の背後に置ける（画像はそのブラウザにのみ保存）。不透明度、ぼかし、表示方法、セピアやモノクロなどの色フィルターを選べ、全体ビネットで画面の縁を暗くすることもできる。「表示」には全面セピアのモードを加えた。",
+        "shk": "Under Graphics, readers may set a picture of their own behind the paper, kept in their browser alone, with opacity, blur, fit, and filters of colour such as sepia of old and black and white, and may darken the edges of the screen with a vignette over all. The Display gaineth a mode of sepia for the whole page."
+      },
+      {
+        "en": "New Accessibility switches reduce motion, raise the contrast and underline every link, and Text Size enlarges or shrinks every letter on the site.",
+        "id": "Sakelar Aksesibilitas baru mengurangi gerakan, menaikkan kontras, dan menggarisbawahi semua tautan, sementara Ukuran Teks memperbesar atau memperkecil semua huruf di situs.",
+        "fr": "De nouveaux interrupteurs d’Accessibilité réduisent les animations, renforcent le contraste et soulignent tous les liens, et la Taille du texte agrandit ou réduit toutes les lettres du site.",
+        "ja": "アクセシビリティに、動きを減らす、高コントラスト、すべてのリンクに下線、のスイッチを加えた。「文字サイズ」ではサイト全体の文字を拡大・縮小できる。",
+        "shk": "New switches of Accessibility do lessen the motion, raise the contrast, and underline every link, and the Size of Letters maketh every letter of the site greater or lesser."
+      },
+      {
+        "en": "The editor’s own choices are now the paper’s defaults: a near-solid sheet, an umber wall clock that ticks every second, a tower bell with a long ringing hall, and a soft vignette. A new “Rewind all to default” button in Settings restores them at any time.",
+        "id": "Pilihan redaksi kini menjadi bawaan koran: lembar kertas hampir pekat, jam dinding berwarna umber yang berdetak tiap detik, lonceng menara dengan gaung panjang, dan vignette lembut. Tombol baru “Kembalikan semua ke bawaan” di Pengaturan memulihkannya kapan saja.",
+        "fr": "Les choix de la rédaction deviennent les réglages par défaut du journal : une feuille presque opaque, une horloge murale couleur terre d’ombre qui bat chaque seconde, une cloche de tour à longue résonance et un léger vignettage. Un nouveau bouton « Tout rétablir par défaut » dans les Réglages les restaure à tout moment.",
+        "ja": "編集部の好みを紙面の既定値にした。ほぼ不透明な紙、毎秒時を刻むアンバー色の掛け時計、長く響く塔の鐘、穏やかなビネットである。設定の「すべて既定に戻す」ボタンでいつでも元に戻せる。",
+        "shk": "The editor’s own choices are now the paper’s default: a sheet well-nigh solid, a wall clock of umber that ticketh each second, a tower bell with a long-ringing hall, and a gentle vignette. A new button, “Rewind all unto the default”, within the Settings restoreth them at any hour."
+      }
+    ]
   }
 ]

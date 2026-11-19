@@ -1,19 +1,76 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
-import { ensureAudio, previewTicks, ringHour } from "@/lib/chime";
+import { ClockColorPicker } from "@/components/ClockColorPicker";
+import { access, TEXT_SCALE } from "@/lib/access-settings";
+import { removeBgImage, setBgImage, useBgImage } from "@/lib/bg-image";
+import { setBigBenHidden, setBigBenMuted, useBigBenHidden, useBigBenMuted } from "@/lib/bigben-store";
+import { ensureAudio, previewClockTicks, previewTicks, ringHour, stopBell } from "@/lib/chime";
+import { resetClockColors, setClockColor, useClockColors, type ClockPart } from "@/lib/clock-settings";
+import {
+  SHEET_OPACITY,
+  setClockFrame,
+  setDisplayMode,
+  setOrnaments,
+  setSheetOpacity,
+  useClockFrame,
+  useDisplayMode,
+  useOrnaments,
+  useSheetOpacity,
+  type DisplayMode,
+} from "@/lib/display-settings";
+import { FILTER_CSS, graphic, type BgFilter, type BgFit } from "@/lib/graphic-settings";
 import { DICT, type DictKey } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
-import { setDisplayMode, useDisplayMode, type DisplayMode } from "@/lib/display-settings";
+import { resetAllSettings } from "@/lib/reset-settings";
 import { sound, useSoundSettings, type BellStyle, type TickStyle } from "@/lib/sound-settings";
 
-// /settings — pengaturan tampilan (berwarna / hitam-putih) dan suara per pengunjung (disimpan di browser): bel jam Big Ben & detik Pomodoro.
-// Perubahan langsung berlaku (chime.ts membaca pengaturan setiap kali berbunyi).
+// /settings — pengaturan per pengunjung (disimpan di browser), dibagi 5 tab:
+//   Display (warna halaman, kepekatan kertas, ornamen sudut) · Grafis (gambar latar, vignette, jam dinding)
+//   · Audio (detak jam dinding, bel jam, detik Pomodoro) · Aksesibilitas · Ukuran Teks.
+// Tab aktif disimpan di hash URL (#graphic, #audio, …) supaya bisa ditautkan langsung. Perubahan langsung berlaku.
+
+const TABS = [
+  { v: "display", key: "settings.tab.display" },
+  { v: "graphic", key: "settings.tab.graphic" },
+  { v: "audio", key: "settings.tab.audio" },
+  { v: "access", key: "settings.tab.access" },
+  { v: "text", key: "settings.tab.text" },
+] as const satisfies readonly { v: string; key: DictKey }[];
+type Tab = (typeof TABS)[number]["v"];
 
 const DISPLAY_MODES: { v: DisplayMode; key: DictKey }[] = [
   { v: "color", key: "settings.display.color" },
   { v: "mono-media", key: "settings.display.monoMedia" },
   { v: "mono-all", key: "settings.display.monoAll" },
+  { v: "sepia-all", key: "settings.display.sepiaAll" },
+];
+const DISPLAY_NOTE: Record<DisplayMode, DictKey> = {
+  color: "settings.display.color.note",
+  "mono-media": "settings.display.monoMedia.note",
+  "mono-all": "settings.display.monoAll.note",
+  "sepia-all": "settings.display.sepiaAll.note",
+};
+
+const CLOCK_PARTS: { v: ClockPart; key: DictKey }[] = [
+  { v: "face", key: "settings.clock.face" },
+  { v: "hour", key: "settings.clock.hour" },
+  { v: "minute", key: "settings.clock.minute" },
+  { v: "second", key: "settings.clock.second" },
+];
+
+const BG_FIT_OPTS: { v: BgFit; key: DictKey }[] = [
+  { v: "cover", key: "settings.bg.fit.cover" },
+  { v: "contain", key: "settings.bg.fit.contain" },
+  { v: "tile", key: "settings.bg.fit.tile" },
+];
+const BG_FILTER_OPTS: { v: BgFilter; key: DictKey }[] = [
+  { v: "none", key: "settings.bg.filter.none" },
+  { v: "sepia", key: "settings.bg.filter.sepia" },
+  { v: "bw", key: "settings.bg.filter.bw" },
+  { v: "warm", key: "settings.bg.filter.warm" },
+  { v: "cool", key: "settings.bg.filter.cool" },
+  { v: "faded", key: "settings.bg.filter.faded" },
 ];
 
 const BELL_STYLES: { v: BellStyle; key: DictKey }[] = [
@@ -27,26 +84,53 @@ const TICK_STYLES: { v: TickStyle; key: DictKey }[] = [
   { v: "click", key: "settings.tick.click" },
   { v: "soft", key: "settings.tick.soft" },
 ];
+const TEXT_PRESETS: { v: number; key: DictKey }[] = [
+  { v: 0.9, key: "settings.text.small" },
+  { v: 1, key: "settings.text.normal" },
+  { v: 1.15, key: "settings.text.large" },
+  { v: 1.3, key: "settings.text.xlarge" },
+];
 
-function Segmented<V extends string>({
+// ── tab aktif dari hash URL (aman hidrasi: snapshot server = "") ──
+const hashSubscribe = (l: () => void) => {
+  window.addEventListener("hashchange", l);
+  return () => window.removeEventListener("hashchange", l);
+};
+function useTab(): [Tab, (t: Tab) => void] {
+  const hash = useSyncExternalStore(
+    hashSubscribe,
+    () => location.hash.slice(1),
+    () => "",
+  );
+  const tab = (TABS.find((x) => x.v === hash)?.v ?? "display") as Tab;
+  const set = (t: Tab) => {
+    history.replaceState(null, "", `#${t}`);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  };
+  return [tab, set];
+}
+
+function Segmented<V extends string | number>({
   options,
   value,
   onChange,
+  cols,
 }: {
   options: { v: V; key: DictKey }[];
   value: V;
   onChange: (v: V) => void;
+  cols?: number;
 }) {
   const { lang } = useLang();
   return (
     <div
       className="grid border border-ink text-[0.68rem] uppercase tracking-[0.12em]"
-      style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
+      style={{ gridTemplateColumns: `repeat(${cols ?? options.length}, minmax(0, 1fr))` }}
       role="radiogroup"
     >
       {options.map(({ v, key }) => (
         <button
-          key={v}
+          key={String(v)}
           type="button"
           role="radio"
           aria-checked={value === v}
@@ -96,6 +180,30 @@ function Slider({
   );
 }
 
+/** Sakelar on/off bergaya tuas kuningan (role="switch"). */
+function Toggle({ label, note, on, onChange }: { label: string; note?: string; on: boolean; onChange: (v: boolean) => void }) {
+  const { lang } = useLang();
+  return (
+    <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="group flex w-full items-start gap-3 text-left">
+      <span
+        aria-hidden
+        className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full border border-ink transition-colors ${on ? "bg-brass" : "bg-fog/60"}`}
+      >
+        <span
+          className={`absolute top-0.5 size-[1.125rem] rounded-full border border-ink bg-paper shadow-sm transition-transform ${on ? "translate-x-[1.3rem]" : "translate-x-0.5"}`}
+        />
+      </span>
+      <span>
+        <span className="block text-sm font-bold">
+          {label}{" "}
+          <span className="ml-1 text-[0.62rem] uppercase tracking-[0.14em] text-umber">{DICT[lang][on ? "settings.on" : "settings.off"]}</span>
+        </span>
+        {note && <span className="block text-xs italic text-umber">{note}</span>}
+      </span>
+    </button>
+  );
+}
+
 function Panel({ title, summary, children }: { title: DictKey; summary: DictKey; children: ReactNode }) {
   return (
     <section>
@@ -114,28 +222,346 @@ function Panel({ title, summary, children }: { title: DictKey; summary: DictKey;
 }
 
 const st = (n: number) => (n > 0 ? `+${n}` : String(n));
+const pc = (n: number) => `${Math.round(n * 100)}%`;
 
-export default function SettingsPage() {
-  usePageTitle("Settings");
+// ───────────────────────── Display ─────────────────────────
+function DisplayTab() {
+  const { lang } = useLang();
+  const t = DICT[lang];
+  const display = useDisplayMode();
+  const sheetOpacity = useSheetOpacity();
+  const ornaments = useOrnaments();
+  return (
+    <Panel title="settings.display" summary="settings.display.summary">
+      <div>
+        <p className="kicker mb-1.5">{t["settings.display.colour"]}</p>
+        <Segmented options={DISPLAY_MODES} value={display} onChange={setDisplayMode} cols={2} />
+        <p className="mt-2 text-sm italic text-umber">{t[DISPLAY_NOTE[display]]}</p>
+      </div>
+      <div>
+        <Slider
+          label={t["settings.display.opacity"]}
+          value={sheetOpacity}
+          min={SHEET_OPACITY.min}
+          max={SHEET_OPACITY.max}
+          step={SHEET_OPACITY.step}
+          display={pc(sheetOpacity)}
+          onChange={setSheetOpacity}
+        />
+        <p className="mt-1.5 text-sm italic text-umber">{t["settings.display.opacity.note"]}</p>
+        <button type="button" className="mt-2 text-xs underline decoration-fog underline-offset-2 hover:text-brass" onClick={() => setSheetOpacity(SHEET_OPACITY.default)}>
+          {t["settings.reset"]}
+        </button>
+      </div>
+      <Toggle label={t["settings.display.ornaments"]} note={t["settings.display.ornaments.note"]} on={ornaments} onChange={setOrnaments} />
+    </Panel>
+  );
+}
+
+// ───────────────────────── Grafis ─────────────────────────
+function BgImagePanel() {
+  const { lang } = useLang();
+  const t = DICT[lang];
+  const img = useBgImage();
+  const g = graphic.use();
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const [over, setOver] = useState(false);
+
+  const take = async (file: File | undefined) => {
+    if (!file) return;
+    setBusy(true);
+    setError(false);
+    try {
+      await setBgImage(file);
+      graphic.set({ bgOn: true });
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Panel title="settings.bg" summary="settings.bg.summary">
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setOver(true);
+        }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setOver(false);
+          void take(e.dataTransfer.files[0]);
+        }}
+        className={`flex flex-wrap items-center gap-4 border border-dashed p-3 transition-colors ${over ? "border-brass bg-brass/10" : "border-ink/40"}`}
+      >
+        <div
+          className="grid h-20 w-32 shrink-0 place-items-center overflow-hidden border border-ink bg-parchment text-[0.65rem] italic text-umber"
+          style={img ? { backgroundImage: `url("${img.url}")`, backgroundSize: "cover", backgroundPosition: "center", filter: FILTER_CSS[g.bgFilter] } : undefined}
+        >
+          {!img && t["settings.bg.none"]}
+        </div>
+        <div className="space-y-2">
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn btn-brass" disabled={busy} onClick={() => input.current?.click()}>
+              {busy ? t["settings.bg.saving"] : img ? t["settings.bg.replace"] : t["settings.bg.choose"]}
+            </button>
+            {img && (
+              <button type="button" className="btn" disabled={busy} onClick={() => void removeBgImage()}>
+                {t["settings.bg.remove"]}
+              </button>
+            )}
+          </div>
+          <p className="text-xs italic text-umber">
+            {img ? `${img.name} · ${img.width}×${img.height}` : t["settings.bg.drop"]}
+          </p>
+          {error && <p className="text-xs italic text-red-800">{t["settings.bg.error"]}</p>}
+        </div>
+        <input
+          ref={input}
+          type="file"
+          accept="image/*"
+          hidden
+          onChange={(e) => {
+            void take(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+      </div>
+
+      {img && (
+        <>
+          <Toggle label={t["settings.bg.show"]} on={g.bgOn} onChange={(bgOn) => graphic.set({ bgOn })} />
+          <div>
+            <Slider label={t["settings.bg.opacity"]} value={g.bgOpacity} min={0} max={1} step={0.01} display={pc(g.bgOpacity)} onChange={(bgOpacity) => graphic.set({ bgOpacity })} />
+            <p className="mt-1.5 text-sm italic text-umber">{t["settings.bg.opacity.note"]}</p>
+          </div>
+          <Slider label={t["settings.bg.blur"]} value={g.bgBlur} min={0} max={20} step={1} display={`${g.bgBlur} px`} onChange={(bgBlur) => graphic.set({ bgBlur })} />
+          <div>
+            <p className="kicker mb-1.5">{t["settings.bg.fit"]}</p>
+            <Segmented options={BG_FIT_OPTS} value={g.bgFit} onChange={(bgFit) => graphic.set({ bgFit })} />
+          </div>
+          <div>
+            <p className="kicker mb-1.5">{t["settings.bg.filter"]}</p>
+            <Segmented options={BG_FILTER_OPTS} value={g.bgFilter} onChange={(bgFilter) => graphic.set({ bgFilter })} cols={3} />
+          </div>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => graphic.set({ bgOn: true, bgOpacity: 1, bgFit: "cover", bgBlur: 0, bgFilter: "none" })}
+          >
+            {t["settings.reset"]}
+          </button>
+        </>
+      )}
+    </Panel>
+  );
+}
+
+function VignettePanel() {
+  const { lang } = useLang();
+  const t = DICT[lang];
+  const g = graphic.use();
+  return (
+    <Panel title="settings.vignette" summary="settings.vignette.summary">
+      <Toggle label={t["settings.vignette.on"]} on={g.vignetteOn} onChange={(vignetteOn) => graphic.set({ vignetteOn })} />
+      <Slider label={t["settings.vignette.strength"]} value={g.vignette} min={0} max={1} step={0.01} display={pc(g.vignette)} onChange={(vignette) => graphic.set({ vignette, vignetteOn: true })} />
+      <Slider label={t["settings.vignette.reach"]} value={g.vignetteReach} min={0} max={1} step={0.01} display={pc(g.vignetteReach)} onChange={(vignetteReach) => graphic.set({ vignetteReach, vignetteOn: true })} />
+    </Panel>
+  );
+}
+
+function ClockPanel() {
+  const { lang } = useLang();
+  const t = DICT[lang];
+  const clockFrame = useClockFrame();
+  const clockHidden = useBigBenHidden();
+  const clock = useClockColors();
+  const [part, setPart] = useState<ClockPart>("face");
+  return (
+    <Panel title="settings.clock" summary="settings.clock.summary">
+      <div className="space-y-3">
+        <Toggle label={t["settings.clock.show"]} note={t["settings.clock.show.note"]} on={!clockHidden} onChange={(v) => setBigBenHidden(!v)} />
+        <Toggle label={t["settings.clock.frame"]} note={t["settings.clock.frame.note"]} on={clockFrame} onChange={setClockFrame} />
+      </div>
+      <div>
+        <p className="kicker mb-1.5">{t["settings.clock.colour"]}</p>
+        <Segmented options={CLOCK_PARTS} value={part} onChange={setPart} />
+      </div>
+      <ClockColorPicker value={clock[part]} onChange={(hex) => setClockColor(part, hex)} />
+      <button type="button" className="btn" onClick={resetClockColors}>
+        {t["settings.clock.resetColours"]}
+      </button>
+    </Panel>
+  );
+}
+
+// ───────────────────────── Audio ─────────────────────────
+function AudioTab() {
   const { lang } = useLang();
   const t = DICT[lang];
   const s = useSoundSettings();
-  const display = useDisplayMode();
+  const muted = useBigBenMuted();
   const [playing, setPlaying] = useState(false);
+  const bellTimer = useRef<number | null>(null);
 
   const playBell = async () => {
     if (!(await ensureAudio())) return;
     const secs = ringHour(3);
     setPlaying(true);
-    window.setTimeout(() => setPlaying(false), Math.max(1, secs) * 1000);
+    bellTimer.current = window.setTimeout(() => setPlaying(false), Math.max(1, secs) * 1000);
   };
+  const stopPreview = () => {
+    stopBell();
+    if (bellTimer.current != null) window.clearTimeout(bellTimer.current);
+    setPlaying(false);
+  };
+  // pindah tab / keluar dari Settings saat contoh bel berbunyi → hentikan
+  useEffect(
+    () => () => {
+      if (bellTimer.current != null) {
+        window.clearTimeout(bellTimer.current);
+        stopBell();
+      }
+    },
+    [],
+  );
   const playTick = async () => {
     if (await ensureAudio()) previewTicks();
   };
+  const playClockTick = async () => {
+    if (await ensureAudio()) previewClockTicks();
+  };
+
+  return (
+    <div className="space-y-14">
+      <Panel title="settings.clockTickPanel" summary="settings.clockTickPanel.summary">
+        <Toggle label={t["settings.clock.tick"]} on={s.clockTick.enabled} onChange={(enabled) => sound.setClockTick({ enabled })} />
+        <div>
+          <p className="kicker mb-1.5">{t["settings.clock.tickStyle"]}</p>
+          <Segmented options={TICK_STYLES} value={s.clockTick.style} onChange={(style) => sound.setClockTick({ style })} />
+        </div>
+        <Slider label={t["settings.pitch"]} value={s.clockTick.pitch} min={-12} max={12} step={1} display={st(s.clockTick.pitch)} onChange={(pitch) => sound.setClockTick({ pitch })} />
+        <Slider label={t["settings.volume"]} value={s.clockTick.volume} min={0} max={2} step={0.01} display={pc(s.clockTick.volume)} onChange={(volume) => sound.setClockTick({ volume })} />
+        <Slider label={t["settings.reverb"]} value={s.clockTick.reverb} min={0} max={1} step={0.01} display={pc(s.clockTick.reverb)} onChange={(reverb) => sound.setClockTick({ reverb })} />
+        <Slider label={t["settings.echo"]} value={s.clockTick.echo} min={0} max={1} step={0.01} display={pc(s.clockTick.echo)} onChange={(echo) => sound.setClockTick({ echo })} />
+        <div className="flex flex-wrap gap-2 pt-1">
+          <button type="button" className="btn btn-brass" onClick={playClockTick}>
+            ▶ {t["settings.listen"]}
+          </button>
+          <button type="button" className="btn" onClick={sound.resetClockTick}>
+            {t["settings.reset"]}
+          </button>
+        </div>
+        <p className="text-sm italic text-umber">{t["settings.clock.bellNote"]}</p>
+      </Panel>
+
+      <Panel title="settings.bell" summary="settings.bell.summary">
+        <Toggle label={t["settings.bell.enabled"]} on={!muted} onChange={(v) => setBigBenMuted(!v)} />
+        <div>
+          <p className="kicker mb-1.5">{t["settings.style"]}</p>
+          <Segmented options={BELL_STYLES} value={s.bell.style} onChange={(style) => sound.setBell({ style })} />
+        </div>
+        <Toggle label={t["settings.bell.melody"]} on={s.bell.melody} onChange={(melody) => sound.setBell({ melody })} />
+        <Slider label={t["settings.pitch"]} value={s.bell.pitch} min={-12} max={12} step={1} display={st(s.bell.pitch)} onChange={(pitch) => sound.setBell({ pitch })} />
+        <Slider label={t["settings.tempo"]} value={s.bell.tempo} min={0.6} max={1.6} step={0.05} display={`×${s.bell.tempo.toFixed(2)}`} onChange={(tempo) => sound.setBell({ tempo })} />
+        <Slider label={t["settings.length"]} value={s.bell.decay} min={0.5} max={2} step={0.05} display={`×${s.bell.decay.toFixed(2)}`} onChange={(decay) => sound.setBell({ decay })} />
+        <Slider label={t["settings.volume"]} value={s.bell.volume} min={0} max={2} step={0.01} display={pc(s.bell.volume)} onChange={(volume) => sound.setBell({ volume })} />
+        <Slider label={t["settings.reverb"]} value={s.bell.reverb} min={0} max={1} step={0.01} display={pc(s.bell.reverb)} onChange={(reverb) => sound.setBell({ reverb })} />
+        <Slider label={t["settings.echo"]} value={s.bell.echo} min={0} max={1} step={0.01} display={pc(s.bell.echo)} onChange={(echo) => sound.setBell({ echo })} />
+        <div className="flex flex-wrap gap-2 pt-1">
+          {playing ? (
+            <button type="button" className="btn btn-brass" onClick={stopPreview}>
+              ■ {t["settings.stop"]}
+            </button>
+          ) : (
+            <button type="button" className="btn btn-brass" onClick={playBell}>
+              ▶ {t["settings.play"]}
+            </button>
+          )}
+          <button type="button" className="btn" onClick={sound.resetBell}>
+            {t["settings.reset"]}
+          </button>
+        </div>
+      </Panel>
+
+      <Panel title="settings.tick" summary="settings.tick.summary">
+        <div>
+          <p className="kicker mb-1.5">{t["settings.style"]}</p>
+          <Segmented options={TICK_STYLES} value={s.tick.style} onChange={(style) => sound.setTick({ style })} />
+        </div>
+        <Slider label={t["settings.pitch"]} value={s.tick.pitch} min={-12} max={12} step={1} display={st(s.tick.pitch)} onChange={(pitch) => sound.setTick({ pitch })} />
+        <Slider label={t["settings.volume"]} value={s.tick.volume} min={0} max={2} step={0.01} display={pc(s.tick.volume)} onChange={(volume) => sound.setTick({ volume })} />
+        <Slider label={t["settings.reverb"]} value={s.tick.reverb} min={0} max={1} step={0.01} display={pc(s.tick.reverb)} onChange={(reverb) => sound.setTick({ reverb })} />
+        <Slider label={t["settings.echo"]} value={s.tick.echo} min={0} max={1} step={0.01} display={pc(s.tick.echo)} onChange={(echo) => sound.setTick({ echo })} />
+        <div className="flex flex-wrap gap-2 pt-1">
+          <button type="button" className="btn btn-brass" onClick={playTick}>
+            ▶ {t["settings.listen"]}
+          </button>
+          <button type="button" className="btn" onClick={sound.resetTick}>
+            {t["settings.reset"]}
+          </button>
+        </div>
+      </Panel>
+    </div>
+  );
+}
+
+// ───────────────────────── Aksesibilitas ─────────────────────────
+function AccessTab() {
+  const { lang } = useLang();
+  const t = DICT[lang];
+  const a = access.use();
+  return (
+    <Panel title="settings.tab.access" summary="settings.access.summary">
+      <Toggle label={t["settings.access.motion"]} note={t["settings.access.motion.note"]} on={a.reduceMotion} onChange={(reduceMotion) => access.set({ reduceMotion })} />
+      <Toggle label={t["settings.access.contrast"]} note={t["settings.access.contrast.note"]} on={a.contrast} onChange={(contrast) => access.set({ contrast })} />
+      <Toggle label={t["settings.access.underline"]} note={t["settings.access.underline.note"]} on={a.underline} onChange={(underline) => access.set({ underline })} />
+    </Panel>
+  );
+}
+
+// ───────────────────────── Ukuran Teks ─────────────────────────
+function TextTab() {
+  const { lang } = useLang();
+  const t = DICT[lang];
+  const a = access.use();
+  return (
+    <Panel title="settings.tab.text" summary="settings.text.summary">
+      <Segmented options={TEXT_PRESETS} value={a.textScale} onChange={(textScale) => access.set({ textScale })} />
+      <Slider
+        label={t["settings.text.size"]}
+        value={a.textScale}
+        min={TEXT_SCALE.min}
+        max={TEXT_SCALE.max}
+        step={TEXT_SCALE.step}
+        display={pc(a.textScale)}
+        onChange={(textScale) => access.set({ textScale })}
+      />
+      <div className="border border-fog bg-paper/60 p-4">
+        <p className="kicker mb-1">{t["settings.text.previewLabel"]}</p>
+        <p className="leading-relaxed text-news">
+          {t["settings.text.preview"]}
+        </p>
+      </div>
+      <button type="button" className="btn" onClick={() => access.set({ textScale: 1 })}>
+        {t["settings.reset"]}
+      </button>
+    </Panel>
+  );
+}
+
+export default function SettingsPage() {
+  usePageTitle("Settings");
+  const { lang } = useLang();
+  const [tab, setTab] = useTab();
 
   return (
     <article>
-      <header className="text-center mb-10">
+      <header className="text-center mb-8">
         <p className="kicker">
           <T k="settings.kicker" />
         </p>
@@ -148,59 +574,48 @@ export default function SettingsPage() {
         <div className="rule-double mt-6" />
       </header>
 
-      <div className="space-y-14">
-        <Panel title="settings.display" summary="settings.display.summary">
-          <div>
-            <p className="kicker mb-1.5">{t["settings.display.colour"]}</p>
-            <Segmented options={DISPLAY_MODES} value={display} onChange={setDisplayMode} />
-          </div>
-          <p className="text-sm italic text-umber">{t[`settings.display.${display === "color" ? "color" : display === "mono-media" ? "monoMedia" : "monoAll"}.note` as DictKey]}</p>
-        </Panel>
+      {/* Tab kategori: Display | Grafis | Audio | Aksesibilitas | Ukuran Teks */}
+      <nav role="tablist" className="mb-10 flex flex-wrap justify-center border-y border-ink text-xs uppercase tracking-[0.18em]">
+        {TABS.map((x, i) => (
+          <button
+            key={x.v}
+            type="button"
+            role="tab"
+            aria-selected={tab === x.v}
+            onClick={() => setTab(x.v)}
+            className={`px-4 py-2.5 transition-colors ${i > 0 ? "border-l border-ink/30" : ""} ${
+              tab === x.v ? "bg-ink text-paper" : "hover:bg-fog/50"
+            }`}
+          >
+            {DICT[lang][x.key]}
+          </button>
+        ))}
+      </nav>
 
-        <Panel title="settings.bell" summary="settings.bell.summary">
-          <div>
-            <p className="kicker mb-1.5">{t["settings.style"]}</p>
-            <Segmented options={BELL_STYLES} value={s.bell.style} onChange={(style) => sound.setBell({ style })} />
-          </div>
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={s.bell.melody}
-              onChange={(e) => sound.setBell({ melody: e.target.checked })}
-              className="accent-[var(--color-brass)] size-4"
-            />
-            {t["settings.bell.melody"]}
-          </label>
-          <Slider label={t["settings.pitch"]} value={s.bell.pitch} min={-12} max={12} step={1} display={st(s.bell.pitch)} onChange={(pitch) => sound.setBell({ pitch })} />
-          <Slider label={t["settings.tempo"]} value={s.bell.tempo} min={0.6} max={1.6} step={0.05} display={`×${s.bell.tempo.toFixed(2)}`} onChange={(tempo) => sound.setBell({ tempo })} />
-          <Slider label={t["settings.length"]} value={s.bell.decay} min={0.5} max={2} step={0.05} display={`×${s.bell.decay.toFixed(2)}`} onChange={(decay) => sound.setBell({ decay })} />
-          <Slider label={t["settings.volume"]} value={s.bell.volume} min={0} max={1} step={0.01} display={`${Math.round(s.bell.volume * 100)}%`} onChange={(volume) => sound.setBell({ volume })} />
-          <div className="flex flex-wrap gap-2 pt-1">
-            <button type="button" className="btn btn-brass" onClick={playBell} disabled={playing}>
-              ▶ {t["settings.play"]}
-            </button>
-            <button type="button" className="btn" onClick={sound.resetBell}>
-              {t["settings.reset"]}
-            </button>
-          </div>
-        </Panel>
+      <div className="-mt-6 mb-10 flex justify-end">
+        <button
+          type="button"
+          className="btn"
+          onClick={() => {
+            if (window.confirm(DICT[lang]["settings.resetAll.confirm"])) void resetAllSettings();
+          }}
+        >
+          ⟲ {DICT[lang]["settings.resetAll"]}
+        </button>
+      </div>
 
-        <Panel title="settings.tick" summary="settings.tick.summary">
-          <div>
-            <p className="kicker mb-1.5">{t["settings.style"]}</p>
-            <Segmented options={TICK_STYLES} value={s.tick.style} onChange={(style) => sound.setTick({ style })} />
-          </div>
-          <Slider label={t["settings.pitch"]} value={s.tick.pitch} min={-12} max={12} step={1} display={st(s.tick.pitch)} onChange={(pitch) => sound.setTick({ pitch })} />
-          <Slider label={t["settings.volume"]} value={s.tick.volume} min={0} max={1} step={0.01} display={`${Math.round(s.tick.volume * 100)}%`} onChange={(volume) => sound.setTick({ volume })} />
-          <div className="flex flex-wrap gap-2 pt-1">
-            <button type="button" className="btn btn-brass" onClick={playTick}>
-              ▶ {t["settings.listen"]}
-            </button>
-            <button type="button" className="btn" onClick={sound.resetTick}>
-              {t["settings.reset"]}
-            </button>
-          </div>
-        </Panel>
+      <div role="tabpanel" className="space-y-14">
+        {tab === "display" && <DisplayTab />}
+        {tab === "graphic" && (
+          <>
+            <BgImagePanel />
+            <VignettePanel />
+            <ClockPanel />
+          </>
+        )}
+        {tab === "audio" && <AudioTab />}
+        {tab === "access" && <AccessTab />}
+        {tab === "text" && <TextTab />}
       </div>
 
       <p className="mt-12 pt-3 border-t border-fog text-xs italic text-umber">

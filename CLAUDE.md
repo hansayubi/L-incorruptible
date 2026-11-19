@@ -256,7 +256,9 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - Kata kunci judul "Currently Learning" (`home.learning.lead` + `home.learning.word`, hanya `word` yang jadi tombol)
   → `StudyDeskButton` (`src/components/study/StudyDesk.tsx`) membuka popup (portal ke body): Pomodoro (focus/short/long
   + jumlah ronde + auto-start, bisa diatur), rekap hari ini (sesi & menit fokus), suara fokus brown/white (`src/lib/noise.ts`),
-  daftar tugas. Store di luar React (`src/lib/study-store.ts`, useSyncExternalStore): timer tetap jalan saat popup ditutup /
+  daftar tugas. Store di luar React (`src/lib/study-store.ts`, useSyncExternalStore): timer SEJAJAR dengan jam utama — tidak punya interval sendiri,
+  ikut `onServerSecond()` (server-time.ts); Start/fase baru dimulai di pergantian detik server terdekat (`alignedEnd`), sisa dibulatkan ke
+  detik penuh → angka & detak Pomodoro berganti bersamaan dengan jam masthead/jam dinding. Timer tetap jalan saat popup ditutup /
   pindah halaman, sisa waktu tampil di samping tombol. Detak tiap detik → `tick()` (bisa dimatikan: `settings.ticking`).
   Pergantian sesi → `ding("break")` 3 dentang (fokus selesai) / `ding("focus")` 2 dentang (istirahat selesai), chime.ts.
   Data di localStorage (`study-*`).
@@ -279,15 +281,20 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - App.tsx membungkus <main> + Footer dalam `.page-sheet` (max-w-6xl): garis tipis hitam + bayangan 10% di sisi kiri/kanan
   (globals.css), disembunyikan di layar < 74rem. Lebar/padding kolom ada di wrapper ini, bukan di <main>.
 
-## Big Ben (hiasan pojok kanan bawah)
-- `src/components/BigBen.tsx` (w-28/lg:w-32, dipasang di App.tsx, layar md ke atas, `data-snapshot-skip`, tidak ikut dicetak): Menara Elizabeth SVG,
-  jarum jam/menit/detik dari `useServerNow()` + `wibParts()` (WIB). Menit 00 (toleransi 5 dtk, sekali per jam) → `ringHour()`.
+## Jam dinding & ornamen latar (pengganti menara Big Ben)
+- `src/components/BackgroundClock.tsx` (dipasang di App.tsx sebelum Navbar): `fixed inset-0 z-0` (DI BAWAH lembar koran; `.page-sheet` berlatar paper 78% transparan supaya jam tampak samar di belakang teks), pointer-events none,
+  `data-snapshot-skip`, tidak dicetak. Jam dinding besar seukuran layar (`.bg-clock-face`: min(96vw, 100vh − 4.5rem)) di belakang
+  lembar koran: angka Romawi (IIII), cincin menit 60 garis, SEMUA berwarna brass #775735 opacity 100% (jam + ornamen), jarum antik (jam = sulur hati, menit = tetesan Breguet, detik tipis + bobot), 6 roda gigi
+  (`GEARS`: 2 terbesar = jam, 2 sedang = menit, 2 kecil = detik; berputar dengan KECEPATAN jarumnya (`HAND_RATE`),
+  roda pertama tiap pasang searah & sama sudut dengan jarumnya, roda kedua cermin berlawanan arah; tidak berkait, celah ≥ 6 satuan;
+  sudut tak dibatasi 0–360 (dihitung dari saat halaman dibuka), melangkah tiap detik, transisi 0,28 dtk berpantul) di dalam piringan, dari
+  `useServerNow()` + `wibParts()` (WIB). Bingkai luar (`OuterFrame`: pita garis halus 240 garis, manik-manik, 6 jambul sulur `Crest` di 0/60/…/300°, digambar di LUAR viewBox
+  dengan `overflow-visible` → ukuran piringan tetap; ikut warna `--clock-face`). Ornamen sulur di 4 sudut latar (SVG gambar sendiri — JANGAN pakai aset Freepik dll.).
+- Menit 00 (toleransi 5 dtk, sekali per jam) → `ringHour()` (chime.ts). Matikan lonceng: Settings → Bel Jam (checkbox, `bigben-store`
+  "muted"). Klik jam WIB di masthead (`LiveClock`) = sembunyikan/tampilkan jam dinding (`bigben-store` "hidden"; ornamen tetap).
 - `src/lib/chime.ts`: Web Audio, tanpa file. Suara JAM PENDULUM (permintaan user): Westminster frasa 2–5 pada chime rods
   (G♯5 F♯5 E5 B4, parsial batang 1·2,76·5,40, gema pendek) + gong spiral C3 sebanyak jam (1–12, jeda 1,7 dtk) + klik palu.
   Audio baru diizinkan setelah interaksi pertama pengunjung (`unlockAudio` di pointerdown/keydown) — tanpa itu dilewati diam-diam.
-- Klik menara = mute/unmute. Tombol × = sembunyikan menara saja (lonceng TETAP berbunyi kecuali di-mute). Klik jam WIB di masthead (`LiveClock`, kini tombol)
-  = tampilkan/sembunyikan lagi. Keduanya di `src/lib/bigben-store.ts` (localStorage `bigben-muted` / `bigben-hidden`,
-  useSyncExternalStore, snapshot server = false → aman untuk hidrasi).
 
 ## Media sosial (halaman Contact) & Tampilan (Settings)
 - `contact.socials` di cv.json (platform, label, handle, url) → kolom "Social Media" di bawah "Open To" (ContactPage.tsx),
@@ -296,13 +303,51 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - Panel "Display/Tampilan" di /settings (paling atas): `src/lib/display-settings.ts` (localStorage `display-settings`,
   useSyncExternalStore, snapshot server "color") → `<html data-display>`: `color` | `mono-media` (img/svg/video/canvas
   grayscale, logo sosial ikut warna teks) | `mono-all` (filter di <html>). CSS di globals.css sebelum @media print.
+  Slider "Kepekatan kertas" (`opacity` 0,3–1, bawaan 0,78) → CSS var `--sheet-alpha` di <html> → latar `.page-sheet` (color-mix paper); rendah = jam latar tembus di belakang teks.
+
+## Navbar: ikon mata & roda gigi
+- `src/components/NavIcons.tsx` (di Navbar sebelum LangSwitcher): ikon MATA = mode "lihat latar saja" (`src/lib/bare-store.ts`, tidak
+  disimpan; `<html data-bare>` → `.page-sheet` & `.page-scrollbar` visibility hidden, navbar tetap; Escape = keluar) dan RODA GIGI
+  klasik = tautan /settings (dulu di Footer, kini dihapus dari sana).
+
+## Jam Dinding di Settings
+- Panel "Jam Dinding" (setelah Display): warna Piringan & roda gigi / Jarum jam / Jarum menit / Jarum detik (`src/lib/clock-settings.ts`,
+  localStorage `clock-settings`, CSS var `--clock-face|hour|minute|second` di <html>, bawaan brass; nilai lama `hands` → ketiga jarum;
+  poros tengah ikut warna jarum detik). Pemilih: `ClockColorPicker.tsx` = palet universal
+  digulir ke samping (baris palet website, abu-abu, 24 rona × 7 terang) + kolom hex (#rgb/#rrggbb) + input color bawaan.
+  Ornamen sudut TIDAK ikut (tetap brass).
+- Sakelar on/off (komponen `Toggle` di SettingsPage, tuas kuningan role=switch): Display → ornamen sudut (`ornaments`), Jam Dinding →
+  tampilkan jam (`bigben-store` hidden, sama dengan klik jam masthead) & bingkai ornamen (`frame`). `ornaments`/`frame` di display-settings.ts.
+- Detak jam tiap detik: `clockTick` di sound-settings (bawaan MATI; gaya = TICK_STYLES, pitch, volume) → `clockTick()` chime.ts dipanggil
+  BackgroundClock tiap detik. Dentang menit 00 = panel Bel Jam (gaya pendulum/menara/kotak musik).
+
+## Settings: 5 tab (`SettingsPage.tsx`, tab aktif di hash URL #display/#graphic/#audio/#access/#text)
+- **Display**: mode warna (berwarna · B&W media · B&W seluruh · Sepia seluruh `sepia-all`), kepekatan kertas, ornamen sudut.
+- **Grafis**: Gambar Latar (`src/lib/bg-image.ts` = IndexedDB "lincorruptible/files/bg-image", diperkecil ≤2560 px WebP di browser,
+  TIDAK pernah diunggah) + `graphic-settings.ts` (tampil, opacity, blur, fit cover/contain/tile, filter none/sepia/bw/warm/cool/faded);
+  Vignette global (on, kekuatan, jangkauan); Jam Dinding (tampil, bingkai, warna).
+  Lapisan (`BackgroundLayers.tsx`): warna dasar body → `BackgroundImage` (fixed z-0, sebelum BackgroundClock; opacity menyatu ke warna
+  dasar) → jam & ornamen → lembar koran → `Vignette` (fixed z-70, di atas navbar, pointer-events none).
+- **Audio**: Detak Jam Dinding, Bel Jam, Detik Pomodoro. **Aksesibilitas** (`access-settings.ts` → html data-reduce-motion /
+  data-contrast / data-underline). **Ukuran Teks**: `--text-scale` (0,8–1,5) → `html { font-size }` (semua rem ikut).
+- BAWAAN = pengaturan pilihan user (diambil dari profil jendela aplikasi, 19 Nov 2026): kertas 97%, ornamen sudut MATI, bingkai jam
+  nyala; warna jam `CLOCK_DEFAULTS` (#605548 / jam #6f5c49 / menit #433628 / detik #271f16); bel menara pitch +9 tempo 0,6 gema ×2
+  vol 130% reverb 100%; detik Pomodoro click 97%; detak jam dinding NYALA click pitch −12 vol 110% reverb 85% echo 18%; vignette nyala
+  36% jangkauan 7%; teks 100%. Tombol "Kembalikan semua ke bawaan" (`resetAllSettings()`, `src/lib/reset-settings.ts`, konfirmasi;
+  juga menghapus gambar latar). Mengubah bawaan = ubah konstanta bawaan di tiap store, bukan di sini.
+- Store baru memakai `prefStore()` (`src/lib/pref-store.ts`). Sakelar = `Toggle` (label On/Off ikut bahasa: settings.on/off).
 
 ## Pengaturan suara (`/settings`)
 - `src/pages/SettingsPage.tsx` (tautan di Footer, di samping Timeline). Per pengunjung, localStorage `sound-settings`
   (`src/lib/sound-settings.ts`: `useSoundSettings()`, `getSoundSettings()` untuk kode non-React, `sound.setBell/setTick/reset*`).
-- Bel jam (Big Ben): gaya `pendulum` (bawaan: chime rods + gong spiral + klik palu) | `tower` (lonceng menara) | `musicbox`;
+- Bel jam (jam dinding latar): sakelar nyala/mati (`bigben-store` muted); gaya `pendulum` (bawaan: chime rods + gong spiral + klik palu) | `tower` (lonceng menara) | `musicbox`;
   melodi Westminster on/off; pitch (semiton ±12), tempo (×0,6–1,6), panjang gema (×0,5–2), volume. Preset di `PRESETS` (chime.ts).
 - Detik Pomodoro: `desk` (bawaan) | `pendulum` (tok kayu) | `click` (mekanis) | `soft`; pitch & volume. `previewTicks()` = 4 detak.
+- Volume bel/detik 0–200% (slider max 2). Semua keluaran lewat `bus()` = DynamicsCompressor sebagai limiter (−2 dB, rasio 20)
+  → keras tanpa clipping; detak diberi penguat dasar ×2,5. `ding()` Pomodoro tidak lewat bus.
+- Reverb & echo (0–100%) untuk bel, detik Pomodoro, detik jam dinding (`Fx` di sound-settings): rantai efek per jenis di chime.ts
+  (`fxChain`: kering + Convolver dengan impuls ruangan buatan 2,8 dtk + Delay berumpan balik → master → limiter). Bawaan 0.
+- Contoh bel di Settings: tombol Putar berganti jadi Hentikan selama berbunyi → `stopBell()` (chime.ts, meredam semua `activeBells`).
 - chime.ts membaca pengaturan SETIAP kali berbunyi (tanpa muat ulang). Tombol Putar pakai `ensureAudio()` (menunggu resume).
   `ding()` (bel pergantian sesi Pomodoro) tidak ikut pengaturan.
 

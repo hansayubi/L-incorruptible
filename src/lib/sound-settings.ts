@@ -18,19 +18,31 @@ export type SoundSettings = {
     tempo: number;
     /** pengali panjang gema (0,5 … 2) */
     decay: number;
-    /** 0 … 1 */
+    /** 0 … 2 (100% = normal, sampai 200%) */
     volume: number;
-  };
+  } & Fx;
   tick: {
     style: TickStyle;
     pitch: number;
     volume: number;
-  };
+  } & Fx;
+  /** detak jam dinding latar tiap detik (bawaan NYALA; tetap baru terdengar setelah pengunjung berinteraksi) */
+  clockTick: {
+    enabled: boolean;
+    style: TickStyle;
+    pitch: number;
+    volume: number;
+  } & Fx;
 };
 
+/** Efek ruang: reverb (gaung ruangan) & echo (pantulan berulang), masing-masing 0 … 1. */
+export type Fx = { reverb: number; echo: number };
+
 export const DEFAULT_SOUND: SoundSettings = {
-  bell: { style: "pendulum", melody: true, pitch: 0, tempo: 1, decay: 1, volume: 0.8 },
-  tick: { style: "desk", pitch: 0, volume: 0.7 },
+  // bawaan = pengaturan pilihan pemilik situs
+  bell: { style: "tower", melody: true, pitch: 9, tempo: 0.6, decay: 2, volume: 1.3, reverb: 1, echo: 0 },
+  tick: { style: "click", pitch: 0, volume: 0.97, reverb: 0, echo: 0 },
+  clockTick: { enabled: true, style: "click", pitch: -12, volume: 1.1, reverb: 0.85, echo: 0.18 },
 };
 
 const KEY = "sound-settings";
@@ -42,7 +54,11 @@ function read(): SoundSettings {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? "null");
     cache = raw
-      ? { bell: { ...DEFAULT_SOUND.bell, ...raw.bell }, tick: { ...DEFAULT_SOUND.tick, ...raw.tick } }
+      ? {
+          bell: { ...DEFAULT_SOUND.bell, ...raw.bell },
+          tick: { ...DEFAULT_SOUND.tick, ...raw.tick },
+          clockTick: { ...DEFAULT_SOUND.clockTick, ...raw.clockTick },
+        }
       : DEFAULT_SOUND;
   } catch {
     cache = DEFAULT_SOUND;
@@ -79,6 +95,16 @@ export const sound = {
   },
   resetTick() {
     write({ ...read(), tick: DEFAULT_SOUND.tick });
+  },
+  setClockTick(patch: Partial<SoundSettings["clockTick"]>) {
+    const s = read();
+    write({ ...s, clockTick: { ...s.clockTick, ...patch } });
+  },
+  resetClockTick() {
+    write({ ...read(), clockTick: DEFAULT_SOUND.clockTick });
+  },
+  resetAll() {
+    write(DEFAULT_SOUND);
   },
 };
 
