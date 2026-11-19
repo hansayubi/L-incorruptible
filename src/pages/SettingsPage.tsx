@@ -9,10 +9,14 @@ import { ensureAudio, previewClockTicks, previewTicks, ringHour, stopBell } from
 import { resetClockColors, setClockColor, useClockColors, type ClockPart } from "@/lib/clock-settings";
 import {
   SHEET_OPACITY,
+  setCardOpacity,
+  setCardsHidden,
   setClockFrame,
   setDisplayMode,
   setOrnaments,
   setSheetOpacity,
+  useCardOpacity,
+  useCardsHidden,
   useClockFrame,
   useDisplayMode,
   useOrnaments,
@@ -22,6 +26,7 @@ import {
 import { FILTER_CSS, graphic, type BgFilter, type BgFit } from "@/lib/graphic-settings";
 import { DICT, type DictKey } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
+import { INK_DEFAULT, PAPER_DEFAULT, paperPrefs, type PaperPart } from "@/lib/paper-settings";
 import { resetAllSettings } from "@/lib/reset-settings";
 import { sound, useSoundSettings, type BellStyle, type TickStyle } from "@/lib/sound-settings";
 
@@ -57,6 +62,12 @@ const CLOCK_PARTS: { v: ClockPart; key: DictKey }[] = [
   { v: "hour", key: "settings.clock.hour" },
   { v: "minute", key: "settings.clock.minute" },
   { v: "second", key: "settings.clock.second" },
+];
+
+const PAPER_PARTS: { v: PaperPart; key: DictKey }[] = [
+  { v: "paper", key: "settings.paper.paper" },
+  { v: "card", key: "settings.paper.card" },
+  { v: "ink", key: "settings.paper.ink" },
 ];
 
 const BG_FIT_OPTS: { v: BgFit; key: DictKey }[] = [
@@ -230,8 +241,15 @@ function DisplayTab() {
   const t = DICT[lang];
   const display = useDisplayMode();
   const sheetOpacity = useSheetOpacity();
+  const cardOpacity = useCardOpacity();
+  const cardsHidden = useCardsHidden();
   const ornaments = useOrnaments();
+  const colors = paperPrefs.use();
+  const [part, setPart] = useState<PaperPart>("paper");
+  // kertas kecil yang belum dipilih = ikut warna kertas utama
+  const fallback = part === "ink" ? INK_DEFAULT : part === "card" ? (colors.paper ?? PAPER_DEFAULT) : PAPER_DEFAULT;
   return (
+    <>
     <Panel title="settings.display" summary="settings.display.summary">
       <div>
         <p className="kicker mb-1.5">{t["settings.display.colour"]}</p>
@@ -253,8 +271,59 @@ function DisplayTab() {
           {t["settings.reset"]}
         </button>
       </div>
+      <div>
+        <Slider
+          label={t["settings.display.cardOpacity"]}
+          value={cardOpacity}
+          min={SHEET_OPACITY.min}
+          max={SHEET_OPACITY.max}
+          step={SHEET_OPACITY.step}
+          display={pc(cardOpacity)}
+          onChange={setCardOpacity}
+        />
+        <p className="mt-1.5 text-sm italic text-umber">{t["settings.display.cardOpacity.note"]}</p>
+        <div className="mt-3">
+          <Toggle label={t["settings.display.cards"]} on={!cardsHidden} onChange={(v) => setCardsHidden(!v)} />
+        </div>
+        <button type="button" className="mt-2 text-xs underline decoration-fog underline-offset-2 hover:text-brass" onClick={() => setCardOpacity(1)}>
+          {t["settings.reset"]}
+        </button>
+      </div>
       <Toggle label={t["settings.display.ornaments"]} note={t["settings.display.ornaments.note"]} on={ornaments} onChange={setOrnaments} />
     </Panel>
+
+    <Panel title="settings.paper" summary="settings.paper.summary">
+      <div>
+        <p className="kicker mb-1.5">{t["settings.clock.colour"]}</p>
+        <Segmented options={PAPER_PARTS} value={part} onChange={setPart} />
+      </div>
+      <ClockColorPicker value={colors[part] ?? fallback} onChange={(hex) => paperPrefs.set({ [part]: hex })} />
+      <div className="flex flex-wrap items-start gap-4">
+        <div className="min-w-[14rem] flex-1 border border-ink/30 p-4" style={{ background: colors.paper ?? PAPER_DEFAULT, color: colors.ink ?? INK_DEFAULT }}>
+          <p className="font-display font-black text-xl">{t["settings.paper.sample.title"]}</p>
+          <p className="text-sm leading-relaxed">{t["settings.text.preview"]}</p>
+        </div>
+        <div
+          className="w-36 border border-ink p-3 shadow-[4px_4px_0_rgb(31_30_24_/_0.15)]"
+          style={{ background: colors.card ?? colors.paper ?? PAPER_DEFAULT, color: colors.ink ?? INK_DEFAULT }}
+        >
+          <p className="border-y-[3px] border-double border-current py-1 text-center font-display font-black leading-tight">{t["settings.paper.card"]}</p>
+          <p className="mt-1.5 text-[0.7rem] italic leading-snug">{t["settings.paper.card.sample"]}</p>
+        </div>
+      </div>
+      {colors.card == null && <p className="text-sm italic text-umber">{t["settings.paper.card.follows"]}</p>}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn" onClick={() => paperPrefs.reset()}>
+          {t["settings.clock.resetColours"]}
+        </button>
+        {part === "card" && colors.card != null && (
+          <button type="button" className="btn" onClick={() => paperPrefs.set({ card: null })}>
+            {t["settings.paper.card.follow"]}
+          </button>
+        )}
+      </div>
+    </Panel>
+    </>
   );
 }
 

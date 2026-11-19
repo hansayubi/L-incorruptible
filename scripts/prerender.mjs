@@ -17,6 +17,7 @@ const ROUTES = [
   { url: "/changelog", file: "changelog/index.html" },
   { url: "/calendar", file: "calendar/index.html" },
   { url: "/settings", file: "settings/index.html" },
+  { url: "/credits", file: "credits/index.html" },
   { url: "/alayyubi-group", file: "alayyubi-group/index.html" },
   { url: "/alayyubi", file: "alayyubi/index.html" },
   { url: "/certificates", file: "certificates/index.html" },

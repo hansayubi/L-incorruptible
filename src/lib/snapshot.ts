@@ -109,11 +109,13 @@ export function captureRoot() {
   const clone = root.cloneNode(true) as HTMLElement;
   clone.querySelectorAll(SKIP).forEach((n) => n.remove());
 
-  // Tinggi yang hilang karena elemen yang dibuang (navbar) ikut dikurangi.
-  const removed = [...root.querySelectorAll<HTMLElement>("[data-snapshot-skip]")].reduce(
-    (sum, el) => sum + el.getBoundingClientRect().height,
-    0,
-  );
+  // Tinggi yang hilang karena elemen yang dibuang ikut dikurangi — HANYA elemen yang memakan ruang di alur halaman
+  // (navbar sticky, baris kecil masthead). Lapisan fixed/absolute (jam dinding, gambar latar, vignette, kartu margin)
+  // tidak menambah tinggi halaman, jadi tidak boleh dikurangi; elemen di dalam elemen lain yang sudah dibuang juga tidak.
+  const removed = [...root.querySelectorAll<HTMLElement>("[data-snapshot-skip]")]
+    .filter((el) => !el.parentElement?.closest("[data-snapshot-skip]"))
+    .filter((el) => !["fixed", "absolute"].includes(getComputedStyle(el).position))
+    .reduce((sum, el) => sum + el.getBoundingClientRect().height, 0);
   // Potong kiri-kanan pas ke kolom konten (<main>, max-w-6xl + padding) → garis koran hampir menempel tepi.
   const fullWidth = document.documentElement.clientWidth;
   const main = root.querySelector("main")?.getBoundingClientRect();

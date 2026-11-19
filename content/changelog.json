@@ -740,5 +740,82 @@
         "shk": "The editor’s own choices are now the paper’s default: a sheet well-nigh solid, a wall clock of umber that ticketh each second, a tower bell with a long-ringing hall, and a gentle vignette. A new button, “Rewind all unto the default”, within the Settings restoreth them at any hour."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 18,
+    "date": "2026-11-19",
+    "headline": {
+      "en": "Credit Where It Is Due",
+      "id": "Kredit bagi yang Berhak",
+      "fr": "À chacun son dû",
+      "ja": "謝辞の頁",
+      "shk": "Honour Where Honour Is Owed"
+    },
+    "items": [
+      {
+        "en": "A new Credits page, opened from the copyright line in the footer, lists every typeface, piece of software, sound, picture and text the paper borrows, with its maker and licence, and notes what the editors made themselves.",
+        "id": "Halaman Kredit baru, dibuka dari baris hak cipta di footer, mencantumkan setiap huruf, perangkat lunak, suara, gambar, dan teks yang dipinjam koran ini beserta pembuat dan lisensinya, serta menandai apa saja yang dibuat sendiri oleh redaksi.",
+        "fr": "Une nouvelle page Crédits, ouverte depuis la ligne de copyright du pied de page, recense chaque police, logiciel, son, image et texte qu’emprunte le journal, avec son auteur et sa licence, et signale ce que la rédaction a fait elle-même.",
+        "ja": "フッターの著作権表示から開く「クレジット」ページを新設した。本紙が借りている書体、ソフトウェア、音、画像、文章を作者とライセンスとともに記し、編集部が自ら作ったものも明記している。",
+        "shk": "A new page of Acknowledgements, opened from the line of copyright in the footer, setteth down every letter, engine, sound, picture and writing the paper borroweth, with its maker and licence, and noteth what the editors made themselves."
+      },
+      {
+        "en": "The footer is reduced to the copyright line alone. Certificates joins the menu, printing moves to the slender line above the masthead, and the palette and design credit now live on the Credits page. The Settings gear and the hide-everything eye now sit at the far right of the navigation bar.",
+        "id": "Footer kini hanya berisi baris hak cipta. Sertifikat masuk ke menu, tombol cetak pindah ke baris tipis di atas kepala koran, dan palet serta kredit desain kini ada di halaman Kredit. Roda gigi Pengaturan dan tombol mata (sembunyikan semua) kini berada di pojok paling kanan bilah navigasi.",
+        "fr": "Le pied de page se réduit à la seule ligne de copyright. Certificats rejoint le menu, l’impression passe à la fine ligne au-dessus du titre, et la palette et le crédit de conception figurent désormais sur la page Crédits. L’engrenage des Réglages et l’œil qui masque tout se placent à l’extrême droite de la barre de navigation.",
+        "ja": "フッターを著作権表示の一行だけにした。「証書」はメニューに加え、印刷は題字上の細い行に移し、配色とデザインの表記はクレジットページに置いた。設定の歯車と、すべてを隠す目のボタンは、ナビゲーションバーの右端に移した。",
+        "shk": "The footer is brought down to the line of copyright alone. Certificates joineth the menu, the printing removeth to the slender line above the masthead, and the palette and the credit of design now dwell upon the page of Acknowledgements. The gear of Settings and the eye that hideth all now sit at the far right of the bar of navigation."
+      },
+      {
+        "en": "Settings → Display gains a second opacity slider for the small papers in the front-page margin.",
+        "id": "Pengaturan → Tampilan mendapat slider opacity kedua untuk kertas-kertas kecil di margin halaman depan.",
+        "fr": "Réglages → Affichage gagne un second curseur d’opacité pour les petits papiers de la marge de la une.",
+        "ja": "設定の「表示」に、一面余白の小さな紙のための二つ目の不透明度スライダーを加えた。",
+        "shk": "Settings → Display gaineth a second slider of opacity for the lesser papers in the margin of the front page."
+      },
+      {
+        "en": "A slender line above the masthead now holds a button to hide or show the small papers in the margin, and another to print the page.",
+        "id": "Baris tipis di atas kepala koran kini berisi tombol untuk menyembunyikan atau menampilkan kertas kecil di margin, serta tombol untuk mencetak halaman.",
+        "fr": "Une fine ligne au-dessus du titre porte désormais un bouton pour masquer ou afficher les petits papiers de la marge, et un autre pour imprimer la page.",
+        "ja": "題字の上に細い行を設け、余白の小さな紙を隠す・表示するボタンと、ページを印刷するボタンを置いた。",
+        "shk": "A slender line above the masthead now beareth a button to hide or show the lesser papers of the margin, and another to print the page."
+      },
+      {
+        "en": "Print the Newspaper once again captures the whole paper from masthead to footer; since the last edition it had been cutting the picture short.",
+        "id": "Cetak Surat Kabar kembali memotret seluruh koran dari kepala hingga kaki halaman; sejak edisi lalu gambarnya sempat terpotong.",
+        "fr": "« Imprimer le journal » capture de nouveau tout le journal, du titre au pied de page ; depuis la dernière édition, l’image était tronquée.",
+        "ja": "「新聞を印刷」が再び題字からフッターまで紙面全体を写すようになった。前号以降、画像が途中で切れていた。",
+        "shk": "Print the Newspaper once more taketh the whole paper from masthead to foot; since the last edition it had cut the picture short."
+      },
+      {
+        "en": "Settings → Display lets each reader choose the colour of the main paper, of the small papers in the margin and of the writing, from a scrolling palette or by hex code.",
+        "id": "Pengaturan → Tampilan memungkinkan tiap pembaca memilih warna kertas utama, kertas kecil di margin, dan tulisan, dari palet yang digulir atau lewat kode hex.",
+        "fr": "Réglages → Affichage permet à chaque lecteur de choisir la couleur du papier principal, des petits papiers de la marge et de l’écriture, depuis une palette défilante ou par code hex.",
+        "ja": "設定の「表示」で、メインの紙、余白の小さな紙、文字の色を、スクロールするパレットまたは16進コードで自由に選べるようにした。",
+        "shk": "Settings → Display letteth each reader choose the colour of the main paper, of the lesser papers in the margin, and of the writing, from a palette that scrolleth or by hex code."
+      },
+      {
+        "en": "The Almanac now has two calendars: the Gregorian and the Hijri (التَّقْوِيم الهِجْرِي), written in Arabic, with every Islamic holy day marked, from the New Year to the two Eids, and dated to Indonesia’s official reckoning where it is already set.",
+        "id": "The Almanac kini memiliki dua kalender: Masehi dan Hijriah (التَّقْوِيم الهِجْرِي) berbahasa Arab, lengkap dengan semua hari besar Islam dari Tahun Baru Islam hingga kedua hari raya, dan mengikuti penetapan resmi Indonesia bila sudah ada.",
+        "fr": "L’Almanach compte désormais deux calendriers : le grégorien et l’hégirien (التَّقْوِيم الهِجْرِي), en arabe, où chaque jour saint de l’islam est marqué, du Nouvel An aux deux Aïds, selon les dates officielles indonésiennes lorsqu’elles sont fixées.",
+        "ja": "「アルマナック」に西暦とヒジュラ暦（التَّقْوِيم الهِجْرِي）の二つの暦を設けた。ヒジュラ暦はアラビア語で、イスラム新年から二つのイードまですべての祝祭日を記し、インドネシアの公式日付が定まっていればそれに従う。",
+        "shk": "The Almanac hath now two calendars: the Gregorian and the Hijri (التَّقْوِيم الهِجْرِي), writ in Arabic, with every holy day of Islam marked, from the New Year unto the two Eids, after Indonesia’s official reckoning where it be already set."
+      },
+      {
+        "en": "The Announcements letter gains an Islamic Days column with live countdowns to Ramadan, Eid al-Fitr and Eid al-Adha, however far away, and the other holy days of the coming weeks. As a Hijri day begins at sunset, each countdown runs to maghrib in Cianjur on the evening before, and the letter shows today’s maghrib time.",
+        "id": "Surat Pengumuman mendapat rubrik Hari Besar Islam dengan hitung mundur langsung menuju Ramadan, Idul Fitri, dan Idul Adha, sejauh apa pun, serta hari besar lain dalam beberapa minggu ke depan. Karena hari Hijriah dimulai saat matahari terbenam, hitung mundur menuju waktu maghrib Cianjur pada malam sebelumnya, dan waktu maghrib hari ini ikut ditampilkan.",
+        "fr": "La lettre d’annonces gagne une rubrique Jours islamiques, avec des comptes à rebours en direct vers le Ramadan, l’Aïd al-Fitr et l’Aïd al-Adha, si lointains soient-ils, et les autres jours saints des semaines à venir. Le jour hégirien commençant au coucher du soleil, chaque compte à rebours va jusqu’au maghrib de Cianjur la veille au soir, et l’heure du maghrib du jour est affichée.",
+        "ja": "「お知らせ」に「イスラムの祝祭日」の欄を加えた。ラマダーン、イード・アル＝フィトル、イード・アル＝アドハーまでの時間を、どれほど先でも刻々と数え、今後数週間の他の祝祭日も示す。ヒジュラ暦の一日は日没に始まるため、カウントダウンは前日夕方のチアンジュールのマグリブまでとし、本日のマグリブの時刻も示す。",
+        "shk": "The letter of Proclamations gaineth a column of the Holy Days of Islam, with live reckonings unto Ramadan, Eid al-Fitr and Eid al-Adha, however far they lie, and the other holy days of the weeks to come. As a Hijri day beginneth at sunset, each reckoning runneth to maghrib at Cianjur on the eve before, and this day’s maghrib is shown."
+      },
+      {
+        "en": "A third small paper in the front-page margin now gives today’s prayer times for Cianjur, from Imsak to Isha, with the next prayer and a live countdown; on Fridays Dhuhr becomes Jumu‘ah.",
+        "id": "Kertas kecil ketiga di margin halaman depan kini memuat waktu sholat hari ini untuk Cianjur, dari Imsak hingga Isya, lengkap dengan sholat berikutnya dan hitung mundur langsung; pada hari Jumat, Dzuhur menjadi Jumat.",
+        "fr": "Un troisième petit papier dans la marge de la une donne désormais les heures de prière du jour à Cianjur, de l’Imsak à l’Icha, avec la prochaine prière et un compte à rebours en direct ; le vendredi, le Dhuhr devient la Joumou‘a.",
+        "ja": "一面の余白に三枚目の小さな紙を加え、チアンジュールの本日の礼拝時刻（イムサークからイシャーまで）と、次の礼拝および刻々のカウントダウンを示す。金曜日はズフルがジュムアとなる。",
+        "shk": "A third lesser paper in the margin of the front page now giveth this day’s hours of prayer for Cianjur, from Imsak unto Isha, with the prayer next and a live reckoning; upon Fridays the Dhuhr becometh Jumu‘ah."
+      }
+    ]
   }
 ]

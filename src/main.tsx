@@ -17,7 +17,10 @@ import "@fontsource/old-standard-tt/700.css";
 import "@fontsource/mrs-saint-delafield/400.css";
 // Huruf Jepang (Mincho). Dipecah per unicode-range: browser hanya mengunduh bagian yang dipakai.
 import "@fontsource/noto-serif-jp/400.css";
-import "@fontsource/noto-serif-jp/700.css"; // judul tebal (font-black) memakai 700 — 900 sengaja tidak dimuat agar CSS tetap ringan
+import "@fontsource/noto-serif-jp/700.css";
+// Huruf Arab (kalender Hijriah, hari besar Islam): Amiri, hanya potongan unicode-range Arab
+import "@fontsource/amiri/arabic-400.css";
+import "@fontsource/amiri/arabic-700.css"; // judul tebal (font-black) memakai 700 — 900 sengaja tidak dimuat agar CSS tetap ringan
 import "./styles/globals.css";
 
 const container = document.getElementById("root")!;

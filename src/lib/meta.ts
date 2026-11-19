@@ -25,6 +25,7 @@ const TITLES: Record<string, string | undefined> = {
   "/changelog": "Edition Notes",
   "/calendar": "Calendar",
   "/settings": "Settings",
+  "/credits": "Credits",
   "/alayyubi-group": "Alayyubi Group",
   "/alayyubi": "Alayyubi",
   "/certificates": "Certificates",

@@ -7,6 +7,8 @@
   --font-playfair: "Playfair Display", "Noto Serif JP";
   --font-oldstandard: "Old Standard TT", "Noto Serif JP";
   --font-handwriting: "Mrs Saint Delafield";
+  /* Huruf Arab (kalender Hijriah): Amiri — naskhi klasik; angka/teks Latin di dalamnya jatuh ke Old Standard TT */
+  --font-amiri: "Amiri", "Old Standard TT", serif;
 }
 
 /* Bahasa Jepang: huruf kanji/kana tidak punya bentuk miring — jangan dimiringkan paksa. */
@@ -17,7 +19,7 @@ html:lang(ja) i {
 }
 
 /* Palet: klasik abad 20 — era Victoria & revolusi industri */
-@theme inline {
+@theme {
   --color-paper: #f5eedc; /* kertas koran: krem sepia terang */
   --color-parchment: #ebdfc4; /* latar di luar lembar koran: sepia sedikit lebih tua */
   --color-fog: #d6cab2;
@@ -28,11 +30,15 @@ html:lang(ja) i {
   --color-umber: #544b3d;
   --color-moss: #454d32; /* navbar */
   --color-gold: #d4a72c; /* bintang "tahun penuh pencapaian" di timeline */
-
+}
+/* Warna di atas BUKAN inline: utilitas (bg-paper, text-ink, …) memakai var() sehingga warna kertas & tulisan bisa diganti
+   pengunjung di Settings (src/lib/paper-settings.ts). Font di bawah tetap inline karena merujuk var lain. */
+@theme inline {
   --font-masthead: var(--font-unifraktur);
   --font-display: var(--font-playfair);
   --font-serif: var(--font-oldstandard);
   --font-script: var(--font-handwriting);
+  --font-arabic: var(--font-amiri);
 }
 
 html {
@@ -253,6 +259,14 @@ html::-webkit-scrollbar {
 .bg-ornaments {
   opacity: 1;
 }
+/* Kertas kecil di margin halaman depan (LatestPublications.tsx): kepekatan diatur di Settings → Display (--card-alpha). */
+.paper-card {
+  background-color: color-mix(in srgb, var(--card-color, var(--color-paper)) var(--card-alpha, 100%), transparent);
+}
+html[data-contrast] .paper-card {
+  background-color: var(--card-color, var(--color-paper));
+}
+
 /* Ukuran teks (Settings → Ukuran Teks, access-settings.ts): font-size akar → semua ukuran rem ikut berskala. */
 html {
   font-size: calc(100% * var(--text-scale, 1));

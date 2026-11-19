@@ -1,0 +1,543 @@
+{
+  "intro": {
+    "en": "Every typeface, piece of software, sound, picture and text this paper borrows is listed below with its maker and licence. Whatever is not listed was made by the editorial desk itself.",
+    "id": "Setiap huruf, perangkat lunak, suara, gambar, dan teks yang dipinjam koran ini dicantumkan di bawah beserta pembuat dan lisensinya. Apa pun yang tidak tercantum dibuat sendiri oleh redaksi.",
+    "fr": "Chaque police, logiciel, son, image et texte que ce journal emprunte figure ci-dessous avec son auteur et sa licence. Tout ce qui n’y figure pas a été fait par la rédaction elle-même.",
+    "ja": "本紙が借りている書体、ソフトウェア、音、画像、文章は、作者とライセンスとともに以下に記す。記載のないものはすべて編集部が自ら作ったものである。",
+    "shk": "Every letter, engine, sound, picture and writing this paper borroweth is set down below with its maker and licence. Whatsoever is not set down was made by the editors themselves."
+  },
+  "sections": [
+    {
+      "heading": {
+        "en": "Typefaces",
+        "id": "Huruf",
+        "fr": "Polices",
+        "ja": "書体",
+        "shk": "Letters"
+      },
+      "entries": [
+        {
+          "name": "UnifrakturMaguntia",
+          "by": "j. “mach” wust",
+          "license": "SIL Open Font License 1.1",
+          "href": "https://fonts.google.com/specimen/UnifrakturMaguntia",
+          "note": {
+            "en": "The blackletter of the masthead.",
+            "id": "Huruf gotik pada kepala koran.",
+            "fr": "La gothique du titre.",
+            "ja": "題字のブラックレター。",
+            "shk": "The blackletter of the masthead."
+          }
+        },
+        {
+          "name": "Playfair Display",
+          "by": "Claus Eggers Sørensen",
+          "license": "SIL Open Font License 1.1",
+          "href": "https://fonts.google.com/specimen/Playfair+Display",
+          "note": {
+            "en": "Headlines and clock numerals.",
+            "id": "Judul dan angka jam.",
+            "fr": "Titres et chiffres de l’horloge.",
+            "ja": "見出しと時計の数字。",
+            "shk": "Headlines and the numerals of the clock."
+          }
+        },
+        {
+          "name": "Old Standard TT",
+          "by": "Alexey Kryukov",
+          "license": "SIL Open Font License 1.1",
+          "href": "https://fonts.google.com/specimen/Old+Standard+TT",
+          "note": {
+            "en": "Body text.",
+            "id": "Teks isi.",
+            "fr": "Texte courant.",
+            "ja": "本文。",
+            "shk": "The body of the text."
+          }
+        },
+        {
+          "name": "Mrs Saint Delafield",
+          "by": "Alejandro Paul (Sudtipos)",
+          "license": "SIL Open Font License 1.1",
+          "href": "https://fonts.google.com/specimen/Mrs+Saint+Delafield",
+          "note": {
+            "en": "The handwritten family name.",
+            "id": "Nama keluarga bergaya tulisan tangan.",
+            "fr": "Le nom de famille manuscrit.",
+            "ja": "手書き風の家名。",
+            "shk": "The family name in a fair hand."
+          }
+        },
+        {
+          "name": "Noto Serif JP",
+          "by": "Google & Adobe",
+          "license": "SIL Open Font License 1.1",
+          "href": "https://fonts.google.com/noto/specimen/Noto+Serif+JP",
+          "note": {
+            "en": "Japanese letters.",
+            "id": "Huruf Jepang.",
+            "fr": "Caractères japonais.",
+            "ja": "日本語の文字。",
+            "shk": "The letters of Japan."
+          }
+        },
+        {
+          "name": "Amiri",
+          "by": "Khaled Hosny",
+          "license": "SIL Open Font License 1.1",
+          "href": "https://fonts.google.com/specimen/Amiri",
+          "note": {
+            "en": "Arabic letters of the Hijri calendar.",
+            "id": "Huruf Arab pada kalender Hijriah.",
+            "fr": "Lettres arabes du calendrier hégirien.",
+            "ja": "ヒジュラ暦のアラビア文字。",
+            "shk": "The Arabic letters of the Hijri calendar."
+          }
+        },
+        {
+          "name": "Fontsource",
+          "by": "Fontsource contributors",
+          "license": "MIT",
+          "href": "https://fontsource.org",
+          "note": {
+            "en": "Packages that let the fonts above be served from this site itself.",
+            "id": "Paket yang membuat font di atas dilayani langsung dari situs ini.",
+            "fr": "Paquets qui servent les polices ci-dessus depuis ce site même.",
+            "ja": "上記の書体を本サイトから直接配信するためのパッケージ。",
+            "shk": "The packages that serve the letters above from this very site."
+          }
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Software",
+        "id": "Perangkat Lunak",
+        "fr": "Logiciels",
+        "ja": "ソフトウェア",
+        "shk": "Engines & Instruments"
+      },
+      "entries": [
+        {
+          "name": "React & React DOM",
+          "by": "Meta Platforms",
+          "license": "MIT",
+          "href": "https://react.dev"
+        },
+        {
+          "name": "React Router",
+          "by": "Remix Software / Shopify",
+          "license": "MIT",
+          "href": "https://reactrouter.com"
+        },
+        {
+          "name": "Vite",
+          "by": "VoidZero & Vite contributors",
+          "license": "MIT",
+          "href": "https://vite.dev"
+        },
+        {
+          "name": "Tailwind CSS",
+          "by": "Tailwind Labs",
+          "license": "MIT",
+          "href": "https://tailwindcss.com"
+        },
+        {
+          "name": "TypeScript",
+          "by": "Microsoft",
+          "license": "Apache 2.0",
+          "href": "https://www.typescriptlang.org"
+        },
+        {
+          "name": "PDFKit",
+          "by": "Devon Govett & contributors",
+          "license": "MIT",
+          "href": "https://pdfkit.org",
+          "note": {
+            "en": "Makes the downloadable CVs.",
+            "id": "Membuat CV yang bisa diunduh.",
+            "fr": "Produit les CV téléchargeables.",
+            "ja": "ダウンロード用の履歴書を作成する。",
+            "shk": "Maketh the CVs one may carry away."
+          }
+        },
+        {
+          "name": "Claude Code",
+          "by": "Anthropic",
+          "href": "https://claude.com/claude-code",
+          "note": {
+            "en": "This site was built through AI-assisted development: ideas, design and decisions by Hans, code written together with Claude.",
+            "id": "Situs ini dibangun lewat pengembangan berbantuan AI: ide, desain, dan keputusan dari Hans, kode ditulis bersama Claude.",
+            "fr": "Ce site a été construit par développement assisté par IA : idées, conception et décisions de Hans, code écrit avec Claude.",
+            "ja": "本サイトはAI支援開発で作られた。発想・デザイン・判断はHans、コードはClaudeと共に書いた。",
+            "shk": "This site was builded by craft assisted of AI: the notions, the design and the judgements Hans’s, the code writ together with Claude."
+          }
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Sounds",
+        "id": "Suara",
+        "fr": "Sons",
+        "ja": "音",
+        "shk": "Sounds"
+      },
+      "entries": [
+        {
+          "name": {
+            "en": "Hour bell, ticks, session bells & focus noise",
+            "id": "Bel jam, detak, bel sesi & derau fokus",
+            "fr": "Cloche des heures, tic-tac, cloches de séance et bruit de concentration",
+            "ja": "時の鐘・刻む音・セッションの鐘・集中用ノイズ",
+            "shk": "The bell of the hours, the ticks, the bells of the sessions & the noise of study"
+          },
+          "by": {
+            "en": "The editorial desk",
+            "id": "Redaksi",
+            "fr": "La rédaction",
+            "ja": "編集部",
+            "shk": "The editors"
+          },
+          "license": {
+            "en": "Made for this site",
+            "id": "Dibuat untuk situs ini",
+            "fr": "Créés pour ce site",
+            "ja": "本サイトのために制作",
+            "shk": "Made for this site"
+          },
+          "note": {
+            "en": "No recordings are used: every bell, tick, echo and room reverb is synthesised live in your browser with the Web Audio API.",
+            "id": "Tidak memakai rekaman apa pun: setiap bel, detak, echo, dan gaung ruangan disintesis langsung di browser kamu dengan Web Audio API.",
+            "fr": "Aucun enregistrement : chaque cloche, tic-tac, écho et réverbération est synthétisé en direct dans votre navigateur avec la Web Audio API.",
+            "ja": "録音は一切使っていない。鐘、刻む音、エコー、残響はすべてWeb Audio APIでブラウザ内に合成している。",
+            "shk": "No recordings are used: each bell, tick, echo and reverberation is wrought live within thy browser by the Web Audio API."
+          }
+        },
+        {
+          "name": {
+            "en": "Westminster Quarters",
+            "id": "Westminster Quarters",
+            "fr": "Carillon de Westminster",
+            "ja": "ウェストミンスターの鐘",
+            "shk": "The Westminster Quarters"
+          },
+          "by": {
+            "en": "Traditional, attributed to William Crotch (1793)",
+            "id": "Tradisional, dikaitkan dengan William Crotch (1793)",
+            "fr": "Traditionnel, attribué à William Crotch (1793)",
+            "ja": "伝承曲（ウィリアム・クロッチ作とされる、1793年）",
+            "shk": "Traditional, ascribed to William Crotch (1793)"
+          },
+          "license": {
+            "en": "Public domain",
+            "id": "Domain publik",
+            "fr": "Domaine public",
+            "ja": "パブリックドメイン",
+            "shk": "Public domain"
+          },
+          "note": {
+            "en": "The melody played before the hour strikes.",
+            "id": "Melodi yang dimainkan sebelum dentang jam.",
+            "fr": "La mélodie jouée avant que l’heure ne sonne.",
+            "ja": "時を打つ前に鳴る旋律。",
+            "shk": "The air played ere the hour striketh."
+          }
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Music on the Gramophone",
+        "id": "Musik di Gramofon",
+        "fr": "Musique du gramophone",
+        "ja": "蓄音機の音楽",
+        "shk": "Music of the Gramophone"
+      },
+      "pending": true,
+      "entries": [
+        {
+          "name": "Dark Dream (Piano)",
+          "note": {
+            "en": "Source and licence being recorded.",
+            "id": "Sumber dan lisensi sedang dicatat.",
+            "fr": "Source et licence en cours de relevé.",
+            "ja": "出典とライセンスを確認中。",
+            "shk": "Its source and licence are being set down."
+          }
+        },
+        {
+          "name": "Feel (Piano)",
+          "note": {
+            "en": "Source and licence being recorded.",
+            "id": "Sumber dan lisensi sedang dicatat.",
+            "fr": "Source et licence en cours de relevé.",
+            "ja": "出典とライセンスを確認中。",
+            "shk": "Its source and licence are being set down."
+          }
+        },
+        {
+          "name": "Quixotic (Piano)",
+          "by": {
+            "en": "From the soundtrack of Lies of P (NEOWIZ)",
+            "id": "Dari soundtrack Lies of P (NEOWIZ)",
+            "fr": "Tirée de la bande originale de Lies of P (NEOWIZ)",
+            "ja": "『Lies of P』（NEOWIZ）サウンドトラックより",
+            "shk": "From the music of Lies of P (NEOWIZ)"
+          },
+          "note": {
+            "en": "Piano arrangement; arranger and licence being recorded.",
+            "id": "Aransemen piano; penata musik dan lisensi sedang dicatat.",
+            "fr": "Arrangement pour piano ; arrangeur et licence en cours de relevé.",
+            "ja": "ピアノ編曲。編曲者とライセンスを確認中。",
+            "shk": "Set for the piano; its arranger and licence are being set down."
+          }
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Graphics & Pictures",
+        "id": "Grafis & Gambar",
+        "fr": "Graphismes et images",
+        "ja": "グラフィックと画像",
+        "shk": "Graphics & Pictures"
+      },
+      "entries": [
+        {
+          "name": {
+            "en": "Wall clock, hands, gears, frame & corner ornaments",
+            "id": "Jam dinding, jarum, roda gigi, bingkai & ornamen sudut",
+            "fr": "Horloge murale, aiguilles, engrenages, cadre et ornements d’angle",
+            "ja": "掛け時計・針・歯車・装飾枠・四隅の飾り",
+            "shk": "The wall clock, its hands, gears, frame & the ornaments of the corners"
+          },
+          "by": {
+            "en": "The editorial desk",
+            "id": "Redaksi",
+            "fr": "La rédaction",
+            "ja": "編集部",
+            "shk": "The editors"
+          },
+          "license": {
+            "en": "Made for this site",
+            "id": "Dibuat untuk situs ini",
+            "fr": "Créés pour ce site",
+            "ja": "本サイトのために制作",
+            "shk": "Made for this site"
+          },
+          "note": {
+            "en": "Drawn as original SVG, inspired by antique clocks; no third-party artwork is copied. The same goes for the gear and eye icons, the turntable and the old-paper texture.",
+            "id": "Digambar sebagai SVG orisinal, terinspirasi jam antik; tidak ada karya pihak ketiga yang disalin. Begitu pula ikon roda gigi dan mata, piringan gramofon, dan tekstur kertas tua.",
+            "fr": "Dessinés en SVG originaux, inspirés d’horloges anciennes ; aucune œuvre tierce n’est copiée. De même pour les icônes d’engrenage et d’œil, la platine et la texture de vieux papier.",
+            "ja": "アンティーク時計に着想を得たオリジナルのSVGとして描いた。他者の作品は複製していない。歯車と目のアイコン、ターンテーブル、古紙の質感も同様である。",
+            "shk": "Drawn as SVG of our own, after the fashion of antique clocks; no work of another is copied. So too the icons of the gear and the eye, the turntable and the texture of old paper."
+          }
+        },
+        {
+          "name": "Simple Icons",
+          "by": "Simple Icons contributors",
+          "license": "CC0 1.0",
+          "href": "https://simpleicons.org",
+          "note": {
+            "en": "Social media logos on the Contact page; each logo is a trademark of its owner.",
+            "id": "Logo media sosial di halaman Kontak; tiap logo adalah merek dagang pemiliknya.",
+            "fr": "Logos des réseaux sociaux sur la page Contact ; chaque logo est une marque de son propriétaire.",
+            "ja": "連絡先ページのSNSロゴ。各ロゴはそれぞれの所有者の商標である。",
+            "shk": "The tokens of the social houses upon the Contact page; each is the mark of its owner."
+          }
+        },
+        {
+          "name": {
+            "en": "Book covers",
+            "id": "Sampul buku",
+            "fr": "Couvertures de livres",
+            "ja": "書籍の表紙",
+            "shk": "Covers of books"
+          },
+          "by": {
+            "en": "© their publishers",
+            "id": "© penerbit masing-masing",
+            "fr": "© leurs éditeurs",
+            "ja": "© 各出版社",
+            "shk": "© their printers"
+          },
+          "href": "https://openlibrary.org/dev/docs/api/covers",
+          "note": {
+            "en": "Shown on The Bookshelf to identify each book; taken from Open Library Covers, Gramedia and Universitas Gadjah Mada pages.",
+            "id": "Ditampilkan di The Bookshelf untuk mengenali tiap buku; diambil dari Open Library Covers, halaman Gramedia, dan Universitas Gadjah Mada.",
+            "fr": "Affichées sur The Bookshelf pour identifier chaque livre ; tirées d’Open Library Covers, de Gramedia et de l’Universitas Gadjah Mada.",
+            "ja": "The Bookshelf で各書籍を示すために掲載。Open Library Covers、Gramedia、ガジャ・マダ大学のページより。",
+            "shk": "Shown upon The Bookshelf to know each book by; drawn from Open Library Covers, Gramedia and Universitas Gadjah Mada."
+          }
+        },
+        {
+          "name": {
+            "en": "Alayyubi family emblem",
+            "id": "Lambang keluarga Alayyubi",
+            "fr": "Emblème de la famille Alayyubi",
+            "ja": "アライユビ家の紋章",
+            "shk": "The emblem of the House of Alayyubi"
+          },
+          "by": {
+            "en": "The House of Alayyubi",
+            "id": "Keluarga Alayyubi",
+            "fr": "La maison Alayyubi",
+            "ja": "アライユビ家",
+            "shk": "The House of Alayyubi"
+          },
+          "license": {
+            "en": "All rights reserved",
+            "id": "Hak cipta dilindungi",
+            "fr": "Tous droits réservés",
+            "ja": "無断転載禁止",
+            "shk": "All rights reserved"
+          }
+        },
+        {
+          "name": {
+            "en": "Portrait & certificates",
+            "id": "Potret & sertifikat",
+            "fr": "Portrait et certificats",
+            "ja": "肖像と証書",
+            "shk": "Portrait & certificates"
+          },
+          "by": {
+            "en": "Personal collection of Hans; certificates © their issuers",
+            "id": "Koleksi pribadi Hans; sertifikat © penerbitnya",
+            "fr": "Collection personnelle de Hans ; certificats © leurs émetteurs",
+            "ja": "Hansの私蔵。証書は © 各発行元",
+            "shk": "The private store of Hans; certificates © those who issued them"
+          },
+          "note": {
+            "en": "Certificates are shown censored.",
+            "id": "Sertifikat ditampilkan dalam keadaan disensor.",
+            "fr": "Les certificats sont montrés censurés.",
+            "ja": "証書は一部を伏せて掲載している。",
+            "shk": "The certificates are shown with their privy marks blotted."
+          }
+        }
+      ]
+    },
+    {
+      "heading": {
+        "en": "Texts & Data",
+        "id": "Teks & Data",
+        "fr": "Textes et données",
+        "ja": "文章とデータ",
+        "shk": "Writings & Records"
+      },
+      "entries": [
+        {
+          "name": "The Clock of the Socion",
+          "by": "Victor Gulenko · Wikisocion",
+          "license": "GNU Free Documentation License",
+          "href": "https://wikisocion.net/en/index.php/The_Clock_of_the_Socion:_Energy_Dynamics_of_Quadra_and_Benefit_Rings",
+          "note": {
+            "en": "Reprinted in full; translations by the editors with the help of AI.",
+            "id": "Dimuat utuh; terjemahan oleh redaksi dengan bantuan AI.",
+            "fr": "Reproduit en entier ; traductions de la rédaction avec l’aide de l’IA.",
+            "ja": "全文を転載。翻訳は編集部がAIの助けを借りて行った。",
+            "shk": "Printed whole; turned into other tongues by the editors with the help of AI."
+          }
+        },
+        {
+          "name": "Saladin",
+          "by": "Paul E. Walker · Encyclopædia Britannica",
+          "license": {
+            "en": "© Encyclopædia Britannica — summary and link only",
+            "id": "© Encyclopædia Britannica — hanya ringkasan dan tautan",
+            "fr": "© Encyclopædia Britannica — résumé et lien seulement",
+            "ja": "© Encyclopædia Britannica — 要約とリンクのみ",
+            "shk": "© Encyclopædia Britannica — a summary and a link alone"
+          },
+          "href": "https://www.britannica.com/biography/Saladin"
+        },
+        {
+          "name": {
+            "en": "Journal articles in The Periodicals Room",
+            "id": "Artikel jurnal di The Periodicals Room",
+            "fr": "Articles de revues de The Periodicals Room",
+            "ja": "The Periodicals Room の学術論文",
+            "shk": "The articles of The Periodicals Room"
+          },
+          "by": "A. V. Bukalov · D. J. Pittenger",
+          "license": {
+            "en": "© their authors and publishers — summaries only",
+            "id": "© penulis dan penerbitnya — hanya ringkasan",
+            "fr": "© leurs auteurs et éditeurs — résumés seulement",
+            "ja": "© 著者・出版社 — 要約のみ",
+            "shk": "© their authors and printers — summaries alone"
+          }
+        },
+        {
+          "name": {
+            "en": "Holidays in Indonesia",
+            "id": "Hari Libur di Indonesia",
+            "fr": "Jours fériés en Indonésie",
+            "ja": "インドネシアの祝日",
+            "shk": "The holy days of Indonesia"
+          },
+          "by": "Google Calendar",
+          "href": "https://calendar.google.com",
+          "note": {
+            "en": "Public holiday calendar behind the Events announcements.",
+            "id": "Kalender hari libur publik untuk pengumuman Acara.",
+            "fr": "Calendrier public des jours fériés des annonces Événements.",
+            "ja": "「行事」のお知らせに使う公開の祝日カレンダー。",
+            "shk": "The open calendar of holy days behind the notices of Feasts & Days."
+          }
+        },
+        {
+          "name": "roadmap.sh",
+          "by": "Kamran Ahmed & contributors",
+          "href": "https://roadmap.sh",
+          "note": {
+            "en": "The AI & Data Scientist and Full Stack roadmaps that shape two Learning Paths.",
+            "id": "Roadmap AI & Data Scientist dan Full Stack yang menjadi kerangka dua Learning Path.",
+            "fr": "Les feuilles de route AI & Data Scientist et Full Stack qui structurent deux parcours d’apprentissage.",
+            "ja": "二つの学習パスの骨組みとなった AI & Data Scientist と Full Stack のロードマップ。",
+            "shk": "The roadmaps of AI & Data Scientist and Full Stack that frame two Paths of Learning."
+          }
+        },
+        {
+          "name": {
+            "en": "Umm al-Qura calendar",
+            "id": "Kalender Umm al-Qura",
+            "fr": "Calendrier Umm al-Qura",
+            "ja": "ウンム・アル＝クラー暦",
+            "shk": "The Umm al-Qura calendar"
+          },
+          "by": {
+            "en": "via the Unicode CLDR / ICU data in your browser",
+            "id": "lewat data Unicode CLDR / ICU di browser kamu",
+            "fr": "via les données Unicode CLDR / ICU de votre navigateur",
+            "ja": "ブラウザ内の Unicode CLDR / ICU データ",
+            "shk": "by the Unicode CLDR / ICU data of thy browser"
+          },
+          "href": "https://cldr.unicode.org",
+          "note": {
+            "en": "The basis of the Hijri calendar and the Islamic days, adjusted to Indonesia’s official dates where known.",
+            "id": "Dasar kalender Hijriah dan hari besar Islam, disesuaikan dengan penetapan resmi Indonesia bila diketahui.",
+            "fr": "Base du calendrier hégirien et des jours islamiques, ajustée aux dates officielles indonésiennes lorsqu’elles sont connues.",
+            "ja": "ヒジュラ暦とイスラムの祝祭日の基礎。判明している場合はインドネシアの公式日付に合わせる。",
+            "shk": "The ground of the Hijri calendar and the holy days of Islam, set right to Indonesia’s official days where known."
+          }
+        },
+        {
+          "name": "PrayTimes.org",
+          "by": "Hamid Zarrabi-Zadeh",
+          "license": "GNU LGPL 3.0",
+          "href": "https://praytimes.org",
+          "note": {
+            "en": "The sun-position formulas behind the prayer times and the maghrib countdowns for Cianjur, calibrated to the Ministry of Religious Affairs’ timetable.",
+            "id": "Rumus posisi matahari untuk waktu sholat dan hitung mundur maghrib Cianjur, dikalibrasi dengan jadwal Kementerian Agama.",
+            "fr": "Les formules de position du soleil derrière les heures de prière et les comptes à rebours du maghrib à Cianjur, calibrées sur le calendrier du ministère des Affaires religieuses.",
+            "ja": "チアンジュールの礼拝時刻とマグリブのカウントダウンを求める太陽位置の計算式。宗教省の時刻表に合わせて補正している。",
+            "shk": "The reckonings of the sun’s place behind the hours of prayer and the maghrib reckonings at Cianjur, set true by the Ministry of Religious Affairs’ table."
+          }
+        }
+      ]
+    }
+  ]
+}

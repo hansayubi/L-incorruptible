@@ -11,11 +11,13 @@ import { getProfile } from "@/lib/content";
 import { useApplyAccess } from "@/lib/access-settings";
 import { useApplyBare } from "@/lib/bare-store";
 import { useApplyClockColors } from "@/lib/clock-settings";
+import { useApplyPaperColors } from "@/lib/paper-settings";
 import { useApplyDisplayMode } from "@/lib/display-settings";
 import ArticlePage from "@/pages/ArticlePage";
 import CalendarPage from "@/pages/CalendarPage";
 import ChangelogPage from "@/pages/ChangelogPage";
 import ContactPage from "@/pages/ContactPage";
+import CreditsPage from "@/pages/CreditsPage";
 import HobbyPage, { CertificatesPage, HallOfFamePage, FamilyPage, GroupPage, LearningPage, PortfolioPage } from "@/pages/HobbyPage";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
@@ -32,6 +34,7 @@ export function App() {
   const profile = getProfile();
   useApplyDisplayMode();
   useApplyClockColors();
+  useApplyPaperColors();
   useApplyBare();
   useApplyAccess();
   return (
@@ -53,6 +56,7 @@ export function App() {
               <Route path="/changelog" element={<ChangelogPage />} />
               <Route path="/calendar" element={<CalendarPage />} />
               <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/credits" element={<CreditsPage />} />
               <Route path="/hobbies/:slug" element={<HobbyPage />} />
               <Route path="/learning/:slug" element={<LearningPage />} />
               <Route path="/alayyubi-group" element={<GroupPage />} />
@@ -72,7 +76,7 @@ export function App() {
             </Routes>
           </Suspense>
         </main>
-        <Footer masthead={profile.masthead} name={profile.name} since={profile.since} />
+        <Footer name={profile.name} since={profile.since} />
         </div>
         <PageScrollbar />
         <Vignette />

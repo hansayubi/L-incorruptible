@@ -16,6 +16,10 @@ export type AgendaItem = {
   done?: boolean;
   location?: string;
   source?: string;
+  /** hari besar Islam (tab Hijriah): major = hari raya / libur nasional, minor = peringatan */
+  tone?: "major" | "minor";
+  /** judul berbahasa Arab */
+  rtl?: boolean;
 };
 
 export type Agenda = Map<number, AgendaItem[]>;

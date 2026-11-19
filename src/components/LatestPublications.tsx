@@ -6,8 +6,13 @@ import { getHolidays, getPublications } from "@/lib/content";
 import { formatIssueDate, issueLabel, latestIssue } from "@/lib/changelog";
 import { DICT, LANG_HTML, pick, type DictKey, type Lang } from "@/lib/i18n";
 import { useServerNow, wibDate } from "@/lib/server-time";
+import { AR_MONTHS, ISLAMIC_EVENTS, arDate, arNum, islamicEventsBetween, nextOccurrence, toHijri } from "@/lib/hijri";
+import { maghrib, wibHm } from "@/lib/prayer";
+import { PrayerTimesCard } from "@/components/PrayerTimesCard";
 import type { Article } from "@/lib/types";
+import { useCardsHidden } from "@/lib/display-settings";
 
+// Kertas (widget) di margin: Publikasi Terbaru · Surat Pengumuman · Waktu Sholat (PrayerTimesCard.tsx).
 // Kolom margin kanan halaman depan (DI LUAR lembar koran), ikut ter-scroll bersama halaman (bukan melayang):
 //  1. "Publikasi Terbaru" — tulisan sendiri (articles.json, kind "own" + category + date), per kategori, terbaru di atas.
 //  2. "Surat Pengumuman" — tiga kategori, ganti dengan panah ‹ ›, swipe, atau tombol panah keyboard:
@@ -28,7 +33,7 @@ const fmt = (iso: string, lang: Lang, opts: Intl.DateTimeFormatOptions) =>
 function Card({ kicker, title, children }: { kicker: DictKey; title: DictKey; children: ReactNode }) {
   return (
     // Kertas berasio A4 (210 × 297); kepala tetap, isi yang tak muat digulir di dalam kartu.
-    <div className="aspect-[210/297] flex flex-col border border-ink bg-paper shadow-[4px_4px_0_rgb(31_30_24_/_0.15)] p-4 sm:p-5">
+    <div className="paper-card aspect-[210/297] flex flex-col border border-ink shadow-[4px_4px_0_rgb(31_30_24_/_0.15)] p-4 sm:p-5">
       <div className="shrink-0 border-y-[3px] border-double border-ink py-1.5 text-center">
         <p className="kicker !text-[0.62rem]"><T k={kicker} /></p>
         <p className="font-display font-black text-xl leading-tight"><T k={title} /></p>
@@ -221,13 +226,141 @@ function PublicationNote() {
   );
 }
 
+/** Hitung mundur ke tengah malam WIB tanggal itu: "142 hari · 05:12:33". */
+/** Hitung mundur ke waktu `target` (ms epoch): "81 hari · 05:12:33". */
+function Countdown({ target, now }: { target: number; now: number }) {
+  const ms = Math.max(0, target - now);
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86_400);
+  const hh = String(Math.floor((s % 86_400) / 3600)).padStart(2, "0");
+  const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+  const ss = String(s % 60).padStart(2, "0");
+  return (
+    <span className="tabular-nums">
+      <span className="font-display font-black text-xl text-brass">{d}</span> <T k="notice.days" />
+      <span className="ml-1.5 text-umber">
+        {hh}:{mm}:{ss}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Kategori — Hari Besar Islam: Ramadan, Idul Fitri & Idul Adha SELALU dengan hitung mundur (sejauh apa pun),
+ * lalu hari besar lain dalam 60 hari ke depan. Tanggal dari src/lib/hijri.ts (Umm al-Qura + penetapan resmi Indonesia).
+ * Hari Hijriah dimulai saat MAGHRIB: hitung mundur menuju maghrib Cianjur sehari sebelum tanggal Masehinya
+ * (src/lib/prayer.ts), dan sesudah maghrib tanggal Hijriah di kepala kartu sudah berganti ke hari berikutnya.
+ */
+function IslamicNote() {
+  const { lang } = useLang();
+  const now = useServerNow();
+  if (now == null) return <p className="text-sm italic text-umber">…</p>;
+  const w = wibDate(now);
+  const today = Date.UTC(w.y, w.m, w.d);
+  const DAY = 86_400_000;
+  const maghribToday = maghrib(today);
+  const evening = now >= maghribToday; // malam: hari Hijriah sudah berganti
+  const h = toHijri(evening ? today + DAY : today);
+  // kejadian berikutnya yang belum selesai (hari Hijriah-nya berakhir saat maghrib di tanggal Masehinya)
+  const upcoming = (ev: (typeof ISLAMIC_EVENTS)[number]) => {
+    const o = nextOccurrence(ev, today);
+    return now >= maghrib(o.t) ? nextOccurrence(ev, today + DAY) : o;
+  };
+  const majors = ISLAMIC_EVENTS.filter((e) => e.major)
+    .map(upcoming)
+    .sort((a, b) => a.t - b.t);
+  const soon = islamicEventsBetween(today, today + 60 * DAY).filter((o) => !o.ev.major);
+  const fmtDate = (t: number) => fmt(new Date(t).toISOString().slice(0, 10), lang, { day: "numeric", month: "long", year: "numeric" });
+  return (
+    <>
+      <p className="mb-2 text-center">
+        <span lang="ar" dir="rtl" className="block font-arabic text-xl text-ink">
+          {arDate(h)}
+        </span>
+        <span className="block text-[0.62rem] uppercase tracking-[0.14em] text-umber">
+          {fmtDate(today)}
+          {evening && (
+            <>
+              {" "}
+              · <T k="notice.evening" />
+            </>
+          )}
+        </span>
+        <span className="block text-[0.62rem] uppercase tracking-[0.14em] text-umber">
+          <T k="notice.maghrib" /> {wibHm(maghribToday)} WIB
+        </span>
+      </p>
+      <Letter source={<T k="notice.hijriSource" />}>
+        {h.m === 9 && (
+          <p className="mt-2 border border-brass/60 bg-brass/10 px-2 py-1.5 text-center">
+            <span lang="ar" dir="rtl" className="font-arabic text-lg">رَمَضَان مُبَارَك</span>
+            <span className="block text-[0.7rem] text-olive">
+              <T k="notice.ramadanDay" /> {h.d} · <span lang="ar" className="font-arabic">{arNum(h.d)} {AR_MONTHS[8]}</span>
+            </span>
+          </p>
+        )}
+        <ul className="mt-2 space-y-2.5">
+          {majors.map((o) => (
+            <li key={o.ev.id} className="border-b border-fog pb-2">
+              <p className="flex items-baseline justify-between gap-2">
+                <span className="font-bold">
+                  <L v={o.ev.title} />
+                </span>
+                <span lang="ar" dir="rtl" className="font-arabic text-base text-brass">
+                  {o.ev.ar}
+                </span>
+              </p>
+              <p className="text-[0.62rem] uppercase tracking-[0.14em] text-umber">{fmtDate(o.t)}</p>
+              <p className="mt-0.5">
+                {now >= maghrib(o.t - DAY) ? (
+                  <span className="font-display font-black text-brass">
+                    <T k="notice.today" />
+                  </span>
+                ) : (
+                  <Countdown target={maghrib(o.t - DAY)} now={now} />
+                )}
+              </p>
+            </li>
+          ))}
+        </ul>
+        {soon.length > 0 && (
+          <>
+            <p className="kicker !text-[0.6rem] mt-3">
+              <T k="notice.islamicSoon" />
+            </p>
+            <ul className="mt-1 space-y-1.5 text-[0.82rem]">
+              {soon.map((o) => {
+                const n = Math.round((o.t - today) / DAY);
+                return (
+                  <li key={o.ev.id + o.t} className="flex gap-2">
+                    <span className="w-10 shrink-0 text-right font-display font-black tabular-nums text-brass">
+                      {n === 0 ? "•" : n}
+                    </span>
+                    <span>
+                      <L v={o.ev.title} />
+                      <span className="block text-[0.62rem] uppercase tracking-[0.14em] text-umber">
+                        {n === 0 ? <T k="notice.today" /> : <>{fmtDate(o.t)} · {n} <T k="notice.daysLeft" /></>}
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
+      </Letter>
+    </>
+  );
+}
+
 const NOTICE_TABS: { key: DictKey; Body: () => ReactNode }[] = [
   { key: "notice.cat.events", Body: EventsNote },
+  { key: "notice.cat.islamic", Body: IslamicNote },
   { key: "notice.cat.patch", Body: PatchNote },
   { key: "notice.cat.pubs", Body: PublicationNote },
 ];
 
-/** Surat Pengumuman: tiga kategori, ganti dengan panah ‹ ›, geser (swipe), atau tombol panah keyboard. */
+/** Surat Pengumuman: empat kategori (Acara · Hari Besar Islam · Catatan Edisi · Kabar Terbitan), ganti dengan panah ‹ ›, geser (swipe), atau tombol panah keyboard. */
 function Announcements() {
   const { lang } = useLang();
   const [tab, setTab] = useState(0);
@@ -276,12 +409,15 @@ function Announcements() {
 
 export function LatestPublications() {
   const [open, setOpen] = useState(false);
+  const hidden = useCardsHidden();
   const cards = (
     <div className="space-y-6">
       <Publications />
       <Announcements />
+      <PrayerTimesCard Card={Card} />
     </div>
   );
+  if (hidden) return null;
   return (
     <div data-snapshot-skip className="front-margin hidden md:block print:hidden">
       {/* Layar lebar: mengisi margin kanan, ikut ter-scroll */}

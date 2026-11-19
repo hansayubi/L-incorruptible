@@ -9,6 +9,7 @@ import articlesJson from "../../content/articles.json";
 import hallOfFameJson from "../../content/hall-of-fame.json";
 import holidaysJson from "../../content/holidays.json";
 import timelineJson from "../../content/timeline.json";
+import creditsJson from "../../content/credits.json";
 import { DEFAULT_LANG, pick, type Localized } from "./i18n";
 import type { Article, Hobby, HobbyEntry, Profile, TimelineYear } from "./types";
 
@@ -45,6 +46,13 @@ export type Holiday = { date: string; kind: "holiday" | "observance"; title: Loc
 const holidays = holidaysJson as Holiday[];
 export function getHolidays(): Holiday[] {
   return holidays;
+}
+
+/** Halaman Kredit (/credits): semua yang dipinjam situs + pembuat & lisensinya (content/credits.json). */
+export type CreditEntry = { name: Localized; by?: Localized; license?: Localized; href?: string; note?: Localized };
+export type Credits = { intro: Localized; sections: { heading: Localized; pending?: boolean; entries: CreditEntry[] }[] };
+export function getCredits(): Credits {
+  return creditsJson as Credits;
 }
 
 /** Publikasi sendiri (kind "own" + category + date), terbaru di atas. */

@@ -225,6 +225,16 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - Tanggal disimpan sebagai tengah malam UTC (`Date.UTC`) + formatter `timeZone: "UTC"` → bebas zona perangkat.
   "Hari ini" = `wibDate(useServerNow())` (server-time.ts). Prerender: jam null → bingkai kosong, diisi di browser.
 - Nama bulan/hari dari Intl sesuai bahasa (`LANG_HTML`, en → en-GB).
+- DUA TAB sistem kalender: Masehi | "التَّقْوِيم الهِجْرِي" (label Arab di semua bahasa). Semua tampilan memakai adaptor `CalSystem`
+  (`useSystem` di CalendarPage). **Tab Hijriah**: teks Arab (bulan, hari, angka Arab-Indik, huruf Amiri `font-arabic`; tanggal Masehi kecil
+  di sel), hari Jumat diberi warna, agenda hari besar Islam untuk SEMUA pengunjung (tanpa agenda pribadi / Google).
+- `src/lib/hijri.ts`: Umm al-Qura (Intl `islamic-umalqura`) + geseran per bulan dari tanggal RESMI Indonesia di holidays.json (1 Ramadan,
+  Idul Fitri, Idul Adha, 1 Muharram [entri holiday], Isra Mikraj, Maulid) — Indonesia sering sehari lebih lambat. `ISLAMIC_EVENTS` (12 hari
+  besar; `major` = Ramadan, Idul Fitri, Idul Adha). Surat Pengumuman → kategori "Hari Besar Islam" (`IslamicNote`): hitung mundur langsung
+  (hari + jj:mm:dd menuju MAGHRIB CIANJUR malam sebelumnya — hari Hijriah dimulai saat maghrib; `src/lib/prayer.ts`, rumus PrayTimes,
+  dikalibrasi ke jadwal Kemenag Cianjur (lihat Waktu Sholat); sesudah maghrib tanggal Hijriah
+  di kartu sudah hari berikutnya) untuk ketiga hari major SELALU, + hari besar lain ≤ 60 hari; saat Ramadan tampil "رَمَضَان مُبَارَك · hari ke-n".
+  Jalankan ulang `scripts/fetch-holidays.mjs` tiap awal tahun agar penetapan resmi tahun berikutnya ikut terbaca.
 - **Google Calendar & Tasks — KHUSUS MODE ADMIN** (Pilihan A: hanya terlihat di laptop, tidak pernah online; pengunjung
   melihat kalender kosong). Server: `server/google-calendar.ts` (dipanggil dari admin-api: `GET /calendar/status`,
   `GET /calendar/feed?from&to`, `GET /google/auth` & `/google/callback` = OAuth redirect). Client: `src/lib/agenda.ts`
@@ -269,7 +279,11 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   jarak kanan ke tepi layar), CSS `.front-margin` di globals.css. Layar ≥ 106rem selalu tampil; md–106rem = tab vertikal
   "Publications" di tepi kanan atas (klik buka/tutup); mobile disembunyikan. Tiap kartu berasio A4 (`aspect-[210/297]`), isi
   yang tak muat digulir di dalam kartu (kepala tetap); scrollbarnya setipis rambut (`.paper-scroll`, 2px).
-- Surat Pengumuman = 3 kategori (`NOTICE_TABS`): Acara · Catatan Edisi (edisi terbaru changelog + tautan /changelog) · Kabar Terbitan
+- Kertas kecil = WIDGET (istilah user). Urutan: Publikasi Terbaru · Surat Pengumuman · **Waktu Sholat** (`PrayerTimesCard.tsx`): jadwal hari ini
+  Cianjur (Imsak, Subuh, Terbit, Dhuha, Dzuhur/Jumat, Ashar, Maghrib, Isya; `src/lib/prayer.ts` `prayerTimes()`), sholat wajib berikutnya +
+  hitung mundur, yang lewat dipudarkan. Kalibrasi Kemenag: ihtiyath per waktu, bulat ke menit TERDEKAT, ketinggian efektif 80 m →
+  jadwal resmi Cianjur 10 Mar 2026 (04.31/04.41/05.53/06.20/12.05/15.10/18.10/19.18) cocok semua. Jangan ubah tanpa data resmi baru.
+- Surat Pengumuman = 4 kategori (`NOTICE_TABS`): Acara · Hari Besar Islam · Catatan Edisi (edisi terbaru changelog + tautan /changelog) · Kabar Terbitan
   (publikasi sendiri bulan ini, atau yang terakhir). Ganti dengan panah ‹ ›, swipe (pointer, >40px), atau tombol panah; titik penanda.
 - Acara: acara bulan berjalan (WIB, `useServerNow`) dari `content/holidays.json` = kalender PUBLIK Google "Hari Libur
   di Indonesia" (id + en), dibuat `node scripts/fetch-holidays.mjs` (2026–2027; jalankan ulang awal tahun). Kalender pribadi user
@@ -296,6 +310,12 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   (G♯5 F♯5 E5 B4, parsial batang 1·2,76·5,40, gema pendek) + gong spiral C3 sebanyak jam (1–12, jeda 1,7 dtk) + klik palu.
   Audio baru diizinkan setelah interaksi pertama pengunjung (`unlockAudio` di pointerdown/keydown) — tanpa itu dilewati diam-diam.
 
+## Halaman Kredit (`/credits`)
+- Dibuka dari baris "© … All rights reserved." di footer (Link). Bagian atas: Desain (nama) + palet (`PALETTE`, dulu di footer). `src/pages/CreditsPage.tsx`, data `content/credits.json`
+  (5 bahasa; entri: name, by, license, href, note; bagian `pending` = sumber masih ditunggu). WAJIB diperbarui setiap menambah
+  font, pustaka, suara, musik, gambar, atau teks pihak ketiga. Suara bel/detik/derau = sintesis Web Audio sendiri; grafis jam/ornamen
+  = SVG sendiri. Musik gramofon: sumber & lisensi BELUM dicatat user (Quixotic = OST Lies of P, NEOWIZ).
+
 ## Media sosial (halaman Contact) & Tampilan (Settings)
 - `contact.socials` di cv.json (platform, label, handle, url) → kolom "Social Media" di bawah "Open To" (ContactPage.tsx),
   tautan teks (gaya sama dengan kanal kontak) + logo kecil. Logo = path SVG Simple Icons (CC0) di `src/lib/social-icons.ts` (+ warna merek, CSS `.social-icon` / `--brand`).
@@ -306,7 +326,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   Slider "Kepekatan kertas" (`opacity` 0,3–1, bawaan 0,78) → CSS var `--sheet-alpha` di <html> → latar `.page-sheet` (color-mix paper); rendah = jam latar tembus di belakang teks.
 
 ## Navbar: ikon mata & roda gigi
-- `src/components/NavIcons.tsx` (di Navbar sebelum LangSwitcher): ikon MATA = mode "lihat latar saja" (`src/lib/bare-store.ts`, tidak
+- `src/components/NavIcons.tsx` (absolute di pojok paling kanan Navbar): ikon MATA = mode "lihat latar saja" (`src/lib/bare-store.ts`, tidak
   disimpan; `<html data-bare>` → `.page-sheet` & `.page-scrollbar` visibility hidden, navbar tetap; Escape = keluar) dan RODA GIGI
   klasik = tautan /settings (dulu di Footer, kini dihapus dari sana).
 
@@ -330,6 +350,9 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   dasar) → jam & ornamen → lembar koran → `Vignette` (fixed z-70, di atas navbar, pointer-events none).
 - **Audio**: Detak Jam Dinding, Bel Jam, Detik Pomodoro. **Aksesibilitas** (`access-settings.ts` → html data-reduce-motion /
   data-contrast / data-underline). **Ukuran Teks**: `--text-scale` (0,8–1,5) → `html { font-size }` (semua rem ikut).
+- Warna KERTAS & TULISAN (Display → panel "Kertas & Tulisan", `src/lib/paper-settings.ts`, null = palet bawaan): menimpa token `--color-paper` /
+  `--color-ink` di <html>; kertas KECIL (`.paper-card`) punya warna sendiri `--card-color` (kosong = ikut paper); olive/umber diturunkan (color-mix ink+paper). Agar utilitas ikut berubah, warna di globals.css memakai `@theme`
+  (BUKAN `@theme inline`) → bg-paper dll. = var(); blok font tetap inline. Jangan kembalikan warna ke inline.
 - BAWAAN = pengaturan pilihan user (diambil dari profil jendela aplikasi, 19 Nov 2026): kertas 97%, ornamen sudut MATI, bingkai jam
   nyala; warna jam `CLOCK_DEFAULTS` (#605548 / jam #6f5c49 / menit #433628 / detik #271f16); bel menara pitch +9 tempo 0,6 gema ×2
   vol 130% reverb 100%; detik Pomodoro click 97%; detak jam dinding NYALA click pitch −12 vol 110% reverb 85% echo 18%; vignette nyala
@@ -360,6 +383,8 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   → canvas → PNG. Jangan pakai html-to-image/html2canvas: keduanya menyalin style per elemen sehingga `::first-letter`
   (dropcap) hilang dan kolom koran meluber. Foto & font disematkan sebagai data URL; font disaring: hanya yang sudah
   dimuat (`document.fonts`) DAN unicode-range-nya mengenai teks halaman. `.page-scrollbar`, `#music-panel`, `audio` tidak ikut.
+- Tinggi PNG = tinggi #root − elemen `data-snapshot-skip` yang memakan ruang alur (navbar, baris kecil masthead). Lapisan fixed/absolute
+  (jam, gambar latar, vignette, kartu margin) JANGAN ikut dikurangi — dulu ini memotong PNG beberapa layar.
 - `captureRoot()` dipanggil SINKRON sebelum `setBusy` → tulisan "Mencetak…" tidak ikut terfoto.
 - Ctrl+P tetap ada: `@media print` di akhir globals.css (kertas 1280px → layout desktop); `<details>` dibuka saat `beforeprint`.
 
@@ -384,7 +409,11 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - `index.html` — template (placeholder `<!--app-head-->`, `<!--app-html-->` untuk prerender)
 - `src/main.tsx` (entry client + import font & CSS), `src/entry-server.tsx` (render untuk prerender), `src/App.tsx` (layout + routes)
 - `src/pages/` — `HomePage`, `TimelinePage`, `NotFoundPage`; `admin/` (`AdminLayout`, `AdminPage`, `JournalPage`)
-- Navbar `sticky top-0` (menempel saat scroll). Navbar: Home & Contact saja; Timeline & Administrator (dev) ada di Footer sebagai tautan tanpa border.
+- Navbar `sticky top-0` (menempel saat scroll). Menu: Home · Portfolio · Certificates · Contact, lalu bahasa; ikon MATA & RODA GIGI (Settings) menempel di pojok PALING KANAN navbar
+  (absolute right, cermin tombol musik di kiri; `NavIcons.tsx`). Tombol cetak TIDAK ada di navbar (hanya di baris kecil masthead).
+  Baris kecil DI ATAS baris tanggal masthead (Masthead.tsx, data-snapshot-skip): "Hide/Show papers" (md+, `cardsHidden` di display-settings,
+  juga sakelar di Settings → Display) · Print (`PrintButton ear`) · **Quiller Realm** = tautan /admin (dev saja; nama pilihan user). FOOTER = hanya baris "© tahun Nama. All rights reserved." → /credits (permintaan user). Timeline ditautkan dari
+  halaman depan, Catatan Edisi dari masthead, palet & desain di halaman Kredit.
 - `src/components/` — Navbar, Masthead, Timeline, Section, Dispatch, Footer, PlansToggle; `admin/` editor; `i18n/`
 - `src/lib/` — `types.ts`, `content.ts`, `admin.ts`, `admin-api.ts`, `meta.ts`, `i18n.ts`, `format.ts`, `palette.ts`
 - `src/styles/globals.css` — token Tailwind + komponen CSS

@@ -3,7 +3,9 @@ import { useLang } from "@/components/i18n/lang-context";
 import { setBare, useBare } from "@/lib/bare-store";
 import { DICT } from "@/lib/i18n";
 
-// Ikon di kanan navbar: mata (sembunyikan seluruh UI → lihat jam latar saja; navbar tetap) & roda gigi klasik (→ /settings).
+// Dua ikon di pojok PALING KANAN navbar (absolute, seperti tombol musik di pojok kiri): mata (sembunyikan seluruh UI →
+// lihat jam latar saja; navbar tetap) dan roda gigi klasik (→ /settings). Cetak & Quiller Realm ada di baris kecil
+// di atas masthead.
 
 const iconBtn =
   "grid size-8 place-items-center rounded-full text-white/85 transition-colors hover:text-white hover:bg-white/10";

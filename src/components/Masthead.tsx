@@ -1,6 +1,9 @@
 import { Link } from "react-router";
 import { L, T } from "@/components/i18n/LangProvider";
 import { LiveClock } from "@/components/LiveClock";
+import { PrintButton } from "@/components/PrintButton";
+import { isAdmin } from "@/lib/admin";
+import { setCardsHidden, useCardsHidden } from "@/lib/display-settings";
 import { useLang } from "@/components/i18n/lang-context";
 import { issueLabel, latestIssue } from "@/lib/changelog";
 import { toRoman } from "@/lib/format";
@@ -20,8 +23,43 @@ export function Masthead({ title, motto, location }: Props) {
   // "Anno" = tahun SEKARANG (WIB, waktu server). Sebelum jam siap / saat prerender: tahun edisi terbaru.
   const now = useServerNow();
   const year = now != null ? wibYear(now) : Number(issue?.date.slice(0, 4)) || undefined;
+  const papersHidden = useCardsHidden();
+  const ear = "inline-flex items-center gap-1.5 uppercase tracking-[0.2em] underline-offset-4 decoration-brass hover:underline hover:text-brass";
   return (
     <div className="text-center mb-8">
+      {/* Baris kecil di atas kepala koran: sembunyikan kertas kecil (layar lebar saja) · cetak · Quiller Realm (dev saja).
+          Tidak ikut difoto (data-snapshot-skip) maupun dicetak. */}
+      <div data-snapshot-skip className="print:hidden flex items-center justify-between gap-4 pb-1.5 text-[0.6rem] sm:text-[0.65rem] text-umber">
+        <span>
+          <button
+            type="button"
+            onClick={() => setCardsHidden(!papersHidden)}
+            aria-pressed={papersHidden}
+            className={`${ear} hidden md:inline-flex`}
+          >
+            <svg aria-hidden viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <rect x="4" y="3" width="11" height="15" />
+              <path d="M9 21h11V8" />
+              {papersHidden ? null : <path d="M7 7h5M7 10h5M7 13h3" />}
+            </svg>
+            {DICT[lang][papersHidden ? "masthead.showPapers" : "masthead.hidePapers"]}
+          </button>
+        </span>
+        <span className="flex items-center gap-3">
+          <PrintButton ear />
+          {isAdmin && (
+            <>
+              <span aria-hidden>·</span>
+              <Link to="/admin" className={ear}>
+                <svg aria-hidden viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                  <path d="M20 4C13 5 8 10 6 18l-2 2M6 18c4-1 7-3 9-6M12 8c2 0 4 1 5 2" />
+                </svg>
+                <T k="nav.quiller" />
+              </Link>
+            </>
+          )}
+        </span>
+      </div>
       <div className="rule-thin pt-1.5 pb-1.5 flex justify-between text-[0.65rem] sm:text-xs uppercase tracking-[0.2em] text-umber">
         {issue ? (
           <Link

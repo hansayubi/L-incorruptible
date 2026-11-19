@@ -5,6 +5,7 @@ import { setBigBenHidden, setBigBenMuted } from "./bigben-store";
 import { resetClockColors } from "./clock-settings";
 import { resetDisplay } from "./display-settings";
 import { graphic } from "./graphic-settings";
+import { paperPrefs } from "./paper-settings";
 import { sound } from "./sound-settings";
 
 /**
@@ -14,6 +15,7 @@ import { sound } from "./sound-settings";
 export async function resetAllSettings() {
   resetDisplay();
   graphic.reset();
+  paperPrefs.reset();
   resetClockColors();
   sound.resetAll();
   access.reset();

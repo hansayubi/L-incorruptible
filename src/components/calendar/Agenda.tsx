@@ -13,12 +13,16 @@ export function AgendaChip({ item, compact = false }: { item: AgendaItem; compac
   return (
     <span
       title={describe(item)}
-      className={`block truncate text-[0.7rem] leading-snug px-1 py-px ${
+      dir={item.rtl ? "rtl" : undefined}
+      lang={item.rtl ? "ar" : undefined}
+      className={`block truncate leading-snug px-1 py-px ${item.rtl ? "font-arabic text-[0.85rem]" : "text-[0.7rem]"} ${
         isTask
           ? `text-olive ${item.done ? "line-through opacity-60" : ""}`
-          : item.allDay
-            ? "bg-brass text-paper"
-            : "bg-brass/10 border-l-2 border-brass text-ink"
+          : item.tone === "minor"
+            ? "bg-brass/10 border-r-2 border-brass text-ink"
+            : item.allDay
+              ? "bg-brass text-paper"
+              : "bg-brass/10 border-l-2 border-brass text-ink"
       }`}
     >
       {isTask ? (item.done ? "☑ " : "☐ ") : ""}

@@ -24,7 +24,8 @@ function snapshotName(): string {
     .replace(/[^\w-]+/g, "-")}.png`;
 }
 
-export function PrintButton() {
+/** Tombol cetak PNG. `ear` = tulisan kecil di baris atas masthead. */
+export function PrintButton({ ear = false }: { ear?: boolean }) {
   const { lang } = useLang();
   const t = DICT[lang];
   const [busy, setBusy] = useState(false);
@@ -62,6 +63,26 @@ export function PrintButton() {
       setBusy(false);
     }
   };
+
+  if (ear) {
+    // baris kecil di atas masthead: tulisan saja, bergaya baris tanggal
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        disabled={busy}
+        title={t["footer.print.hint"]}
+        className={`inline-flex items-center gap-1.5 uppercase tracking-[0.2em] underline-offset-4 decoration-brass hover:underline hover:text-brass ${failed ? "text-brass" : ""}`}
+      >
+        <svg aria-hidden viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M7 9V3h10v6" />
+          <rect x="3" y="9" width="18" height="8" rx="1" />
+          <path d="M7 14h10v7H7z" fill="var(--color-paper)" />
+        </svg>
+        {busy ? t["footer.print.busy"] : failed ? t["footer.print.error"] : t["footer.print"]}
+      </button>
+    );
+  }
 
   return (
     <span className="inline-flex flex-col items-center gap-1">
