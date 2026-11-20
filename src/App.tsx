@@ -5,6 +5,7 @@ import { LangProvider } from "@/components/i18n/LangProvider";
 import { MusicProvider } from "@/components/music/MusicProvider";
 import { Navbar } from "@/components/Navbar";
 import { BackgroundClock } from "@/components/BackgroundClock";
+import { SecondClock } from "@/components/SecondClock";
 import { BackgroundImage, Vignette } from "@/components/BackgroundLayers";
 import { PageScrollbar } from "@/components/PageScrollbar";
 import { getProfile } from "@/lib/content";
@@ -14,10 +15,13 @@ import { useApplyClockColors } from "@/lib/clock-settings";
 import { useApplyPaperColors } from "@/lib/paper-settings";
 import { useApplyDisplayMode } from "@/lib/display-settings";
 import ArticlePage from "@/pages/ArticlePage";
+import BookPage from "@/pages/BookPage";
+import QuranPage from "@/pages/QuranPage";
 import CalendarPage from "@/pages/CalendarPage";
 import ChangelogPage from "@/pages/ChangelogPage";
 import ContactPage from "@/pages/ContactPage";
 import CreditsPage from "@/pages/CreditsPage";
+import HabitsPage from "@/pages/HabitsPage";
 import HobbyPage, { CertificatesPage, HallOfFamePage, FamilyPage, GroupPage, LearningPage, PortfolioPage } from "@/pages/HobbyPage";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
@@ -43,6 +47,7 @@ export function App() {
         {/* Lapisan latar: warna dasar (body) → gambar pilihan pengunjung → jam dinding & ornamen → lembar koran → vignette */}
         <BackgroundImage />
         <BackgroundClock />
+        <SecondClock />
         <Navbar masthead={profile.masthead} />
         {/* "Lembar koran": kolom utama berisi semua konten + footer, dibatasi garis tipis hitam dan
             bayangan 10% di sisi kiri-kanan supaya batasnya terlihat di atas latar kertas. */}
@@ -57,6 +62,7 @@ export function App() {
               <Route path="/calendar" element={<CalendarPage />} />
               <Route path="/settings" element={<SettingsPage />} />
               <Route path="/credits" element={<CreditsPage />} />
+              <Route path="/habits" element={<HabitsPage />} />
               <Route path="/hobbies/:slug" element={<HobbyPage />} />
               <Route path="/learning/:slug" element={<LearningPage />} />
               <Route path="/alayyubi-group" element={<GroupPage />} />
@@ -64,6 +70,9 @@ export function App() {
               <Route path="/certificates" element={<CertificatesPage />} />
               <Route path="/hall-of-fame" element={<HallOfFamePage />} />
               <Route path="/articles/:slug" element={<ArticlePage />} />
+              <Route path="/books/:slug" element={<BookPage />} />
+              <Route path="/quran" element={<QuranPage />} />
+              <Route path="/quran/:n" element={<QuranPage />} />
               <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/portfolio/:slug" element={<PortfolioPage />} />
               {AdminLayout && AdminPage && JournalPage && (

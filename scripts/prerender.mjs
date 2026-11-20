@@ -18,6 +18,7 @@ const ROUTES = [
   { url: "/calendar", file: "calendar/index.html" },
   { url: "/settings", file: "settings/index.html" },
   { url: "/credits", file: "credits/index.html" },
+  { url: "/habits", file: "habits/index.html" },
   { url: "/alayyubi-group", file: "alayyubi-group/index.html" },
   { url: "/alayyubi", file: "alayyubi/index.html" },
   { url: "/certificates", file: "certificates/index.html" },
@@ -42,6 +43,22 @@ const ROUTES = [
   ...JSON.parse(await readFile(path.join(root, "content/portfolio.json"), "utf-8")).map((h) => ({
     url: "/portfolio/" + h.slug,
     file: "portfolio/" + h.slug + "/index.html",
+  })),
+  // halaman buku (/books/:slug): tiap buku di rak Reading (layout books) yang punya jumlah bab — slug = bookSlug() di content.ts
+  ...JSON.parse(await readFile(path.join(root, "content/hobbies.json"), "utf-8"))
+    .find((h) => h.slug === "reading")
+    .sections.filter((s) => s.layout === "books")
+    .flatMap((s) => s.entries)
+    .filter((e) => e.chapters && !e.live)
+    .map((e) => {
+      const slug = (typeof e.title === "string" ? e.title : e.title.en).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      return { url: "/books/" + slug, file: "books/" + slug + "/index.html" };
+    }),
+  // Al-Qur'an: /quran + satu per surat (content/quran-surahs.json); teks ayat dimuat di browser dari /quran/<n>.json
+  { url: "/quran", file: "quran/index.html" },
+  ...JSON.parse(await readFile(path.join(root, "content/quran-surahs.json"), "utf-8")).map((s) => ({
+    url: "/quran/" + s.n,
+    file: "quran/" + s.n + "/index.html",
   })),
   { url: "/404", file: "404.html" }, // tidak cocok dengan route mana pun → halaman Not Found
 ];

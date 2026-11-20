@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { getArticle, getHobby, getLearningPage, getPortfolio, getProfile } from "./content";
+import { getBook, getSurah, getArticle, getHobby, getLearningPage, getPortfolio, getProfile } from "./content";
 import { DEFAULT_LANG, pick } from "./i18n";
 
 // Nama website di tab browser: "Alias · Masthead" (mis. "Hans Ayyubi · L'Incorruptible").
@@ -26,13 +26,19 @@ const TITLES: Record<string, string | undefined> = {
   "/calendar": "Calendar",
   "/settings": "Settings",
   "/credits": "Credits",
+  "/habits": "Habit Tracker",
   "/alayyubi-group": "Alayyubi Group",
   "/alayyubi": "Alayyubi",
   "/certificates": "Certificates",
   "/hall-of-fame": "Hall of Fame",
+  "/quran": "Qur’an",
 };
 
 export function titleForPath(pathname: string): string {
+  const book = pathname.startsWith("/books/") ? getBook(pathname.slice("/books/".length)) : undefined;
+  if (book) return pageTitle(pick(book.entry.title, DEFAULT_LANG));
+  const surah = pathname.startsWith("/quran/") ? getSurah(pathname.slice("/quran/".length)) : undefined;
+  if (surah) return pageTitle(`Qur’an: ${surah.name}`);
   const hobby = pathname.startsWith("/hobbies/") ? getHobby(pathname.slice("/hobbies/".length)) : undefined;
   if (hobby) return pageTitle(pick(hobby.title, DEFAULT_LANG));
   const learn = pathname.startsWith("/learning/") ? getLearningPage(pathname.slice("/learning/".length)) : undefined;

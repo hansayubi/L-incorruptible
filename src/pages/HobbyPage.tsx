@@ -1,9 +1,11 @@
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { EntryBody } from "@/components/Dispatch";
 import { L, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import {
+  bookChaptersRead,
+  bookSlug,
   getFamilyPage,
   getGroupPage,
   getHobbies,
@@ -15,11 +17,18 @@ import {
   getPortfolio,
   getPortfolios,
 } from "@/lib/content";
+import { greetOnce } from "@/lib/bismillah";
 import { toRoman } from "@/lib/format";
+import { surahsDone, totalAyahsRead, TOTAL_AYAHS, useQuranProgress } from "@/lib/quran-progress";
 import { DEFAULT_LANG, DICT, pick, type DictKey } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
 import type { Hobby, HobbyEntry, HobbySection } from "@/lib/types";
 import NotFoundPage from "./NotFoundPage";
+
+// Tombol "+ Tambah" (mode admin saja): di build online bernilai null → kode admin terbuang dari bundle.
+const AddEntryButton = import.meta.env.DEV ? lazy(() => import("@/components/admin/AddEntryButton")) : null;
+const ADDABLE = ["reading", "writing"];
+const enHeading = (h: HobbySection["heading"]) => (typeof h === "string" ? h : (h.en ?? ""));
 
 // Halaman hobi (/hobbies/:slug, content/hobbies.json) & halaman belajar (/learning/:slug, content/learning.json).
 // Keduanya memakai kerangka TopicPage yang sama. Satu halaman bisa punya beberapa bagian.
@@ -240,7 +249,7 @@ function GalleryLayout({ section }: { section: HobbySection }) {
   const empty = section.entries.length === 0;
   const frames = empty ? Array.from({ length: section.placeholders ?? 6 }) : section.entries;
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {frames.map((_, i) => {
         const e = section.entries[i];
         return (
@@ -250,7 +259,7 @@ function GalleryLayout({ section }: { section: HobbySection }) {
                 <img
                   src={e.src}
                   alt={pick(e.title, DEFAULT_LANG)}
-                  className={`block w-full aspect-[4/3] ${section.fit === "contain" ? "object-contain bg-white" : "object-cover"}`}
+                  className={`block w-full ${section.fit === "natural" ? "h-auto" : `aspect-[4/3] ${section.fit === "contain" ? "object-contain bg-white" : "object-cover"}`}`}
                   loading="lazy"
                 />
               ) : (
@@ -287,7 +296,7 @@ function GalleryLayout({ section }: { section: HobbySection }) {
 }
 
 // Progress baca per buku = bab dibaca / jumlah bab. `read` kosong → "— / N bab" dengan bar kosong.
-function ReadingProgress({ read, total }: { read?: number; total: number }) {
+function ReadingProgress({ read, total, unit }: { read?: number; total: number; unit?: string }) {
   const { lang } = useLang();
   const t = DICT[lang];
   const done = read != null ? Math.min(Math.max(read, 0), total) : null;
@@ -306,7 +315,7 @@ function ReadingProgress({ read, total }: { read?: number; total: number }) {
       </div>
       <p className="mt-1 flex justify-between text-[0.68rem] uppercase tracking-[0.12em] text-umber tabular-nums">
         <span>
-          {done ?? "—"} / {total} {t["hobby.chapters"]}
+          {done ?? "—"} / {total} {unit ?? t["hobby.chapters"]}
         </span>
         {done != null && <span className={done === total ? "text-brass" : ""}>{done === total ? t["hobby.finished"] : `${pct}%`}</span>}
       </p>
@@ -384,14 +393,37 @@ function TreeLayout({ section }: { section: HobbySection }) {
   return <div className="ftree mt-8 overflow-x-auto pb-2">{branch(roots)}</div>;
 }
 
+// Progres Al-Qur'an di rak buku (entri `live: "quran"`): bar = surat selesai / 114, di bawahnya ayat dibaca & jumlah khatam.
+function QuranShelfProgress() {
+  const { lang } = useLang();
+  const t = DICT[lang];
+  const p = useQuranProgress();
+  const read = totalAyahsRead(p);
+  return (
+    <div>
+      <ReadingProgress read={surahsDone(p)} total={114} unit={t["quran.surahUnit"]} />
+      <p className="mt-0.5 flex justify-between text-[0.68rem] uppercase tracking-[0.12em] text-umber tabular-nums">
+        <span>
+          {read.toLocaleString("en-US")} / {TOTAL_AYAHS.toLocaleString("en-US")} {t["quran.versesRead"]}
+        </span>
+        <span className="text-brass">
+          {t["quran.khatamDone"]}: {p.khatam} {t["quran.times"]}
+        </span>
+      </p>
+    </div>
+  );
+}
+
 // Rak buku: sampul berbingkai + judul, subjudul, penulis, progress bab. Tanpa sampul → bingkai arsir berisi judul.
 function BooksLayout({ section }: { section: HobbySection }) {
   return (
     <ol className="grid gap-x-6 gap-y-8 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
       {section.entries.map((e, i) => (
         <li key={i} className="flex">
-          <figure className="flex flex-col w-full">
-            <div className="border border-ink p-1 bg-paper shadow-[3px_3px_0_var(--color-fog)]">
+          <figure className={`flex flex-col w-full ${e.to || e.chapters ? "relative" : ""}`}>
+            <div
+              className={`border border-ink p-1 bg-paper shadow-[3px_3px_0_var(--color-fog)] ${e.to || e.chapters ? "transition-shadow hover:shadow-[3px_3px_0_var(--color-brass)]" : ""}`}
+            >
               {e.cover ? (
                 <img
                   src={e.cover}
@@ -400,6 +432,18 @@ function BooksLayout({ section }: { section: HobbySection }) {
                   className="block w-full aspect-[2/3] object-contain"
                   loading="lazy"
                 />
+              ) : e.live === "quran" ? (
+                <div
+                  aria-hidden
+                  className="aspect-[2/3] flex flex-col items-center justify-center gap-3 px-3 text-center border border-brass/60"
+                  style={HATCH}
+                >
+                  <span lang="ar" dir="rtl" className="font-arabic font-bold text-3xl leading-snug text-brass">
+                    القرآن
+                    <br />
+                    الكريم
+                  </span>
+                </div>
               ) : (
                 <div
                   aria-hidden
@@ -417,7 +461,13 @@ function BooksLayout({ section }: { section: HobbySection }) {
             <figcaption className="rule-thin mt-2 pt-1.5 flex-1 flex flex-col">
               <p className="text-[0.65rem] uppercase tracking-[0.18em] text-brass">No. {toRoman(i + 1)}</p>
               <p className="font-display font-bold text-base sm:text-lg leading-snug mt-0.5">
-                <L v={e.title} />
+                {e.to || e.chapters ? (
+                  <Link to={e.to ?? `/books/${bookSlug(e)}`} onClick={e.live === "quran" ? greetOnce : undefined} className="no-underline text-ink hover:text-brass hover:underline underline-offset-4 after:absolute after:inset-0">
+                    <L v={e.title} /> <span aria-hidden className="text-brass">›</span>
+                  </Link>
+                ) : (
+                  <L v={e.title} />
+                )}
               </p>
               {e.note && (
                 <p className="text-xs italic text-umber leading-snug mt-0.5">
@@ -425,9 +475,13 @@ function BooksLayout({ section }: { section: HobbySection }) {
                 </p>
               )}
               {e.author && <p className="text-sm text-olive mt-1">{e.author}</p>}
-              {e.chapters ? (
+              {e.live === "quran" ? (
                 <div className="mt-auto">
-                  <ReadingProgress read={e.chaptersRead} total={e.chapters} />
+                  <QuranShelfProgress />
+                </div>
+              ) : e.chapters ? (
+                <div className="mt-auto">
+                  <ReadingProgress read={bookChaptersRead(e)} total={e.chapters} />
                 </div>
               ) : null}
             </figcaption>
@@ -729,9 +783,16 @@ function TopicPage({
       <div className="space-y-14">
         {hobby.sections.map((section, si) => (
           <section key={si}>
-            <h2 className="font-display font-black text-[clamp(1.75rem,5vw,2.75rem)] leading-tight">
-              <L v={section.heading} />
-            </h2>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 className="font-display font-black text-[clamp(1.75rem,5vw,2.75rem)] leading-tight">
+                <L v={section.heading} />
+              </h2>
+              {AddEntryButton && section.layout === "list" && ADDABLE.includes(hobby.slug) && (
+                <Suspense fallback={null}>
+                  <AddEntryButton hobby={hobby.slug} section={enHeading(section.heading)} />
+                </Suspense>
+              )}
+            </div>
             <div className="rule-thick mt-3" />
             {section.summary && (
               <div className="py-3 border-b border-ink">

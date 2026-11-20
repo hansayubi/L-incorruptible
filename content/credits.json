@@ -243,6 +243,24 @@
             "ja": "時を打つ前に鳴る旋律。",
             "shk": "The air played ere the hour striketh."
           }
+        },
+        {
+          "name": {
+            "en": "Bismillah recitation (Al-Fatihah 1:1)",
+            "id": "Bacaan Basmalah (Al-Fatihah 1:1)",
+            "fr": "Récitation de la Basmala (Al-Fatiha 1:1)",
+            "ja": "バスマラの朗誦（アル＝ファーティハ 1:1）",
+            "shk": "Recitation of the Bismillah (Al-Fatihah 1:1)"
+          },
+          "by": "Sheikh Mishary Rashid Alafasy · audio via EveryAyah.com",
+          "license": {
+            "en": "© the reciter — streamed from EveryAyah.com, not copied to this site",
+            "id": "© qari — di-stream dari EveryAyah.com, tidak disalin ke situs ini",
+            "fr": "© le récitant — diffusée depuis EveryAyah.com, non copiée sur ce site",
+            "ja": "© 朗誦者 — EveryAyah.com からストリーミング再生。当サイトには複製していない",
+            "shk": "© the reciter — streamed from EveryAyah.com, not copied to this site"
+          },
+          "href": "https://everyayah.com"
         }
       ]
     },
@@ -416,6 +434,25 @@
             "ja": "証書は一部を伏せて掲載している。",
             "shk": "The certificates are shown with their privy marks blotted."
           }
+        },
+        {
+          "name": "Folio from a Qur’an Manuscript, ca. 1180 (cover of The Noble Qur’an)",
+          "by": "The Metropolitan Museum of Art, New York · H. O. Havemeyer Collection, Gift of Horace Havemeyer, 1929 (29.160.25)",
+          "license": {
+            "en": "Public domain — Met Open Access (CC0)",
+            "id": "Domain publik — Met Open Access (CC0)",
+            "fr": "Domaine public — Met Open Access (CC0)",
+            "ja": "パブリックドメイン — Met Open Access（CC0）",
+            "shk": "Public domain — Met Open Access (CC0)"
+          },
+          "href": "https://www.metmuseum.org/art/collection/search/448283",
+          "note": {
+            "en": "Resized for the web.",
+            "id": "Ukurannya diperkecil untuk web.",
+            "fr": "Redimensionnée pour le web.",
+            "ja": "ウェブ用に縮小した。",
+            "shk": "Resized for the web."
+          }
         }
       ]
     },
@@ -536,6 +573,31 @@
             "ja": "チアンジュールの礼拝時刻とマグリブのカウントダウンを求める太陽位置の計算式。宗教省の時刻表に合わせて補正している。",
             "shk": "The reckonings of the sun’s place behind the hours of prayer and the maghrib reckonings at Cianjur, set true by the Ministry of Religious Affairs’ table."
           }
+        },
+        {
+          "name": "The Noble Qur’an (Arabic text, Uthmani script)",
+          "by": "Tanzil Project",
+          "license": "CC BY 3.0 — text unaltered, attribution required",
+          "href": "https://tanzil.net",
+          "note": {
+            "en": "Page /quran. Arabic text unaltered; the Bismillah is shown above each surah.",
+            "id": "Halaman /quran. Teks Arab tidak diubah; Basmalah ditampilkan di atas tiap surat.",
+            "fr": "Page /quran. Texte arabe non modifié ; la Basmala figure au-dessus de chaque sourate.",
+            "ja": "/quran ページ。アラビア語本文は無改変。バスマラは各スーラの上に掲げた。",
+            "shk": "Page /quran. The Arabic text is unaltered; the Bismillah standeth above each surah."
+          }
+        },
+        {
+          "name": "Qur’an translations: Saheeh International (English) · Ministry of Religious Affairs RI (Indonesian)",
+          "by": "Saheeh International · Kementerian Agama Republik Indonesia",
+          "license": {
+            "en": "Translations of meaning, taken from Tanzil; © their publishers",
+            "id": "Terjemahan makna, diambil dari Tanzil; © penerbitnya",
+            "fr": "Traductions du sens, reprises de Tanzil ; © leurs éditeurs",
+            "ja": "意味の翻訳。Tanzil より取得。© 各発行元",
+            "shk": "Renderings of meaning, taken from Tanzil; © their publishers"
+          },
+          "href": "https://tanzil.net/trans/"
         }
       ]
     }

@@ -7,8 +7,8 @@ import { LANGS, type Lang, type Localized } from "../src/lib/i18n.ts";
 import type { ActionResult, JournalEntry, TimelineYear } from "../src/lib/types.ts";
 import { assertAdmin, enableAdmin } from "./guard.ts";
 import { authUrl, calendarFeed, calendarStatus, handleCallback } from "./google-calendar.ts";
-import { getJournal, getPlans, writeJournal, writePlans } from "./private-data.ts";
-import { writeTimeline } from "./public-content.ts";
+import { getHabits, getJournal, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
+import { addEntry, readReadingNotes, writeReadingNotes, writeTimeline } from "./public-content.ts";
 
 // API admin. Hanya terpasang di `vite dev` (apply: "serve"):
 // tidak ada di hasil build maupun `vite preview`, jadi tidak pernah online.
@@ -64,6 +64,75 @@ function saveTimeline(data: unknown): ActionResult {
   assertAdmin();
   writeTimeline(cleanTimeline(data));
   return { ok: true, message: "Timeline publik tersimpan. Klik Publish agar tampil online." };
+}
+
+// Catatan baca satu buku (/books/:slug): bab dibaca + intisari per bab → content/reading-notes.json (publik, ikut Publish).
+function saveReading(slug: string, raw: unknown): ActionResult {
+  assertAdmin();
+  const input = (raw ?? {}) as { read?: unknown; notes?: unknown };
+  const read = [...new Set((Array.isArray(input.read) ? input.read : []).filter((n): n is number => Number.isInteger(n) && n >= 1 && n <= 500))].sort((x, y) => x - y);
+  const notes: Record<string, string> = {};
+  if (input.notes && typeof input.notes === "object") {
+    for (const [k, v] of Object.entries(input.notes)) {
+      if (/^\d{1,3}$/.test(k) && typeof v === "string" && v.trim()) notes[k] = v.slice(0, 20_000);
+    }
+  }
+  const all = readReadingNotes();
+  if (read.length || Object.keys(notes).length) all[slug] = { read, notes };
+  else delete all[slug];
+  writeReadingNotes(all);
+  return { ok: true, message: "Catatan baca tersimpan. Klik Publish agar tampil online." };
+}
+
+// Tambah entri (artikel + baris daftar) dari tombol "+" di halaman Reading/Writing → content/articles.json & hobbies.json (publik, ikut Publish).
+function saveEntry(raw: unknown): ActionResult & { slug?: string } {
+  assertAdmin();
+  const i = (raw ?? {}) as Record<string, unknown>;
+  const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+  const title = str(i.title, 200);
+  const author = str(i.author, 200);
+  if (!title) throw new Error("Judul wajib diisi.");
+  if (!author) throw new Error("Penulis wajib diisi.");
+  const y = Number(i.year);
+  const year = Number.isInteger(y) && y >= 1 && y <= 2200 ? y : undefined;
+  const sourceLang = LANGS.includes(i.sourceLang as Lang) ? (i.sourceLang as Lang) : "en";
+  const text: Partial<Record<Lang, string>> = {};
+  if (i.text && typeof i.text === "object") for (const l of LANGS) text[l] = str((i.text as Record<string, unknown>)[l], 400_000);
+  const slug = addEntry({ hobby: str(i.hobby, 40), section: str(i.section, 200), title, author, year, source: str(i.source, 500), sourceLang, text });
+  return { ok: true, message: "Entri tersimpan. Klik Publish (di Quiller Realm) agar tampil online.", slug };
+}
+
+// Habit Tracker → private/habit-tracker.json (privat, hanya di laptop). Struktur divalidasi longgar; klien merapikan lagi saat memuat.
+function saveHabits(raw: unknown): ActionResult {
+  assertAdmin();
+  const input = (raw ?? {}) as { prayer?: unknown; restraint?: unknown };
+  const day = /^\d{4}-\d{2}-\d{2}$/;
+  const keep = (v: unknown) => {
+    const out: Record<string, unknown> = {};
+    if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (day.test(k) && x && typeof x === "object") out[k] = x;
+    return out;
+  };
+  writeHabits({ prayer: keep(input.prayer), restraint: keep(input.restraint) });
+  return { ok: true, message: "Habit Tracker tersimpan." };
+}
+
+// Cadangan progres Al-Qur'an → private/quran-progress.json (hanya di laptop; folder proyek ada di OneDrive).
+function saveQuranProgress(raw: unknown): ActionResult {
+  assertAdmin();
+  const input = (raw ?? {}) as { read?: unknown; khatam?: unknown; updatedAt?: unknown };
+  const read: Record<string, number[]> = {};
+  if (input.read && typeof input.read === "object") {
+    for (const [k, v] of Object.entries(input.read)) {
+      const n = Number(k);
+      if (!Number.isInteger(n) || n < 1 || n > 114 || !Array.isArray(v)) continue;
+      const set = [...new Set(v.filter((x): x is number => Number.isInteger(x) && x >= 1 && x <= 286))].sort((p, q) => p - q);
+      if (set.length) read[k] = set;
+    }
+  }
+  const khatam = typeof input.khatam === "number" && input.khatam >= 0 ? Math.floor(input.khatam) : 0;
+  const updatedAt = typeof input.updatedAt === "number" ? input.updatedAt : Date.now();
+  writeQuranProgress({ read, khatam, updatedAt });
+  return { ok: true, message: "Progres Al-Qur'an dicadangkan." };
 }
 
 function savePlans(data: unknown): ActionResult {
@@ -183,6 +252,13 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   if (p === "/plans" && m === "GET") return [200, getPlans()];
   if (p === "/plans" && m === "PUT") return [200, savePlans(await readJson(req))];
   if (p === "/timeline" && m === "PUT") return [200, saveTimeline(await readJson(req))];
+  const reading = p.match(/^\/reading\/([a-z0-9-]{1,80})$/);
+  if (reading && m === "PUT") return [200, saveReading(reading[1], await readJson(req))];
+  if (p === "/habits" && m === "GET") return [200, getHabits()];
+  if (p === "/habits" && m === "PUT") return [200, saveHabits(await readJson(req))];
+  if (p === "/entry" && m === "POST") return [200, saveEntry(await readJson(req))];
+  if (p === "/quran-progress" && m === "GET") return [200, getQuranProgress()];
+  if (p === "/quran-progress" && m === "PUT") return [200, saveQuranProgress(await readJson(req))];
   if (p === "/journal" && m === "GET") return [200, getJournal()];
   if (p === "/journal" && m === "POST") return [200, saveJournalEntry(await readJson(req))];
   const del = p.match(/^\/journal\/([\w-]{1,64})$/);

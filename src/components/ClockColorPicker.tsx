@@ -4,28 +4,7 @@ import { normalizeHex } from "@/lib/clock-settings";
 import { DICT } from "@/lib/i18n";
 import { PALETTE } from "@/lib/palette";
 
-// Pemilih warna jam (Settings → Jam Dinding): palet universal yang digulir ke samping (24 rona × 7 terang-gelap,
-// baris abu-abu, baris palet website) + kolom kode hex + pemilih warna bawaan browser.
-
-function hslHex(h: number, s: number, l: number): string {
-  const a = (s / 100) * Math.min(l / 100, 1 - l / 100);
-  const f = (n: number) => {
-    const k = (n + h / 30) % 12;
-    const c = l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
-    return Math.round(c * 255)
-      .toString(16)
-      .padStart(2, "0");
-  };
-  return `#${f(0)}${f(8)}${f(4)}`;
-}
-
-const HUES = Array.from({ length: 24 }, (_, i) => i * 15);
-const LIGHTS = [90, 78, 65, 52, 40, 28, 17];
-const ROWS: string[][] = [
-  PALETTE.map((p) => p.hex.toLowerCase()),
-  Array.from({ length: 24 }, (_, i) => hslHex(0, 0, Math.round(100 - (i * 100) / 23))),
-  ...LIGHTS.map((l) => HUES.map((h) => hslHex(h, l > 80 || l < 25 ? 55 : 70, l))),
-];
+// Pemilih warna (Settings): hanya palet website (sama dengan halaman Kredit); warna lain lewat kolom hex / pemilih warna bawaan browser.
 
 export function ClockColorPicker({ value, onChange }: { value: string; onChange: (hex: string) => void }) {
   const { lang } = useLang();
@@ -73,27 +52,21 @@ export function ClockColorPicker({ value, onChange }: { value: string; onChange:
         </label>
       </div>
       {!valid && <p className="text-xs italic text-red-800">{t["settings.clock.hexInvalid"]}</p>}
-      <div className="paper-scroll overflow-x-auto pb-2 border border-fog bg-paper/60 p-2">
-        <div className="inline-flex flex-col gap-1" role="listbox" aria-label={t["settings.clock.palette"]}>
-          {ROWS.map((row, r) => (
-            <div key={r} className={`flex gap-1 ${r === 2 ? "mt-1.5" : ""}`}>
-              {row.map((hex) => (
-                <button
-                  key={hex + r}
-                  type="button"
-                  role="option"
-                  aria-selected={hex === value}
-                  title={hex.toUpperCase()}
-                  onClick={() => onChange(hex)}
-                  className={`size-7 shrink-0 border transition-transform hover:scale-110 ${
-                    hex === value ? "border-ink ring-2 ring-ink ring-offset-1 ring-offset-paper" : "border-ink/20"
-                  }`}
-                  style={{ background: hex }}
-                />
-              ))}
-            </div>
-          ))}
-        </div>
+      <div className="flex flex-wrap gap-1" role="listbox" aria-label={t["settings.clock.palette"]}>
+        {PALETTE.map(({ name, hex }) => (
+          <button
+            key={hex}
+            type="button"
+            role="option"
+            aria-selected={hex === value.toLowerCase()}
+            title={`${name} ${hex.toUpperCase()}`}
+            onClick={() => onChange(hex)}
+            className={`size-7 shrink-0 border transition-transform hover:scale-110 ${
+              hex === value.toLowerCase() ? "border-ink ring-2 ring-ink ring-offset-1 ring-offset-paper" : "border-ink/20"
+            }`}
+            style={{ background: hex }}
+          />
+        ))}
       </div>
     </div>
   );

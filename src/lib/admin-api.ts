@@ -31,6 +31,15 @@ export const adminApi = {
   saveJournalEntry: (input: Pick<JournalEntry, "title" | "body" | "date"> & { id?: string }) =>
     action<ActionResult & { id?: string }>("/journal", "POST", input),
   deleteJournalEntry: (id: string) => action<ActionResult>(`/journal/${encodeURIComponent(id)}`, "DELETE"),
+  saveReading: (slug: string, data: { read: number[]; notes: Record<string, string> }) =>
+    action<ActionResult>(`/reading/${encodeURIComponent(slug)}`, "PUT", data),
+  addEntry: (input: { hobby: string; section: string; title: string; author: string; year?: number; source?: string; sourceLang: string; text: Record<string, string> }) =>
+    action<ActionResult & { slug?: string }>("/entry", "POST", input),
+  getHabits: () => call<{ prayer?: unknown; restraint?: unknown }>("/habits"),
+  saveHabits: (data: unknown) => action<ActionResult>("/habits", "PUT", data),
+  getQuranProgress: () => call<{ read: Record<string, number[]>; khatam: number; updatedAt: number }>("/quran-progress"),
+  saveQuranProgress: (data: { read: Record<string, number[]>; khatam: number; updatedAt: number }) =>
+    action<ActionResult>("/quran-progress", "PUT", data),
   publish: () => action<ActionResult>("/publish", "POST"),
   // Google Calendar & Tasks (server/google-calendar.ts)
   calendarStatus: () => call<CalendarStatus>("/calendar/status"),

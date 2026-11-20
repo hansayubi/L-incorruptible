@@ -74,6 +74,22 @@ function Block({ b, first }: { b: ArticleBlock; first: boolean }) {
       </Tag>
     );
   }
+  if ("sources" in b)
+    return (
+      <ol start={b.start} className="mb-3 pl-8 space-y-1 list-decimal marker:text-brass text-[0.82rem] leading-snug [text-align:left] break-words">
+        {b.sources.map((it, i) => (
+          <li key={i}>
+            {it.href ? (
+              <Ext href={it.href}>
+                <L v={it.text} />
+              </Ext>
+            ) : (
+              <L v={it.text} />
+            )}
+          </li>
+        ))}
+      </ol>
+    );
   return (
     <div className="article-table my-4 overflow-x-auto">
       <table className="w-full border-collapse text-[0.82rem] leading-snug [text-align:left]">
@@ -131,8 +147,10 @@ export default function ArticlePage() {
 
       <div className="rule-thick mb-4" />
       {!own && <ArticleCredit a={a} />}
-      {lang !== sourceLang && (
-        <p className="mt-2 text-xs italic text-umber"><T k={own ? "article.translatedOwn" : "article.translated"} /></p>
+      {lang !== sourceLang && (typeof a.title === "string" || lang in a.title) && (
+        <p className="mt-2 text-xs italic text-umber">
+          {a.translatedNote ? <L v={a.translatedNote} /> : <T k={own ? "article.translatedOwn" : "article.translated"} />}
+        </p>
       )}
       {a.dateline && (
         <p className="mt-4 text-sm italic text-olive leading-relaxed text-news [text-align-last:start]">

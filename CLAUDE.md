@@ -108,6 +108,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   Isinya ringkasan, bukan naskah penuh; JANGAN muat NIM, tanggal/tempat lahir, alamat, email, atau nama orang dari skripsi.
   Bagian "Catatan Jujur" = kekurangan skripsi menurut user ("versi flawed") — boleh diperbarui bila user merevisi. Entri hobi juga mendukung `credit` (kotak disclaimer di baris expandable).
   The Reading Room (setelah Socionics Reader): artikel umum dari terbitan lain (#1 Saladin, Paul E. Walker, Encyclopædia Britannica).
+  Reading Room #2: The Art of War (Sun Tzu, terj. Lionel Giles 1910, domain publik, Project Gutenberg) — artikel `art-of-war` dimuat UTUH (13 bab, 383 butir bernomor; pengantar, catatan Giles & daftar pustaka sengaja tidak dimuat), hanya `en` + `id` (id = terjemahan redaksi dengan bantuan AI); `Article.translatedNote` menggantikan keterangan terjemahan bawaan; keterangan hanya tampil bila bahasanya memang ada di judul artikel.
   Pola baris artikel (Socionics Reader & Reading Room): expandable → klik = ringkasan redaksi (`body`, 5 bahasa) + kotak `credit`
   (`summary: true` → "Ringkasan oleh redaksi"); tombol kertas terlipat (`read`, komponen `ReadFull`) di samping › = artikel penuh
   ("/articles/..." internal, atau situs sumber di tab baru). Britannica = hak cipta penuh → HANYA ringkasan + tautan, jangan muat teksnya.
@@ -123,6 +124,15 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   (sub LIE-Q, aksen LSE-Q) · Big Five RCOEI (skor & persentil di `points`). Alasan memilih tiap tipe = `body`, diisi user nanti. Tipe `Hobby` di types.ts, helper `getHobbies/getHobby` di content.ts.
 - Halaman `src/pages/HobbyPage.tsx`; slug tak dikenal → NotFoundPage. Prerender membuat rutenya otomatis dari hobbies.json
   (`scripts/prerender.mjs`), judul tab dari `titleForPath` (meta.ts). Hobi baru = cukup tambah entri di JSON.
+- Writing → bagian "The Inquiry Desk" / "Meja Riset" (setelah On the Writing Desk): hasil riset user tentang fenomena/hal yang
+  membuatnya penasaran. List expandable, `placeholders: 3` selama kosong. Tiap entri = satu laporan: `title`, `note` (bidang/topik),
+  `body`/`points` (pertanyaan, temuan), `links` (sumber). Bisa juga artikel sendiri (`kind: "own"`) di articles.json + `to`/`read`.
+  Isi hanya riset nyata dari user — JANGAN mengarang temuan; cantumkan sumber.
+  Laporan #1 = artikel `great-reset-2030-jiang` ("The Great Reset 2030 dan Jiang", 20 Nov 2026, naskah penuh dari PDF user: ringkasan, buku besar
+  prediksi Jiang, risiko global, risiko Indonesia, 153 sumber). PENGECUALIAN permintaan user: hanya `id` (asli) + `en` (terjemahan); fr/ja/shk
+  sementara jatuh ke EN — terjemahkan belakangan bila diminta. Kata ganti "kamu" di PDF diganti "penulis"/"pembaca". Blok artikel `sources`
+  (`{ sources: [{ text, href? }], start? }`) = daftar sumber bernomor, baris jadi tautan luar. Kategori publikasi `research` ("Hasil Riset", `pubs.research`) → tampil di Publikasi Terbaru bersama journal & opinion.
+- Fotografi (`/hobbies/photography`): dua bagian galeri `fit: "natural"` (foto utuh, tanpa potong 4:3) — "Tanah Lot" (8) & "Elsewhere/Lainnya" (25), tiap foto berjudul 5 bahasa sesuai isinya. Berkas di `public/img/photography/{tanah-lot,lainnya}/`. Foto Tanah Lot diperkecil 1600px & metadata (EXIF/GPS) dibuang; ASLI disimpan di `private/photo-originals/` (gitignored). Foto baru: perkecil dulu, buang EXIF.
 - Writing memuat "Journal" hanya sebagai catatan ("disimpan pribadi") — isi `private/journal.json` TIDAK PERNAH ditampilkan.
 - Catatan dev: file .tsx BARU kadang belum dipindai Tailwind (folder OneDrive) → kelas tak ter-generate; restart `npm run dev`.
 
@@ -310,6 +320,48 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   (G♯5 F♯5 E5 B4, parsial batang 1·2,76·5,40, gema pendek) + gong spiral C3 sebanyak jam (1–12, jeda 1,7 dtk) + klik palu.
   Audio baru diizinkan setelah interaksi pertama pengunjung (`unlockAudio` di pointerdown/keydown) — tanpa itu dilewati diam-diam.
 
+## Habit Tracker (`/habits`)
+- `src/pages/HabitsPage.tsx`, dibuka dari Learning Path → kategori "Self-Development" (paling bawah, profile.json `learning`) → "Habit Tracker". Dua tab lewat hash (#prayer, #restraint):
+  Pelacak Sholat (5 sholat × 5 status buatan pemilik, `PRAYER_STATUS` di habit-store.ts: Di Masjid #d4ebc0 · Telat #ffc9a3 · Tepat Waktu #bcdff5 · Qada #fbcfcf · Bolos #b30000; terlaksana = 4 pertama, Bolos tidak; kode 0 = belum diisi, format lama dimigrasi; tabel STATISTIK setahun di atas kalender: jumlah per status, belum diisi, terlaksana/slot jatuh tempo, hari berjalan, target 100% = hari setahun × 5; MENGIKUTI WAKTU — hari ini hanya sholat yang waktunya sudah masuk (jadwal Cianjur, prayer.ts) yang bisa diisi, yang lewat & kosong disorot "Sudah sholat?"; hari lalu semua terbuka; ringkasan bulan) dan Pelacak Pengendalian Diri (nama netral; strukturnya SAMA dengan tab sholat: tabel statistik setahun, kartu streak, 2 grafik garis, kalender berwarna, CSV). Laporan harian = 4 kategori buatan pemilik (`RESTRAINT_STATUS`: Held Firm (Safe) #d4ebc0 · Only Watch #ffe29a · Only Nut #ffc9a3 · Both #b30000; panel: tombol Held Firm atau Slipped → muncul pilihan Only Watch/Only Nut/Both; kode 0 = belum diisi; format lama {status:clean|slip} dimigrasi → 1 / 4). Laporan Slipped punya kolom "Kapan terjadinya" (`when`, teks bebas + saran datalist: Sebelum Tidur, Mandi Pagi, & yang pernah dipakai; ikut CSV). Streak = hari beruntun Held Firm. Riwayat Excel 14 Feb–2 Nov 2026 (218 hari; PMO=Both, MO=Only Nut, P=Only Watch; "(Hesitate)" → catatan) sudah diimpor ke private/habit-tracker.json (cadangan: habit-tracker.backup.json). Komponen grafik bersama di src/components/habits/charts.tsx (PrayerInsights & RestraintInsights).
+  Keduanya = kalender bulanan memakai `MonthView` (src/components/calendar/month.tsx) + `useSystem`/helper tanggal (src/lib/calendar-system.ts) yang dipakai bersama /calendar
+  (diekstrak dari CalendarPage; MonthView punya prop `renderCell` & `selected`; MiniMonth punya `dayClass` & `selected`). Ada pilihan tampilan Bulan | Tahun (12 MiniMonth, warna sel menurut status). Klik tanggal → panel laporan; hari depan tak bisa diisi. Autosimpan.
+  Penyimpanan: MODE ADMIN = berkas `private/habit-tracker.json` di laptop (sumber utama; API GET/PUT /api/admin/habits, muat saat /habits dibuka, simpan otomatis 0,5 dtk setelah berubah; bila berkas belum ada, bahan awal `private/habit-import.json` = riwayat Excel). PENGUNJUNG ONLINE: tracker TIDAK ditampilkan sama sekali (hanya keterangan "pribadi, tidak ada data yang dibagikan"); Tracker/DataBar dijaga `isAdmin` sehingga kodenya terbuang dari bundle. Data tidak pernah ada di repo (folder private/ di .gitignore). PRIBADI: tidak masuk repo/JSON publik/Publish, tidak ikut "reset semua". Di bawah tabel statistik: dua kartu STREAK (`prayerStreak`, per sholat berurutan + ≈hari penuh): Tepat Waktu (Di Masjid/Tepat Waktu; putus oleh Telat/Qada/Bolos) dan Sholat Terus (putus hanya oleh Qada/Bolos; Telat tidak). Sholat hari ini yang belum waktunya/belum diisi dilewati; hari lalu kosong memutus. Lalu dua grafik SVG (src/components/habits/PrayerInsights.tsx): porsi status per bulan (batang bertumpuk, warna status) dan tingkat tepat waktu rata-rata 7 hari. Tombol "Ekspor CSV" (toCsv: UTF-8+BOM, koma; sholat = baris per hari, kolom per waktu berisi nama status). Teks UI di kamus `habits.*`.
+
+## Tombol "+ Tambah" (Reading & Writing, mode admin)
+- Di samping judul tiap bagian bertipe list pada /hobbies/reading & /hobbies/writing (`AddEntryButton`, src/components/admin/, lazy di HobbyPage, hanya `import.meta.env.DEV`).
+  Pop-up: judul, penulis, tahun, sumber URL (wajib di Reading = tulisan orang lain), isi teks 5 tab bahasa (+ pilihan bahasa asli); paragraf dipisah baris kosong.
+  Simpan → `POST /api/admin/entry` → `addEntry()` (server/public-content.ts) membuat artikel di articles.json (Reading = reprint, Writing = own) + baris di hobbies.json (ringkasan otomatis dari 280 huruf pertama). Ikut tombol Publish. Bahasa yang kosong jatuh ke bahasa lain.
+
+## Halaman buku (`/books/:slug`) — Reading → The Bookshelf
+- Tiap buku di rak (layout books, punya `chapters`, bukan `live`) bisa diklik → `src/pages/BookPage.tsx`: daftar "Bab n" (judul bab TIDAK dikarang),
+  lingkaran ✓ sudah dibaca, dan intisari per bab. Slug = `bookSlug()` (content.ts: judul EN huruf kecil bertanda hubung); prerender membuat rutenya otomatis.
+- Data publik `content/reading-notes.json` `{ [slug]: { read: number[], notes: { "<bab>": "teks" } } }` (awalnya diisi dari `chaptersRead`;
+  `bookChaptersRead()` memakai file ini, `chaptersRead` di hobbies.json tinggal cadangan). EDIT HANYA DI MODE ADMIN (npm run dev): tanda & textarea →
+  `adminApi.saveReading` → `PUT /api/admin/reading/:slug` (server/admin-api.ts `saveReading`) → tulis file → ikut tombol Publish.
+  Pengunjung online read-only; baris hanya bisa dibuka bila ada intisari. Intisari yang ditulis ikut PUBLIK saat di-Publish.
+
+## Al-Qur'an (`/quran`, `/quran/:n`)
+- Dibuka dari tombol "Baca Al-Qur'an / القرآن الكريم" di widget Waktu Sholat (`PrayerTimesCard.tsx`). Halaman `src/pages/QuranPage.tsx`
+  (daftar 114 surat + pencarian nama/nomor; tampilan satu surat: basmalah, ayat Arab Amiri besar, terjemahan EN & ID bisa di-toggle,
+  bawaan mengikuti bahasa situs; surat sebelumnya/berikutnya).
+- Data dibuat `node scripts/fetch-quran.mjs` (sumber Tanzil lewat api.alquran.cloud: Uthmani + Saheeh International + Kemenag RI):
+  `content/quran-surahs.json` (meta, masuk bundle) + `public/quran/<n>.json` (`{a, en, id}`, diambil di browser lewat fetch di useEffect
+  → bundle kecil & hidrasi aman). Teks Arab JANGAN diketik/diubah manual (CC BY 3.0, wajib utuh + atribusi di Kredit). Basmalah di ayat 1
+  dibuang oleh skrip dan ditampilkan terpisah (kecuali Al-Fatihah & At-Taubah). Prerender: /quran + 114 surat otomatis.
+- Sampul rak: `public/img/books/the-noble-quran.jpg` = lembar naskah mushaf ca. 1180 (Met Museum Open Access, CC0, objek 448283, diperkecil 900px; dikreditkan di /credits).
+- Basmalah: `src/lib/bismillah.ts` — Syekh Mishary Rashid Alafasy (everyayah.com/data/Alafasy_128kbps/001001.mp3, DI-STREAM, tidak disalin ke repo), diputar
+  otomatis SEKALI per sesi (modul; reset saat refresh). `greetOnce` dipanggil dari KLIK tautan ke /quran (judul widget Waktu Sholat & kartu Al-Qur'an di rak — di dalam
+  gestur pengguna, lolos autoplay) dan dari QuranPage (masuk langsung via URL → bila diblokir browser, ditunda ke interaksi pertama). Tombol "▶ بِسْمِ ٱللَّهِ" di header /quran = putar ulang/hentikan. Lisensi rekaman qari belum diverifikasi formal; dikreditkan di /credits.
+- Terjemahan HANYA EN & ID (bukan 5 bahasa — terjemahan Qur'an tidak ditulis sendiri/AI). Audio murottal penuh BELUM ada (user masih mencari qari; baru Basmalah Alafasy).
+  Belum ada: pencarian ayat, tafsir.
+- CADANGAN progres (mode admin saja): tiap perubahan juga ditulis ke `private/quran-progress.json` (gitignored, tapi folder proyek ada di OneDrive) lewat
+  `GET/PUT /api/admin/quran-progress`; saat dibuka `updatedAt` yang lebih baru menang → profil browser terhapus / ganti browser / laptop baru = progres pulih dari file.
+  TIDAK perlu database. Jangan tulis data uji ke file itu (akan dipulihkan ke browser).
+- Progres baca (`src/lib/quran-progress.ts`, prefStore localStorage "quran-progress", PER BROWSER — bukan data situs): ayat dibaca per surat + jumlah khatam.
+  /quran: tombol ✓ per ayat, "tandai seluruh surat", panel progres + tombol **Khatam** (disabled sampai 6.236 ayat tertandai; klik → konfirmasi → khatam +1 &
+  tanda baca dikosongkan). Rak Reading punya bagian paling atas "The Holy Book" (hobbies.json) berisi entri `live: "quran"` + `to: "/quran"`:
+  bar = surat selesai / 114 (`QuranShelfProgress` di HobbyPage.tsx), di bawahnya ayat dibaca & ×khatam. Entri `to` di layout books = judul + kartu jadi tautan.
+
 ## Halaman Kredit (`/credits`)
 - Dibuka dari baris "© … All rights reserved." di footer (Link). Bagian atas: Desain (nama) + palet (`PALETTE`, dulu di footer). `src/pages/CreditsPage.tsx`, data `content/credits.json`
   (5 bahasa; entri: name, by, license, href, note; bagian `pending` = sumber masih ditunggu). WAJIB diperbarui setiap menambah
@@ -333,13 +385,62 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 ## Jam Dinding di Settings
 - Panel "Jam Dinding" (setelah Display): warna Piringan & roda gigi / Jarum jam / Jarum menit / Jarum detik (`src/lib/clock-settings.ts`,
   localStorage `clock-settings`, CSS var `--clock-face|hour|minute|second` di <html>, bawaan brass; nilai lama `hands` → ketiga jarum;
-  poros tengah ikut warna jarum detik). Pemilih: `ClockColorPicker.tsx` = palet universal
-  digulir ke samping (baris palet website, abu-abu, 24 rona × 7 terang) + kolom hex (#rgb/#rrggbb) + input color bawaan.
+  poros tengah ikut warna jarum detik). Pemilih: `ClockColorPicker.tsx` = HANYA palet website
+  (sama dengan halaman Kredit; permintaan user supaya ringkas) + kolom hex (#rgb/#rrggbb) + input color bawaan.
   Ornamen sudut TIDAK ikut (tetap brass).
 - Sakelar on/off (komponen `Toggle` di SettingsPage, tuas kuningan role=switch): Display → ornamen sudut (`ornaments`), Jam Dinding →
   tampilkan jam (`bigben-store` hidden, sama dengan klik jam masthead) & bingkai ornamen (`frame`). `ornaments`/`frame` di display-settings.ts.
 - Detak jam tiap detik: `clockTick` di sound-settings (bawaan MATI; gaya = TICK_STYLES, pitch, volume) → `clockTick()` chime.ts dipanggil
   BackgroundClock tiap detik. Dentang menit 00 = panel Bel Jam (gaya pendulum/menara/kotak musik).
+
+## Isi piringan jam dinding (Settings → Jam Dinding, di bawah pilihan model)
+- `src/lib/dial-fill.ts` (prefStore "dial-fill", ikut "Kembalikan ke bawaan"): `color` (null = `var(--color-paper)`, ikut Kertas & Tulisan) + `opacity` (null = bawaan model: 0,4 untuk
+  classic/minimal/arabic seperti dulu, 0 untuk astro yang garis saja). Berlaku untuk SEMUA model: `dialFillFor(model, setelan)` → lingkaran isi di BackgroundClock (r = R_OUT) dan
+  di AstroDial (prop `fill`, r = R_RING). URUTAN LAPISAN (permintaan user), bawah → atas: roda gigi → ISI PIRINGAN → cincin/garis → angka → jarum (isi semi-transparan menyelubungi roda gigi). Slider menampilkan nilai efektif; tombol "Isi bawaan" mengembalikan keduanya ke null.
+
+## Roda gigi jam dinding (Settings → Grafis → panel "Roda Gigi")
+- `src/lib/gear-settings.ts` (prefStore "gear-settings", ikut "Kembalikan ke bawaan"): `on` (bawaan nyala), `color` (null = ikut warna piringan; tombol "Ikuti warna piringan"), `opacity`
+  (semua roda, bawaan 1) dan `lum` = LUMINOSITAS PER RODA (−1…+1, bawaan 0: gelap ↔ terang; dicampur putih/hitam lewat `color-mix` di `gearTone()`, dipasang sebagai `color` tiap <Gear>). Berlaku untuk SEMUA model jam (classic, minimal, arabic, astro): `gearsEl` di
+  BackgroundClock dipasang di tempat lamanya untuk classic/arabic/minimal, dan diteruskan sebagai `children` ke `AstroDial` (digambar paling belakang). Tanpa warna pilihan → `var(--clock-face)`.
+- `GEARS` di BackgroundClock.tsx: roda `center` = roda BESAR di tengah (87 gigi, ujung gigi 354 → celah 6 dari lingkaran dalam R_IN = 360; cincin tipis; jari-jari HARUS sampai ke lubang cincin: `holeFactor()` dipakai gearPath dan panjang jari-jari), berputar seperti jarum detik (6°/detik, melangkah) —
+  digambar paling belakang; A/D (jam) · C/F (menit) · B/E (detik). LAPISAN (permintaan user), bawah → atas: roda besar tengah → roda jam (A,D) → roda menit (C,F) → roda detik (B,E); `GEARS_BY_LAYER` mengurutkan, bukan urutan array. Id roda = `GEAR_IDS` (urut tampil di Settings). Warna & opacity semua roda diterapkan pada grup (opacity grup → tumpang-tindih tidak
+  menggelap dua kali); luminositas per roda = `gearTone(warnaDasar, lum)`. Roda baru = entri GEARS + GEAR_IDS + kunci kamus `settings.gears.name.<id>`.
+
+## Model jam dinding (Settings → Jam Dinding, paling atas)
+- `src/lib/clock-model.ts` (prefStore "clock-model"): `CLOCK_MODELS` = daftar model (id, `ready`, kunci kamus nama/keterangan). Siap: `classic` (bawaan), `minimal`
+  (cincin polos + garis jam + jarum sederhana), `arabic` (klasik dengan angka Arab-Indik, tegak), `astro` (`AstroDial.tsx`: Orloj Praha, GAMBAR SENDIRI, gaya klasik dipertahankan — cincin 24 jam berangka Romawi [XII atas = tengah hari WIB] + angka jam klasik 12 jam (Romawi IIII, melingkar di antara cincin zodiak dan garis menit, `R_NUM`); cakram astrolab
+  (langit siang, pita fajar/senja nuansa tipis, lingkaran malam eksentrik, ORTVS/OCCASVS, lingkaran tropis, berkas "jam Babilonia"); cincin zodiak EKSENTRIK berlambang ♈–♓ berputar
+  sidereal; tangan Matahari (= penunjuk 24 jam) & Bulan (fase nyata) berporos di pusat cakram, ujungnya = perpotongan arah tangan dengan lingkaran ekliptika (panjang berubah seperti
+  aslinya, tanda zodiak di bawahnya selalu benar); jarum JAM pendek berbentuk tombak (jam hybrid, permintaan user: menunjuk angka Romawi 12 jam; tangan Matahari tetap 24 jam) + jarum menit Breguet & detik klasik. Rumus Meeus ringkas, akurasi ≈ 1°. Lambang zodiak = Unicode + U+FE0E dengan font simbol sistem). TANPA ISIAN WARNA (permintaan user: "kosong aja, garis hitam doang"): cakram/cincin/langit/malam hanya garis; semua garis & teks = tinta `#2c2b21` (`INK`; `PARCH` `#ebdfc4` hanya boss tengah);
+  hanya jarum (menit, detik, tangan Matahari/Bulan) yang tetap mengikuti warna jam di Settings. Placeholder (`ready: false`, tampil pudar "Segera hadir",
+  belum bisa dipilih): `skeleton`, `sundial`. Dipakai `BackgroundClock.tsx` (`model`/`minimal`/`numerals`); warna jam (clock-settings) berlaku untuk semua model;
+  ikut "Kembalikan ke bawaan". Model baru = entri CLOCK_MODELS + 10 teks kamus (nama & keterangan, 5 bahasa) + gambar variannya + `ready: true`.
+
+## Gerak jarum (Settings → Jam Dinding)
+- `src/lib/hand-motion.ts` (prefStore "hand-motion", ikut "Kembalikan ke bawaan"): `tick` (bawaan, melangkah tiap detik) | `sweep` (mengalir seperti jam mekanik: CSS transition linear 1 dtk
+  lewat `HandRot.tsx`, sudut TAK dibatasi dari `handAngles()` supaya tidak berputar balik di XII; roda gigi ikut linear). `setHandMotion()` menyalakan/mematikan `clockTick.enabled` otomatis
+  (permintaan user: sweep → suara detak mati, tick → nyala lagi); BackgroundClock juga tidak memanggil `clockTick()` saat sweep. Berlaku untuk semua model jam.
+
+## Gambar piringan (Settings → Jam Dinding, paling atas setelah model & gerak jarum)
+- `src/lib/dial-image.ts` (berkas: IndexedDB "dial-image" lewat `src/lib/image-store.ts` = pabrik penyimpanan gambar yang juga dipakai `bg-image.ts`; ≤ 1600 px WebP, TIDAK pernah diunggah)
+  + setelan prefStore "dial-image-settings" (`on`, `opacity` bawaan 0,5, `filter` = daftar BG_FILTERS/FILTER_CSS yang sama dengan gambar latar). Komponen `DialImage` (`r`): `<image>` dipotong bulat
+  (clipPath), `preserveAspectRatio slice`; dipasang di BackgroundClock (r = R_OUT) & AstroDial (r = R_RING) tepat SESUDAH isi piringan, SEBELUM cincin/angka/jarum. Pemilih: `DialImagePicker` di SettingsPage.
+  "Kembalikan semua ke bawaan" juga menghapus gambar piringan.
+
+## Jarum tata surya (Settings → Jam Dinding, sakelar + lapisan)
+- `src/components/SolarIndicator.tsx` + `src/lib/solar-indicator.ts` (prefStore "solar-indicator": `on` bawaan MATI, `layer`; ikut "Kembalikan ke bawaan"). Berlaku di SEMUA model jam.
+  Matahari (SVG sendiri) di poros → jarum berujung Bumi menunjuk posisi orbit sebenarnya (bujur Bumi = bujur Matahari + 180°, 1 putaran/tahun, SEARAH jarum jam (permintaan user; orbit asli sebenarnya berlawanan); XII ≈ 15 Januari (`FRAME` = 245°), jadi 20 Nov = jam 10 lewat sedikit, lalu maju ke XI, XII (~15 Jan); rumus ringkas ≈ 1°) →
+  dari Bumi jarum tipis ke Bulan (bujur Bulan geosentris, 1 putaran/bulan). Lapisan bawah → atas: `bottom` (paling bawah, di belakang roda gigi) < `between` (di atas cakram, di bawah
+  penunjuk Matahari/Bulan jam Astronomi) < `under` (bawaan; di atas penunjuk astronomi, tepat di bawah jarum utama). Selain model astro, between = under. Slot dirender lewat prop `solarBottom/Between/Under` di AstroDial.
+
+## Jam ke 2 (Settings → Jam Dinding, sakelar + isi)
+- `src/components/SecondClock.tsx` + `src/lib/second-clock.ts` (prefStore "second-clock": `on` bawaan MATI, `fill` hex bawaan Parchment #ebdfc4, `fillOpacity` bawaan 0,7; ikut
+  "Kembalikan ke bawaan"): jam digital WIB (jj : mm : dd) di tengah layar. Lapisan fixed z-0 dipasang SESUDAH `BackgroundClock` di App.tsx → di atas jam dinding besar, tetap di
+  bawah lembar koran (tembus lewat kertas; penuh di mode mata). Huruf = `font-masthead` (blackletter UnifrakturMaguntia, sama dengan judul; angkanya memang polos di font itu).
+- Bingkai BERORNAMEN gambar sendiri (hanya garis): garis luar tebal, pita tick, baris manik-manik, garis dalam, siku sulur+daun di 4 sudut (`Corner`), belah ketupat tengah sisi
+  atas/bawah, manik tengah sisi kiri/kanan; warna garis = piringan jam. ISI bingkai = `fill` + `fillOpacity` (Settings: pemilih warna `ClockColorPicker` + slider; opacity 0 = kosong).
+  Jam/menit/detik = warna jarum masing-masing. Waktu dari `useServerNow()`.
+- POSISI: titik tengah (X,Y) HARUS sama dengan jam dinding besar — keduanya `left/top 50%` + translate −50% + `margin-top: 1.75rem` (kompensasi navbar, lihat `.bg-clock-face` di globals.css). Ubah offset di satu tempat → ubah di keduanya.
 
 ## Settings: 5 tab (`SettingsPage.tsx`, tab aktif di hash URL #display/#graphic/#audio/#access/#text)
 - **Display**: mode warna (berwarna · B&W media · B&W seluruh · Sepia seluruh `sepia-all`), kepekatan kertas, ornamen sudut.
@@ -446,6 +547,5 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - `npm run lint`, `npx tsc --noEmit`
 
 ## Catatan
-- User ngobrol pakai bahasa Indonesia kasual.
-- Project ada di folder OneDrive → npm install lambat.
+- User ngobrol pakai bahasa Indonesia kasual tapi pengen dijawab secara formal seakan akan claude adalah asisten dia (CEO).
 - `@eslint/js` dikunci ke v9 (v10 butuh ESLint 10).

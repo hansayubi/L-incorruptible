@@ -1,24 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AdminCalendarBar, AgendaBlock, AgendaChip } from "@/components/calendar/Agenda";
+import { MiniMonth, MonthView } from "@/components/calendar/month";
 import { T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { isAdmin } from "@/lib/admin";
 import { adminApi } from "@/lib/admin-api";
 import { buildAgenda, layoutLanes, rangeToIso, type Agenda } from "@/lib/agenda";
-import {
-  AR_MONTHS,
-  AR_WEEKDAYS,
-  AR_WEEKDAYS_NARROW,
-  arDate,
-  arNum,
-  arYear,
-  fromHijri,
-  hijriMonthLength,
-  hijriMonthStart,
-  islamicEventsBetween,
-  toHijri,
-} from "@/lib/hijri";
-import { DICT, LANG_HTML, pick, type DictKey, type Lang } from "@/lib/i18n";
+import { islamicEventsBetween } from "@/lib/hijri";
+import { DAY, monthGrid, parts, startOfWeek, useSystem, utc, type CalSystem, type SystemId } from "@/lib/calendar-system";
+import { DICT, pick, type DictKey, type Lang } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
 import { useServerNow, wibDate, wibParts } from "@/lib/server-time";
 import type { CalendarFeed } from "@/lib/types";
@@ -32,7 +22,6 @@ import type { CalendarFeed } from "@/lib/types";
 // Saat prerender jam belum ada → bingkai kosong, diisi di browser.
 
 type View = "year" | "month" | "week" | "3day" | "day";
-type SystemId = "gregorian" | "hijri";
 const VIEWS: { v: View; key: DictKey }[] = [
   { v: "year", key: "calendar.year" },
   { v: "month", key: "calendar.month" },
@@ -42,115 +31,6 @@ const VIEWS: { v: View; key: DictKey }[] = [
 ];
 const HIJRI_LABEL = "التَّقْوِيم الهِجْرِي";
 
-const DAY = 86_400_000;
-const utc = (y: number, m: number, d: number) => Date.UTC(y, m, d);
-const parts = (t: number) => {
-  const x = new Date(t);
-  return { y: x.getUTCFullYear(), m: x.getUTCMonth(), d: x.getUTCDate(), dow: (x.getUTCDay() + 6) % 7 }; // Senin = 0
-};
-const startOfWeek = (t: number) => t - parts(t).dow * DAY;
-
-function locale(lang: Lang) {
-  return LANG_HTML[lang] === "en" ? "en-GB" : LANG_HTML[lang];
-}
-
-/** Adaptor sistem kalender: semua tampilan memakai ini, jadi Masehi & Hijriah berbagi tata letak yang sama. */
-type CalSystem = {
-  id: SystemId;
-  /** teks Arab (kanan-ke-kiri, huruf Amiri) */
-  arabic: boolean;
-  /** identitas bulan yang memuat t (tahun, bulan 1-based) */
-  ym: (t: number) => { y: number; m: number };
-  monthStart: (y: number, m: number) => number;
-  /** geser n bulan dari t, tanggal dipertahankan sebisanya */
-  addMonths: (t: number, n: number) => number;
-  /** angka tanggal di sel */
-  dayNum: (t: number) => string;
-  /** keterangan kecil (Hijriah: tanggal Masehi), null bila tidak ada */
-  sub: (t: number) => string | null;
-  monthName: (y: number, m: number) => string;
-  monthTitle: (t: number) => string;
-  yearTitle: (t: number) => string;
-  dayTitle: (t: number) => string;
-  rangeTitle: (a: number, b: number) => string;
-  wdShort: (t: number) => string;
-  wdNarrow: (t: number) => string;
-  /** hari libur pekan (diberi warna): Masehi Sabtu–Minggu, Hijriah Jumat */
-  isRest: (dow: number) => boolean;
-};
-
-function useSystem(id: SystemId, lang: Lang): CalSystem {
-  return useMemo(() => {
-    const loc = locale(lang);
-    const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(loc, { timeZone: "UTC", ...o });
-    const gShort = f({ day: "numeric", month: "short" });
-    if (id === "gregorian") {
-      const monthYear = f({ month: "long", year: "numeric" });
-      const monthName = f({ month: "long" });
-      const dayLong = f({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
-      const range = f({ day: "numeric", month: "long", year: "numeric" });
-      const wdShort = f({ weekday: "short" });
-      const wdNarrow = f({ weekday: "narrow" });
-      return {
-        id,
-        arabic: false,
-        ym: (t) => ({ y: parts(t).y, m: parts(t).m + 1 }),
-        monthStart: (y, m) => utc(y, m - 1, 1),
-        addMonths: (t, n) => {
-          const p = parts(t);
-          const last = new Date(Date.UTC(p.y, p.m + n + 1, 0)).getUTCDate();
-          return utc(p.y, p.m + n, Math.min(p.d, last));
-        },
-        dayNum: (t) => String(parts(t).d),
-        sub: () => null,
-        monthName: (y, m) => monthName.format(utc(y, m - 1, 1)),
-        monthTitle: (t) => monthYear.format(t),
-        yearTitle: (t) => String(parts(t).y),
-        dayTitle: (t) => dayLong.format(t),
-        rangeTitle: (a, b) => range.formatRange(a, b),
-        wdShort: (t) => wdShort.format(t),
-        wdNarrow: (t) => wdNarrow.format(t),
-        isRest: (dow) => dow > 4,
-      };
-    }
-    const h = toHijri;
-    return {
-      id,
-      arabic: true,
-      ym: (t) => ({ y: h(t).y, m: h(t).m }),
-      monthStart: hijriMonthStart,
-      addMonths: (t, n) => {
-        const p = h(t);
-        const target = fromHijri(p.y, p.m + n, 1);
-        const q = h(target);
-        return fromHijri(q.y, q.m, Math.min(p.d, hijriMonthLength(q.y, q.m)));
-      },
-      dayNum: (t) => arNum(h(t).d),
-      sub: (t) => gShort.format(t),
-      monthName: (_y, m) => AR_MONTHS[m - 1],
-      monthTitle: (t) => `${AR_MONTHS[h(t).m - 1]} ${arYear(h(t).y)}`,
-      yearTitle: (t) => arYear(h(t).y),
-      dayTitle: (t) => `${AR_WEEKDAYS[parts(t).dow]}، ${arDate(h(t))}`,
-      rangeTitle: (a, b) => {
-        const x = h(a);
-        const y = h(b);
-        return x.m === y.m && x.y === y.y
-          ? `${arNum(x.d)}–${arNum(y.d)} ${AR_MONTHS[x.m - 1]} ${arYear(x.y)}`
-          : `${arDate(x)} – ${arDate(y)}`;
-      },
-      wdShort: (t) => AR_WEEKDAYS[parts(t).dow],
-      wdNarrow: (t) => AR_WEEKDAYS_NARROW[parts(t).dow],
-      isRest: (dow) => dow === 4,
-    };
-  }, [id, lang]);
-}
-
-/** 6 minggu (42 hari) yang mencakup bulan (sistem kalender aktif) berisi `t`, mulai Senin. */
-function monthGrid(sys: CalSystem, t: number) {
-  const { y, m } = sys.ym(t);
-  const start = startOfWeek(sys.monthStart(y, m));
-  return Array.from({ length: 42 }, (_, i) => start + i * DAY);
-}
 
 /** Agenda hari besar Islam (tab Hijriah) untuk rentang [from, to). Judul Arab, keterangan sesuai bahasa situs. */
 function islamicAgenda(from: number, to: number, lang: Lang): Agenda {
@@ -177,154 +57,6 @@ function islamicAgenda(from: number, to: number, lang: Lang): Agenda {
   return map;
 }
 
-function MiniMonth({
-  sys,
-  y,
-  m,
-  today,
-  agenda,
-  onMonth,
-  onDay,
-}: {
-  sys: CalSystem;
-  y: number;
-  m: number;
-  today: number;
-  agenda: Agenda | null;
-  onMonth: (t: number) => void;
-  onDay: (t: number) => void;
-}) {
-  const first = sys.monthStart(y, m);
-  const days = monthGrid(sys, first);
-  const weekdays = days.slice(0, 7);
-  return (
-    <div className="border-t border-ink pt-2">
-      <button
-        type="button"
-        onClick={() => onMonth(first)}
-        className={`font-display font-bold text-lg hover:text-brass ${sys.arabic ? "font-arabic text-xl" : ""}`}
-        dir={sys.arabic ? "rtl" : undefined}
-      >
-        {sys.monthName(y, m)}
-      </button>
-      <div className={`mt-1 grid grid-cols-7 text-center text-[0.62rem] uppercase text-umber ${sys.arabic ? "font-arabic text-xs" : ""}`}>
-        {weekdays.map((d) => (
-          <span key={d}>{sys.wdNarrow(d)}</span>
-        ))}
-      </div>
-      <div className={`grid grid-cols-7 text-center text-xs tabular-nums ${sys.arabic ? "font-arabic text-sm" : ""}`}>
-        {days.map((d) => {
-          const c = sys.ym(d);
-          const inMonth = c.y === y && c.m === m;
-          const isToday = d === today;
-          const items = agenda?.get(d);
-          const major = items?.some((i) => i.tone === "major");
-          return (
-            <button
-              key={d}
-              type="button"
-              onClick={() => onDay(d)}
-              disabled={!inMonth}
-              title={items?.map((i) => i.source ?? i.title).join(" · ")}
-              className={`relative aspect-square grid place-items-center rounded-full ${
-                !inMonth
-                  ? "invisible"
-                  : isToday
-                    ? "bg-brass text-paper font-bold"
-                    : major
-                      ? "ring-1 ring-brass text-brass font-bold hover:bg-fog/50"
-                      : sys.isRest(parts(d).dow)
-                        ? "text-brass hover:bg-fog/50"
-                        : "hover:bg-fog/50"
-              }`}
-            >
-              {sys.dayNum(d)}
-              {/* titik penanda: ada acara/tugas di hari ini */}
-              {inMonth && agenda?.has(d) && (
-                <span aria-hidden className={`absolute bottom-0.5 size-1 rounded-full ${isToday ? "bg-paper" : "bg-brass"}`} />
-              )}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function MonthView({
-  sys,
-  anchor,
-  today,
-  agenda,
-  onDay,
-}: {
-  sys: CalSystem;
-  anchor: number;
-  today: number;
-  agenda: Agenda | null;
-  onDay: (t: number) => void;
-}) {
-  const days = monthGrid(sys, anchor);
-  const cur = sys.ym(anchor);
-  return (
-    <div className="border border-ink">
-      <div
-        className={`grid grid-cols-7 border-b border-ink bg-fog/30 text-center uppercase tracking-[0.15em] text-umber ${
-          sys.arabic ? "font-arabic text-sm tracking-normal" : "text-[0.68rem]"
-        }`}
-      >
-        {days.slice(0, 7).map((d) => (
-          <span key={d} className="py-1.5">
-            {sys.wdShort(d)}
-          </span>
-        ))}
-      </div>
-      <div className="grid grid-cols-7">
-        {days.map((d, i) => {
-          const p = parts(d);
-          const c = sys.ym(d);
-          const inMonth = c.y === cur.y && c.m === cur.m;
-          const isToday = d === today;
-          const sub = sys.sub(d);
-          return (
-            <button
-              key={d}
-              type="button"
-              onClick={() => onDay(d)}
-              className={`min-h-20 sm:min-h-24 p-1.5 text-left align-top border-fog hover:bg-fog/30 ${i % 7 !== 6 ? "border-r" : ""} ${
-                i < 35 ? "border-b" : ""
-              } ${inMonth ? "" : "bg-fog/15 text-umber/50"} ${sys.isRest(p.dow) && inMonth ? "bg-brass/5" : ""}`}
-            >
-              <span className="flex items-start justify-between gap-1">
-                <span
-                  className={`inline-grid place-items-center size-7 rounded-full tabular-nums ${sys.arabic ? "font-arabic text-base" : "text-sm"} ${
-                    isToday ? "bg-brass text-paper font-bold" : ""
-                  }`}
-                >
-                  {sys.dayNum(d)}
-                </span>
-                {sub && <span className="pt-0.5 text-[0.6rem] tabular-nums text-umber/80">{sub}</span>}
-              </span>
-              {/* acara & tugas: maks. 3, sisanya "+n" */}
-              {(() => {
-                const items = agenda?.get(d) ?? [];
-                if (!items.length) return null;
-                return (
-                  <span className="mt-0.5 block space-y-px">
-                    {items.slice(0, 3).map((it) => (
-                      <AgendaChip key={it.key} item={it} />
-                    ))}
-                    {items.length > 3 && <span className="block text-[0.65rem] text-umber px-1">+{items.length - 3}</span>}
-                  </span>
-                );
-              })()}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 
 const HOUR_H = 48; // tinggi satu jam (px)
 
@@ -368,7 +100,7 @@ function TimeGrid({
                 {sys.wdShort(d)}
               </span>
               <span
-                className={`inline-grid place-items-center size-8 mt-0.5 rounded-full font-display font-bold text-lg tabular-nums ${
+                className={`inline-grid place-items-center size-8 mt-0.5 font-display font-bold text-lg tabular-nums ${
                   sys.arabic ? "font-arabic" : ""
                 } ${isToday ? "bg-brass text-paper" : ""}`}
               >
@@ -426,7 +158,7 @@ function TimeGrid({
               {d === today && minuteNow != null && (
                 <div className="absolute inset-x-0 pointer-events-none" style={{ top: (minuteNow / 60) * HOUR_H }}>
                   <div className="h-0.5 bg-[#9b2c1f]" />
-                  <div className="absolute -left-1 -top-1 size-2.5 rounded-full bg-[#9b2c1f]" />
+                  <div className="absolute -left-1 -top-1 size-2.5 bg-[#9b2c1f]" />
                 </div>
               )}
             </div>

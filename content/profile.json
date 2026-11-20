@@ -441,6 +441,34 @@
           "to": "/learning/digital-illustration"
         }
       ]
+    },
+    {
+      "category": {
+        "en": "Self-Development",
+        "id": "Pengembangan Diri",
+        "fr": "Développement personnel",
+        "ja": "自己啓発",
+        "shk": "Self-Improvement"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Habit Tracker",
+            "id": "Habit Tracker",
+            "fr": "Suivi des habitudes",
+            "ja": "習慣トラッカー",
+            "shk": "The Habit Ledger"
+          },
+          "note": {
+            "en": "Daily prayer and self-control, kept as simple streaks.",
+            "id": "Sholat harian dan pengendalian diri, dicatat sebagai hitungan beruntun sederhana.",
+            "fr": "Prière quotidienne et maîtrise de soi, tenues en séries simples.",
+            "ja": "日々の礼拝と自制を、シンプルな連続記録として。",
+            "shk": "Daily prayer and restraint, kept as plain runs of days."
+          },
+          "to": "/habits"
+        }
+      ]
     }
   ],
   "nextUp": [

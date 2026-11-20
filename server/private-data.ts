@@ -38,3 +38,25 @@ export function getJournal(): JournalEntry[] {
 export function writeJournal(entries: JournalEntry[]) {
   writePrivate("journal.json", entries);
 }
+
+// Progres baca Al-Qur'an (cadangan dari localStorage browser). updatedAt = penentu mana yang lebih baru saat sinkron.
+export type QuranProgressFile = { read: Record<string, number[]>; khatam: number; updatedAt: number };
+
+export function getQuranProgress(): QuranProgressFile {
+  return readPrivate<QuranProgressFile>("quran-progress.json", { read: {}, khatam: 0, updatedAt: 0 });
+}
+
+export function writeQuranProgress(data: QuranProgressFile) {
+  writePrivate("quran-progress.json", data);
+}
+
+// Habit Tracker (/habits, mode admin): sumber data utama = private/habit-tracker.json (di laptop, bukan di browser).
+// Bila belum ada, dipakai bahan awal private/habit-import.json (riwayat dari Excel).
+export function getHabits(): unknown {
+  const own = readPrivate<unknown>("habit-tracker.json", null);
+  return own ?? readPrivate<unknown>("habit-import.json", { prayer: {}, restraint: {} });
+}
+
+export function writeHabits(data: unknown) {
+  writePrivate("habit-tracker.json", data);
+}

@@ -817,5 +817,159 @@
         "shk": "A third lesser paper in the margin of the front page now giveth this day’s hours of prayer for Cianjur, from Imsak unto Isha, with the prayer next and a live reckoning; upon Fridays the Dhuhr becometh Jumu‘ah."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 19,
+    "date": "2026-11-19",
+    "headline": {
+      "en": "The Noble Qur’an Joins the Paper",
+      "id": "Al-Qur’an Hadir di Koran Ini",
+      "fr": "Le Noble Coran rejoint le journal",
+      "ja": "聖クルアーン、本紙に加わる",
+      "shk": "The Noble Qur’an Joineth the Paper"
+    },
+    "items": [
+      {
+        "en": "A new Qur’an page: all 114 surahs in Arabic with English and Indonesian translations of the meaning, shown or hidden at the reader’s choice.",
+        "id": "Halaman Al-Qur’an baru: 114 surat dalam bahasa Arab dengan terjemahan makna berbahasa Inggris dan Indonesia, bisa ditampilkan atau disembunyikan sesuai pilihan pembaca.",
+        "fr": "Une nouvelle page du Coran : les 114 sourates en arabe, avec des traductions du sens en anglais et en indonésien, à afficher ou masquer au gré du lecteur.",
+        "ja": "クルアーンのページを新設した。114のスーラをアラビア語で収め、英語とインドネシア語の意味の翻訳を読者の選択で表示・非表示にできる。",
+        "shk": "A new page of the Qur’an: all one hundred and fourteen surahs in Arabic, with English and Indonesian renderings of the meaning, to be shown or hidden at the reader’s pleasure."
+      },
+      {
+        "en": "“The Holy Book” now opens the Reading page: the Qur’an stands first on the shelf with a progress bar by surah, and verses read are counted. On the Qur’an page every verse can be marked as read, and the Khatam button opens once all are read.",
+        "id": "“Kitab Suci” kini membuka halaman Reading: Al-Qur’an berdiri paling depan di rak dengan bar progres per surat, dan ayat yang dibaca ikut dihitung. Di halaman Al-Qur’an tiap ayat bisa ditandai sudah dibaca, dan tombol Khatam aktif setelah semuanya dibaca.",
+        "fr": "« Le Livre saint » ouvre désormais la page Lecture : le Coran figure en tête de l’étagère avec une barre de progression par sourate, et les versets lus sont comptés. Sur la page du Coran, chaque verset peut être marqué comme lu, et le bouton Khatam s’ouvre quand tout est lu.",
+        "ja": "読書ページの冒頭に「聖典」の棚を設けた。クルアーンが先頭に並び、スーラごとの進捗バーと読了した節の数が表示される。クルアーンのページでは節ごとに読了の印をつけられ、すべて読み終えるとハトムのボタンが押せる。",
+        "shk": "“The Holy Writ” now openeth the Reading page: the Qur’an standeth first upon the shelf with a bar of progress by surah, and the verses read are counted. Upon the Qur’an page each verse may be marked as read, and the Khatam button openeth when all be read."
+      },
+      {
+        "en": "A “Read the Qur’an” button now sits on the Prayer Times paper in the right margin.",
+        "id": "Tombol “Baca Al-Qur’an” kini ada di kertas Waktu Sholat di margin kanan.",
+        "fr": "Un bouton « Lire le Coran » figure désormais sur la feuille des Heures de prière, dans la marge de droite.",
+        "ja": "右余白の「礼拝時刻」の紙に「クルアーンを読む」ボタンを設けた。",
+        "shk": "A button “Read thou the Qur’an” now standeth upon the Prayer Times paper in the right margin."
+      },
+      {
+        "en": "Every book on the Bookshelf now opens its own page: a list of chapters with a mark for each one read, and the key takeaways noted for a chapter.",
+        "id": "Setiap buku di Rak Buku kini membuka halamannya sendiri: daftar bab dengan tanda untuk tiap bab yang sudah dibaca, serta intisari yang dicatat untuk sebuah bab.",
+        "fr": "Chaque livre de la bibliothèque ouvre désormais sa propre page : la liste des chapitres avec une marque pour chacun de ceux déjà lus, et l’essentiel retenu pour un chapitre.",
+        "ja": "本棚の各書籍が個別のページを持つようになった。章の一覧に読了の印がつき、章ごとの要点も記される。",
+        "shk": "Every book upon the Bookshelf now openeth its own page: a list of chapters, a mark for each one read, and the gleanings noted for a chapter."
+      },
+      {
+        "en": "The Qur’an now has a cover on the shelf (a folio of a Qur’an manuscript, c. 1180, from the Metropolitan Museum of Art), and on first entering the Qur’an page the Bismillah is recited by Sheikh Mishary Rashid Alafasy, with a button to hear it again.",
+        "id": "Al-Qur’an kini punya sampul di rak (lembar naskah mushaf sekitar 1180 M dari Metropolitan Museum of Art), dan saat pertama kali masuk halaman Al-Qur’an, Basmalah dibacakan Syekh Mishary Rashid Alafasy, lengkap dengan tombol untuk mendengarnya lagi.",
+        "fr": "Le Coran a désormais une couverture sur l’étagère (un folio de manuscrit coranique, vers 1180, du Metropolitan Museum of Art), et à la première entrée sur la page du Coran, la Basmala est récitée par le cheikh Mishary Rashid Alafasy, avec un bouton pour la réécouter.",
+        "ja": "書棚のクルアーンに表紙がついた（メトロポリタン美術館所蔵、1180年頃のクルアーン写本の一葉）。また、クルアーンのページに初めて入ると、シェイク・ミシャリ・ラーシド・アルアファシーによるバスマラが朗誦され、もう一度聴くためのボタンも設けた。",
+        "shk": "The Qur’an now weareth a cover upon the shelf (a folio of a Qur’an manuscript, circa 1180, of the Metropolitan Museum of Art), and upon first entering the Qur’an page the Bismillah is recited by Sheikh Mishary Rashid Alafasy, with a button to hear it once more."
+      },
+      {
+        "en": "The wall clock can now change its face: Settings → Wall Clock offers Classic, Minimal, Arabic-numeral and Astronomical models (a 24-hour ring, a turning zodiac ring, and sun and moon hands showing the moon’s true phase), with more marked as coming soon.",
+        "id": "Jam dinding kini bisa berganti rupa: Settings → Jam Dinding menyediakan model Klasik, Minimalis, Angka Arab, dan Astronomi (cincin 24 jam, cincin zodiak yang berputar, serta tangan Matahari dan Bulan dengan fase bulan sebenarnya), dengan model lain yang ditandai segera hadir.",
+        "fr": "L’horloge murale peut désormais changer de cadran : Réglages → Horloge murale propose les modèles Classique, Minimal, Chiffres arabes et Astronomique (anneau de 24 heures, anneau zodiacal tournant, aiguilles du Soleil et de la Lune avec la phase réelle), d’autres étant annoncés.",
+        "ja": "壁掛け時計の文字盤を替えられるようになった。設定→壁掛け時計に、クラシック、ミニマル、アラビア数字、天文時計（24時間の輪、回る黄道十二宮の輪、実際の月の満ち欠けを示す太陽と月の針）の型があり、ほかの型は近日公開と表示している。",
+        "shk": "The wall clock may now change its face: Settings → Wall Clock offereth the Classic, Plain, Arabic-numeral and Astronomical fashions (a ring of four-and-twenty hours, a turning ring of the zodiac, and hands of sun and moon showing the moon’s true phase), with more marked as anon."
+      },
+      {
+        "en": "A “Second clock” can be switched on in Settings → Wall Clock: a rectangular digital clock showing hours, minutes and seconds in the masthead’s blackletter, set in the middle of the screen above the big wall clock, in an ornamented frame whose fill colour and opacity can be chosen.",
+        "id": "“Jam ke 2” bisa dinyalakan di Settings → Jam Dinding: jam digital persegi panjang berisi jam, menit, dan detik dalam huruf blackletter masthead, di tengah layar, di atas jam dinding besar, dalam bingkai berornamen yang warna dan kepekatan isinya bisa dipilih.",
+        "fr": "Une « seconde horloge » peut être activée dans Réglages → Horloge murale : une horloge numérique rectangulaire (heures, minutes, secondes) dans la fraktur du titre, au milieu de l’écran, au-dessus de la grande horloge, dans un cadre ornementé dont la couleur et l’opacité du remplissage se choisissent.",
+        "ja": "設定→壁掛け時計で「第二の時計」を点けられるようになった。題字と同じブラックレターで時・分・秒を示す長方形のデジタル時計が、大きな壁掛け時計の上、画面の中央に置かれる。飾り枠の塗りの色と濃さも選べる。",
+        "shk": "A “Second clock” may be lit in Settings → Wall Clock: an oblong clock of figures, showing hours, minutes and seconds in the masthead’s blackletter, set amidst the screen above the great wall clock, in an ornamented frame whose fill colour and density may be chosen."
+      },
+      {
+        "en": "The wall clock’s gears now have their own Settings panel: show or hide them, choose their colour and opacity, and set the luminosity of each gear separately. A great gear the size of the inner ring now turns at the centre in step with the second hand. The gears can appear behind every clock model, not only the Classic.",
+        "id": "Roda gigi jam dinding kini punya panel Settings sendiri: tampilkan atau sembunyikan, pilih warna dan opacity-nya, dan atur luminositas tiap roda secara terpisah. Sebuah roda besar seukuran lingkaran dalam kini berputar di tengah, selaras dengan jarum detik. Roda gigi bisa tampil di belakang semua model jam, tidak hanya Klasik.",
+        "fr": "Les engrenages de l’horloge murale ont désormais leur propre panneau de réglages : les afficher ou les masquer, choisir leur couleur et leur opacité, et régler la luminosité de chaque engrenage séparément. Un grand engrenage de la taille du cercle intérieur tourne maintenant au centre, au rythme de la trotteuse. Les engrenages peuvent apparaître derrière tous les modèles d’horloge, pas seulement le Classique.",
+        "ja": "壁掛け時計の歯車に専用の設定パネルを設けた。表示・非表示、色と不透明度、そして歯車ごとの明度を選べる。内側の円ほどの大歯車が中央に加わり、秒針と歩調を合わせて回る。 歯車はクラシックだけでなく、すべての時計の型の奥に表示できる。",
+        "shk": "The gears of the wall clock now have a Settings panel of their own: show or hide them, choose their colour and density, and set the luminosity of each gear apart. A great gear of the bigness of the inner ring now turneth at the centre in step with the second hand. The gears may appear behind every fashion of clock, not the Classic alone."
+      },
+      {
+        "en": "The wall clock’s dial now has a fill whose colour and opacity can be set in Settings → Wall Clock, for every clock model.",
+        "id": "Piringan jam dinding kini punya isi yang warna dan opacity-nya bisa diatur di Settings → Jam Dinding, berlaku untuk semua model jam.",
+        "fr": "Le cadran de l’horloge murale a désormais un remplissage dont la couleur et l’opacité se règlent dans Réglages → Horloge murale, pour tous les modèles d’horloge.",
+        "ja": "壁掛け時計の文字盤に塗りが加わり、色と不透明度を設定→壁掛け時計で選べる。すべての時計の型に共通。",
+        "shk": "The dial of the wall clock now hath a fill whose colour and density may be set in Settings → Wall Clock, for every fashion of clock."
+      },
+      {
+        "en": "The zodiac ring of the Astronomical clock now carries a 20% fill, adjustable in colour and opacity under Settings → Wall Clock.",
+        "id": "Cincin zodiak pada jam Astronomi kini berisi warna dengan opacity 20%, yang warna dan opacity-nya bisa diatur di Settings → Jam Dinding.",
+        "fr": "L’anneau zodiacal de l’horloge astronomique porte désormais un remplissage à 20 %, dont la couleur et l’opacité se règlent dans Réglages → Horloge murale.",
+        "ja": "天文時計の黄道帯リングに不透明度20%の塗りが加わり、色と不透明度を設定→壁掛け時計で変えられる。",
+        "shk": "The zodiac ring of the Astronomical clock now beareth a fill of twenty in the hundred, whose colour and density may be set in Settings → Wall Clock."
+      },
+      {
+        "en": "The Astronomical clock is now a hybrid: a short hour hand points to the twelve-hour Roman numerals, while the Sun hand still tells the twenty-four hours and the sign of the zodiac.",
+        "id": "Jam Astronomi kini hybrid: jarum jam pendek menunjuk angka Romawi 12 jam, sementara tangan Matahari tetap menunjukkan 24 jam dan tanda zodiak.",
+        "fr": "L’horloge astronomique devient hybride : une courte aiguille des heures désigne les chiffres romains des douze heures, tandis que la main du Soleil indique toujours les vingt-quatre heures et le signe du zodiaque.",
+        "ja": "天文時計は複合型となった。短い時針が十二時間制のローマ数字を指し、太陽の針はこれまで通り二十四時間と黄道の星座を示す。",
+        "shk": "The Astronomical clock is now a hybrid: a short hour hand pointeth to the Roman numerals of twelve hours, whilst the hand of the Sun still telleth the four-and-twenty hours and the sign of the zodiac."
+      },
+      {
+        "en": "The hands of the Astronomical clock are now adorned with little gears, larger on the broad hour hand and tiny on the slender second hand.",
+        "id": "Jarum-jarum jam Astronomi kini dihiasi roda gigi mungil: lebih besar pada jarum jam yang lebar, sangat kecil pada jarum detik yang tipis.",
+        "fr": "Les aiguilles de l’horloge astronomique s’ornent désormais de petits engrenages, plus grands sur la large aiguille des heures, minuscules sur la fine trotteuse.",
+        "ja": "天文時計の針に小さな歯車の飾りが付いた。幅の広い時針には大きめ、細い秒針にはごく小さな歯車を配している。",
+        "shk": "The hands of the Astronomical clock are now adorned with little gears, greater upon the broad hour hand and most small upon the slender second hand."
+      },
+      {
+        "en": "A new setting chooses how the wall clock’s hands move: ticking once a second, or flowing slowly like a mechanical clock. While flowing, the tick sound falls silent by itself and returns with Ticking.",
+        "id": "Pengaturan baru memilih gerak jarum jam dinding: berdetik tiap detik, atau mengalir perlahan seperti jam mekanik. Saat mengalir, suara detak mati sendiri dan menyala kembali bersama Berdetik.",
+        "fr": "Un nouveau réglage choisit le mouvement des aiguilles de l’horloge murale : saccadé à chaque seconde, ou fluide comme dans une horloge mécanique. En mode fluide, le tic-tac se tait de lui-même et revient avec le mode saccadé.",
+        "ja": "壁掛け時計の針の動きを選べる設定が加わった。毎秒刻むか、機械式時計のようにゆっくり流れるか。滑らかな動きの間はチクタク音が自動で止まり、「刻み」に戻すと再び鳴る。",
+        "shk": "A new setting chooseth how the hands of the wall clock do move: ticking each second, or flowing slowly as a mechanical clock. Whilst flowing, the tick falleth silent of itself and returneth with Ticking."
+      },
+      {
+        "en": "A new optional hand for the wall clock: the Sun at the pivot, a hand ending in the Earth that follows her true place in orbit, and a hairline hand from the Earth to the Moon. It may be set above or below the other hands in Settings.",
+        "id": "Jarum tambahan opsional untuk jam dinding: Matahari di poros, jarum berujung Bumi yang mengikuti posisi orbit sebenarnya, dan jarum tipis dari Bumi ke Bulan. Letak lapisannya bisa diatur di Settings.",
+        "fr": "Une nouvelle aiguille facultative pour l’horloge murale : le Soleil au pivot, une aiguille terminée par la Terre qui suit sa vraie place sur l’orbite, et une aiguille fine de la Terre à la Lune. Sa couche se règle dans les Réglages.",
+        "ja": "壁掛け時計に任意で加えられる新しい針。軸に太陽を置き、先端の地球が実際の公転位置を指し、地球から月へ細い針が伸びる。重なり順は設定で選べる。",
+        "shk": "A new hand, at thy pleasure, for the wall clock: the Sun at the pivot, a hand ending in the Earth that followeth her true place in orbit, and a slender hand from the Earth unto the Moon. Its layer thou mayest choose in Settings."
+      },
+      {
+        "en": "The wall clock may now carry a picture of your own choosing on its face, on any model, with adjustable opacity and a colour filter. The picture stays in your browser and is never uploaded.",
+        "id": "Jam dinding kini bisa diberi gambar pilihan sendiri di piringannya, di semua model, dengan kepekatan dan filter warna yang bisa diatur. Gambar hanya tersimpan di browser dan tidak pernah diunggah.",
+        "fr": "L’horloge murale peut désormais porter sur son cadran une image de votre choix, sur tout modèle, avec opacité réglable et filtre de couleur. L’image reste dans votre navigateur et n’est jamais envoyée.",
+        "ja": "壁掛け時計の文字盤に好みの画像を置けるようになった。全モデルで使え、濃さと色フィルターも調整できる。画像はブラウザ内にだけ保存され、送信されない。",
+        "shk": "The wall clock may now bear upon its face a picture of thine own choosing, on any model, with its density and colour-filter at thy pleasure. The picture abideth in thy browser and is never sent abroad."
+      },
+      {
+        "en": "The Writing page gains a new desk, The Inquiry Desk, where the editor’s research into phenomena and questions of curiosity will be filed.",
+        "id": "Halaman Menulis mendapat meja baru, Meja Riset, tempat hasil riset redaksi tentang berbagai fenomena dan pertanyaan yang membuat penasaran akan diarsipkan.",
+        "fr": "La page Écriture accueille un nouveau bureau, Le Bureau des Enquêtes, où seront classées les recherches de la rédaction sur les phénomènes et questions de curiosité.",
+        "ja": "「執筆」ページに新たな「調査デスク」を設けた。現象や素朴な疑問についての編集部の調査結果をここに収める。",
+        "shk": "The page of Writing gaineth a new desk, The Desk of Inquiry, wherein the editor’s searchings into marvels and curious questions shall be laid up."
+      },
+      {
+        "en": "The Inquiry Desk on the Writing page files its first report: “The Great Reset 2030 and Jiang”, a full research report with a ledger of predictions, global risk projections to 2030, Indonesian risks and a numbered list of sources. Available in Indonesian (the original) and English; other languages follow the English text for now.",
+        "id": "Meja Riset di halaman Menulis memuat laporan pertamanya: “The Great Reset 2030 dan Jiang”, laporan riset lengkap dengan buku besar prediksi, proyeksi risiko global ke 2030, risiko Indonesia, dan daftar sumber bernomor. Tersedia dalam bahasa Indonesia (naskah asli) dan Inggris; bahasa lain sementara mengikuti teks Inggris.",
+        "fr": "Le Bureau des Enquêtes de la page Écriture classe son premier rapport : « The Great Reset 2030 and Jiang », un rapport de recherche complet avec registre de prédictions, projections de risques mondiaux jusqu’en 2030, risques indonésiens et liste numérotée de sources. Disponible en indonésien (l’original) et en anglais ; les autres langues suivent pour l’instant le texte anglais.",
+        "ja": "「執筆」ページの調査デスクに最初の報告を収めた。「The Great Reset 2030 and Jiang」は、予測の記録簿、2030年に向けた世界のリスク見通し、インドネシアのリスク、番号付きの出典一覧を備えた本格的な調査報告である。インドネシア語（原文）と英語で読める。他の言語は当面、英語の本文に従う。",
+        "shk": "The Desk of Inquiry upon the page of Writing layeth up its first report: “The Great Reset 2030 and Jiang”, a full report of research, with a ledger of foretellings, the projections of world peril unto 2030, the perils of Indonesia, and a numbered roll of sources. Set forth in Indonesian (the original) and English; other tongues for the present follow the English text."
+      },
+      {
+        "en": "The Photography page now hangs its first photographs: 8 frames from Tanah Lot and 25 more of skies, the moon, minarets and flowers, each given a title. The new “Research Findings” category also appears in Latest Publications.",
+        "id": "Halaman Fotografi kini memajang foto-foto pertamanya: 8 bingkai dari Tanah Lot dan 25 lainnya tentang langit, bulan, menara masjid, dan bunga, masing-masing diberi judul. Kategori baru “Hasil Riset” juga tampil di Publikasi Terbaru.",
+        "fr": "La page Photographie accroche ses premières photographies : 8 images de Tanah Lot et 25 autres de ciels, de lune, de minarets et de fleurs, chacune dotée d’un titre. La nouvelle catégorie « Résultats de recherche » paraît aussi dans les Dernières publications.",
+        "ja": "「写真」ページに最初の写真を展示した。タナ・ロットの8枚と、空、月、ミナレット、花などの25枚で、それぞれに題名を付けた。新設の「調査報告」部門も「最新の刊行物」に並ぶ。",
+        "shk": "The page of Photography now hangeth its first pictures: eight frames from Tanah Lot and five-and-twenty more of skies, the moon, minarets and flowers, each given a title. The new category “Findings of Inquiry” appeareth also among the Latest Publications."
+      },
+      {
+        "en": "The Reading Room now carries Sun Tzu’s The Art of War: all thirteen chapters in Lionel Giles’s public-domain translation, with an Indonesian translation alongside.",
+        "id": "Ruang Baca kini memuat The Art of War karya Sun Tzu: ketiga belas babnya dalam terjemahan Lionel Giles yang berstatus domain publik, disertai terjemahan bahasa Indonesia.",
+        "fr": "La salle de lecture accueille désormais L’Art de la guerre de Sun Tzu : les treize chapitres dans la traduction de Lionel Giles, du domaine public, avec une traduction en indonésien.",
+        "ja": "閲覧室に孫子『兵法』を加えた。ライオネル・ジャイルズによるパブリックドメインの英訳で十三篇すべてを収め、インドネシア語訳を添えている。",
+        "shk": "The Reading Room now beareth The Art of War of Sun Tzu: all thirteen chapters in the public-domain translation of Lionel Giles, with a rendering into Indonesian alongside."
+      },
+      {
+        "en": "A new Habit Tracker page, opened from the Learning Path under Self-Development, with two tabs: a prayer tracker and a self-control tracker. Each is a monthly calendar; choose a date to record how that day went. Records stay in your own browser and are never published.",
+        "id": "Halaman Habit Tracker baru, dibuka dari Learning Path di bawah Pengembangan Diri, dengan dua tab: pelacak sholat dan pelacak pengendalian diri. Masing-masing berupa kalender bulanan; pilih tanggal untuk mencatat bagaimana hari itu berjalan. Catatan hanya tersimpan di browser Anda dan tidak pernah dipublikasikan.",
+        "fr": "Une nouvelle page Suivi des habitudes, ouverte depuis le parcours d’apprentissage sous Développement personnel, avec deux onglets : suivi de la prière et suivi de la maîtrise de soi. Chacun est un calendrier mensuel ; choisissez une date pour noter comment la journée s’est passée. Les notes restent dans votre navigateur et ne sont jamais publiées.",
+        "ja": "新しい習慣トラッカーのページを設けた。学習パスの「自己啓発」から開け、礼拝と自制の二つのタブがある。どちらも月間カレンダーで、日付を選んでその日の様子を記録する。記録はお使いのブラウザ内にだけ残り、公開されない。",
+        "shk": "A new page of the Habit Ledger, opened from the Learning Path under Self-Improvement, with two tabs: one for prayer, one for restraint. Each is a calendar of the month; choose a date to set down how that day fared. The records abide in thine own browser and are never published."
+      }
+    ]
   }
 ]

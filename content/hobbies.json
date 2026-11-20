@@ -18,6 +18,46 @@
     "sections": [
       {
         "heading": {
+          "en": "The Holy Book",
+          "id": "Kitab Suci",
+          "fr": "Le Livre saint",
+          "ja": "聖典",
+          "shk": "The Holy Writ"
+        },
+        "summary": {
+          "en": "The Qur’an, read in Arabic with translations beside it. Open it to read; progress is counted in surahs and in verses, and each full reading is a Khatam.",
+          "id": "Al-Qur’an, dibaca dalam bahasa Arab dengan terjemahan di sampingnya. Klik untuk membaca; progres dihitung per surat dan per ayat, dan setiap bacaan penuh dicatat sebagai Khatam.",
+          "fr": "Le Coran, lu en arabe avec des traductions à côté. Ouvrez-le pour lire ; la progression se compte en sourates et en versets, et chaque lecture complète est un Khatam.",
+          "ja": "クルアーンをアラビア語で、翻訳を傍らに置いて読む。開いて読み進めると、スーラと節で進み具合を数え、通読を終えるごとにハトムとして記録する。",
+          "shk": "The Qur’an, read in Arabic with renderings beside it. Open it to read; the progress is counted in surahs and in verses, and each full reading is a Khatam."
+        },
+        "layout": "books",
+        "entries": [
+          {
+            "title": {
+              "en": "The Noble Qur’an",
+              "id": "Al-Qur’an Al-Karim",
+              "fr": "Le Noble Coran",
+              "ja": "聖クルアーン",
+              "shk": "The Noble Qur’an"
+            },
+            "note": {
+              "en": "القرآن الكريم",
+              "id": "القرآن الكريم",
+              "fr": "القرآن الكريم",
+              "ja": "القرآن الكريم",
+              "shk": "القرآن الكريم"
+            },
+            "author": "Kalamullah, revealed to the Prophet Muhammad ﷺ",
+            "chapters": 114,
+            "to": "/quran",
+            "live": "quran",
+            "cover": "/img/books/the-noble-quran.jpg"
+          }
+        ]
+      },
+      {
+        "heading": {
           "en": "The Bookshelf",
           "id": "Rak Buku",
           "fr": "La bibliothèque",
@@ -332,11 +372,11 @@
           "shk": "The Reading Room"
         },
         "summary": {
-          "en": "Articles from other publications that I have read, on history and beyond. None is my own writing, and their texts belong to their publishers, so only the editor’s summary appears here. Click a title for the summary, or the folded page beside it to read the full article at its source.",
-          "id": "Artikel dari terbitan lain yang sudah saya baca, tentang sejarah dan lainnya. Tidak satu pun tulisan saya, dan teksnya milik penerbitnya, jadi di sini hanya dimuat ringkasan redaksi. Klik judul untuk ringkasannya, atau ikon kertas di sampingnya untuk membaca artikel penuh di sumber aslinya.",
-          "fr": "Des articles d’autres publications que j’ai lus, d’histoire et d’ailleurs. Aucun n’est de ma plume et leurs textes appartiennent à leurs éditeurs : seul le résumé de la rédaction figure ici. Cliquez sur un titre pour le résumé, ou sur la page pliée à côté pour lire l’article complet à sa source.",
-          "ja": "歴史などについて、他の媒体で読んだ記事。いずれも筆者の文章ではなく、本文の権利は各発行元にあるため、ここには編集部の要約のみを載せる。題名をクリックすると要約が、横の折れた紙のアイコンで出典の全文が読める。",
-          "shk": "Articles of other presses that I have read, upon history and beyond. None is of mine own writing, and their texts belong unto their printers, so here standeth but the editor’s summary. Touch a title for the summary, or the folded page beside it to read the article entire at its source."
+          "en": "Writings from other hands that I have read, on history and beyond. None is my own. Texts still under copyright appear only as the editor’s summary, with a link to the source; works in the public domain are given in full. Click a title for its note, or the folded page beside it to read.",
+          "id": "Tulisan orang lain yang sudah saya baca, tentang sejarah dan lainnya. Tidak satu pun tulisan saya. Teks yang masih berhak cipta hanya dimuat sebagai ringkasan redaksi dengan tautan ke sumbernya; karya domain publik dimuat utuh. Klik judul untuk keterangannya, atau ikon kertas di sampingnya untuk membaca.",
+          "fr": "Des écrits d’autres mains que j’ai lus, d’histoire et d’ailleurs. Aucun n’est de moi. Les textes encore protégés ne figurent que sous forme de résumé de la rédaction, avec un lien vers la source ; les œuvres du domaine public sont données en entier. Cliquez sur un titre pour sa notice, ou sur la page pliée à côté pour lire.",
+          "ja": "他の人の手による、歴史などの読みもの。いずれも筆者の文章ではない。著作権が残る文章は編集部の要約と出典へのリンクのみを載せ、パブリックドメインの作品は全文を載せる。題名をクリックすると解説が、横の折れた紙のアイコンで本文が読める。",
+          "shk": "Writings of other hands that I have read, upon history and beyond. None is of mine own. Texts yet under copyright stand here but as the editor’s summary, with a link to their source; works of the public domain are given entire. Touch a title for its note, or the folded page beside it to read."
         },
         "layout": "list",
         "expandable": true,
@@ -363,6 +403,31 @@
               "fr": "Saladin (Ṣalāḥ al-Dīn Yūsuf ibn Ayyūb, v. 1137/38–1193), né à Tikrit dans une famille kurde, devint sultan d’Égypte, de Syrie, du Yémen et de Palestine et fonda la dynastie ayyoubide. En 1169, il succéda à son oncle Chirkouh comme vizir de l’Égypte fatimide ; en 1171, il abolit le califat chiite fatimide et y rétablit l’islam sunnite.\n\nÀ partir de 1174, il s’employa à unir les terres musulmanes de Syrie, de haute Mésopotamie, de Palestine et d’Égypte, surtout par la diplomatie et, au besoin, par la force. Lorsque le seigneur croisé Renaud de Châtillon rompit une trêve, Saladin entra en guerre : il anéantit l’armée croisée aux Cornes de Hattin le 4 juillet 1187, et Jérusalem se rendit à lui le 2 octobre 1187. Plutôt que de répéter le massacre de 1099, il permit aux chrétiens de racheter leur liberté, et ses troupes se conduisirent avec courtoisie.\n\nLa troisième croisade (1189–92), menée par Richard Ier d’Angleterre, Philippe II de France et Frédéric Ier, reprit une grande partie de la côte mais pas Jérusalem ; elle s’acheva par une trêve de trois ans entre Richard et Saladin le 2 septembre 1192. Saladin mourut à Damas le 4 mars 1193. Beaucoup de musulmans voient en lui un modèle de piété et de vertu, et l’Occident l’a longtemps admiré pour sa générosité et sa chevalerie.",
               "ja": "サラディン（サラーフッディーン・ユースフ・イブン・アイユーブ、1137/38年頃–1193年）は、ティクリートのクルド人の家に生まれ、エジプト、シリア、イエメン、パレスチナのスルタンとなり、アイユーブ朝を開いた。1169年に叔父シール・クーフの後を継いでファーティマ朝エジプトの宰相となり、1171年にはシーア派のファーティマ朝カリフ制を廃してスンナ派の信仰を回復した。\n\n1174年以降、シリア、メソポタミア北部、パレスチナ、エジプトのムスリムの地を、主に外交により、必要なときは武力で統一しようと努めた。十字軍の領主ルノー・ド・シャティヨンが休戦を破ると、サラディンは開戦し、1187年7月4日にヒッティーンの角で十字軍を壊滅させ、同年10月2日にエルサレムは彼に降伏した。1099年の虐殺を繰り返すことなく、キリスト教徒には身代金による解放を認め、兵も礼節を守った。\n\nイングランドのリチャード1世、フランスのフィリップ2世、フリードリヒ1世が率いた第3回十字軍（1189–92年）は沿岸の多くを奪い返したがエルサレムは取れず、1192年9月2日のリチャードとサラディンの3年間の休戦で終わった。サラディンは1193年3月4日にダマスカスで没した。多くのムスリムは彼を敬虔と徳の模範と仰ぎ、西洋でも長くその寛大さと騎士道ぶりが称えられてきた。",
               "shk": "Saladin (Ṣalāḥ al-Dīn Yūsuf ibn Ayyūb, about 1137/38–1193), born at Tikrit of a Kurdish house, became sultan of Egypt, Syria, Yemen, and Palestine, and founded the Ayyubid line. In 1169 he followed his uncle Shirkuh as vizier of Fatimid Egypt, and in 1171 he put down the Shiʿi caliphate of the Fatimids and restored the Sunni faith therein.\n\nFrom 1174 he laboured to join the Muslim lands of Syria, northern Mesopotamia, Palestine, and Egypt, chiefly by policy, and by force at need. When the Crusader lord Reginald of Châtillon broke a truce, Saladin made war: he overthrew the Crusader host at the Horns of Hattin on the fourth of July 1187, and Jerusalem yielded to him on the second of October 1187. Rather than repeat the slaughter of 1099, he suffered its Christians to ransom their freedom, and his soldiers bore themselves with courtesy.\n\nThe Third Crusade (1189–92), led by Richard I of England, Philip II of France, and Frederick I, won back much of the coast but not Jerusalem, and ended in a truce of three years betwixt Richard and Saladin on the second of September 1192. Saladin died at Damascus on the fourth of March 1193. Many Muslims hold him a pattern of piety and virtue, and the West long admired his largesse and his chivalry."
+            }
+          },
+          {
+            "title": {
+              "en": "The Art of War",
+              "id": "Seni Perang"
+            },
+            "note": {
+              "en": "Sun Tzu · translated by Lionel Giles (1910)",
+              "id": "Sun Tzu · terjemahan Lionel Giles (1910)"
+            },
+            "to": "/articles/art-of-war",
+            "read": "/articles/art-of-war",
+            "credit": {
+              "author": "Sun Tzu (translated by Lionel Giles)",
+              "source": "Project Gutenberg",
+              "href": "https://www.gutenberg.org/ebooks/132",
+              "summary": true
+            },
+            "body": {
+              "en": "The classic Chinese treatise on strategy, in thirteen chapters from “Laying Plans” to “The Use of Spies”. Its central ideas: win without fighting where possible, deceive the enemy, strike where he is weak, adapt like water, and above all know the enemy and yourself. Given in full in Giles’s public-domain translation, with an Indonesian translation.",
+              "id": "Risalah strategi klasik Tiongkok dalam tiga belas bab, dari “Menyusun Rencana” sampai “Penggunaan Mata-mata”. Gagasan pokoknya: menang tanpa bertempur bila mungkin, mengelabui musuh, menyerang titik lemahnya, menyesuaikan diri seperti air, dan terutama mengenal musuh serta diri sendiri. Dimuat utuh dalam terjemahan Giles yang berstatus domain publik, disertai terjemahan bahasa Indonesia.",
+              "fr": "Le classique chinois de la stratégie, en treize chapitres, de « Établir les plans » à « L’emploi des espions ». Idées centrales : vaincre sans combattre si possible, tromper l’ennemi, frapper là où il est faible, s’adapter comme l’eau, et surtout connaître l’ennemi et soi-même. Donné en entier dans la traduction de Giles, du domaine public, avec une traduction en indonésien.",
+              "ja": "戦略を論じた中国の古典。「始計」から「用間」までの十三篇。要点は、できれば戦わずに勝つこと、敵を欺くこと、弱点を突くこと、水のように変化に応じること、そして何よりも敵と己を知ること。パブリックドメインのジャイルズ訳を全文掲載し、インドネシア語訳を添えた。",
+              "shk": "The ancient Chinese treatise upon strategy, in thirteen chapters, from “Laying Plans” unto “The Use of Spies”. Its chief counsels: to conquer without battle where one may, to deceive the foe, to strike where he is weak, to bend like water, and above all to know the enemy and thyself. Given entire in Giles his translation, of the public domain, with a rendering into Indonesian."
             }
           }
         ]
@@ -541,11 +606,11 @@
       "shk": "The penning of words"
     },
     "intro": {
-      "en": "Novels in progress and a personal journal.",
-      "id": "Novel yang sedang ditulis dan jurnal pribadi.",
-      "fr": "Romans en cours et journal personnel.",
-      "ja": "執筆中の小説と個人的な日記。",
-      "shk": "Novels in the writing, and a private journal."
+      "en": "Novels in progress, a personal journal, and research notes on whatever sparks curiosity.",
+      "id": "Novel yang sedang ditulis, jurnal pribadi, dan catatan riset tentang apa pun yang membuat penasaran.",
+      "fr": "Romans en cours, journal personnel et notes de recherche sur tout ce qui éveille la curiosité.",
+      "ja": "執筆中の小説、個人的な日記、そして好奇心をそそる物事についての調査ノート。",
+      "shk": "Novels in the writing, a private journal, and notes of inquiry upon whatsoever stirreth curiosity."
     },
     "sections": [
       {
@@ -602,6 +667,42 @@
           "ja": "執筆中の小説二作と、内省のための日記。抜粋や進捗の記録をここに載せる予定である。",
           "shk": "Two novels in the writing, and a journal kept for reflection. Excerpts and notes of progress shall appear here."
         }
+      },
+      {
+        "heading": {
+          "en": "The Inquiry Desk",
+          "id": "Meja Riset",
+          "fr": "Le Bureau des Enquêtes",
+          "ja": "調査デスク",
+          "shk": "The Desk of Inquiry"
+        },
+        "summary": {
+          "en": "Whenever a phenomenon or question goes unexplained, it is researched here. Each report sets out the question, the sources consulted and what was found.",
+          "id": "Setiap kali ada fenomena atau pertanyaan yang belum terjawab, risetnya dilakukan di sini. Tiap laporan memuat pertanyaannya, sumber yang dirujuk, dan temuannya.",
+          "fr": "Chaque fois qu’un phénomène ou une question reste inexpliqué, l’enquête se mène ici. Chaque rapport expose la question, les sources consultées et les conclusions.",
+          "ja": "説明のつかない現象や疑問に出会うたび、ここで調べる。各報告には問い、参照した資料、わかったことを記す。",
+          "shk": "Whensoever a marvel or a question goeth unexplained, here is it searched out. Each report setteth forth the question, the sources consulted, and what was found."
+        },
+        "layout": "list",
+        "expandable": true,
+        "entries": [
+          {
+            "title": {
+              "en": "The Great Reset 2030 and Jiang",
+              "id": "The Great Reset 2030 dan Jiang"
+            },
+            "note": {
+              "en": "Research report · 20 Nov 2026",
+              "id": "Laporan riset · 20 Nov 2026"
+            },
+            "to": "/articles/great-reset-2030-jiang",
+            "read": "/articles/great-reset-2030-jiang",
+            "body": {
+              "en": "The “Great Reset 2030” is not a doomsday schedule. The WEF Great Reset was an open PR programme launched in 2020, “you’ll own nothing” comes from a 2016 scenario essay, and no source shows Prof. Jiang Xueqin naming 2030 as a date of collapse (he speaks of “5–10 years”). Includes a ledger of his predictions, global risk projections to 2030, and the documented risks for Indonesia.",
+              "id": "“Great Reset 2030” bukan jadwal kiamat. Great Reset WEF adalah program PR terbuka yang diluncurkan 2020, “own nothing” berasal dari esai skenario 2016, dan tidak ada sumber yang menunjukkan Prof. Jiang Xueqin menyebut 2030 sebagai tanggal keruntuhan (dia bicara “5–10 tahun”). Memuat buku besar prediksinya, proyeksi risiko global ke 2030, dan risiko terdokumentasi untuk Indonesia."
+            }
+          }
+        ]
       }
     ]
   },
@@ -615,31 +716,382 @@
       "shk": "Photography"
     },
     "intro": {
-      "en": "A showcase of photographs, coming soon.",
-      "id": "Etalase hasil fotografi, segera hadir.",
-      "fr": "Une vitrine de photographies, bientôt.",
-      "ja": "写真作品のショーケース（近日公開）。",
-      "shk": "A gallery of photographs, anon to be hung."
+      "en": "A showcase of my photographs.",
+      "id": "Etalase hasil fotografi saya.",
+      "fr": "Une vitrine de mes photographies.",
+      "ja": "自分で撮った写真のショーケース。",
+      "shk": "A gallery of mine own photographs."
     },
     "sections": [
       {
         "heading": {
-          "en": "Gallery",
-          "id": "Galeri",
-          "fr": "Galerie",
-          "ja": "ギャラリー",
-          "shk": "The Gallery"
+          "en": "Tanah Lot",
+          "id": "Tanah Lot",
+          "fr": "Tanah Lot",
+          "ja": "タナ・ロット",
+          "shk": "Tanah Lot"
+        },
+        "summary": {
+          "en": "Frames from Tanah Lot: a wooden pier, the open sea, sailboats on the horizon and a soft violet sky.",
+          "id": "Bingkai dari Tanah Lot: dermaga kayu, laut lepas, perahu layar di cakrawala, dan langit ungu yang lembut.",
+          "fr": "Des images de Tanah Lot : une jetée en bois, la pleine mer, des voiliers à l’horizon et un doux ciel violet.",
+          "ja": "タナ・ロットで撮った写真。木の桟橋、広がる海、水平線のヨット、やわらかな紫の空。",
+          "shk": "Frames from Tanah Lot: a wooden pier, the open sea, sailboats upon the horizon, and a gentle violet sky."
         },
         "layout": "gallery",
-        "entries": [],
-        "placeholders": 6,
+        "fit": "natural",
+        "entries": [
+          {
+            "title": {
+              "en": "Alone on the Pier",
+              "id": "Sendiri di Dermaga",
+              "fr": "Seule sur la jetée",
+              "ja": "桟橋にひとり",
+              "shk": "Alone upon the Pier"
+            },
+            "src": "/img/photography/tanah-lot/IMG_0579.jpg"
+          },
+          {
+            "title": {
+              "en": "Three Seated on the Pier",
+              "id": "Bertiga Duduk di Dermaga",
+              "fr": "Trois assises sur la jetée",
+              "ja": "桟橋に並んで座る三人",
+              "shk": "Three Seated upon the Pier"
+            },
+            "src": "/img/photography/tanah-lot/IMG_0581.jpg"
+          },
+          {
+            "title": {
+              "en": "Facing the Sea",
+              "id": "Menghadap Laut",
+              "fr": "Face à la mer",
+              "ja": "海に向かって",
+              "shk": "Facing the Sea"
+            },
+            "src": "/img/photography/tanah-lot/IMG_0693.jpg"
+          },
+          {
+            "title": {
+              "en": "Facing the Horizon",
+              "id": "Menghadap Cakrawala",
+              "fr": "Face à l’horizon",
+              "ja": "水平線に向かって",
+              "shk": "Facing the Horizon"
+            },
+            "src": "/img/photography/tanah-lot/IMG_0694.jpg"
+          },
+          {
+            "title": {
+              "en": "Bucket Hat under a Violet Sky",
+              "id": "Topi Bucket di Bawah Langit Ungu",
+              "fr": "Chapeau bob sous un ciel violet",
+              "ja": "紫の空の下のバケットハット",
+              "shk": "A Bucket Hat beneath a Violet Sky"
+            },
+            "src": "/img/photography/tanah-lot/IMG_0765.jpg"
+          },
+          {
+            "title": {
+              "en": "Pointing toward the Sailboats",
+              "id": "Menunjuk ke Arah Perahu Layar",
+              "fr": "Montrant les voiliers du doigt",
+              "ja": "ヨットを指さして",
+              "shk": "Pointing toward the Sailboats"
+            },
+            "src": "/img/photography/tanah-lot/IMG_0770.jpg"
+          },
+          {
+            "title": {
+              "en": "Pointing across the Water",
+              "id": "Menunjuk ke Seberang Air",
+              "fr": "Un doigt tendu au-dessus de l’eau",
+              "ja": "水面の向こうを指さして",
+              "shk": "Pointing across the Water"
+            },
+            "src": "/img/photography/tanah-lot/IMG_E0565.jpg"
+          },
+          {
+            "title": {
+              "en": "Feet above the Waves",
+              "id": "Kaki di Atas Ombak",
+              "fr": "Des pieds au-dessus des vagues",
+              "ja": "波の上の足もと",
+              "shk": "Feet above the Waves"
+            },
+            "src": "/img/photography/tanah-lot/IMG_E0613.jpg"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "en": "Elsewhere",
+          "id": "Lainnya",
+          "fr": "Ailleurs",
+          "ja": "そのほか",
+          "shk": "Elsewhere"
+        },
         "summary": {
-          "en": "A showcase of photographs. The first prints are still in the darkroom.",
-          "id": "Etalase hasil fotografi. Cetakan pertama masih di kamar gelap.",
-          "fr": "Une vitrine de photographies. Les premiers tirages sont encore en chambre noire.",
-          "ja": "写真作品のショーケース。最初のプリントはまだ暗室の中である。",
-          "shk": "A gallery of photographs. The first prints yet tarry in the darkroom."
-        }
+          "en": "Skies, the moon, minarets, flowers and small things noticed along the way.",
+          "id": "Langit, bulan, menara masjid, bunga, dan hal-hal kecil yang tertangkap di sepanjang jalan.",
+          "fr": "Des ciels, la lune, des minarets, des fleurs et de petites choses remarquées en chemin.",
+          "ja": "空、月、ミナレット、花、そして道すがら気づいた小さなものたち。",
+          "shk": "Skies, the moon, minarets, flowers, and small things marked along the way."
+        },
+        "layout": "gallery",
+        "fit": "natural",
+        "entries": [
+          {
+            "title": {
+              "en": "Window onto the Minaret",
+              "id": "Jendela Menghadap Menara Masjid",
+              "fr": "Fenêtre sur le minaret",
+              "ja": "ミナレットを望む窓",
+              "shk": "A Window upon the Minaret"
+            },
+            "src": "/img/photography/lainnya/3544d6d9-6488-4b87-a6bb-4d9ccd43a87c.jpg"
+          },
+          {
+            "title": {
+              "en": "Lit Minaret at Nightfall",
+              "id": "Menara Masjid Berhias Lampu Saat Senja",
+              "fr": "Minaret illuminé à la tombée de la nuit",
+              "ja": "夕暮れに灯るミナレット",
+              "shk": "The Lit Minaret at Nightfall"
+            },
+            "src": "/img/photography/lainnya/625003003_18070493738449878_1144876775983302201_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Violet Dusk over the Treetops",
+              "id": "Senja Ungu di Atas Pepohonan",
+              "fr": "Crépuscule violet sur la cime des arbres",
+              "ja": "梢の上の紫の夕暮れ",
+              "shk": "Violet Dusk over the Treetops"
+            },
+            "src": "/img/photography/lainnya/624611580_18094405657948759_47384613162551537_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Last Light behind the Wires",
+              "id": "Cahaya Terakhir di Balik Kabel",
+              "fr": "Dernière lueur derrière les fils",
+              "ja": "電線の向こうの残照",
+              "shk": "The Last Light behind the Wires"
+            },
+            "src": "/img/photography/lainnya/627676734_18070499996173286_6508508152811610993_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Deep Night with a Faint Horizon Glow",
+              "id": "Langit Malam Pekat dengan Semburat Cakrawala",
+              "fr": "Nuit profonde et faible lueur à l’horizon",
+              "ja": "深い夜と地平線のかすかな光",
+              "shk": "Deep Night with a Faint Glow at the Horizon"
+            },
+            "src": "/img/photography/lainnya/639495698_18037120814766667_4489555697474480467_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Lone Streetlight at Dusk",
+              "id": "Sebuah Lampu Jalan di Senja Hari",
+              "fr": "Un lampadaire solitaire au crépuscule",
+              "ja": "夕暮れのひとつの街灯",
+              "shk": "A Lone Streetlight at Dusk"
+            },
+            "src": "/img/photography/lainnya/FbzMnqOUYAAhaC8.jpeg"
+          },
+          {
+            "title": {
+              "en": "Pole and Wires at the Blue Hour",
+              "id": "Tiang dan Kabel di Jam Biru",
+              "fr": "Poteau et fils à l’heure bleue",
+              "ja": "ブルーアワーの電柱と電線",
+              "shk": "Pole and Wires at the Blue Hour"
+            },
+            "src": "/img/photography/lainnya/625312015_18034462673762148_5471643010762968039_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Wires and Clouds",
+              "id": "Kabel dan Awan",
+              "fr": "Fils et nuages",
+              "ja": "電線と雲",
+              "shk": "Wires and Clouds"
+            },
+            "src": "/img/photography/lainnya/624698243_18089227202092307_4411491928933183578_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Pole against a Clear Blue Sky",
+              "id": "Tiang Menjulang di Langit Biru",
+              "fr": "Poteau contre un ciel bleu clair",
+              "ja": "青空にそびえる電柱",
+              "shk": "A Pole against a Clear Blue Sky"
+            },
+            "src": "/img/photography/lainnya/653942105_18074447942162908_4590012114717819569_n.webp"
+          },
+          {
+            "title": {
+              "en": "Golden Cloud on Deep Blue",
+              "id": "Awan Keemasan di Langit Biru Tua",
+              "fr": "Nuage doré sur un bleu profond",
+              "ja": "濃い青に浮かぶ金色の雲",
+              "shk": "A Golden Cloud upon Deep Blue"
+            },
+            "src": "/img/photography/lainnya/622933160_18080682494191622_8410202122590664439_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Contrail across a Teal Sky",
+              "id": "Jejak Pesawat di Langit Hijau Kebiruan",
+              "fr": "Traînée d’avion dans un ciel sarcelle",
+              "ja": "青緑の空を横切る飛行機雲",
+              "shk": "A Contrail across a Teal Sky"
+            },
+            "src": "/img/photography/lainnya/625852880_18079816154201602_3619892099120520746_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Sunlit Cloud in a Grey Sky",
+              "id": "Awan Disinari Matahari di Langit Kelabu",
+              "fr": "Nuage éclairé de soleil dans un ciel gris",
+              "ja": "灰色の空に陽を浴びる雲",
+              "shk": "A Sunlit Cloud in a Grey Sky"
+            },
+            "src": "/img/photography/lainnya/659057738_18087762122211649_4000090051237346262_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Towering Cumulus",
+              "id": "Awan Kumulus Menjulang",
+              "fr": "Cumulus massif",
+              "ja": "そびえ立つ積雲",
+              "shk": "Towering Cumulus"
+            },
+            "src": "/img/photography/lainnya/661010021_18107126878854116_6484208045633056586_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Storm Clouds and a Solar Streetlight",
+              "id": "Awan Gelap dan Lampu Jalan Tenaga Surya",
+              "fr": "Nuages d’orage et lampadaire solaire",
+              "ja": "雨雲とソーラー街灯",
+              "shk": "Storm Clouds and a Solar Streetlamp"
+            },
+            "src": "/img/photography/lainnya/639516132_18037120913766667_5540186302358656156_n.jpg"
+          },
+          {
+            "title": {
+              "en": "The Moon in Close-up",
+              "id": "Bulan dari Dekat",
+              "fr": "La Lune en gros plan",
+              "ja": "月のクローズアップ",
+              "shk": "The Moon Drawn Near"
+            },
+            "src": "/img/photography/lainnya/625755910_18103480951831655_1509184473282778610_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Half Moon in a Dark Sky",
+              "id": "Bulan Separuh di Langit Gelap",
+              "fr": "Demi-lune dans un ciel sombre",
+              "ja": "暗い空の半月",
+              "shk": "A Half Moon in a Dark Sky"
+            },
+            "src": "/img/photography/lainnya/657422734_18075651050533637_7228673277792625516_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Moon with a Golden Glow",
+              "id": "Bulan Berpendar Keemasan",
+              "fr": "Lune à la lueur dorée",
+              "ja": "金色に輝く月",
+              "shk": "The Moon with a Golden Glow"
+            },
+            "src": "/img/photography/lainnya/669955875_18385046038090065_2888337213364064491_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Silhouette with a Phone at Twilight",
+              "id": "Siluet Orang dengan Ponsel di Senja Hari",
+              "fr": "Silhouette au téléphone au crépuscule",
+              "ja": "夕暮れ、スマホを見るシルエット",
+              "shk": "A Silhouette with a Phone at Twilight"
+            },
+            "src": "/img/photography/lainnya/637133768_18509504065072579_3096419847990302438_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Watching the Storm Clouds",
+              "id": "Memandang Awan Mendung",
+              "fr": "Regard vers les nuages d’orage",
+              "ja": "雨雲を見上げる",
+              "shk": "Watching the Storm Clouds"
+            },
+            "src": "/img/photography/lainnya/656284620_18094953808850896_5685908830839560806_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Reaching for the Sun",
+              "id": "Menggapai Matahari",
+              "fr": "La main tendue vers le soleil",
+              "ja": "太陽に手を伸ばす",
+              "shk": "Reaching for the Sun"
+            },
+            "src": "/img/photography/lainnya/770658589_18061572833766667_7198385594110907087_n.jpg"
+          },
+          {
+            "title": {
+              "en": "Silhouette beneath the Pines",
+              "id": "Siluet di Bawah Pohon Pinus",
+              "fr": "Silhouette sous les pins",
+              "ja": "松の木立の下のシルエット",
+              "shk": "A Silhouette beneath the Pines"
+            },
+            "src": "/img/photography/lainnya/654028782_18067104908310831_423434088914341982_n.webp"
+          },
+          {
+            "title": {
+              "en": "Yellow Flower in Hand",
+              "id": "Bunga Kuning di Tangan",
+              "fr": "Fleur jaune dans la main",
+              "ja": "手のひらの黄色い花",
+              "shk": "A Yellow Flower in the Hand"
+            },
+            "src": "/img/photography/lainnya/IMG-20220401-WA0006.jpg"
+          },
+          {
+            "title": {
+              "en": "Five-Petalled Yellow Blossom",
+              "id": "Bunga Kuning Berkelopak Lima",
+              "fr": "Fleur jaune à cinq pétales",
+              "ja": "五弁の黄色い花",
+              "shk": "A Yellow Blossom of Five Petals"
+            },
+            "src": "/img/photography/lainnya/IMG-20220401-WA0009.jpg"
+          },
+          {
+            "title": {
+              "en": "White Flower before a Green Field",
+              "id": "Bunga Putih di Depan Hamparan Hijau",
+              "fr": "Fleur blanche devant un champ vert",
+              "ja": "緑の野を背にした白い花",
+              "shk": "A White Flower before a Green Field"
+            },
+            "src": "/img/photography/lainnya/IMG-20220401-WA0010.jpg"
+          },
+          {
+            "title": {
+              "en": "Dewdrops on the Grass",
+              "id": "Tetes Embun di Rerumputan",
+              "fr": "Gouttes de rosée sur l’herbe",
+              "ja": "草の上の露",
+              "shk": "Dewdrops upon the Grass"
+            },
+            "src": "/img/photography/lainnya/IMG-20220401-WA0014.jpg"
+          }
+        ]
       }
     ]
   },

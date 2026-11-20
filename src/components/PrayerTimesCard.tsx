@@ -37,7 +37,7 @@ function hms(ms: number) {
   return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 }
 
-export function PrayerTimesCard({ Card }: { Card: (p: { kicker: DictKey; title: DictKey; children: ReactNode }) => ReactNode }) {
+export function PrayerTimesCard({ Card }: { Card: (p: { kicker: DictKey; title: DictKey; titleTo?: string; children: ReactNode }) => ReactNode }) {
   const { lang } = useLang();
   const t = DICT[lang];
   const now = useServerNow();
@@ -125,7 +125,7 @@ export function PrayerTimesCard({ Card }: { Card: (p: { kicker: DictKey; title: 
   }
 
   return (
-    <Card kicker="prayer.kicker" title="prayer.title">
+    <Card kicker="prayer.kicker" title="prayer.title" titleTo="/quran">
       {body}
     </Card>
   );

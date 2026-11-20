@@ -102,7 +102,7 @@ export type HobbySection = {
   /** Jumlah baris/bingkai kosong yang ditampilkan selama `entries` masih kosong. */
   placeholders?: number;
   /** layout gallery: "contain" = gambar utuh (dokumen/sertifikat), bawaan "cover" = dipotong pas bingkai 4:3 (foto). */
-  fit?: "cover" | "contain";
+  fit?: "cover" | "contain" | "natural";
   /** Isi `entries` otomatis dari proyek komersial milik org ini (profile.json → projects, `section.org`). */
   fromProfile?: string;
 };
@@ -128,6 +128,8 @@ export type HobbyEntry = {
   points?: { title: Localized; body: Localized }[];
   /** Foto (layout gallery), path di public/, mis. "/img/foto.jpg". */
   src?: string;
+  /** Progress bar diambil dari penyimpanan browser, bukan dari `chaptersRead` (kini hanya "quran": src/lib/quran-progress.ts). */
+  live?: "quran";
   /** Judul jadi tautan ke halaman lain (mis. "/alayyubi-group"). */
   to?: string;
   /** Tautan ke situs luar (dibuka di tab baru), mis. portofolio seni. */
@@ -167,6 +169,8 @@ export type Article = {
   kind?: "reprint" | "own";
   /** Bahasa teks sumber (bawaan "en"); bahasa lain diberi keterangan terjemahan. */
   sourceLang?: Lang;
+  /** Keterangan terjemahan khusus artikel ini (menggantikan keterangan bawaan; mis. teks sumber domain publik). */
+  translatedNote?: Localized;
   /** Kicker di atas judul (bawaan "The Socionics Reader"). */
   kicker?: Localized;
   /** Tautan kembali di kaki halaman (bawaan: halaman Reading). */
@@ -174,7 +178,7 @@ export type Article = {
   /** Ringkasan pendek (dipakai di daftar portofolio). */
   summary?: Localized;
   /** Tulisan sendiri yang tampil di "Publikasi Terbaru" (halaman depan): kategori + tanggal terbit (YYYY-MM-DD). */
-  category?: "journal" | "opinion";
+  category?: "journal" | "opinion" | "research";
   date?: string;
   title: Localized;
   subtitle?: Localized;
@@ -193,7 +197,9 @@ export type ArticleBlock =
   | { p: Localized }
   | { h: Localized }
   | { list: Localized[]; ordered?: boolean }
-  | { table: { head: Localized[]; rows: Localized[][] } };
+  | { table: { head: Localized[]; rows: Localized[][] } }
+  /** Daftar sumber bernomor (mulai dari `start`); `href` = seluruh baris jadi tautan luar. */
+  | { sources: { text: Localized; href?: string }[]; start?: number };
 
 export type TimelineEntry = { title: Localized; description: Localized };
 export type TimelineYear = { year: number; entries: TimelineEntry[] };

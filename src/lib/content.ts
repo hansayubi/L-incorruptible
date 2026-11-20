@@ -10,6 +10,8 @@ import hallOfFameJson from "../../content/hall-of-fame.json";
 import holidaysJson from "../../content/holidays.json";
 import timelineJson from "../../content/timeline.json";
 import creditsJson from "../../content/credits.json";
+import quranJson from "../../content/quran-surahs.json";
+import readingNotesJson from "../../content/reading-notes.json";
 import { DEFAULT_LANG, pick, type Localized } from "./i18n";
 import type { Article, Hobby, HobbyEntry, Profile, TimelineYear } from "./types";
 
@@ -139,4 +141,41 @@ const familyPage = familyJson as unknown as Hobby;
 
 export function getFamilyPage(): Hobby {
   return familyPage;
+}
+
+/** Daftar 114 surat Al-Qur'an (content/quran-surahs.json, dibuat scripts/fetch-quran.mjs). Teks ayat: public/quran/<n>.json. */
+export type Surah = { n: number; ar: string; name: string; meaning: string; ayahs: number; place: "Makkiyah" | "Madaniyah" };
+const surahs = quranJson as Surah[];
+export function getSurahs(): Surah[] {
+  return surahs;
+}
+export function getSurah(n: string | number | undefined): Surah | undefined {
+  return surahs.find((s) => String(s.n) === String(n));
+}
+
+/** Catatan baca per buku (content/reading-notes.json, diedit di mode admin): bab yang sudah dibaca + intisari per bab. */
+export type BookNotes = { read: number[]; notes: Record<string, string> };
+const readingNotes = readingNotesJson as Record<string, BookNotes>;
+/** Slug buku = judul (EN) huruf kecil bertanda hubung; dipakai di /books/:slug dan kunci reading-notes.json. */
+export const bookSlug = (e: HobbyEntry): string =>
+  pick(e.title, DEFAULT_LANG).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+/** Buku di rak (Reading, layout books) yang punya jumlah bab — masing-masing punya halaman /books/:slug. */
+export function getBooks(): { slug: string; entry: HobbyEntry }[] {
+  const reading = getHobby("reading");
+  return (reading?.sections ?? [])
+    .filter((s) => s.layout === "books")
+    .flatMap((s) => s.entries)
+    .filter((e) => e.chapters && !e.live)
+    .map((entry) => ({ slug: bookSlug(entry), entry }));
+}
+export function getBook(slug: string | undefined) {
+  return getBooks().find((b) => b.slug === slug);
+}
+export function getBookNotes(slug: string): BookNotes {
+  return readingNotes[slug] ?? { read: [], notes: {} };
+}
+/** Bab dibaca untuk bar di rak: dari reading-notes.json bila ada, selain itu `chaptersRead` lama. */
+export function bookChaptersRead(e: HobbyEntry): number | undefined {
+  const n = readingNotes[bookSlug(e)];
+  return n ? n.read.length : e.chaptersRead;
 }

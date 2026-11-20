@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
+import { greetOnce } from "@/lib/bismillah";
 import { L, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { getHolidays, getPublications } from "@/lib/content";
@@ -24,19 +25,28 @@ import { useCardsHidden } from "@/lib/display-settings";
 const CATEGORIES: { id: NonNullable<Article["category"]>; key: DictKey }[] = [
   { id: "journal", key: "pubs.journal" },
   { id: "opinion", key: "pubs.opinion" },
+  { id: "research", key: "pubs.research" },
 ];
 
 const fmt = (iso: string, lang: Lang, opts: Intl.DateTimeFormatOptions) =>
   // tanpa jam, zona UTC → hasil sama di server & browser
   new Intl.DateTimeFormat(LANG_HTML[lang], { ...opts, timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
 
-function Card({ kicker, title, children }: { kicker: DictKey; title: DictKey; children: ReactNode }) {
+function Card({ kicker, title, titleTo, children }: { kicker: DictKey; title: DictKey; titleTo?: string; children: ReactNode }) {
   return (
     // Kertas berasio A4 (210 × 297); kepala tetap, isi yang tak muat digulir di dalam kartu.
     <div className="paper-card aspect-[210/297] flex flex-col border border-ink shadow-[4px_4px_0_rgb(31_30_24_/_0.15)] p-4 sm:p-5">
       <div className="shrink-0 border-y-[3px] border-double border-ink py-1.5 text-center">
         <p className="kicker !text-[0.62rem]"><T k={kicker} /></p>
-        <p className="font-display font-black text-xl leading-tight"><T k={title} /></p>
+        <p className="font-display font-black text-xl leading-tight">
+          {titleTo ? (
+            <Link to={titleTo} onClick={titleTo === "/quran" ? greetOnce : undefined} className="no-underline text-ink hover:text-brass hover:underline decoration-1 underline-offset-4">
+              <T k={title} /> <span aria-hidden className="text-brass">›</span>
+            </Link>
+          ) : (
+            <T k={title} />
+          )}
+        </p>
       </div>
       <div className="paper-scroll mt-3 min-h-0 flex-1 overflow-y-auto pr-1.5">{children}</div>
     </div>
@@ -210,7 +220,7 @@ function PublicationNote() {
                 <L v={a.title} />
               </Link>
               <span className="block mt-0.5 text-[0.62rem] uppercase tracking-[0.14em] text-umber">
-                <T k={a.category === "opinion" ? "pubs.opinion" : "pubs.journal"} />
+                <T k={CATEGORIES.find((c) => c.id === a.category)?.key ?? "pubs.journal"} />
                 {a.date && <> · {fmt(a.date, lang, { day: "numeric", month: "short", year: "numeric" })}</>}
               </span>
               {a.summary && (
