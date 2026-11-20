@@ -6,7 +6,9 @@ import { LatestPublications } from "@/components/LatestPublications";
 import { Masthead } from "@/components/Masthead";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
 import { Dispatch } from "@/components/Dispatch";
+import { FinanceStats } from "@/components/FinanceStats";
 import { GroupedItemList, Section, TagList } from "@/components/Section";
+import { isAdmin } from "@/lib/admin";
 import { StudyDeskButton } from "@/components/study/StudyDesk";
 import { getHobbies, getProfile, getTimeline } from "@/lib/content";
 import { usePageTitle } from "@/lib/meta";
@@ -81,6 +83,26 @@ export default function HomePage() {
 
       <div className="rule-double mt-10 mb-8" />
       <Dispatch data={profile.experience} />
+
+      <div className="rule-double mt-10 mb-8" />
+      {/* Finance: selebar halaman, level judul = h2 besar seperti blok Dispatch; hanya statistik (garis per tahun). Data pribadi → hanya dev. */}
+      <section>
+        <p className="kicker"><T k="home.finance.kicker" /></p>
+        <h2 className="font-display font-black text-[clamp(1.75rem,5vw,2.75rem)] leading-tight mt-1">
+          {isAdmin ? (
+            <Link to="/finance" className="underline decoration-brass/40 decoration-1 underline-offset-[0.2em] hover:text-brass hover:decoration-brass">
+              <T k="home.finance.title" />
+              <span aria-hidden className="ml-1 text-brass">›</span>
+            </Link>
+          ) : (
+            <T k="home.finance.title" />
+          )}
+        </h2>
+        <div className="rule-thick mt-3" />
+        <div className="mt-5">
+          {isAdmin ? <FinanceStats /> : <p className="italic text-umber"><T k="home.finance.soon" /></p>}
+        </div>
+      </section>
 
       <div className="rule-double mt-10 mb-8" />
 

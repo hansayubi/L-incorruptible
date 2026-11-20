@@ -35,6 +35,8 @@ export const adminApi = {
     action<ActionResult>(`/reading/${encodeURIComponent(slug)}`, "PUT", data),
   addEntry: (input: { hobby: string; section: string; title: string; author: string; year?: number; source?: string; sourceLang: string; text: Record<string, string> }) =>
     action<ActionResult & { slug?: string }>("/entry", "POST", input),
+  getFinance: () => call<{ transactions?: unknown[] }>("/finance"),
+  saveFinance: (data: unknown) => action<ActionResult>("/finance", "PUT", data),
   getHabits: () => call<{ prayer?: unknown; restraint?: unknown }>("/habits"),
   saveHabits: (data: unknown) => action<ActionResult>("/habits", "PUT", data),
   getQuranProgress: () => call<{ read: Record<string, number[]>; khatam: number; updatedAt: number }>("/quran-progress"),

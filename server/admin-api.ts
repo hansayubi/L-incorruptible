@@ -7,7 +7,7 @@ import { LANGS, type Lang, type Localized } from "../src/lib/i18n.ts";
 import type { ActionResult, JournalEntry, TimelineYear } from "../src/lib/types.ts";
 import { assertAdmin, enableAdmin } from "./guard.ts";
 import { authUrl, calendarFeed, calendarStatus, handleCallback } from "./google-calendar.ts";
-import { getHabits, getJournal, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
+import { getFinance, getHabits, getJournal, writeFinance, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
 import { addEntry, readReadingNotes, writeReadingNotes, writeTimeline } from "./public-content.ts";
 
 // API admin. Hanya terpasang di `vite dev` (apply: "serve"):
@@ -100,6 +100,26 @@ function saveEntry(raw: unknown): ActionResult & { slug?: string } {
   if (i.text && typeof i.text === "object") for (const l of LANGS) text[l] = str((i.text as Record<string, unknown>)[l], 400_000);
   const slug = addEntry({ hobby: str(i.hobby, 40), section: str(i.section, 200), title, author, year, source: str(i.source, 500), sourceLang, text });
   return { ok: true, message: "Entri tersimpan. Klik Publish (di Quiller Realm) agar tampil online.", slug };
+}
+
+// Keuangan pribadi → private/finance.json (privat, hanya di laptop). Setiap transaksi divalidasi & dirapikan.
+function saveFinance(raw: unknown): ActionResult {
+  assertAdmin();
+  const list = Array.isArray((raw as { transactions?: unknown })?.transactions) ? ((raw as { transactions: unknown[] }).transactions) : [];
+  const day = /^\d{4}-\d{2}-\d{2}$/;
+  const transactions = list
+    .map((t) => t as Record<string, unknown>)
+    .filter((t) => t && typeof t.id === "string" && typeof t.date === "string" && day.test(t.date) && (t.type === "in" || t.type === "out") && typeof t.amount === "number" && Number.isFinite(t.amount) && t.amount > 0 && t.amount < 1e13)
+    .map((t) => ({
+      id: String(t.id).slice(0, 40),
+      date: t.date as string,
+      type: t.type as "in" | "out",
+      category: typeof t.category === "string" ? t.category.trim().slice(0, 60) : "",
+      amount: Math.round(t.amount as number),
+      note: typeof t.note === "string" ? t.note.trim().slice(0, 300) : "",
+    }));
+  writeFinance({ transactions });
+  return { ok: true, message: "Keuangan tersimpan." };
 }
 
 // Habit Tracker → private/habit-tracker.json (privat, hanya di laptop). Struktur divalidasi longgar; klien merapikan lagi saat memuat.
@@ -254,6 +274,8 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   if (p === "/timeline" && m === "PUT") return [200, saveTimeline(await readJson(req))];
   const reading = p.match(/^\/reading\/([a-z0-9-]{1,80})$/);
   if (reading && m === "PUT") return [200, saveReading(reading[1], await readJson(req))];
+  if (p === "/finance" && m === "GET") return [200, getFinance()];
+  if (p === "/finance" && m === "PUT") return [200, saveFinance(await readJson(req))];
   if (p === "/habits" && m === "GET") return [200, getHabits()];
   if (p === "/habits" && m === "PUT") return [200, saveHabits(await readJson(req))];
   if (p === "/entry" && m === "POST") return [200, saveEntry(await readJson(req))];

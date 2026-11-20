@@ -971,5 +971,26 @@
         "shk": "A new page of the Habit Ledger, opened from the Learning Path under Self-Improvement, with two tabs: one for prayer, one for restraint. Each is a calendar of the month; choose a date to set down how that day fared. The records abide in thine own browser and are never published."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 20,
+    "date": "2026-11-20",
+    "headline": {
+      "en": "A Ledger Joins the Front Page",
+      "id": "Buku Besar Hadir di Halaman Depan",
+      "fr": "Un grand livre rejoint la une",
+      "ja": "一面に帳簿が加わる",
+      "shk": "A Ledger Joineth the Front Page"
+    },
+    "items": [
+      {
+        "en": "The front page gains a new section, Finance, beneath Hobbies. A summary of the author’s finances will appear there in time.",
+        "id": "Halaman depan mendapat bagian baru, Keuangan, di bawah Hobi. Ringkasan keadaan keuangan penulis akan tampil di sana pada waktunya.",
+        "fr": "La une accueille une nouvelle rubrique, Finances, sous les Loisirs. Un aperçu des finances de l’auteur y paraîtra en temps voulu.",
+        "ja": "一面に新しい欄「家計」を趣味の下に設けた。筆者の家計の概況は、いずれここに載せる予定である。",
+        "shk": "The front page gaineth a new section, Finance, beneath Pastimes. A summary of the author’s finances shall appear there in due season."
+      }
+    ]
   }
 ]

@@ -33,6 +33,7 @@ import TimelinePage from "@/pages/TimelinePage";
 const AdminLayout = import.meta.env.DEV ? lazy(() => import("@/pages/admin/AdminLayout")) : null;
 const AdminPage = import.meta.env.DEV ? lazy(() => import("@/pages/admin/AdminPage")) : null;
 const JournalPage = import.meta.env.DEV ? lazy(() => import("@/pages/admin/JournalPage")) : null;
+const FinancePage = import.meta.env.DEV ? lazy(() => import("@/pages/FinancePage")) : null;
 
 export function App() {
   const profile = getProfile();
@@ -75,6 +76,7 @@ export function App() {
               <Route path="/quran/:n" element={<QuranPage />} />
               <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/portfolio/:slug" element={<PortfolioPage />} />
+              {FinancePage && <Route path="/finance" element={<FinancePage />} />}
               {AdminLayout && AdminPage && JournalPage && (
                 <Route path="/admin" element={<AdminLayout />}>
                   <Route index element={<AdminPage />} />

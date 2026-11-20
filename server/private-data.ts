@@ -60,3 +60,12 @@ export function getHabits(): unknown {
 export function writeHabits(data: unknown) {
   writePrivate("habit-tracker.json", data);
 }
+
+// Keuangan pribadi (/finance, mode admin): private/finance.json = { transactions: [...] }. Tidak pernah ke git/online.
+export function getFinance(): unknown {
+  return readPrivate<unknown>("finance.json", { transactions: [] });
+}
+
+export function writeFinance(data: unknown) {
+  writePrivate("finance.json", data);
+}
