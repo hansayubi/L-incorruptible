@@ -347,7 +347,7 @@ html::-webkit-scrollbar {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.2em 0.6em;
-  font-size: clamp(6rem, 21vw, 13.5rem); /* 3× ukuran semula */
+  font-size: clamp(2.6rem, 6vw, 4.6rem); /* diperkecil (sebelumnya clamp 6rem–13.5rem) */
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.1;
@@ -831,8 +831,15 @@ body {
 .front-margin .margin-narrow {
   right: calc(-1 * var(--margin));
 }
+/* Margin KIRI (Mind Palace): cermin .margin-wide — menempel ke sisi kiri lembar koran, jarak sama ke tepi layar. */
+.front-margin .margin-left-wide {
+  display: none;
+  right: calc(100% + var(--gap));
+  width: calc(var(--margin) - 2 * var(--gap));
+}
 @media (width >= 106rem) {
-  .front-margin .margin-wide {
+  .front-margin .margin-wide,
+  .front-margin .margin-left-wide {
     display: block;
   }
   .front-margin .margin-narrow {
@@ -949,5 +956,60 @@ body::before {
   details,
   footer {
     break-inside: avoid;
+  }
+}
+
+/* Transisi masuk The Mind Palace (MindTransitionLayer.tsx): layar gelap menutup, judul muncul, lalu memudar. */
+@keyframes mind-veil-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mind-veil-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes mind-title-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.7em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.35em;
+  }
+}
+
+/* Mode gelap The Mind Palace (MindPalacePage.tsx): palet transisi hologram. Token warna di-override pada wrapper,
+   jadi utilitas bg-paper / text-ink / text-brass ikut berubah tanpa mengubah kelas. Hanya berlaku di dalam .mind-dark. */
+.mind-dark {
+  --color-paper: #0f0d08;
+  --color-parchment: #0f0d08;
+  --color-fog: #2a2619;
+  --color-brass: #f2c75c;
+  --color-ink: #f7e9c0;
+  --color-olive: #e6dcc0;
+  --color-olive-deep: #f7e9c0;
+  --color-umber: #b9a882;
+  color-scheme: dark;
+}
+
+/* Transisi antar halaman (global, App.tsx): pudar 0,3 dtk tanpa geseran. Mati otomatis dengan "kurangi gerak" (aturan di atas). */
+.page-fade {
+  animation: page-fade 0.3s ease both;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }

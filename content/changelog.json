@@ -1174,5 +1174,47 @@
         "shk": "Beneath the legend of the Timeline sit two small folding lists: Planning, shewing what lieth ahead within a year, a month and a week, and Event, shewing what hath passed within the same spans. Each date is given in both the Gregorian and the Hijri reckoning."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 26,
+    "date": "2026-11-25",
+    "headline": {
+      "en": "Quiet Pages",
+      "id": "Pergantian Halaman yang Lembut",
+      "fr": "Des pages qui s’effacent doucement",
+      "ja": "静かなページの移り",
+      "shk": "Soft Turning of the Leaves"
+    },
+    "items": [
+      {
+        "en": "Pages now fade gently into one another when you move from one to the next, in three-tenths of a second, with no jolt.",
+        "id": "Setiap kali berpindah halaman, isinya kini memudar lembut selama 0,3 detik, tanpa sentakan.",
+        "fr": "Les pages s’effacent désormais en douceur lorsqu’on passe de l’une à l’autre, en trois dixièmes de seconde, sans secousse.",
+        "ja": "ページを移るたびに、内容が0.3秒かけて静かに切り替わるようになった。急な動きはない。",
+        "shk": "Each page now fadeth softly into the next, in three-tenths of a second, and never a jolt."
+      }
+    ]
+  },
+  {
+    "volume": 1,
+    "number": 27,
+    "date": "2026-11-25",
+    "headline": {
+      "en": "The Autoplay Switch",
+      "id": "Sakelar Putar Otomatis",
+      "fr": "L’interrupteur de lecture automatique",
+      "ja": "自動再生の切り替え",
+      "shk": "The Switch of Unbidden Sound"
+    },
+    "items": [
+      {
+        "en": "The gear menu now holds an Autoplay switch. Turned off, the basmalah on the Qur’an page no longer plays by itself; the play button still works when pressed.",
+        "id": "Menu roda gigi kini memuat sakelar Putar otomatis. Bila dimatikan, basmalah di halaman Al-Qur’an tidak lagi berbunyi sendiri; tombol putar tetap berfungsi.",
+        "fr": "Le menu d’engrenage comporte désormais un interrupteur de lecture automatique. Désactivé, la basmala de la page du Coran ne se lance plus seule ; le bouton la fait toujours jouer.",
+        "ja": "歯車メニューに「自動再生」の切り替えが加わった。オフにすると、コーランのページのバスマラは自ら鳴らなくなる。再生ボタンは従来どおり使える。",
+        "shk": "The gear-menu now holdeth an Autoplay switch. Turned off, the basmalah upon the Qur’an’s page shall sound no more of its own accord; the play-button still serveth thee."
+      }
+    ]
   }
 ]

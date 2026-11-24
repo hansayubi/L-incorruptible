@@ -1,3 +1,4 @@
+import { isAutoplay } from "./autoplay-store";
 import { useSyncExternalStore } from "react";
 import { isMuteAll, muteAll } from "./mute-store";
 
@@ -43,7 +44,7 @@ export function stopBismillah() {
  * Dipanggil dari klik tautan ke /quran (di dalam gestur pengguna → pasti lolos) dan dari halaman Al-Qur'an (untuk masuk langsung via URL).
  */
 export function greetOnce() {
-  if (greeted || typeof window === "undefined") return;
+  if (greeted || typeof window === "undefined" || !isAutoplay()) return;
   greeted = true;
   playBismillah().catch(() => {
     const retry = () => {

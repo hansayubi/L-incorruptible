@@ -4,6 +4,7 @@ import { useLang } from "@/components/i18n/lang-context";
 import { setBare, useBare } from "@/lib/bare-store";
 import { DICT, type DictKey } from "@/lib/i18n";
 import { setMuteAll, useMuteAll } from "@/lib/mute-store";
+import { setAutoplay, useAutoplay } from "@/lib/autoplay-store";
 
 // Roda gigi + popover "Quick Settings": Hide UI (menyembunyikan SELURUH tampilan termasuk navbar → hanya jam latar), Mute every sound,
 // dan tombol teks "More Settings →" di paling bawah menuju /settings.
@@ -63,6 +64,7 @@ export function QuickSettingsMenu({ triggerClass }: { triggerClass: string }) {
   const t = DICT[lang];
   const bare = useBare();
   const muted = useMuteAll();
+  const autoplay = useAutoplay();
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
 
@@ -109,6 +111,7 @@ export function QuickSettingsMenu({ triggerClass }: { triggerClass: string }) {
           <div className="space-y-4">
             <QuickToggle label="qs.hideUI" note="qs.hideUI.note" on={bare} onChange={setBare} />
             <QuickToggle label="qs.mute" note="qs.mute.note" on={muted} onChange={setMuteAll} />
+            <QuickToggle label="qs.autoplay" note="qs.autoplay.note" on={autoplay} onChange={setAutoplay} />
           </div>
           <div className="rule-thin mt-5 mb-3" />
           <Link

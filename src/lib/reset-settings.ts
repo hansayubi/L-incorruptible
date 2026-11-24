@@ -1,6 +1,7 @@
 import { access } from "./access-settings";
 import { setBare } from "./bare-store";
 import { setMuteAll } from "./mute-store";
+import { setAutoplay } from "./autoplay-store";
 import { removeBgImage } from "./bg-image";
 import { setBigBenHidden, setBigBenMuted } from "./bigben-store";
 import { resetClockModel } from "./clock-model";
@@ -43,6 +44,7 @@ export async function resetAllSettings() {
   setBigBenMuted(false);
   setBare(false);
   setMuteAll(false);
+  setAutoplay(true);
   resetDialImageSettings();
   await removeBgImage().catch(() => {});
   await removeDialImage().catch(() => {});

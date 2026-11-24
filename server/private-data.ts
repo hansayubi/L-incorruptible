@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { JournalEntry, TimelineYear } from "../src/lib/types.ts";
 import { assertAdmin } from "./guard.ts";
@@ -73,4 +73,70 @@ export function writeFinance(data: unknown) {
 // Halaman Gamma (/gamma, mode admin): private/gamma.json = draf nilai-nilai pemilik. Tidak pernah ke git/online.
 export function getGamma(): unknown {
   return readPrivate<unknown>("gamma.json", { heading: { en: "" }, blocks: [] });
+}
+
+// Mind Palace (mode admin): catatan manual = private/mind-palace/<folder>/<judul>.md (gaya vault Obsidian; folder ini gitignored).
+// Folder boleh bersarang. "Jalur" = jalur relatif tanpa ekstensi, mis. "Ide/Bisnis/Catatan A".
+const VAULT_DIR = path.join(PRIVATE_DIR, "mind-palace");
+
+/** Jalur penuh di dalam vault, atau null bila tidak valid (kosong, ".", "..", berkas tersembunyi, keluar dari vault). */
+function vaultPath(rel: string, ext = ""): string | null {
+  const parts = rel.split("/").filter(Boolean);
+  if (!parts.length || parts.some((p) => p.startsWith("."))) return null;
+  const full = path.resolve(VAULT_DIR, ...parts) + ext;
+  return full.startsWith(VAULT_DIR + path.sep) ? full : null;
+}
+
+/** Semua catatan (.md) & semua folder (termasuk yang kosong) di vault. Folder/berkas berawalan titik (.obsidian) dilewati. */
+export function listVault(): { notes: { path: string; body: string }[]; folders: string[] } {
+  assertAdmin();
+  const notes: { path: string; body: string }[] = [];
+  const folders: string[] = [];
+  const walk = (rel: string) => {
+    for (const ent of readdirSync(rel ? path.join(VAULT_DIR, rel) : VAULT_DIR, { withFileTypes: true })) {
+      if (ent.name.startsWith(".")) continue;
+      const r = rel ? rel + "/" + ent.name : ent.name;
+      if (ent.isDirectory()) {
+        folders.push(r);
+        walk(r);
+      } else if (ent.isFile() && ent.name.toLowerCase().endsWith(".md")) {
+        notes.push({ path: r.slice(0, -3), body: readFileSync(path.join(VAULT_DIR, r), "utf-8") });
+      }
+    }
+  };
+  if (existsSync(VAULT_DIR)) walk("");
+  return { notes, folders };
+}
+
+export function writeVaultNote(rel: string, body: string, previousRel?: string) {
+  assertAdmin();
+  const full = vaultPath(rel, ".md");
+  if (!full) throw new Error("Jalur catatan tidak valid.");
+  mkdirSync(path.dirname(full), { recursive: true });
+  writeFileSync(full, body);
+  if (previousRel && previousRel !== rel) {
+    const old = vaultPath(previousRel, ".md");
+    if (old && existsSync(old)) unlinkSync(old);
+  }
+}
+
+export function deleteVaultNote(rel: string) {
+  assertAdmin();
+  const full = vaultPath(rel, ".md");
+  if (full && existsSync(full)) unlinkSync(full);
+}
+
+export function createVaultFolder(rel: string) {
+  assertAdmin();
+  const full = vaultPath(rel);
+  if (!full) throw new Error("Jalur folder tidak valid.");
+  mkdirSync(full, { recursive: true });
+}
+
+/** Hapus folder KOSONG (rmdir menolak bila masih ada isinya). */
+export function deleteVaultFolder(rel: string) {
+  assertAdmin();
+  const full = vaultPath(rel);
+  if (!full) throw new Error("Jalur folder tidak valid.");
+  rmdirSync(full);
 }

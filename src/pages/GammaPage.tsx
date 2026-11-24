@@ -1,9 +1,11 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { GammaIcon } from "@/components/GammaIcons";
 import { L, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { useMusic } from "@/components/music/music-context";
+import { isAutoplay } from "@/lib/autoplay-store";
+import { startMindTransition } from "@/lib/mind-transition";
 import { useGamma, type GammaItem } from "@/lib/gamma";
 import { pick } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
@@ -17,11 +19,18 @@ const THEME = "The Hour of Scattering";
 /** Kartu item: ilustrasi (gambar pemilik atau SVG sementara) + nama + keterangan; seluruh kartu = tautan. */
 function ItemCard({ item, alt }: { item: GammaItem; alt: string }) {
   const to = item.to ?? `/gamma/${item.slug}`;
+  const navigate = useNavigate();
   return (
-    <Link to={to} className="group block h-full text-center">
-      <span className="gamma-illus mx-auto block w-40">
+    <Link
+      to={to}
+      // The Mind Palace: animasi transisi (hologram otak) dulu, baru pindah halaman
+      onClick={item.slug === "mind-palace" ? (e) => { e.preventDefault(); startMindTransition(() => navigate(to)); } : undefined}
+      className="group block h-full text-center"
+    >
+      <span className="gamma-illus mx-auto block max-w-full">
         {item.image ? (
-          <img src={item.image} width={480} height={720} alt={alt} loading="lazy" decoding="async" className="mx-auto block h-60 w-auto" />
+          // Tanpa width/height bawaan: rasio diambil dari berkas asli (gambar bisa landscape/potret) → tidak gepeng.
+          <img src={item.image} alt={alt} loading="lazy" decoding="async" className="mx-auto block h-44 w-auto max-w-full" />
         ) : (
           <GammaIcon name={item.icon ?? item.slug} className="mx-auto block h-60 w-40 text-brass" />
         )}
@@ -45,6 +54,7 @@ export default function GammaPage() {
 
   // Putar lagu tema begitu halaman dibuka. Bila peramban memblokir (belum ada interaksi), ulangi pada interaksi pertama.
   useEffect(() => {
+    if (!isAutoplay()) return; // autoplay dimatikan di roda gigi
     const idx = latest.current.tracks.findIndex((t) => t.src.includes(THEME));
     if (idx < 0) return;
     const m = latest.current;
