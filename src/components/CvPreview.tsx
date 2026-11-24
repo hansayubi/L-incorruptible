@@ -16,7 +16,7 @@ export function CvPreview({ variant: v, lang }: { variant: CvVariant; lang: CvLa
       style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
     >
       <header>
-        <h3 className="text-xl sm:text-2xl font-bold leading-tight">{cv.name}</h3>
+        <h3 className="type-cv-role">{cv.name}</h3>
         <p className="text-neutral-800 mt-0.5"><Ph text={t(v.headline)} /></p>
         <p className="text-neutral-600 text-xs mt-1.5 flex flex-wrap gap-x-2 gap-y-0.5">
           {cvContactLine(lang, v).map((item, i) => (
@@ -91,7 +91,7 @@ export function CvPreview({ variant: v, lang }: { variant: CvVariant; lang: CvLa
 function CvSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-5">
-      <h4 className="font-bold uppercase tracking-wider text-[0.8rem] border-b border-neutral-900 pb-0.5 mb-2">
+      <h4 className="type-cv-mini uppercase tracking-wider border-b border-neutral-900 pb-0.5 mb-2">
         {title}
       </h4>
       {children}

@@ -85,7 +85,7 @@ export default function AddEntryButton({ hobby, section }: { hobby: string; sect
           className="space-y-4"
         >
           <div className="flex items-center justify-between border-b border-ink pb-2">
-            <h3 className="font-display font-black text-xl">Tambah ke “{section}”</h3>
+            <h3 className="type-dialog-sm font-display">Tambah ke “{section}”</h3>
             <button type="button" aria-label="Tutup" className="text-2xl leading-none px-2" onClick={() => dlg.current?.close()}>
               ×
             </button>

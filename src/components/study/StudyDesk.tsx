@@ -225,7 +225,7 @@ function StudyModal({ onClose }: { onClose: () => void }) {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="kicker">{t["study.kicker"]}</p>
-              <h2 className="font-display font-black text-3xl sm:text-4xl leading-tight">{t["study.title"]}</h2>
+              <h2 className="type-desk font-display">{t["study.title"]}</h2>
             </div>
             <button type="button" onClick={onClose} aria-label={t["study.close"]} title={t["study.close"]} className="text-2xl leading-none text-umber hover:text-ink px-1">
               ×

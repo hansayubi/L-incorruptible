@@ -772,7 +772,7 @@ function TopicPage({
             </figcaption>
           </figure>
         )}
-        <h1 className="font-display font-black text-[clamp(2.25rem,10vw,3.75rem)] mt-2">
+        <h1 className="type-page-title font-display mt-2">
           <L v={hobby.title} />
         </h1>
         <p className="italic text-olive mt-3"><L v={hobby.intro} /></p>
@@ -784,7 +784,7 @@ function TopicPage({
         {hobby.sections.map((section, si) => (
           <section key={si}>
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 className="font-display font-black text-[clamp(1.75rem,5vw,2.75rem)] leading-tight">
+              <h2 className="type-section font-display">
                 <L v={section.heading} />
               </h2>
               {AddEntryButton && section.layout === "list" && ADDABLE.includes(hobby.slug) && (

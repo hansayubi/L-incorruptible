@@ -79,7 +79,7 @@ function BookView({ slug }: { slug: string }) {
             </div>
           )}
           <div className="min-w-0 flex-1 text-center sm:text-left">
-            <h1 className="font-display font-black text-[clamp(1.9rem,7vw,3rem)] leading-tight">
+            <h1 className="type-book-title font-display">
               <L v={entry.title} />
             </h1>
             {entry.note && (

@@ -24,10 +24,8 @@ async function action<T extends ActionResult>(path: string, method: string, body
 }
 
 export const adminApi = {
-  getPlans: () => call<TimelineYear[]>("/plans"),
   getJournal: () => call<JournalEntry[]>("/journal"),
   saveTimeline: (data: TimelineYear[]) => action<ActionResult>("/timeline", "PUT", data),
-  savePlans: (data: TimelineYear[]) => action<ActionResult>("/plans", "PUT", data),
   saveJournalEntry: (input: Pick<JournalEntry, "title" | "body" | "date"> & { id?: string }) =>
     action<ActionResult & { id?: string }>("/journal", "POST", input),
   deleteJournalEntry: (id: string) => action<ActionResult>(`/journal/${encodeURIComponent(id)}`, "DELETE"),
@@ -35,13 +33,18 @@ export const adminApi = {
     action<ActionResult>(`/reading/${encodeURIComponent(slug)}`, "PUT", data),
   addEntry: (input: { hobby: string; section: string; title: string; author: string; year?: number; source?: string; sourceLang: string; text: Record<string, string> }) =>
     action<ActionResult & { slug?: string }>("/entry", "POST", input),
-  getFinance: () => call<{ transactions?: unknown[] }>("/finance"),
+  getFinance: () => call<{ transactions?: unknown[]; balances?: unknown[]; budget?: unknown[] }>("/finance"),
   saveFinance: (data: unknown) => action<ActionResult>("/finance", "PUT", data),
   getHabits: () => call<{ prayer?: unknown; restraint?: unknown }>("/habits"),
   saveHabits: (data: unknown) => action<ActionResult>("/habits", "PUT", data),
   getQuranProgress: () => call<{ read: Record<string, number[]>; khatam: number; updatedAt: number }>("/quran-progress"),
   saveQuranProgress: (data: { read: Record<string, number[]>; khatam: number; updatedAt: number }) =>
     action<ActionResult>("/quran-progress", "PUT", data),
+  addTimelineEntry: (input: { year: number; title: Record<string, string>; description: Record<string, string>; date?: string; level?: string; kind?: string }) =>
+    action<ActionResult>("/timeline/entry", "POST", input),
+  updateTimelineEntry: (input: { year: number; index: number; title: Record<string, string>; description: Record<string, string>; date?: string; level?: string; kind?: string }) =>
+    action<ActionResult>("/timeline/entry/update", "POST", input),
+  deleteTimelineEntry: (input: { year: number; index: number }) => action<ActionResult>("/timeline/entry/delete", "POST", input),
   publish: () => action<ActionResult>("/publish", "POST"),
   // Google Calendar & Tasks (server/google-calendar.ts)
   calendarStatus: () => call<CalendarStatus>("/calendar/status"),

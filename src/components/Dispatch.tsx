@@ -75,7 +75,7 @@ function Groups({ groups }: { groups: ProjectGroup[] }) {
                           <L v={p.org} /> ›
                         </p>
                       )}
-                      <h4 className="font-display font-bold text-lg sm:text-xl leading-snug group-open:text-brass">
+                      <h4 className="type-entry font-display group-open:text-brass">
                         {p.to ? (
                           <Link
                             to={p.to}
@@ -133,7 +133,7 @@ export function Dispatch({ data }: { data: DispatchData }) {
               </p>
             </div>
           )}
-          <h2 className="font-display font-black text-[clamp(1.75rem,5vw,2.75rem)] leading-tight mt-1">
+          <h2 className="type-section font-display mt-1">
             <L v={sec.title} />
             {sec.org && (
               <span className="font-normal italic text-brass text-[0.5em] align-middle whitespace-nowrap">

@@ -201,7 +201,8 @@ export type ArticleBlock =
   /** Daftar sumber bernomor (mulai dari `start`); `href` = seluruh baris jadi tautan luar. */
   | { sources: { text: Localized; href?: string }[]; start?: number };
 
-export type TimelineEntry = { title: Localized; description: Localized };
+/** `date` = YYYY-MM-DD (opsional): menentukan bulan & tanggal di /timeline; entri tanpa tanggal tampil di "tanpa tanggal". */
+export type TimelineEntry = { title: Localized; description: Localized; date?: string; level?: string; kind?: "achievement" | "canon" | "planning" };
 export type TimelineYear = { year: number; entries: TimelineEntry[] };
 
 export type JournalEntry = {

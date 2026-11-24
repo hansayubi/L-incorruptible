@@ -58,7 +58,7 @@ function Block({ b, first }: { b: ArticleBlock; first: boolean }) {
     );
   if ("h" in b)
     return (
-      <h3 className="font-display font-bold italic text-base leading-snug mt-4 mb-1.5 break-after-avoid text-olive [text-align:left]">
+      <h3 className="type-article-minor font-display italic mt-4 mb-1.5 break-after-avoid text-olive [text-align:left]">
         <L v={b.h} />
       </h3>
     );
@@ -131,7 +131,7 @@ export default function ArticlePage() {
     <article>
       <header className="text-center mb-8">
         <p className="kicker">{a.kicker ? <L v={a.kicker} /> : <T k="article.kicker" />}</p>
-        <h1 className="font-display font-black text-[clamp(2.25rem,9vw,4.25rem)] leading-[1.02] mt-2 text-balance">
+        <h1 className="type-article-title font-display mt-2 text-balance">
           <L v={a.title} />
         </h1>
         {a.subtitle && (
@@ -163,7 +163,7 @@ export default function ArticlePage() {
         {a.sections.map((s, si) => (
           <section key={si} className={si === 0 ? "dropcap" : undefined}>
             {s.heading && (
-              <h2 className="font-display font-bold text-xl leading-tight mt-5 first:mt-0 mb-2 break-after-avoid border-b border-fog pb-1">
+              <h2 className="type-article-sub font-display mt-5 first:mt-0 mb-2 break-after-avoid border-b border-fog pb-1">
                 <L v={s.heading} />
               </h2>
             )}

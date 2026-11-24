@@ -143,7 +143,7 @@ function Tracker({ tab }: { tab: Tab }) {
           </button>
         </div>
         <div className="flex items-center gap-3">
-          <h3 className="font-display font-bold text-xl">{view === "year" ? sys.yearTitle(anchor) : sys.monthTitle(anchor)}</h3>
+          <h3 className="type-title-lg font-display">{view === "year" ? sys.yearTitle(anchor) : sys.monthTitle(anchor)}</h3>
           <div className="flex border border-ink text-xs uppercase tracking-[0.12em]">
             {(["month", "year"] as const).map((v, i) => (
               <button key={v} type="button" onClick={() => setView(v)} className={`px-3 py-1 ${i ? "border-l border-ink" : ""} ${view === v ? "bg-ink text-paper" : "hover:bg-fog/50"}`}>
@@ -208,7 +208,7 @@ function Tracker({ tab }: { tab: Tab }) {
       )}
 
       <section className="mt-6 border border-ink p-4 sm:p-5">
-        <h4 className="font-display font-bold text-lg border-b border-fog pb-2">
+        <h4 className="type-title-md font-display border-b border-fog pb-2">
           <T k="habits.report" /> · {sys.dayTitle(sel)}
         </h4>
         {future ? (
@@ -455,7 +455,7 @@ export default function HabitsPage() {
     <article>
       <header className="text-center mb-8">
         <p className="kicker"><T k="habits.kicker" /></p>
-        <h1 className="font-display font-black text-[clamp(2.25rem,10vw,3.75rem)] mt-2">
+        <h1 className="type-page-title font-display mt-2">
           <T k="habits.title" />
         </h1>
         <p className="italic text-olive mt-3"><T k="habits.subtitle" /></p>
@@ -478,7 +478,7 @@ export default function HabitsPage() {
       </nav>
 
       <section role="tabpanel">
-        <h2 className="font-display font-black text-[clamp(1.75rem,5vw,2.75rem)] leading-tight"><T k={cur.title} /></h2>
+        <h2 className="type-section font-display"><T k={cur.title} /></h2>
         <div className="rule-thick mt-3" />
         <p className="py-3 border-b border-ink italic text-olive leading-relaxed max-w-[64rem]"><T k={isAdmin ? cur.note : "habits.ownerNote"} /></p>
         <div className="mt-6">

@@ -52,7 +52,7 @@ export default function HomePage() {
       {/* Berita utama: profil */}
       <header className="text-center mb-8">
         <p className="kicker"><T k="home.lead" /></p>
-        <h2 className="font-display font-black text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.05] mt-2 text-balance">
+        <h2 className="type-front-headline font-display mt-2 text-balance">
           <L v={profile.headline} />
         </h2>
         <p className="mt-4 italic text-base sm:text-lg text-olive">
@@ -88,7 +88,7 @@ export default function HomePage() {
       {/* Finance: selebar halaman, level judul = h2 besar seperti blok Dispatch; hanya statistik (garis per tahun). Data pribadi → hanya dev. */}
       <section>
         <p className="kicker"><T k="home.finance.kicker" /></p>
-        <h2 className="font-display font-black text-[clamp(1.75rem,5vw,2.75rem)] leading-tight mt-1">
+        <h2 className="type-section font-display mt-1">
           {isAdmin ? (
             <Link to="/finance" className="underline decoration-brass/40 decoration-1 underline-offset-[0.2em] hover:text-brass hover:decoration-brass">
               <T k="home.finance.title" />
@@ -143,7 +143,7 @@ export default function HomePage() {
           </Section>
           <div className="mt-10 bg-ink text-paper p-5">
             <p className="kicker !text-fog"><T k="home.archive.kicker" /></p>
-            <h3 className="font-display font-bold text-2xl mt-1 mb-3"><T k="home.archive.title" /></h3>
+            <h3 className="type-subsection-plain font-display mt-1 mb-3"><T k="home.archive.title" /></h3>
             <ul className="space-y-2 mb-4">
               {recent.map((y) => (
                 <li key={y.year} className="flex gap-3">

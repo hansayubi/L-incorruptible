@@ -40,6 +40,8 @@ export function prefStore<T extends object>(key: string, defaults: T, sanitize: 
     set: (patch: Partial<T>) => write(sanitize({ ...read(), ...patch })),
     reset: () => write(defaults),
     use: (): T => useSyncExternalStore(subscribe, read, () => defaults),
+    /** Untuk kode non-React: panggil `cb` tiap nilai berubah; mengembalikan fungsi berhenti. */
+    subscribe,
     defaults,
   };
 }

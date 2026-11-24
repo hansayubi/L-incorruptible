@@ -20,7 +20,7 @@ export function Section({
   return (
     <section>
       <p className="kicker"><T k={kicker} /></p>
-      <h3 className="font-display font-bold text-2xl leading-tight mt-1 mb-3">{heading ?? <T k={title} />}</h3>
+      <h3 className="type-subsection font-display mt-1 mb-3">{heading ?? <T k={title} />}</h3>
       <div className="rule-thin mb-3" />
       {children}
     </section>

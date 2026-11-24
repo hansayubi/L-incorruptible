@@ -10,6 +10,7 @@
 // Posisi Matahari/Bulan: rumus astronomi ringkas (Meeus, akurasi ≈ 1°) dari waktu server. Prerender (p = null) → tanpa jarum.
 // Warna garis/cincin mengikuti pengaturan jam (--clock-face dst.); emas = token --color-gold; langit = biru kusam (tint antik).
 
+import { GammaHand } from "./GammaHand";
 import { HandRot } from "@/components/HandRot";
 import { DialImage } from "@/components/DialImage";
 import { handAngles } from "@/lib/hand-motion";
@@ -339,14 +340,17 @@ export function AstroDial({
           </HandRot>
           {/* jarum detik berbobot */}
           <HandRot deg={secDeg} smooth={sweep} className="fill-current stroke-current text-[var(--clock-second,#271f16)]">
-            <line x1="0" y1="40" x2="0" y2="-440" strokeWidth="3" />
-            <g strokeWidth="0">
-              <Gear y={48} n={10} ro={17} />
-              <Gear y={-130} n={8} ro={7} />
-              <Gear y={-250} n={8} ro={7} />
-              <Gear y={-370} n={8} ro={7} />
-            </g>
-            <path d="M0 135L5 62L-5 62Z" strokeWidth="0" />
+            {/* jarum detik = tombol ke /gamma */}
+            <GammaHand tip={-440}>
+              <line x1="0" y1="40" x2="0" y2="-440" strokeWidth="3" />
+              <g strokeWidth="0">
+                <Gear y={48} n={10} ro={17} />
+                <Gear y={-130} n={8} ro={7} />
+                <Gear y={-250} n={8} ro={7} />
+                <Gear y={-370} n={8} ro={7} />
+              </g>
+              <path d="M0 135L5 62L-5 62Z" strokeWidth="0" />
+            </GammaHand>
           </HandRot>
           {/* roda gigi bergigi + jari-jari mengelilingi boss tengah; ikut berputar selaras jarum detik */}
           <HandRot deg={secDeg} smooth={sweep} className="fill-current text-[var(--clock-second,#271f16)]">

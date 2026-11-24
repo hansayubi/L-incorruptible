@@ -13,6 +13,64 @@ export function writeTimeline(data: TimelineYear[]) {
   writeFileSync(path.join(CONTENT_DIR, "timeline.json"), JSON.stringify(data, null, 2) + "\n");
 }
 
+// ---- Pencapaian timeline per entri (tombol di /timeline, mode admin) ----
+type Entry = TimelineYear["entries"][number];
+const TIMELINE_FILE = () => path.join(CONTENT_DIR, "timeline.json");
+
+function readTimelineFile(): TimelineYear[] {
+  try {
+    return JSON.parse(readFileSync(TIMELINE_FILE(), "utf-8")) as TimelineYear[];
+  } catch {
+    return [];
+  }
+}
+
+/** Entri bertanggal diurutkan menurut tanggal; yang tanpa tanggal di belakang (urutan aslinya dipertahankan). Tahun kosong dibuang. */
+function writeTimelineFile(data: TimelineYear[]) {
+  for (const y of data) {
+    y.entries = y.entries
+      .map((e, i) => ({ e, i }))
+      .sort((p, q) => (p.e.date && q.e.date ? p.e.date.localeCompare(q.e.date) : p.e.date ? -1 : q.e.date ? 1 : 0) || p.i - q.i)
+      .map((x) => x.e);
+  }
+  const out = data.filter((y) => y.entries.length > 0).sort((p, q) => p.year - q.year);
+  writeFileSync(TIMELINE_FILE(), JSON.stringify(out, null, 2) + "\n");
+}
+
+function insert(data: TimelineYear[], year: number, entry: Entry) {
+  const y = data.find((d) => d.year === year);
+  if (y) y.entries.push(entry);
+  else data.push({ year, entries: [entry] });
+}
+
+/** Tambah satu pencapaian ke tahun tertentu (tahun dibuat bila belum ada). */
+export function addTimelineEntry(year: number, entry: Entry) {
+  assertAdmin();
+  const data = readTimelineFile();
+  insert(data, year, entry);
+  writeTimelineFile(data);
+}
+
+/** Ganti pencapaian ke-`index` di tahun `year`. Bila tanggal baru jatuh di tahun lain → entri PINDAH ke tahun itu. */
+export function updateTimelineEntry(year: number, index: number, entry: Entry, newYear: number) {
+  assertAdmin();
+  const data = readTimelineFile();
+  const y = data.find((d) => d.year === year);
+  if (!y || !y.entries[index]) throw new Error("Pencapaian tidak ditemukan (mungkin sudah berubah). Muat ulang halaman.");
+  y.entries.splice(index, 1);
+  insert(data, newYear, entry);
+  writeTimelineFile(data);
+}
+
+export function deleteTimelineEntry(year: number, index: number) {
+  assertAdmin();
+  const data = readTimelineFile();
+  const y = data.find((d) => d.year === year);
+  if (!y || !y.entries[index]) throw new Error("Pencapaian tidak ditemukan (mungkin sudah berubah). Muat ulang halaman.");
+  y.entries.splice(index, 1);
+  writeTimelineFile(data);
+}
+
 export type ReadingNotesFile = Record<string, { read: number[]; notes: Record<string, string> }>;
 
 export function readReadingNotes(): ReadingNotesFile {

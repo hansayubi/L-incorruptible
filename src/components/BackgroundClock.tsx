@@ -12,6 +12,7 @@ import { dialFillFor, useDialFill, zodiacFillFor } from "@/lib/dial-fill";
 import { useClockSize } from "@/lib/clock-size";
 import { useClockBorder } from "@/lib/clock-border";
 import { useClockOrnament } from "@/lib/clock-ornament";
+import { GammaHand } from "./GammaHand";
 import { type GearId, gearTone, useGearSettings } from "@/lib/gear-settings";
 import { useClockFrame, useOrnaments } from "@/lib/display-settings";
 import { useServerNow, wibParts } from "@/lib/server-time";
@@ -367,9 +368,12 @@ export function BackgroundClock() {
                 </>
               )}
               <HandRot deg={secDeg} smooth={sweep} className="fill-current stroke-current text-[var(--clock-second,#271f16)]">
-                <line x1="0" y1="40" x2="0" y2="-390" strokeWidth="3" />
-                <circle cy="48" r="15" strokeWidth="0" />
-                <path d="M0 135L5 62L-5 62Z" strokeWidth="0" />
+                {/* jarum detik = tombol ke /gamma */}
+                <GammaHand tip={-390}>
+                  <line x1="0" y1="40" x2="0" y2="-390" strokeWidth="3" />
+                  <circle cy="48" r="15" strokeWidth="0" />
+                  <path d="M0 135L5 62L-5 62Z" strokeWidth="0" />
+                </GammaHand>
               </HandRot>
               <circle r="13" className="fill-paper stroke-current text-[var(--clock-second,#271f16)]" strokeWidth="4" />
             </g>

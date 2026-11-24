@@ -16,8 +16,11 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 ## Arsitektur publik vs privat
 - **Publik**: `content/profile.json`, `content/timeline.json` → di-commit, di-`import` langsung ke bundle (`src/lib/content.ts`).
 - **Privat**: `private/plans.json` (rencana), `private/journal.json` (jurnal) → **di .gitignore**, hanya di laptop.
-- Mode admin = `import.meta.env.DEV` (`src/lib/admin.ts`). Saat build bernilai `false`, jadi route admin
-  (lazy import di `src/App.tsx`) terbuang dari bundle dan `/admin*` jatuh ke halaman 404.
+- Mode admin = `import.meta.env.DEV` (`src/lib/admin.ts`). Saat build bernilai `false`, jadi kode admin
+  (lazy import yang dijaga `import.meta.env.DEV`) terbuang dari bundle. HALAMAN ADMINISTRATOR (/admin, /admin/jurnal) SUDAH DIHAPUS atas
+  permintaan user (24 Nov 2026) — fitur admin kini menempel di halaman publik saat dev: "+ Tambah pencapaian" di /timeline
+  (`AddAchievementButton`, pojok kanan catatan tahun terpilih → `POST /api/admin/timeline/entry` → content/timeline.json) dan Publish di masthead.
+  Editor rencana privat & jurnal ikut hilang (data `private/plans.json`/`journal.json` & API-nya tetap ada; tombol "Show future plans" / PlansToggle & prop `plans` SUDAH DIHAPUS dari timeline atas permintaan user).
 - Baca/tulis data lewat **API dev server** `server/admin-api.ts` (plugin Vite, `apply: "serve"`) di `/api/admin/*`.
   Plugin ini tidak ada di `vite build` / `vite preview` → tidak pernah online.
 - Setiap handler API WAJIB memanggil `assertAdmin()` (`server/guard.ts`). Setiap pembacaan `private/` lewat
@@ -25,27 +28,39 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - API menolak request dengan Origin lain atau non-JSON (proteksi CSRF ke localhost).
 - Client memanggil API lewat `src/lib/admin-api.ts`.
 - Dev server dikunci ke `localhost:411` (`vite.config.ts`, `strictPort`).
-- Tombol Publish (`publish()` di `server/admin-api.ts`) = `git add content` + commit + push.
-- Setelah build, cek `dist/` tidak mengandung teks halaman admin (mis. "Jurnal Pribadi", "/api/admin").
+- Tombol Publish (`PublishEar`, baris kecil masthead, dev saja; `publish()` di `server/admin-api.ts`) = `git add content` + commit + push.
+- Setelah build, cek `dist/` tidak mengandung teks admin (mis. "Tambah pencapaian", "/api/admin").
 
 ## Build & prerender
 - `npm run build` = `tsc` → `vite build` (client) → `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs`.
-- Prerender menulis `dist/index.html`, `dist/timeline/index.html`, `dist/contact/index.html`, `dist/changelog/index.html`, `dist/calendar/index.html`, halaman hobi & belajar, `dist/404.html` (daftar di `ROUTES`),
+- Prerender menulis `dist/index.html`, `dist/timeline/index.html`, `dist/gamma/index.html`, `dist/contact/index.html`, `dist/changelog/index.html`, `dist/calendar/index.html`, halaman hobi & belajar, `dist/404.html` (daftar di `ROUTES`),
   mengisi `<title>`/description dari `src/lib/meta.ts`. Client lalu `hydrateRoot` (`src/main.tsx`).
 - Halaman publik baru: tambahkan `<Route>` di `src/App.tsx`, entri di `ROUTES` (prerender) dan `TITLES` (`meta.ts`),
   dan panggil `usePageTitle()` di halamannya.
 - Render harus sama di server & client (hydration): jangan baca `window`/`localStorage`/`Date` saat render — pakai `useEffect`.
 
-## Timeline horizontal (`/timeline`)
+## Timeline horizontal (`/timeline`; dibuka juga dari tombol di halaman Gamma)
 - `src/components/YearTimeline.tsx`: satu titik per tahun di garis horizontal. Pengaturan di `timeline`
   pada `content/profile.json`: `start`/`end` (2002–2067 inklusif = 66 titik), `birthYear`, `starMin`.
   Efek fisheye saat hover (`DISTORTION`, lensa dipersempit `LENS_SHRINK` px per sisi): titik dekat kursor menjauh & membesar, ukuran = sebanding jarak ke
   tetangga terdekat → tidak pernah tumpang-tindih. Tahun tampil di atas titik yang di-hover.
-  Klik/panah = pilih tahun → catatan tahun itu tampil di bawah (pakai komponen `Timeline` vertikal).
+  Klik/panah = pilih tahun → catatan tahun itu tampil di bawah (komponen `Timeline`): TAHUN besar di tengah, lalu pencapaian
+  dikelompokkan per BULAN (`TimelineEntry.date` YYYY-MM-DD opsional, nama bulan Intl sesuai bahasa), tiap baris diawali angka tanggal;
+  tanpa tanggal → kelompok "Tanpa tanggal" di akhir. MODE ADMIN: klik pencapaian → pop-up GULUNGAN (`AchievementScroll.tsx`,
+  CSS `.scroll-dialog/.scroll-sheet`) untuk edit nama/deskripsi/tanggal (tanggal di tahun lain → entri pindah tahun) & hapus;
+  server `POST /timeline/entry[/update|/delete]` (index = posisi asli di entries; server mengurutkan entri per tanggal).
 - Simbol: titik brass = ada catatan, ★ kuning (`--color-gold`) = ≥ `starMin` pencapaian, bendera brass =
   tahun lahir, bendera kotak-kotak = tahun sekarang (dibaca di browser via `useSyncExternalStore`,
-  null saat prerender), ring brass = rencana (admin), abu-abu = kosong. Ada legenda di atas garis.
-- Rencana privat ditampilkan lewat `PlansToggle` (mode admin saja) → diteruskan sebagai prop `plans`.
+  null saat prerender), abu-abu = kosong. Ada legenda di atas garis.
+- RINGKASAN PLANNING & EVENT (`TimelineGlance.tsx`, `src/lib/upcoming.ts` `glance()`): KECIL, tepat DI BAWAH LEGENDA garis tahun (/timeline). Dua kolom: "Planning" (kind `planning`, KE DEPAN: 1 Year / 1 Month / 1 Week Ahead — yang hendak dicapai) dan "Event" (kind `canon`, KE BELAKANG: 1 Year / 1 Month / 1 Week Ago — yang sudah terlewati). Tiap rentang = baris lipat `<details>` (tertutup: label + jumlah; klik → terbuka ke bawah). Rentang dari "hari ini" WIB: week = ±7 hari, month = sesudahnya s.d. ±1 bulan, year = sesudahnya s.d. ±12 bulan; tiap item TEPAT SATU rentang. Item: judul, level, tanggal Masehi + Hijriah, "N hari lagi/lalu"; klik → pop-up cerita (onView). Teks `up.*`.
+- KALENDER TIMELINE (`TimelineCalendar.tsx`, di bawah tahun pada /timeline): 12 bulan tahun aktif + grid tanggal bulan aktif (6 baris tetap supaya tak ada loncatan) dengan angka Masehi + angka Hijriah kecil; keterangan bawah = tanggal terpilih "24 November 2026 / 4 Jumadil Akhir 1448 H" (`toHijri`; nama bulan Hijriah Latin: ID baku "Jumadil Akhir", bahasa lain transliterasi Inggris; Hijriah baru tampil setelah mount → hidrasi aman). Tahun = state `selected` YearTimeline (TANPA state tahun ganda); bulan/tanggal tersimpan bersama tahunnya (`cal`, otomatis kosong saat tahun ganti). Klik BULAN = hanya ganti tab bulan (TIDAK menggulir, permintaan user); klik TANGGAL BERTANDA → `scrollIntoView` ke `[data-tl-date]` (+ sorotan `.tl-flash`), tanggal tanpa catatan cukup dipilih; gulir → IntersectionObserver pada judul bulan memperbarui bulan aktif (dikunci ±1,1 dtk saat gulir otomatis). Marker: Canon Event = bulat hitam, Achievement = bulat brass, Planning = cincin putus-putus; UKURAN = bobot level tertinggi (achievement/planning Greater=5…Lesser=1; canon Origin=1…Destiny=5). Hanya catatan BERTANGGAL yang muncul di kalender.
+- KARTU timeline: KLIK kartu (semua pengunjung) → pop-up LIHAT `EntryScroll.tsx` (gulungan; cerita/deskripsi di balik catatan; deskripsi TIDAK tampil di kartu lagi; kosong → "belum ada cerita"). Ikon EDIT (pena + kertas, `EditIcon` di Timeline.tsx) hanya admin, di kanan tag → `AchievementScroll` (edit/hapus). Props `onView`/`onEdit`.
+- TOMBOL di /timeline, /gamma & pop-up gulungan = TOMBOL TEKS `.text-btn` (globals.css; tanpa border/latar, kapital berjarak, brass, garis bawah saat hover; varian `-muted` & `-danger`). Jangan pakai `.btn` berbingkai di area ini (permintaan user: konsisten, teks saja).
+- TIGA JENIS catatan di /timeline, dipisah jadi dua bagian per tahun terpilih (`YearTimeline.tsx`): TAHUN besar di tengah paling atas + pembatas (`Divider`), lalu ATAS "What Has Been Lived" (Canon Event · Achievement; `<Timeline only="lived">`), PEMBATAS elegan (garis gradasi brass + ornamen ❦, tanpa tulisan), BAWAH "What Is Yet to Come" (kind `planning`; `only="planning"`: garis putus-putus, titik kosong, tag putus-putus). Planning = rencana PUBLIK (bukan `private/plans.json`), memakai skala LEVELS seperti achievement. Titik/bintang di garis tahun hanya menghitung catatan yang sudah dijalani; tahun dengan rencana saja = cincin kosong brass. Tagline tiap jenis di `KINDS[].tagline` (timeline-levels.ts); teks bagian `tl.*`.
+- COUNTDOWN (`LifeCountdown.tsx`, `src/lib/countdown.ts`): tepat DI BAWAH judul halaman "The Hours of Vanishing" di /timeline (lalu bagian "Timeline" = h2 `timeline.section` + subjudul petunjuk `timeline.hint`, legenda, dan garis tahun), sisa waktu hingga 4 November 2067 00:00 WIB — Tahun · Bulan · Minggu · Hari · Jam · Menit · Detik, selisih KALENDER (bulan penuh dulu, hari dipotong ke akhir bulan), berdetak lewat `useServerNow()` (prerender: "––"). Ubah tanggal akhir di `LIFE_END`. Teks `cd.*` 5 bahasa.
+- JENIS catatan (`TimelineEntry.kind`: achievement | canon; tanpa kind = achievement; `KINDS` di timeline-levels.ts): "Canon Event" = kejadian yang tak bisa dihindari & harus dihadapi; punya skala level SENDIRI (`CANON_LEVELS`, tingkat 1→5: Origin · Encounter · Turning Point · Life Defining · Destiny; default Origin; `levelOf(level, kind)`, `levelsFor(kind)`). Tag di sisi KANAN kartu, bertumpuk: JENIS (Achievement = garis brass, Canon Event = hitam penuh) + LEVEL di bawahnya (garis tipis redup, nama level sesuai bahasa; untuk kedua jenis); dropdown "Jenis" di pop-up gulungan (dropdown Level menampilkan skala sesuai jenis; ganti jenis → level kembali ke default jenis itu).
+- LEVEL pencapaian (`TimelineEntry.level`: greater/major/notable/minor/lesser; tanpa level = lesser): nama & keterangan di SATU konstanta `src/lib/timeline-levels.ts` (`LEVELS`, Localized 5 bahasa; `KINDS` juga). Teks Indonesia di halaman Timeline WAJIB baku (EYD & KBBI): "Lini Masa", tanpa "lu/gue". Level ID: Agung · Besar · Berarti · Kecil · Awal; Canon Event ID = "Peristiwa Niscaya". Dropdown "Level" (hanya nama) di pop-up gulungan; keterangan level tampil kecil & redup di bagian bawah kartu pencapaian (`Timeline.tsx`). Server memvalidasi level (default lesser).
+- Rencana privat TIDAK lagi ditampilkan di timeline (PlansToggle dihapus); `private/plans.json` & API `/plans` di server masih ada tapi tak dipakai klien.
 
 ## Halaman Contact & CV
 - `/contact` (`src/pages/ContactPage.tsx`): kanal kontak bisnis + pratinjau CV (`CvPreview`) + tombol unduh PDF.
@@ -219,6 +234,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - Turntable: piringan berputar 33⅓ rpm (CSS `.tt-spin`, dijeda via `animation-play-state`), klik piringan = play/pause.
   Tonearm berporos di kanan atas: sandaran (0°) saat berhenti, turun ke alur luar (`ARM_START`) lalu bergeser ke
   dalam sampai `ARM_END` mengikuti progres lagu.
+- Halaman /gamma MEMUTAR OTOMATIS lagu "The Hour of Scattering" saat dibuka (`GammaPage.tsx`, lewat `useMusic().select`; bila diblokir autoplay → diulang pada interaksi pertama di luar panel musik). Lagu ke-4 di music.json; nama berkas di public/music/ berawalan nomor "01. …" (jaga `src` sinkron). Sumber/lisensi & artis lagu ini BELUM dicatat.
 - Daftar lagu: `content/music.json` (`tracks`: `title` Localized, `artist`, `year`, `src`), file audio di `public/music/`
   (`src: "/music/nama.mp3"`). Helper & tipe: `src/lib/music.ts`. Daftar kosong = panel menampilkan "lemari kosong".
 
@@ -314,6 +330,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   sudut tak dibatasi 0–360 (dihitung dari saat halaman dibuka), melangkah tiap detik, transisi 0,28 dtk berpantul) di dalam piringan, dari
   `useServerNow()` + `wibParts()` (WIB). Bingkai luar (`OuterFrame`, tema Thorn & Black Rose: batang tebal R_STEM=500 melingkari jam + duri melengkung, 6 lengkung mawar hitam `Crest` di 0/60/…/300° = GAMBAR PEMILIK `public/img/ornament/thorn-and-rose.png` (1600px; asli 3840px `thorn-and-rose_1.png`, sumber `.clip` di folder yang sama; `ROSE_W`/`ROSE_BOTTOM` mengatur ukuran & posisi); garis tepi berwarna `clock-border.ts` di r≈484, bawaan brass; digambar di LUAR viewBox
   dengan `overflow-visible` → ukuran piringan tetap; ikut warna `--clock-face`). Ornamen sulur di 4 sudut latar (SVG gambar sendiri — JANGAN pakai aset Freepik dll.).
+- JARUM DETIK = tombol ke `/gamma` (`GammaHand.tsx`, dipakai BackgroundClock & AstroDial; satu-satunya bagian latar jam yang menangkap klik, `.gamma-hand` di globals.css: area klik transparan 26 satuan, hover = cahaya emas). Klik → layar transisi `.gamma-veil` (kertas penuh, "Te Ni Se Fi" font-display muncul bergiliran di atas γ besar opacity 30%, ±1,75 dtk) → mode mata dimatikan (`setBare(false)`) + pindah ke /gamma di balik layar → memudar. Halaman Gamma TIDAK ada di navbar. Isi `GammaPage.tsx`: kicker "The Core Values of Life", Te · Ni · Se · Fi, NILAI HIDUP pemilik (sejalan dengan nilai kuadra Gamma; masih placeholder `gamma.soon` — tulis hanya dari user, JANGAN dikarang), lalu ILUSTRASI tombol (`public/img/illustrated-button/vanishing-hourglass.png` — PNG TRANSPARAN (JANGAN dijadikan JPG), 480×720 dari asli 1024×1536 `private/illustrated-button-originals/`; `.gamma-illus` tanpa bingkai, hover = cahaya emas mengikuti bentuk gambar, mengarah ke /timeline) di atas tombol teks "The Hours of Vanishing →" (kunci `gamma.timeline`, + keterangan `gamma.timeline.note`) ke /timeline. Subjudul halaman Timeline (`timeline.subtitle`) = "A glimpse into the time that may remain, and a quiet reminder" (kalimat sengaja tanpa "to live well", persis permintaan user). Hanya bisa diklik di bagian jarum yang tidak tertutup lembar koran (margin / mode mata).
 - Menit 00 (toleransi 5 dtk, sekali per jam) → `ringHour()` (chime.ts). Matikan lonceng: Settings → Bel Jam (checkbox, `bigben-store`
   "muted"). Klik jam WIB di masthead (`LiveClock`) = sembunyikan/tampilkan jam dinding (`bigben-store` "hidden"; ornamen tetap).
 - `src/lib/chime.ts`: Web Audio, tanpa file. Suara JAM PENDULUM (permintaan user): Westminster frasa 2–5 pada chime rods
@@ -322,7 +339,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 
 ## Finance (halaman depan) & Keuangan (`/finance`, HANYA dev)
 - Halaman depan: Section "Finance"/"Keuangan" di kolom kiri bawah Hobbies (HomePage.tsx). Section SELEBAR HALAMAN, tepat di bawah blok Work Experience (judul h2 besar sama dengan Dispatch + rule-thick, didahului rule-double) berisi HANYA statistik: diagram GARIS pemasukan vs pengeluaran per tahun (`FinanceStats.tsx`, `yearlyTotals()` di src/lib/finance.ts; data dari API dev → tampil hanya `isAdmin`). Online = keterangan "menyusul" (angka pribadi TIDAK dipublikasikan; membukanya = keputusan user). Judulnya jadi tautan ke /finance HANYA saat `isAdmin`.
-- `src/pages/FinancePage.tsx` (lazy, dijaga `import.meta.env.DEV` di App.tsx → online = 404, kode terbuang; TIDAK ada di prerender ROUTES). Ledger pribadi: catat transaksi (tanggal, pemasukan/pengeluaran, kategori, jumlah Rp, catatan), navigasi bulan, saldo & ringkasan per kategori, Ekspor CSV. Data `private/finance.json` (API GET/PUT /api/admin/finance, simpan otomatis; gitignored). Bahasa halaman = Indonesia.
+- `src/pages/FinancePage.tsx` (lazy, dijaga `import.meta.env.DEV` di App.tsx → online = 404, kode terbuang; TIDAK ada di prerender ROUTES). LIMA TAB (hash #dashboard / #cashflow / #wealth / #journal / #ledger; urutan kiri→kanan, BUKU KAS PALING KANAN): PERIODE GLOBAL di PALING ATAS (di atas tab): pemilih TAHUN (`<h3>` .type-year) di atas pemilih BULAN (`<h4>` .type-entry), bertumpuk = satu state `ym`; tahun (tren, neraca, aset Dashboard) diturunkan dari `ym`, bulan dipakai ringkasan Dashboard & semua tab bulanan → ganti tahun/bulan = SEMUA angka berganti; tombol "Bulan ini" mengembalikan ke bulan berjalan. MONTHLY CASH FLOW = FORMAT SHEET PEMILIK (anggaran vs aktual): ringkasan Projected · Actual · Variance (Incomes [Active, Other] + status Surplus/Deficit; Expenses [Fixed, Variable, Discretionary] + status Melebihi/Sesuai anggaran; baris "Tidak teranggarkan"; Bersih), lalu tabel per bagian: No · Item · Sub-item · Projected D/Q/P/T (T = Q×P) · Actual · Variance, diedit langsung di tabel (+ Tambah baris, ×, "Salin anggaran dari bulan sebelumnya"). Data `budget` (BudgetLine {ym, section, item, sub, due?, qty, price}) di private/finance.json. ACTUAL OTOMATIS dari Ledger (`allocateActuals`: Kategori = Item, Keterangan memuat Sub-item; tiap transaksi dihitung sekali). VARIANCE = Aktual − Anggaran (pengeluaran + = boros, merah). Dioptimalkan dari sheet (disetujui user): tanpa baris kosong ##/Rpxx, tanpa kolom Expected (= T), tanpa Actual/D/Q/P (sudah di Ledger/Jurnal). Isi anggaran contoh dari user SENGAJA tidak dimasukkan. WEALTH SYSTEM = aset, kewajiban, kekayaan bersih (vs bulan lalu), rasio utang + porsi per pos (data `balances`). JURNAL TRANSAKSI = FORMAT PEMILIK: ringkasan In · Out · Variance lalu tabel 12 kolom Timestamp · Tanggal (dd/mm/yyyy) · Kuantitas · Jumlah (Rp…,00) · Kategori · Keterangan Lainnya · Jenis · Rekening Transaksi · Kantong Bank Jago · Upload Invoice (tautan) · Platform Transaksi · Rekening BSI; datanya dari form Ledger (FinanceTx kolom opsional ts/qty/account/jagoPocket/invoice/platform/bsiAccount; ts otomatis saat dicatat). Ekspor CSV memakai kolom yang sama. DASHBOARD = diagram garis per tahun (`FinanceChart`, dipakai juga halaman depan) → pemilih tahun → Income Trend & Outcome Trend (tabel Jan–Des: jumlah + % perubahan dari bulan sebelumnya; Januari vs Desember tahun lalu, sebelumnya 0 → 0%; di samping judul total & rata-rata per bulan [tahun berjalan dibagi bulan yang sudah berjalan]) → pembatas → Ringkasan bulan terpilih (status Surplus/Defisit/Impas + selisih vs bulan lalu; rasio masuk-keluar) → Ringkasan Pemasukan & Pengeluaran (SUMBER DATA BELUM DITENTUKAN user, placeholder) → Neraca Saldo (saldo akumulatif per bulan: awal, masuk, keluar, akhir). → ASET lalu KEWAJIBAN (masing-masing, tepat di bawah judul: TABEL RINCIAN per pos × Jan–Des + baris Total; lalu diagram batang + diagram garis `MonthlyCharts.tsx` + tabel Pertumbuhan per bulan format Income Trend; di samping judul: Terakhir & rata-rata bulan bercatatan). Data aset/kewajiban = `balances` di private/finance.json (`BalanceItem` {ym, kind asset|liability, name, amount} = nilai AKHIR BULAN), diisi di tab Buku Kas (bagian "Aset & Kewajiban" bulan aktif + tombol "Salin dari bulan sebelumnya"); server memvalidasi `balances`. BUKU KAS = form catat + daftar per bulan. Helper di `src/lib/finance.ts`. Semua teks kamus `fin.*` 5 bahasa (bukan lagi khusus Indonesia); saran kategori tetap data Indonesia. Ledger pribadi: catat transaksi (tanggal, pemasukan/pengeluaran, kategori, jumlah Rp, catatan), navigasi bulan, saldo & ringkasan per kategori, Ekspor CSV. Data `private/finance.json` (API GET/PUT /api/admin/finance, simpan otomatis; gitignored). Bahasa halaman = Indonesia.
 
 ## Habit Tracker (`/habits`)
 - `src/pages/HabitsPage.tsx`, dibuka dari Learning Path → kategori "Self-Development" (paling bawah, profile.json `learning`) → "Habit Tracker". Dua tab lewat hash (#prayer, #restraint):
@@ -382,9 +399,9 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   Slider "Kepekatan kertas" (`opacity` 0,3–1, bawaan 0,78) → CSS var `--sheet-alpha` di <html> → latar `.page-sheet` (color-mix paper); rendah = jam latar tembus di belakang teks.
 
 ## Navbar: ikon mata & roda gigi
-- `src/components/NavIcons.tsx` (absolute di pojok paling kanan Navbar): ikon MATA = mode "lihat latar saja" (`src/lib/bare-store.ts`, tidak
-  disimpan; `<html data-bare>` → `.page-sheet` & `.page-scrollbar` visibility hidden, navbar tetap; Escape = keluar) dan RODA GIGI
-  klasik = tautan /settings (dulu di Footer, kini dihapus dari sana).
+- RODA GIGI tidak lagi tautan langsung: membuka popover "Quick Settings" (`QuickSettings.tsx`, dipakai `NavIcons.tsx`; id `quick-settings`; tombol MATA di navbar SUDAH DIHAPUS): sakelar Hide UI (= mode bare: SELURUH UI termasuk NAVBAR tersembunyi lewat `header[data-navbar]` `visibility:hidden`; saat aktif muncul roda gigi mengambang `BareGear` di pojok kanan atas = jalan kembali selain Escape) + Mute every sound, dan tombol teks "More Settings →" paling bawah menuju /settings. Tutup: klik di luar / Escape (bare-store `escapeIsFree()` melewati popup ber-`aria-expanded` di header). MUTE = `src/lib/mute-store.ts` (prefStore "mute-all", ikut "Kembalikan ke bawaan"): semua suara Web Audio lewat `masterOut(c)` di chime.ts (master gain; JANGAN sambung ke `c.destination` langsung), `<audio>` musik (MusicProvider) & basmalah ikut `muted`. Suara baru WAJIB lewat `masterOut`.
+
+- `src/components/NavIcons.tsx` (absolute di pojok paling kanan Navbar) kini HANYA memuat roda gigi (`QuickSettingsMenu`). Mode HIDE UI (`src/lib/bare-store.ts`, tidak disimpan; `<html data-bare>` → `.page-sheet`, `.page-scrollbar` DAN `header[data-navbar]` `visibility:hidden`) dinyalakan dari popover roda gigi atau ESCAPE (sakelar nyala/mati, kecuali sedang mengetik atau ada popup terbuka [`#music-panel`, `#quick-settings`, modal Meja Belajar, dropdown navbar] — `escapeIsFree()` di bare-store.ts). Saat aktif, `BareGear` (roda gigi mengambang kanan atas, z-80) membuka popover yang sama. Cetak & Publish ada di baris kecil di atas masthead; timeline/tab lain tidak berubah.
 
 ## Jam Dinding di Settings
 - Panel "Jam Dinding" (setelah Display): warna Piringan & roda gigi / Jarum jam / Jarum menit / Jarum detik (`src/lib/clock-settings.ts`,
@@ -508,16 +525,16 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   Fallback ke EN bila bahasa kosong.
 - Context + `useLang()` ada di `src/components/i18n/lang-context.ts` (file komponen hanya boleh export komponen — aturan fast refresh).
 - Tombol `LangSwitcher` di navbar: klik = bahasa berikutnya, klik kanan = dropdown.
-- Halaman admin (editor, jurnal) tetap berbahasa Indonesia.
+- Tombol & teks admin di /timeline (tombol tambah, pop-up gulungan, Publish di masthead) SUDAH diterjemahkan ke 5 bahasa: kunci `tl.*` di DICT (placeholder `{kind}` `{lang}` `{year}` diganti lewat `.replace`); pesan sukses disusun di klien. Admin lain (+ Tambah Reading/Writing, Habit, Keuangan, dll.) masih berbahasa Indonesia.
 
 ## Struktur
 - `index.html` — template (placeholder `<!--app-head-->`, `<!--app-html-->` untuk prerender)
 - `src/main.tsx` (entry client + import font & CSS), `src/entry-server.tsx` (render untuk prerender), `src/App.tsx` (layout + routes)
-- `src/pages/` — `HomePage`, `TimelinePage`, `NotFoundPage`; `admin/` (`AdminLayout`, `AdminPage`, `JournalPage`)
+- `src/pages/` — `HomePage`, `TimelinePage`, `GammaPage`, `NotFoundPage` (folder `admin/` sudah dihapus)
 - Navbar `sticky top-0` (menempel saat scroll). Menu: Home · Portfolio · Certificates · Contact, lalu bahasa; ikon MATA & RODA GIGI (Settings) menempel di pojok PALING KANAN navbar
   (absolute right, cermin tombol musik di kiri; `NavIcons.tsx`). Tombol cetak TIDAK ada di navbar (hanya di baris kecil masthead).
   Baris kecil DI ATAS baris tanggal masthead (Masthead.tsx, data-snapshot-skip): "Hide/Show papers" (md+, `cardsHidden` di display-settings,
-  juga sakelar di Settings → Display) · Print (`PrintButton ear`) · **Quiller Realm** = tautan /admin (dev saja; nama pilihan user). FOOTER = hanya baris "© tahun Nama. All rights reserved." → /credits (permintaan user). Timeline ditautkan dari
+  juga sakelar di Settings → Display) · Print (`PrintButton ear`) · **Publish** (dev saja; dulu "Quiller Realm" → /admin, halaman itu dihapus). FOOTER = hanya baris "© tahun Nama. All rights reserved." → /credits (permintaan user). Timeline ditautkan dari
   halaman depan, Catatan Edisi dari masthead, palet & desain di halaman Kredit.
 - `src/components/` — Navbar, Masthead, Timeline, Section, Dispatch, Footer, PlansToggle; `admin/` editor; `i18n/`
 - `src/lib/` — `types.ts`, `content.ts`, `admin.ts`, `admin-api.ts`, `meta.ts`, `i18n.ts`, `format.ts`, `palette.ts`
@@ -526,6 +543,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - `public/` — file statis (favicon)
 
 ## Desain
+- STANDAR TIPOGRAFI = KATALOG kelas `.type-*` di globals.css (`@layer components`, blok "STANDAR TIPOGRAFI (katalog)"): ukuran ASLI situs (standar 48/40/32/24/20 px sempat dicoba lalu DIKEMBALIKAN atas permintaan user). Tiap `<h1>`–`<h4>` memakai SATU kelas `.type-*` (mis. `type-page-title`, `type-section`, `type-display`, `type-year`, `type-masthead`); JANGAN menulis `text-*`/`font-black`/`leading-*` langsung pada judul — ubah/ tambah kelas di katalog. Body tetap bawaan (16px/1.5).
 - Palet (token Tailwind di `src/styles/globals.css`): `paper #f5eedc` (lembar koran, sepia terang), `parchment #ebdfc4` (latar luar), `fog #d6cab2`, `brass #775735`,
   `ink #1f1e18`, `olive #39372a`, `olive-deep #2d2c22`, `umber #544b3d`, `moss #454d32` (navbar),
   `gold #d4a72c` (bintang timeline).

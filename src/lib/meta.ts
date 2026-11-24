@@ -20,7 +20,7 @@ export function siteDescription(): string {
 // Dipakai saat prerender (scripts/prerender.mjs) untuk mengisi <title> di HTML statis.
 const TITLES: Record<string, string | undefined> = {
   "/": undefined,
-  "/timeline": "Timeline",
+  "/timeline": "The Vanishing Hourglass",
   "/gamma": "Gamma",
   "/contact": "Contact",
   "/changelog": "Edition Notes",

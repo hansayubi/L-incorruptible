@@ -256,6 +256,118 @@ html::-webkit-scrollbar {
   margin-top: 1.75rem;
   opacity: 1;
 }
+/* Pop-up GULUNGAN KERTAS JADUL (AchievementScroll.tsx, edit pencapaian timeline): lembar perkamen dengan dua batang
+   penggulung kayu di atas & bawah (::before/::after) yang menjorok melewati tepi kertas. Isi digulir di dalam lembar. */
+.scroll-dialog {
+  margin: auto;
+  width: min(38rem, 92vw);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  color: var(--color-ink);
+}
+.scroll-dialog::backdrop {
+  background: rgb(20 14 6 / 0.55);
+}
+.scroll-sheet {
+  position: relative;
+  margin: 1.1rem 0.9rem;
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 60%, rgb(120 80 30 / 0.18)),
+    linear-gradient(90deg, #d7c095, #ecdcb4 6%, #f4e9cf 50%, #ecdcb4 94%, #d7c095);
+  box-shadow:
+    inset 0 0 36px rgb(110 70 25 / 0.28),
+    0 10px 30px rgb(0 0 0 / 0.35);
+}
+.scroll-sheet::before,
+.scroll-sheet::after {
+  content: "";
+  position: absolute;
+  left: -0.9rem;
+  right: -0.9rem;
+  height: 1.5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, #5e4221, #a57c45 30%, #e2c58c 50%, #a57c45 70%, #4e3519);
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.4);
+  z-index: 1;
+}
+.scroll-sheet::before {
+  top: -0.75rem;
+}
+.scroll-sheet::after {
+  bottom: -0.75rem;
+}
+.scroll-body {
+  position: relative;
+  max-height: calc(90vh - 3rem);
+  overflow-y: auto;
+  padding: 2rem 1.75rem 1.75rem;
+}
+
+/* Jarum detik jam dinding = tombol ke /gamma (GammaHand.tsx): satu-satunya bagian latar jam yang menangkap klik; hover = cahaya emas. */
+.gamma-hand {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+  transition: filter 0.25s ease;
+}
+.gamma-hand-hit {
+  pointer-events: stroke;
+}
+.gamma-hand:hover {
+  filter: drop-shadow(0 0 3px var(--color-gold)) drop-shadow(0 0 10px var(--color-gold)) drop-shadow(0 0 22px rgb(212 167 44 / 0.6));
+}
+/* Layar transisi menuju /gamma (GammaHand.tsx): "Te Ni Se Fi" muncul bergiliran di atas γ besar beropasitas 30%. */
+.gamma-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90; /* di atas navbar & vignette (z-70) */
+  display: grid;
+  place-items: center;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  animation: gamma-veil-in 0.45s ease both;
+}
+.gamma-veil-out {
+  animation: gamma-veil-out 0.6s ease both;
+}
+.gamma-veil > .gamma-veil-words {
+  grid-area: 1 / 1;
+}
+.gamma-veil-symbol {
+  position: absolute;
+  inset: 0;
+  overflow: hidden; /* γ raksasa melebihi layar → dipotong, pusat tinta tetap di tengah */
+  user-select: none;
+}
+.gamma-veil-words {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2em 0.6em;
+  font-size: clamp(6rem, 21vw, 13.5rem); /* 3× ukuran semula */
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+.gamma-veil-words > span {
+  opacity: 0;
+  animation: gamma-word-in 0.5s ease forwards;
+}
+@keyframes gamma-veil-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes gamma-veil-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes gamma-word-in {
+  from { opacity: 0; transform: translateY(0.4em); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
 .bg-ornaments {
   opacity: 1;
 }
@@ -300,9 +412,11 @@ html[data-underline] :is(main, footer) a {
   text-underline-offset: 3px;
 }
 
-/* Mode "lihat latar saja" (tombol mata di navbar, bare-store.ts): lembar koran & scrollbar disembunyikan, navbar tetap. */
+/* Mode "Hide UI" / lihat latar saja (popover roda gigi & Escape, bare-store.ts): lembar koran, scrollbar DAN navbar disembunyikan →
+   hanya jam latar. visibility (bukan display) supaya tinggi navbar tetap & jam tidak bergeser; roda gigi mengambang (BareGear) = jalan kembali. */
 html[data-bare] .page-sheet,
-html[data-bare] .page-scrollbar {
+html[data-bare] .page-scrollbar,
+html[data-bare] header[data-navbar] {
   visibility: hidden;
 }
 @media print {
@@ -319,6 +433,78 @@ html[data-bare] .page-scrollbar {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* ── STANDAR TIPOGRAFI (katalog) ──
+   SATU TEMPAT untuk ukuran / ketebalan / jarak baris semua judul. Ukuran = ukuran ASLI situs (dikembalikan atas permintaan user);
+   tiap <h1>–<h4> memakai SATU kelas .type-* di bawah — JANGAN menulis text-* / font-black / leading-* langsung pada judul.
+   Ubah nilai di sini → semua judul berkelas itu ikut berubah. Satuan rem → ikut Settings → Ukuran Teks.
+   Ukuran "a–b px" = mengikuti lebar layar (kecil di HP, besar di desktop); "HP / desktop" = berganti di lebar ≥ 640px (sm:). */
+@layer components {
+  /* Masthead "L'Incorruptible" — 38,4–96 px · 1.0 · 400 (blackletter) */
+  .type-masthead { @apply text-[clamp(2.4rem,12vw,6rem)] leading-none; }
+
+  /* ── H1 ── */
+  /* judul halaman (Calendar, Changelog, Contact, Credits, Finance, Gamma, Habits, Hobi/Portofolio/Sertifikat, 404, Al-Qur'an, Settings, Timeline) — 36–60 px · 900 */
+  .type-page-title { @apply font-black text-[clamp(2.25rem,10vw,3.75rem)]; }
+  /* judul artikel — 36–68 px · 1.02 · 900 */
+  .type-article-title { @apply font-black text-[clamp(2.25rem,9vw,4.25rem)] leading-[1.02]; }
+  /* judul buku — 30,4–48 px · 1.25 · 900 */
+  .type-book-title { @apply font-black text-[clamp(1.9rem,7vw,3rem)] leading-tight; }
+  /* nama surat Al-Qur'an — 24 / 30 px · 900 */
+  .type-surah-title { @apply font-black text-2xl sm:text-3xl; }
+
+  /* ── H2 ── */
+  /* judul bagian besar halaman depan — 32–60 px · 1.05 · 900 */
+  .type-front-headline { @apply font-black text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.05]; }
+  /* judul besar dekoratif: "Timeline" (h2) & angka tahun di catatan (h3) — 48 / 60 px · 1.0 · 900 */
+  .type-display { @apply font-black text-5xl sm:text-6xl leading-none; }
+  /* judul bagian (Dispatch, halaman depan, Habits, Hobi) — 28–44 px · 1.25 · 900 */
+  .type-section { @apply font-black text-[clamp(1.75rem,5vw,2.75rem)] leading-tight; }
+  /* judul panel Settings — 28–40 px · 1.25 · 900 */
+  .type-panel { @apply font-black text-[clamp(1.75rem,5vw,2.5rem)] leading-tight; }
+  /* Meja Belajar — 30 / 36 px · 1.25 · 900 */
+  .type-desk { @apply font-black text-3xl sm:text-4xl leading-tight; }
+  /* Contact — 30 px · 1.25 · 700 */
+  .type-heading-xl { @apply font-bold text-3xl leading-tight; }
+  /* Credits — 24 px · 1.25 · 900 */
+  .type-heading-lg-black { @apply font-black text-2xl leading-tight; }
+  /* subjudul artikel — 20 px · 1.25 · 700 */
+  .type-article-sub { @apply font-bold text-xl leading-tight; }
+  /* judul entri: Dispatch (h4) & edisi Changelog (h2) — 18 / 20 px · 1.375 · 700 */
+  .type-entry { @apply font-bold text-lg sm:text-xl leading-snug; }
+  /* Kalender — ikut teks sekitar · 1.25 · 700 */
+  .type-calendar { @apply font-bold leading-tight; }
+
+  /* ── H3 ── */
+  /* angka tahun dengan ‹ › di Timeline — 30 / 36 px · 1.0 · 900 */
+  .type-year { @apply font-black text-3xl sm:text-4xl leading-none; }
+  /* judul pop-up gulungan (lihat & edit) — 24 px · 900 */
+  .type-dialog { @apply font-black text-2xl; }
+  /* pop-up "+ Tambah" Reading/Writing — 20 px · 900 */
+  .type-dialog-sm { @apply font-black text-xl; }
+  /* Section (Interests, Learning, …) — 24 px · 1.25 · 700 */
+  .type-subsection { @apply font-bold text-2xl leading-tight; }
+  /* subjudul halaman depan — 24 px · 700 */
+  .type-subsection-plain { @apply font-bold text-2xl; }
+  /* jabatan di pratinjau CV — 20 / 24 px · 1.25 · 700 */
+  .type-cv-role { @apply text-xl sm:text-2xl font-bold leading-tight; }
+  /* judul kecil artikel — 16 px · 1.375 · 700 */
+  .type-article-minor { @apply font-bold text-base leading-snug; }
+  /* Finance (h2) & Habits (h3) — 20 px · 700 */
+  .type-title-lg { @apply font-bold text-xl; }
+
+  /* ── H4 ── */
+  /* Finance (h2) & Habits (h4) — 18 px · 700 */
+  .type-title-md { @apply font-bold text-lg; }
+  /* nama bulan di catatan Timeline — 20 px */
+  .type-month { @apply text-xl; }
+  /* judul kecil pratinjau CV — 12,8 px · 700 */
+  .type-cv-mini { @apply font-bold text-[0.8rem]; }
+
+  /* Kutipan (belum dipakai) — 20 px · 1.5 · 400 italic */
+  blockquote,
+  .quote { @apply text-xl italic; line-height: 1.5; font-weight: 400; }
 }
 
 body {
@@ -413,6 +599,58 @@ body {
   .btn-brass:hover {
     background: var(--color-olive-deep);
     border-color: var(--color-olive-deep);
+  }
+  /* Tombol TEKS (tanpa border/latar; halaman Timeline, Gamma & pop-up gulungan): huruf kapital berjarak seperti .btn,
+     warna brass, garis bawah saat hover/fokus. Varian: -muted (aksi sekunder, mis. Batal) · -danger (Hapus). */
+  .gamma-illus {
+  display: block;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+/* PNG transparan: tanpa kotak/bingkai; hover = cahaya emas MENGIKUTI bentuk gambar (tanda bisa diklik, seperti jarum detik jam) */
+.gamma-illus:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 6px var(--color-gold)) drop-shadow(0 0 22px rgb(212 167 44 / 0.6));
+}
+/* Sorotan sesaat pada catatan yang dituju dari kalender timeline (YearTimeline.flash) */
+@keyframes tl-flash {
+  0%, 35% { background-color: color-mix(in srgb, var(--color-gold) 38%, transparent); }
+  100% { background-color: transparent; }
+}
+.tl-flash {
+  animation: tl-flash 1.8s ease-out;
+}
+.text-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-brass);
+    text-underline-offset: 5px;
+    transition: color 150ms;
+    cursor: pointer;
+  }
+  .text-btn:hover,
+  .text-btn:focus-visible {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+  }
+  .text-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+    text-decoration-line: none;
+  }
+  .text-btn-muted {
+    color: var(--color-umber);
+  }
+  .text-btn-danger {
+    color: rgb(127 29 29);
+  }
+  .text-btn-danger:hover,
+  .text-btn-danger:focus-visible {
+    color: rgb(185 28 28);
   }
 
   .field {

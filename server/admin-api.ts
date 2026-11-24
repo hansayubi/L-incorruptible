@@ -1,3 +1,4 @@
+import { levelOf } from "../src/lib/timeline-levels.ts";
 import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -8,7 +9,7 @@ import type { ActionResult, JournalEntry, TimelineYear } from "../src/lib/types.
 import { assertAdmin, enableAdmin } from "./guard.ts";
 import { authUrl, calendarFeed, calendarStatus, handleCallback } from "./google-calendar.ts";
 import { getFinance, getHabits, getJournal, writeFinance, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
-import { addEntry, readReadingNotes, writeReadingNotes, writeTimeline } from "./public-content.ts";
+import { addEntry, addTimelineEntry, deleteTimelineEntry, updateTimelineEntry, readReadingNotes, writeReadingNotes, writeTimeline } from "./public-content.ts";
 
 // API admin. Hanya terpasang di `vite dev` (apply: "serve"):
 // tidak ada di hasil build maupun `vite preview`, jadi tidak pernah online.
@@ -50,6 +51,9 @@ function cleanTimeline(input: unknown): TimelineYear[] {
             return {
               title: cleanLocalized(entry?.title, 200),
               description: cleanLocalized(entry?.description, 2000),
+              ...(typeof entry?.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.date) ? { date: entry.date } : {}),
+              kind: entry?.kind === "canon" ? ("canon" as const) : entry?.kind === "planning" ? ("planning" as const) : ("achievement" as const),
+              level: levelOf(entry?.level, entry?.kind).id,
             };
           })
           .filter((e) => !isEmpty(e.title) || !isEmpty(e.description)),
@@ -64,6 +68,60 @@ function saveTimeline(data: unknown): ActionResult {
   assertAdmin();
   writeTimeline(cleanTimeline(data));
   return { ok: true, message: "Timeline publik tersimpan. Klik Publish agar tampil online." };
+}
+
+// Satu pencapaian baru dari tombol "+ Tambah pencapaian" di /timeline → content/timeline.json (publik, ikut Publish).
+const validYear = (v: unknown): number => {
+  const year = Number(v);
+  if (!Number.isInteger(year) || year < 1900 || year > 2200) throw new Error(`Tahun tidak valid: ${String(v)}`);
+  return year;
+};
+/** "" / null → tanpa tanggal; selain itu WAJIB YYYY-MM-DD yang sah. */
+function cleanDate(v: unknown): string | undefined {
+  if (v == null || v === "") return undefined;
+  const s = String(v);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || Number.isNaN(Date.parse(s + "T00:00:00Z"))) throw new Error(`Tanggal tidak valid: ${s}`);
+  return s;
+}
+function cleanEntry(i: Record<string, unknown>) {
+  const title = cleanLocalized(i.title, 200);
+  if (isEmpty(title)) throw new Error("Judul pencapaian wajib diisi.");
+  const date = cleanDate(i.date);
+  const kind = i.kind === "canon" ? ("canon" as const) : i.kind === "planning" ? ("planning" as const) : ("achievement" as const);
+  const level = levelOf(i.level, kind).id; // belum diisi / tak dikenal → default jenisnya (Lesser / Origin)
+  return { title, description: cleanLocalized(i.description, 2000), ...(date ? { date } : {}), kind, level };
+}
+
+/** Tambah: tahun = tahun tanggal bila diisi, selain itu tahun yang sedang dipilih. */
+function saveTimelineEntry(raw: unknown): ActionResult {
+  assertAdmin();
+  const i = (raw ?? {}) as Record<string, unknown>;
+  const entry = cleanEntry(i);
+  const year = validYear(entry.date ? Number(entry.date.slice(0, 4)) : i.year);
+  addTimelineEntry(year, entry);
+  return { ok: true, message: `Pencapaian tahun ${year} tersimpan. Klik Publish agar tampil online.` };
+}
+
+/** Ubah: tanggal di tahun lain → entri pindah tahun. */
+function editTimelineEntry(raw: unknown): ActionResult {
+  assertAdmin();
+  const i = (raw ?? {}) as Record<string, unknown>;
+  const year = validYear(i.year);
+  const index = Number(i.index);
+  if (!Number.isInteger(index) || index < 0) throw new Error("Indeks pencapaian tidak valid.");
+  const entry = cleanEntry(i);
+  const newYear = validYear(entry.date ? Number(entry.date.slice(0, 4)) : year);
+  updateTimelineEntry(year, index, entry, newYear);
+  return { ok: true, message: newYear !== year ? `Pencapaian dipindah ke tahun ${newYear}.` : "Pencapaian diperbarui." };
+}
+
+function removeTimelineEntry(raw: unknown): ActionResult {
+  assertAdmin();
+  const i = (raw ?? {}) as Record<string, unknown>;
+  const index = Number(i.index);
+  if (!Number.isInteger(index) || index < 0) throw new Error("Indeks pencapaian tidak valid.");
+  deleteTimelineEntry(validYear(i.year), index);
+  return { ok: true, message: "Pencapaian dihapus." };
 }
 
 // Catatan baca satu buku (/books/:slug): bab dibaca + intisari per bab → content/reading-notes.json (publik, ikut Publish).
@@ -117,8 +175,45 @@ function saveFinance(raw: unknown): ActionResult {
       category: typeof t.category === "string" ? t.category.trim().slice(0, 60) : "",
       amount: Math.round(t.amount as number),
       note: typeof t.note === "string" ? t.note.trim().slice(0, 300) : "",
+      // kolom format jurnal (opsional)
+      ...(typeof t.ts === "string" && !Number.isNaN(Date.parse(t.ts)) ? { ts: t.ts } : {}),
+      ...(typeof t.qty === "number" && Number.isFinite(t.qty) && t.qty > 0 ? { qty: Math.min(1e6, t.qty) } : {}),
+      ...Object.fromEntries(
+        (["account", "jagoPocket", "invoice", "platform", "bsiAccount"] as const)
+          .filter((k) => typeof t[k] === "string" && (t[k] as string).trim())
+          .map((k) => [k, (t[k] as string).trim().slice(0, k === "invoice" ? 500 : 80)]),
+      ),
     }));
-  writeFinance({ transactions });
+  // posisi aset / kewajiban per bulan (nilai akhir bulan)
+  const rawBal = Array.isArray((raw as { balances?: unknown })?.balances) ? ((raw as { balances: unknown[] }).balances) : [];
+  const ymRe = /^\d{4}-\d{2}$/;
+  const balances = rawBal
+    .map((b) => b as Record<string, unknown>)
+    .filter((b) => b && typeof b.id === "string" && typeof b.ym === "string" && ymRe.test(b.ym) && (b.kind === "asset" || b.kind === "liability") && typeof b.amount === "number" && Number.isFinite(b.amount) && b.amount >= 0 && b.amount < 1e14)
+    .map((b) => ({
+      id: String(b.id).slice(0, 40),
+      ym: b.ym as string,
+      kind: b.kind as "asset" | "liability",
+      name: typeof b.name === "string" ? b.name.trim().slice(0, 80) : "",
+      amount: Math.round(b.amount as number),
+    }));
+  // anggaran Monthly Cash Flow (baris per bulan)
+  const SECTIONS = ["active", "other", "fixed", "variable", "discretionary"];
+  const rawBud = Array.isArray((raw as { budget?: unknown })?.budget) ? ((raw as { budget: unknown[] }).budget) : [];
+  const budget = rawBud
+    .map((b) => b as Record<string, unknown>)
+    .filter((b) => b && typeof b.id === "string" && typeof b.ym === "string" && ymRe.test(b.ym) && SECTIONS.includes(b.section as string))
+    .map((b) => ({
+      id: String(b.id).slice(0, 40),
+      ym: b.ym as string,
+      section: b.section as string,
+      item: typeof b.item === "string" ? b.item.trim().slice(0, 80) : "",
+      sub: typeof b.sub === "string" ? b.sub.trim().slice(0, 80) : "",
+      ...(typeof b.due === "string" && day.test(b.due) ? { due: b.due } : {}),
+      qty: typeof b.qty === "number" && Number.isFinite(b.qty) && b.qty >= 0 ? Math.min(1e6, b.qty) : 1,
+      price: typeof b.price === "number" && Number.isFinite(b.price) && b.price >= 0 ? Math.min(1e13, Math.round(b.price)) : 0,
+    }));
+  writeFinance({ transactions, balances, budget });
   return { ok: true, message: "Keuangan tersimpan." };
 }
 
@@ -278,6 +373,9 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   if (p === "/finance" && m === "PUT") return [200, saveFinance(await readJson(req))];
   if (p === "/habits" && m === "GET") return [200, getHabits()];
   if (p === "/habits" && m === "PUT") return [200, saveHabits(await readJson(req))];
+  if (p === "/timeline/entry" && m === "POST") return [200, saveTimelineEntry(await readJson(req))];
+  if (p === "/timeline/entry/update" && m === "POST") return [200, editTimelineEntry(await readJson(req))];
+  if (p === "/timeline/entry/delete" && m === "POST") return [200, removeTimelineEntry(await readJson(req))];
   if (p === "/entry" && m === "POST") return [200, saveEntry(await readJson(req))];
   if (p === "/quran-progress" && m === "GET") return [200, getQuranProgress()];
   if (p === "/quran-progress" && m === "PUT") return [200, saveQuranProgress(await readJson(req))];

@@ -14,7 +14,7 @@ export default function ChangelogPage() {
     <article>
       <header className="text-center mb-10">
         <p className="kicker"><T k="changelog.kicker" /></p>
-        <h1 className="font-display font-black text-[clamp(2.25rem,10vw,3.75rem)] mt-2"><T k="changelog.title" /></h1>
+        <h1 className="type-page-title font-display mt-2"><T k="changelog.title" /></h1>
         <p className="italic text-olive mt-3"><T k="changelog.subtitle" /></p>
         <div className="rule-double mt-6" />
       </header>
@@ -37,7 +37,7 @@ export default function ChangelogPage() {
                       </span>
                     )}
                   </p>
-                  <h2 className="font-display font-bold text-lg sm:text-xl leading-snug mt-0.5 group-open:text-brass">
+                  <h2 className="type-entry font-display mt-0.5 group-open:text-brass">
                     <L v={issue.headline} />
                   </h2>
                 </div>

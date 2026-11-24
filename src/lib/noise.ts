@@ -1,5 +1,5 @@
 // Suara fokus (Meja Belajar): brown noise / white noise, disintesis Web Audio — tanpa file. KHUSUS BROWSER.
-import { getAudioCtx, unlockAudio } from "./chime";
+import { getAudioCtx, masterOut, unlockAudio } from "./chime";
 
 export type NoiseKind = "off" | "brown" | "white";
 
@@ -34,7 +34,7 @@ export function playNoise(kind: NoiseKind) {
   gain = c.createGain();
   gain.gain.value = 0;
   gain.gain.linearRampToValueAtTime(level, c.currentTime + 0.6); // masuk pelan
-  gain.connect(c.destination);
+  gain.connect(masterOut(c));
   source = c.createBufferSource();
   source.buffer = makeBuffer(c, kind);
   source.loop = true;

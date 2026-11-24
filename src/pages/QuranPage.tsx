@@ -129,7 +129,7 @@ function SurahIndex() {
         <p className="kicker">
           <T k="quran.kicker" />
         </p>
-        <h1 className="font-display font-black text-[clamp(2.25rem,10vw,3.75rem)] mt-2">
+        <h1 className="type-page-title font-display mt-2">
           <T k="quran.title" />
         </h1>
         <p lang="ar" dir="rtl" className="font-arabic text-3xl text-brass mt-1">
@@ -232,7 +232,7 @@ function SurahView({ surah }: { surah: Surah }) {
         <p lang="ar" dir="rtl" className="font-arabic text-[clamp(2.75rem,12vw,4.5rem)] leading-[1.8] mt-2 text-ink">
           سُورَةُ {surah.ar}
         </p>
-        <h1 className="font-display font-black text-2xl sm:text-3xl mt-1">
+        <h1 className="type-surah-title font-display mt-1">
           {surah.n}. {surah.name}
         </h1>
         <p className="italic text-olive mt-1">

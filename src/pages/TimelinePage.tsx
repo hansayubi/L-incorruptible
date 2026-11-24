@@ -1,35 +1,36 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { T } from "@/components/i18n/LangProvider";
-import { PlansToggle } from "@/components/PlansToggle";
+import { LifeCountdown } from "@/components/LifeCountdown";
+import EntryScroll from "@/components/EntryScroll";
 import { YearTimeline } from "@/components/YearTimeline";
-import { isAdmin } from "@/lib/admin";
-import { adminApi } from "@/lib/admin-api";
 import { getProfile, getTimeline } from "@/lib/content";
 import { usePageTitle } from "@/lib/meta";
-import type { TimelineYear } from "@/lib/types";
+
+// "+ Tambah pencapaian" hanya di mode admin (dev): lazy + dijaga import.meta.env.DEV → terbuang dari bundle online.
+const AddAchievementButton = import.meta.env.DEV ? lazy(() => import("@/components/admin/AddAchievementButton")) : null;
+// Ikon pena di kartu → pop-up gulungan untuk edit (nama, deskripsi, tanggal) / hapus — juga mode admin saja.
+// Klik kartu (semua pengunjung) → pop-up LIHAT (EntryScroll): cerita/deskripsi di balik catatan.
+const AchievementScroll = import.meta.env.DEV ? lazy(() => import("@/components/admin/AchievementScroll")) : null;
 
 export default function TimelinePage() {
-  usePageTitle("Timeline");
+  usePageTitle("The Vanishing Hourglass");
   const timeline = getTimeline();
   const { timeline: settings } = getProfile();
-  // Rencana privat hanya diminta saat mode admin (localhost).
-  // Di website online, `isAdmin` = false sejak build, jadi data ini tidak pernah diminta.
-  const [plans, setPlans] = useState<TimelineYear[] | null>(null);
-  const [showPlans, setShowPlans] = useState(false);
-
-  useEffect(() => {
-    if (!isAdmin) return;
-    adminApi.getPlans().then(setPlans, () => setPlans(null));
-  }, []);
+  const [editing, setEditing] = useState<{ year: number; index: number } | null>(null);
+  const [viewing, setViewing] = useState<{ year: number; index: number } | null>(null);
+  const viewEntry = viewing ? timeline.find((y) => y.year === viewing.year)?.entries[viewing.index] : undefined;
+  const editEntry = editing ? timeline.find((y) => y.year === editing.year)?.entries[editing.index] : undefined;
 
   return (
     <article>
       <header className="text-center mb-10">
         <p className="kicker"><T k="timeline.kicker" /></p>
-        <h1 className="font-display font-black text-[clamp(2.25rem,10vw,3.75rem)] mt-2"><T k="timeline.title" /></h1>
+        <h1 className="type-page-title font-display mt-2"><T k="timeline.title" /></h1>
         <p className="italic text-olive mt-3"><T k="timeline.subtitle" /></p>
         <div className="rule-double mt-6" />
       </header>
+
+      <LifeCountdown />
 
       <YearTimeline
         start={settings.start}
@@ -37,10 +38,32 @@ export default function TimelinePage() {
         birthYear={settings.birthYear}
         starMin={settings.starMin}
         years={timeline}
-        plans={showPlans ? plans : null}
+        addSlot={
+          AddAchievementButton
+            ? (year) => (
+                <Suspense fallback={null}>
+                  <AddAchievementButton key={year} year={year} />
+                </Suspense>
+              )
+            : undefined
+        }
+        onView={(year, index) => setViewing({ year, index })}
+        onEdit={AchievementScroll ? (year, index) => setEditing({ year, index }) : undefined}
       />
 
-      {plans && <PlansToggle open={showPlans} onToggle={() => setShowPlans((v) => !v)} />}
+      {viewing && viewEntry && <EntryScroll key={`${viewing.year}-${viewing.index}`} entry={viewEntry} onClose={() => setViewing(null)} />}
+
+      {AchievementScroll && editing && editEntry && (
+        <Suspense fallback={null}>
+          <AchievementScroll
+            key={`${editing.year}-${editing.index}`}
+            year={editing.year}
+            index={editing.index}
+            initial={editEntry}
+            onClose={() => setEditing(null)}
+          />
+        </Suspense>
+      )}
     </article>
   );
 }

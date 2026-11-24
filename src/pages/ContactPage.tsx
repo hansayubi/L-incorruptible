@@ -62,7 +62,7 @@ export default function ContactPage() {
     <article>
       <header className="text-center mb-10">
         <p className="kicker"><T k="contact.kicker" /></p>
-        <h1 className="font-display font-black text-[clamp(2.25rem,10vw,3.75rem)] mt-2"><T k="contact.title" /></h1>
+        <h1 className="type-page-title font-display mt-2"><T k="contact.title" /></h1>
         <p className="italic text-olive mt-3"><T k="contact.subtitle" /></p>
         <div className="rule-double mt-6" />
       </header>
@@ -133,7 +133,7 @@ export default function ContactPage() {
 
         <section className="lg:pl-10 min-w-0">
           <p className="kicker"><T k="contact.cv.kicker" /></p>
-          <h2 className="font-display font-bold text-3xl leading-tight mt-1"><T k="contact.cv.title" /></h2>
+          <h2 className="type-heading-xl font-display mt-1"><T k="contact.cv.title" /></h2>
           <p className="text-sm italic text-olive mt-1"><T k="contact.cv.note" /></p>
           <div className="rule-thin mt-3 mb-4" />
 

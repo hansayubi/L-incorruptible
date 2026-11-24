@@ -1,22 +1,397 @@
 [
   {
+    "year": 2002,
+    "entries": [
+      {
+        "title": {
+          "en": "Born to This World",
+          "id": "Lahir ke Dunia",
+          "fr": "Venu au monde",
+          "ja": "この世に生を受ける",
+          "shk": "Born into This World"
+        },
+        "description": {},
+        "date": "2002-11-04",
+        "kind": "canon",
+        "level": "origin"
+      }
+    ]
+  },
+  {
+    "year": 2003,
+    "entries": [
+      {
+        "title": {
+          "en": "1st Birthday",
+          "id": "Ulang Tahun ke-1",
+          "fr": "1er Anniversaire",
+          "ja": "1歳の誕生日",
+          "shk": "1st Birthday"
+        },
+        "description": {},
+        "date": "2003-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2004,
+    "entries": [
+      {
+        "title": {
+          "en": "2nd Birthday",
+          "id": "Ulang Tahun ke-2",
+          "fr": "2e Anniversaire",
+          "ja": "2歳の誕生日",
+          "shk": "2nd Birthday"
+        },
+        "description": {},
+        "date": "2004-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2005,
+    "entries": [
+      {
+        "title": {
+          "en": "3rd Birthday",
+          "id": "Ulang Tahun ke-3",
+          "fr": "3e Anniversaire",
+          "ja": "3歳の誕生日",
+          "shk": "3rd Birthday"
+        },
+        "description": {},
+        "date": "2005-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2006,
+    "entries": [
+      {
+        "title": {
+          "en": "4th Birthday",
+          "id": "Ulang Tahun ke-4",
+          "fr": "4e Anniversaire",
+          "ja": "4歳の誕生日",
+          "shk": "4th Birthday"
+        },
+        "description": {},
+        "date": "2006-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2007,
+    "entries": [
+      {
+        "title": {
+          "en": "5th Birthday",
+          "id": "Ulang Tahun ke-5",
+          "fr": "5e Anniversaire",
+          "ja": "5歳の誕生日",
+          "shk": "5th Birthday"
+        },
+        "description": {},
+        "date": "2007-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2008,
+    "entries": [
+      {
+        "title": {
+          "en": "6th Birthday",
+          "id": "Ulang Tahun ke-6",
+          "fr": "6e Anniversaire",
+          "ja": "6歳の誕生日",
+          "shk": "6th Birthday"
+        },
+        "description": {},
+        "date": "2008-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2009,
+    "entries": [
+      {
+        "title": {
+          "en": "7th Birthday",
+          "id": "Ulang Tahun ke-7",
+          "fr": "7e Anniversaire",
+          "ja": "7歳の誕生日",
+          "shk": "7th Birthday"
+        },
+        "description": {},
+        "date": "2009-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2010,
+    "entries": [
+      {
+        "title": {
+          "en": "8th Birthday",
+          "id": "Ulang Tahun ke-8",
+          "fr": "8e Anniversaire",
+          "ja": "8歳の誕生日",
+          "shk": "8th Birthday"
+        },
+        "description": {},
+        "date": "2010-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2011,
+    "entries": [
+      {
+        "title": {
+          "en": "9th Birthday",
+          "id": "Ulang Tahun ke-9",
+          "fr": "9e Anniversaire",
+          "ja": "9歳の誕生日",
+          "shk": "9th Birthday"
+        },
+        "description": {},
+        "date": "2011-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2012,
+    "entries": [
+      {
+        "title": {
+          "en": "10th Birthday",
+          "id": "Ulang Tahun ke-10",
+          "fr": "10e Anniversaire",
+          "ja": "10歳の誕生日",
+          "shk": "10th Birthday"
+        },
+        "description": {},
+        "date": "2012-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2013,
+    "entries": [
+      {
+        "title": {
+          "en": "11th Birthday",
+          "id": "Ulang Tahun ke-11",
+          "fr": "11e Anniversaire",
+          "ja": "11歳の誕生日",
+          "shk": "11th Birthday"
+        },
+        "description": {},
+        "date": "2013-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2014,
+    "entries": [
+      {
+        "title": {
+          "en": "12th Birthday",
+          "id": "Ulang Tahun ke-12",
+          "fr": "12e Anniversaire",
+          "ja": "12歳の誕生日",
+          "shk": "12th Birthday"
+        },
+        "description": {},
+        "date": "2014-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2015,
+    "entries": [
+      {
+        "title": {
+          "en": "13th Birthday",
+          "id": "Ulang Tahun ke-13",
+          "fr": "13e Anniversaire",
+          "ja": "13歳の誕生日",
+          "shk": "13th Birthday"
+        },
+        "description": {},
+        "date": "2015-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2016,
+    "entries": [
+      {
+        "title": {
+          "en": "14th Birthday",
+          "id": "Ulang Tahun ke-14",
+          "fr": "14e Anniversaire",
+          "ja": "14歳の誕生日",
+          "shk": "14th Birthday"
+        },
+        "description": {},
+        "date": "2016-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2017,
+    "entries": [
+      {
+        "title": {
+          "en": "15th Birthday",
+          "id": "Ulang Tahun ke-15",
+          "fr": "15e Anniversaire",
+          "ja": "15歳の誕生日",
+          "shk": "15th Birthday"
+        },
+        "description": {},
+        "date": "2017-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2018,
+    "entries": [
+      {
+        "title": {
+          "en": "16th Birthday",
+          "id": "Ulang Tahun ke-16",
+          "fr": "16e Anniversaire",
+          "ja": "16歳の誕生日",
+          "shk": "16th Birthday"
+        },
+        "description": {},
+        "date": "2018-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2019,
+    "entries": [
+      {
+        "title": {
+          "en": "17th Birthday",
+          "id": "Ulang Tahun ke-17",
+          "fr": "17e Anniversaire",
+          "ja": "17歳の誕生日",
+          "shk": "17th Birthday"
+        },
+        "description": {},
+        "date": "2019-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2020,
+    "entries": [
+      {
+        "title": {
+          "en": "18th Birthday",
+          "id": "Ulang Tahun ke-18",
+          "fr": "18e Anniversaire",
+          "ja": "18歳の誕生日",
+          "shk": "18th Birthday"
+        },
+        "description": {},
+        "date": "2020-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2021,
+    "entries": [
+      {
+        "title": {
+          "en": "19th Birthday",
+          "id": "Ulang Tahun ke-19",
+          "fr": "19e Anniversaire",
+          "ja": "19歳の誕生日",
+          "shk": "19th Birthday"
+        },
+        "description": {},
+        "date": "2021-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2022,
+    "entries": [
+      {
+        "title": {
+          "en": "20th Birthday",
+          "id": "Ulang Tahun ke-20",
+          "fr": "20e Anniversaire",
+          "ja": "20歳の誕生日",
+          "shk": "20th Birthday"
+        },
+        "description": {},
+        "date": "2022-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
     "year": 2023,
     "entries": [
       {
         "title": {
-          "en": "Sample achievement",
-          "id": "Contoh pencapaian",
-          "fr": "Exemple de réussite",
-          "ja": "成果の例",
-          "shk": "An achievement, for example"
+          "en": "21st Birthday",
+          "id": "Ulang Tahun ke-21",
+          "fr": "21e Anniversaire",
+          "ja": "21歳の誕生日",
+          "shk": "21st Birthday"
         },
-        "description": {
-          "en": "Replace with your achievement for this year.",
-          "id": "Ganti dengan pencapaianmu di tahun ini.",
-          "fr": "Remplacez par votre réussite de cette année.",
-          "ja": "この年の成果に書き換えてください。",
-          "shk": "Replace this with thy triumph of the year."
-        }
+        "description": {},
+        "date": "2023-11-04",
+        "kind": "canon",
+        "level": "encounter"
       }
     ]
   },
@@ -25,35 +400,16 @@
     "entries": [
       {
         "title": {
-          "en": "Sample achievement",
-          "id": "Contoh pencapaian",
-          "fr": "Exemple de réussite",
-          "ja": "成果の例",
-          "shk": "An achievement, for example"
+          "en": "22nd Birthday",
+          "id": "Ulang Tahun ke-22",
+          "fr": "22e Anniversaire",
+          "ja": "22歳の誕生日",
+          "shk": "22nd Birthday"
         },
-        "description": {
-          "en": "You can add more than one point per year.",
-          "id": "Bisa lebih dari satu poin per tahun.",
-          "fr": "Vous pouvez ajouter plusieurs points par année.",
-          "ja": "1年に複数の項目を追加できます。",
-          "shk": "Thou mayst add more than one entry for each year."
-        }
-      },
-      {
-        "title": {
-          "en": "Another achievement",
-          "id": "Pencapaian lain",
-          "fr": "Une autre réussite",
-          "ja": "別の成果",
-          "shk": "Another feat"
-        },
-        "description": {
-          "en": "Edit all of this from the Administrator page on localhost.",
-          "id": "Edit semua ini lewat halaman Administrator di localhost.",
-          "fr": "Modifiez tout ceci depuis la page Administrateur en local.",
-          "ja": "ローカル環境の管理者ページからすべて編集できます。",
-          "shk": "All this mayst thou amend from the Steward's page upon localhost."
-        }
+        "description": {},
+        "date": "2024-11-04",
+        "kind": "canon",
+        "level": "encounter"
       }
     ]
   },
@@ -62,19 +418,34 @@
     "entries": [
       {
         "title": {
-          "en": "Sample achievement",
-          "id": "Contoh pencapaian",
-          "fr": "Exemple de réussite",
-          "ja": "成果の例",
-          "shk": "An achievement, for example"
+          "en": "23rd Birthday",
+          "id": "Ulang Tahun ke-23",
+          "fr": "23e Anniversaire",
+          "ja": "23歳の誕生日",
+          "shk": "23rd Birthday"
         },
-        "description": {
-          "en": "A short description.",
-          "id": "Deskripsi singkat.",
-          "fr": "Une courte description.",
-          "ja": "短い説明。",
-          "shk": "A brief description."
-        }
+        "description": {},
+        "date": "2025-11-04",
+        "kind": "canon",
+        "level": "encounter"
+      }
+    ]
+  },
+  {
+    "year": 2026,
+    "entries": [
+      {
+        "title": {
+          "en": "24th Birthday",
+          "id": "Ulang Tahun ke-24",
+          "fr": "24e Anniversaire",
+          "ja": "24歳の誕生日",
+          "shk": "24th Birthday"
+        },
+        "description": {},
+        "date": "2026-11-04",
+        "kind": "canon",
+        "level": "encounter"
       }
     ]
   }

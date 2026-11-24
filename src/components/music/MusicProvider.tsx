@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useMuteAll } from "@/lib/mute-store";
 import { getTracks } from "@/lib/music";
 import { MusicContext, type MusicCtx, type RepeatMode } from "./music-context";
 
@@ -24,6 +25,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const [shuffle, setShuffle] = useState(false);
 
   const track = tracks[index];
+  const muteAll = useMuteAll(); // "Mute every sound": <audio> dibisukan (lagu tetap berjalan)
 
   /** Lagu acak selain yang sedang diputar. */
   const randomOther = () => {
@@ -36,6 +38,10 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (audioRef.current) audioRef.current.volume = volume;
   }, [volume]);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.muted = muteAll;
+  }, [muteAll]);
 
   useEffect(() => {
     const a = audioRef.current;

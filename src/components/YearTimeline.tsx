@@ -1,6 +1,13 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { T } from "@/components/i18n/LangProvider";
+import { useLang } from "@/components/i18n/lang-context";
+import { DICT } from "@/lib/i18n";
 import { Timeline } from "@/components/Timeline";
+import { TimelineCalendar } from "@/components/TimelineCalendar";
+import { TimelineGlance } from "@/components/TimelineGlance";
+import { L } from "@/components/i18n/LangProvider";
+import type { DictKey } from "@/lib/i18n";
+import { KINDS, isPlanning } from "@/lib/timeline-levels";
 import type { TimelineYear } from "@/lib/types";
 
 // Timeline horizontal interaktif: satu titik per tahun di sepanjang garis.
@@ -40,7 +47,11 @@ type Props = {
   end: number;
   years: TimelineYear[];
   /** Rencana privat (hanya mode admin). null = tidak ditampilkan. */
-  plans?: TimelineYear[] | null;
+  /** Isi pojok kanan di atas catatan tahun terpilih (mode admin: tombol tambah pencapaian). */
+  addSlot?: (year: number) => ReactNode;
+  onView?: (year: number, index: number) => void;
+  /** Mode admin: ikon pena di kanan tag → edit/hapus. */
+  onEdit?: (year: number, index: number) => void;
   /** Tahun lahir → diberi bendera. */
   birthYear?: number;
   /** Tahun dengan pencapaian sebanyak ini atau lebih → titiknya jadi bintang kuning. */
@@ -54,14 +65,14 @@ const noSubscribe = () => () => {};
 const currentYear = () => new Date().getFullYear();
 const noYearOnServer = () => null;
 
-export function YearTimeline({ start, end, years, plans, birthYear, starMin }: Props) {
+export function YearTimeline({ start, end, years, birthYear, starMin, addSlot, onView, onEdit }: Props) {
   const all = useMemo(() => Array.from({ length: end - start + 1 }, (_, i) => start + i), [start, end]);
   const n = all.length;
   const byYear = useMemo(() => new Map(years.map((y) => [y.year, y])), [years]);
-  const planBy = useMemo(() => new Map((plans ?? []).map((y) => [y.year, y])), [plans]);
-  const count = (y: number) => byYear.get(y)?.entries.length ?? 0;
+  // titik & bintang di garis hanya menghitung catatan yang SUDAH dijalani; rencana punya penanda sendiri (cincin kosong)
+  const count = (y: number) => byYear.get(y)?.entries.filter((e) => !isPlanning(e)).length ?? 0;
   const has = (y: number) => count(y) > 0;
-  const hasPlan = (y: number) => (planBy.get(y)?.entries.length ?? 0) > 0;
+  const hasPlan = (y: number) => byYear.get(y)?.entries.some(isPlanning) ?? false;
 
   // Tahun sekarang dibaca di browser setelah halaman tampil (bukan saat build/prerender),
   // supaya bendera checkpoint selalu di tahun yang benar dan hydration tetap cocok.
@@ -124,17 +135,73 @@ export function YearTimeline({ start, end, years, plans, birthYear, starMin }: P
   }
 
   const record = byYear.get(selected);
-  const plan = planBy.get(selected);
+
+  // ── Kalender navigasi (TimelineCalendar): tahun = state `selected` di atas (tanpa state tahun ganda). Bulan/tanggal terpilih disimpan
+  // bersama tahunnya → ganti tahun otomatis mengosongkannya (turunan saat render, tanpa efek). Dua arah: klik bulan/tanggal → gulir catatan;
+  // gulir catatan (IntersectionObserver pada judul bulan) → bulan aktif kalender.
+  const notesRef = useRef<HTMLDivElement>(null);
+  const lock = useRef(0); // sampai kapan pengamat gulir diabaikan (selama gulir otomatis akibat klik kalender)
+  const [cal, setCal] = useState<{ year: number; month: number | null; day: string | null }>({ year: selected, month: null, day: null });
+  const firstMonth = useMemo(() => {
+    const ms = (record?.entries ?? []).filter((e) => e.date).map((e) => Number(e.date!.slice(5, 7)));
+    return ms.length ? Math.min(...ms) : 1;
+  }, [record]);
+  const calMonth = (cal.year === selected ? cal.month : null) ?? firstMonth;
+  const calDay = cal.year === selected ? cal.day : null;
+
+  function flash(el: Element) {
+    el.classList.remove("tl-flash");
+    void (el as HTMLElement).offsetWidth; // mulai ulang animasi
+    el.classList.add("tl-flash");
+    window.setTimeout(() => el.classList.remove("tl-flash"), 1900);
+  }
+  // Ganti bulan di kalender = hanya berpindah tab bulan (TIDAK menggulir — permintaan user, menggulir terasa mengganggu).
+  function jumpToMonth(m: number) {
+    setCal({ year: selected, month: m, day: null });
+  }
+  // Klik tanggal: menggulir ke catatannya HANYA bila tanggal itu bertanda (punya catatan); tanggal kosong cukup dipilih.
+  function jumpToDay(iso: string) {
+    setCal({ year: selected, month: Number(iso.slice(5, 7)), day: iso });
+    const el = notesRef.current?.querySelector(`[data-tl-date="${iso}"]`);
+    if (!el) return;
+    lock.current = Date.now() + 1100;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    flash(el);
+  }
+
+  useEffect(() => {
+    const root = notesRef.current;
+    const heads = root?.querySelectorAll("[data-tl-month]");
+    if (!root || !heads || heads.length === 0) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (Date.now() < lock.current) return;
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (!hit) return;
+        const m = Number((hit.target as HTMLElement).dataset.tlMonth);
+        setCal((c) => (c.year === selected && c.month === m ? c : { year: selected, month: m, day: null }));
+      },
+      { rootMargin: "-70px 0px -70% 0px" },
+    );
+    heads.forEach((h) => io.observe(h));
+    return () => io.disconnect();
+  }, [selected, record]);
 
   return (
     <div>
-      <p className="text-center text-xs italic text-umber mb-2"><T k="timeline.hint" /></p>
+      {/* judul bagian + subjudul (petunjuk) di atas legenda & garis tahun */}
+      <h2 className="type-section text-center font-display"><T k="timeline.section" /></h2>
+      <p className="text-center text-xs italic text-umber mt-1 mb-3"><T k="timeline.hint" /></p>
 
       {/* Legenda simbol */}
       <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-umber mb-1">
         <li className="flex items-center gap-1.5">
           <span aria-hidden className="inline-block size-2.5 rounded-full border bg-brass border-ink" />
           <T k="timeline.legend.entry" />
+        </li>
+        <li className="flex items-center gap-1.5">
+          <span aria-hidden className="inline-block size-2.5 rounded-full border bg-paper border-brass" />
+          <T k="timeline.legend.plan" />
         </li>
         <li className="flex items-center gap-1.5">
           <StarIcon size={13} />
@@ -149,6 +216,9 @@ export function YearTimeline({ start, end, years, plans, birthYear, starMin }: P
           <T k="timeline.legend.now" />
         </li>
       </ul>
+
+      {/* Ringkasan lipat tepat di bawah legenda: Planning (ke depan) · Event (ke belakang) */}
+      <TimelineGlance years={years} onView={onView} />
 
       <div className="overflow-x-auto overflow-y-hidden -mx-4 px-4 sm:mx-0 sm:px-0">
         <div className="min-w-[760px] px-6">
@@ -185,11 +255,7 @@ export function YearTimeline({ start, end, years, plans, birthYear, starMin }: P
               const size = sizes[i];
               const isSel = year === selected;
               const star = count(year) >= starMin;
-              const color = has(year)
-                ? "bg-brass border-ink"
-                : hasPlan(year)
-                  ? "bg-paper border-brass"
-                  : "bg-fog border-umber/50";
+              const color = has(year) ? "bg-brass border-ink" : hasPlan(year) ? "bg-paper border-brass" : "bg-fog border-umber/50";
               const flag = flagOf(year);
               const label = [
                 String(year),
@@ -276,25 +342,135 @@ export function YearTimeline({ start, end, years, plans, birthYear, starMin }: P
       </div>
 
       {/* Catatan tahun yang dipilih */}
-      <div className="rule-thin mt-2 pt-8">
-        {record && record.entries.length > 0 ? (
-          <Timeline years={[record]} />
-        ) : !plan ? (
-          <div className="text-center">
-            <p className="font-display font-black text-4xl">{selected}</p>
-            <p className="italic text-umber mt-2"><T k="timeline.noyear" /></p>
+      <div ref={notesRef} className="rule-thin mt-2 pt-8">
+        {/* pojok kanan: "+ Tambah pencapaian" (mode admin saja, diisi TimelinePage) */}
+        {addSlot && <div className="mb-4">{addSlot(selected)}</div>}
+
+        {/* TAHUN yang dipilih: besar di tengah, DI ATAS bagian "What Has Been Lived", dipisah pembatas */}
+        <header className="text-center">
+          <div className="flex items-center justify-center gap-5 sm:gap-10">
+            <YearStep dir={-1} disabled={selectedIdx <= 0} onStep={(d) => select(selectedIdx + d)} />
+            <h3 className="type-year min-w-[4.5ch] font-display tabular-nums">{selected}</h3>
+            <YearStep dir={1} disabled={selectedIdx >= n - 1} onStep={(d) => select(selectedIdx + d)} />
           </div>
-        ) : null}
-        {plan && plan.entries.length > 0 && (
-          <div className={record ? "mt-8" : ""}>
-            <Timeline years={[plan]} variant="plan" />
-          </div>
+          <div className="rule-double mt-3 mx-auto max-w-xs" />
+        </header>
+
+        {/* KALENDER tepat di bawah tahun: Tahun → Kalender (bulan, tanggal; Masehi + Hijriah) → Timeline */}
+        <TimelineCalendar year={selected} entries={record?.entries ?? []} month={calMonth} day={calDay} onMonth={jumpToMonth} onDay={jumpToDay} />
+        <Divider className="my-10" />
+
+        {/* ATAS: yang sudah dijalani (Canon Event · Achievement) */}
+        <PartHead title="tl.lived" tagline="tl.past" kinds={["canon", "achievement"]} />
+        {has(selected) && record ? (
+          <Timeline years={[record]} only="lived" showYear={false} onView={onView} onEdit={onEdit} />
+        ) : (
+          <p className="text-center italic text-umber"><T k="timeline.noyear" /></p>
+        )}
+
+        {/* PEMBATAS masa kini: dari masa lalu menuju masa depan */}
+        <Divider className="my-14" />
+
+        {/* BAWAH: yang akan datang (Planning) */}
+        <PartHead title="tl.future" tagline="tl.futureLine" kinds={["planning"]} />
+        {hasPlan(selected) && record ? (
+          <Timeline years={[record]} only="planning" showYear={false} onView={onView} onEdit={onEdit} />
+        ) : (
+          <p className="text-center italic text-umber"><T k="tl.noplans" /></p>
         )}
       </div>
     </div>
   );
 }
 
+
+/** Tombol ‹ / › di samping tahun: klik = 1 tahun; TAHAN = berjalan cepat (setelah jeda singkat, 1 tahun tiap ±90 ms). */
+function YearStep({ dir, disabled, onStep }: { dir: 1 | -1; disabled: boolean; onStep: (d: 1 | -1) => void }) {
+  const { lang } = useLang();
+  const timer = useRef<number | null>(null);
+  const stop = () => {
+    if (timer.current != null) window.clearTimeout(timer.current);
+    timer.current = null;
+  };
+  // satu-satunya langkah berulang memakai ref terbaru supaya tidak terjebak state lama
+  const step = useRef(onStep);
+  useEffect(() => {
+    step.current = onStep;
+  });
+  useEffect(() => stop, []);
+  const loop = () => {
+    step.current(dir);
+    timer.current = window.setTimeout(loop, 90);
+  };
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      aria-label={DICT[lang][dir < 0 ? "tl.prevYear" : "tl.nextYear"]}
+      title={DICT[lang][dir < 0 ? "tl.prevYear" : "tl.nextYear"]}
+      onPointerDown={(e) => {
+        if (disabled || e.button !== 0) return;
+        step.current(dir);
+        stop();
+        timer.current = window.setTimeout(loop, 380); // jeda sebelum mode cepat
+      }}
+      onPointerUp={stop}
+      onPointerLeave={stop}
+      onPointerCancel={stop}
+      onClick={(e) => {
+        if (e.detail === 0 && !disabled) step.current(dir); // Enter / Spasi (keyboard); klik mouse sudah ditangani pointerdown
+      }}
+      className="text-btn shrink-0 !p-1 font-display !text-3xl !tracking-normal leading-none touch-manipulation select-none hover:!no-underline"
+    >
+      <span aria-hidden>{dir < 0 ? "‹" : "›"}</span>
+    </button>
+  );
+}
+
+/** Pembatas elegan: garis gradasi brass yang menguat ke tengah + ornamen ◆ ❦ ◆ (+ keterangan kecil bila ada). */
+function Divider({ className = "", caption }: { className?: string; caption?: DictKey }) {
+  return (
+    <div role="separator" className={`flex flex-col items-center gap-3 ${className}`}>
+      <div className="flex w-full items-center gap-4">
+        <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent via-brass/50 to-brass" />
+        <span aria-hidden className="flex items-center gap-2 text-brass">
+          <span className="text-[0.5rem]">◆</span>
+          <span className="font-display text-xl leading-none">❦</span>
+          <span className="text-[0.5rem]">◆</span>
+        </span>
+        <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent via-brass/50 to-brass" />
+      </div>
+      {caption && <p className="text-[0.65rem] uppercase tracking-[0.3em] text-umber"><T k={caption} /></p>}
+    </div>
+  );
+}
+
+/** Kepala satu bagian: judul + baris waktu (Past / Future) + keterangan tiap jenis catatan di bagian itu. */
+function PartHead({ title, tagline, kinds }: { title: DictKey; tagline: DictKey; kinds: ("canon" | "achievement" | "planning")[] }) {
+  return (
+    <div className="mb-8 text-center">
+      <p className="kicker tracking-[0.3em]"><T k={title} /></p>
+      <p className="mt-1 text-xs italic text-umber"><T k={tagline} /></p>
+      <ul className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-olive">
+        {kinds.map((id) => {
+          const k = KINDS.find((x) => x.id === id)!;
+          return (
+            <li key={id} className="flex items-center gap-2">
+              <span
+                className={`border px-1.5 py-0.5 text-[0.6rem] uppercase tracking-[0.14em] leading-none ${
+                  id === "canon" ? "border-ink bg-ink text-paper" : id === "planning" ? "border-dashed border-brass text-brass" : "border-brass text-brass"
+                }`}
+              >
+                <L v={k.name} />
+              </span>
+              <em><L v={k.tagline} /></em>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
 
 // ---------- Ikon ----------
 

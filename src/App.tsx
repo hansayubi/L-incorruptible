@@ -7,6 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { BackgroundClock } from "@/components/BackgroundClock";
 import { SecondClock } from "@/components/SecondClock";
 import { BackgroundImage, Vignette } from "@/components/BackgroundLayers";
+import { BareGear } from "@/components/QuickSettings";
 import { PageScrollbar } from "@/components/PageScrollbar";
 import { getProfile } from "@/lib/content";
 import { useApplyAccess } from "@/lib/access-settings";
@@ -22,18 +23,13 @@ import ChangelogPage from "@/pages/ChangelogPage";
 import ContactPage from "@/pages/ContactPage";
 import CreditsPage from "@/pages/CreditsPage";
 import GammaPage from "@/pages/GammaPage";
+import TimelinePage from "@/pages/TimelinePage";
 import HabitsPage from "@/pages/HabitsPage";
 import HobbyPage, { CertificatesPage, HallOfFamePage, FamilyPage, GroupPage, LearningPage, PortfolioPage } from "@/pages/HobbyPage";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import SettingsPage from "@/pages/SettingsPage";
-import TimelinePage from "@/pages/TimelinePage";
 
-// Halaman admin hanya didaftarkan saat `npm run dev`. Saat build, `import.meta.env.DEV`
-// bernilai false sehingga import() di bawah terbuang dan /admin* jatuh ke halaman 404.
-const AdminLayout = import.meta.env.DEV ? lazy(() => import("@/pages/admin/AdminLayout")) : null;
-const AdminPage = import.meta.env.DEV ? lazy(() => import("@/pages/admin/AdminPage")) : null;
-const JournalPage = import.meta.env.DEV ? lazy(() => import("@/pages/admin/JournalPage")) : null;
 const FinancePage = import.meta.env.DEV ? lazy(() => import("@/pages/FinancePage")) : null;
 
 export function App() {
@@ -79,12 +75,6 @@ export function App() {
               <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/portfolio/:slug" element={<PortfolioPage />} />
               {FinancePage && <Route path="/finance" element={<FinancePage />} />}
-              {AdminLayout && AdminPage && JournalPage && (
-                <Route path="/admin" element={<AdminLayout />}>
-                  <Route index element={<AdminPage />} />
-                  <Route path="jurnal" element={<JournalPage />} />
-                </Route>
-              )}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
@@ -93,6 +83,7 @@ export function App() {
         </div>
         <PageScrollbar />
         <Vignette />
+        <BareGear />
       </MusicProvider>
     </LangProvider>
   );

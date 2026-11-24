@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { isMuteAll, muteAll } from "./mute-store";
 
 // Basmalah (Al-Fatihah 1:1) dibacakan Syekh Mishary Rashid Alafasy, diputar saat pengunjung pertama kali masuk halaman Al-Qur'an.
 // Sumber: everyayah.com (Alafasy_128kbps/001001.mp3), di-stream langsung — file TIDAK disalin ke repo.
@@ -14,8 +15,15 @@ function el(): HTMLAudioElement {
   if (!audio) {
     audio = new Audio(SRC);
     audio.preload = "auto";
+    audio.muted = isMuteAll();
   }
   return audio;
+}
+
+if (typeof window !== "undefined") {
+  muteAll.subscribe(() => {
+    if (audio) audio.muted = isMuteAll(); // "Mute every sound"
+  });
 }
 
 export function playBismillah(): Promise<void> {

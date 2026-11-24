@@ -1020,5 +1020,159 @@
         "shk": "The Settings now offer a slider for the girth of the wall clock, from nought unto three hundred in the hundred. The clock gaineth also a thicker outer rim-line, whose colour may be set in the Settings. The ornamental frame of the clock is made anew in the fashion of Thorn and Black Rose: a thick thorny stem doth gird the dial, set with black roses."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 22,
+    "date": "2026-11-24",
+    "headline": {
+      "en": "The Second Hand Opens a Door",
+      "id": "Jarum Detik Membuka Pintu",
+      "fr": "La trotteuse ouvre une porte",
+      "ja": "秒針が扉を開く",
+      "shk": "The Second Hand Openeth a Door"
+    },
+    "items": [
+      {
+        "en": "The Gamma button leaves the menu. The way to Gamma is now the second hand of the wall clock: it glows when the pointer rests upon it, and a click opens the page. Before the page opens, a brief veil appears bearing the words Te Ni Se Fi over a faint γ.",
+        "id": "Tombol Gamma tidak lagi ada di menu. Jalan menuju Gamma kini adalah jarum detik jam dinding: jarum itu bercahaya saat kursor berada di atasnya, dan sekali klik membuka halamannya. Sebelum halaman terbuka, tampil layar transisi singkat bertuliskan Te Ni Se Fi di atas lambang γ yang samar.",
+        "fr": "Le bouton Gamma quitte le menu. Le chemin vers Gamma est désormais la trotteuse de l’horloge murale : elle s’illumine au survol du pointeur, et un clic ouvre la page. Avant l’ouverture de la page, un bref voile apparaît, portant les mots Te Ni Se Fi sur un γ estompé.",
+        "ja": "Gammaのボタンはメニューから外れた。Gammaへの道は今や壁掛け時計の秒針である。カーソルを重ねると光り、クリックすればページが開く。ページが開く前に、淡いγの上にTe Ni Se Fiの文字を掲げた短い幕が現れる。",
+        "shk": "The Gamma button departeth the menu. The way unto Gamma is now the second hand of the wall clock: it gloweth when the pointer resteth thereon, and a click doth open the page. Ere the page be opened, a brief veil appeareth, bearing the words Te Ni Se Fi upon a faint γ."
+      },
+      {
+        "en": "The Gamma page takes shape: it will set out the values of this life, in keeping with the Gamma quadra of socionics, and carries a button to the Timeline.",
+        "id": "Halaman Gamma mulai berbentuk: kelak memuat nilai-nilai hidup penulis yang sejalan dengan kuadra Gamma dalam sosionika, dan memiliki tombol menuju Timeline.",
+        "fr": "La page Gamma prend forme : elle exposera les valeurs de cette vie, en accord avec le quadra Gamma de la socionique, et porte un bouton vers la Chronologie.",
+        "ja": "Gammaのページが形を成した。ソシオニクスのガンマ・クアドラに通じる人生の価値観を記す場となり、年表へのボタンを備える。",
+        "shk": "The Gamma page taketh shape: it shall set forth the values of this life, in keeping with the Gamma quadra of socionics, and beareth a button unto the Timeline."
+      },
+      {
+        "en": "Opening the Gamma page now sets the gramophone playing The Hour of Scattering.",
+        "id": "Membuka halaman Gamma kini memutar lagu The Hour of Scattering di gramofon.",
+        "fr": "Ouvrir la page Gamma fait désormais jouer The Hour of Scattering au gramophone.",
+        "ja": "Gammaのページを開くと、蓄音機でThe Hour of Scatteringが流れるようになった。",
+        "shk": "To open the Gamma page now setteth the gramophone a-playing The Hour of Scattering."
+      }
+    ]
+  },
+  {
+    "volume": 1,
+    "number": 23,
+    "date": "2026-11-24",
+    "headline": {
+      "en": "Quick Settings at the Gear",
+      "id": "Pengaturan Cepat di Roda Gigi",
+      "fr": "Réglages rapides au rouage",
+      "ja": "歯車にクイック設定",
+      "shk": "Quick Settings at the Gear"
+    },
+    "items": [
+      {
+        "en": "The gear button now opens a small Quick Settings panel: hide the interface, or mute every sound at once. A More Settings link at its foot leads on to the full Settings page. Hiding the interface now hides the menu bar as well, and the eye button is gone from the bar.",
+        "id": "Tombol roda gigi kini membuka panel Pengaturan Cepat: menyembunyikan tampilan atau membisukan semua suara sekaligus. Tautan Pengaturan Lainnya di bagian bawahnya menuju halaman Pengaturan lengkap. Menyembunyikan tampilan kini ikut menyembunyikan bilah menu, dan tombol mata di bilah itu sudah dihapus.",
+        "fr": "Le bouton en forme de rouage ouvre désormais un petit panneau de réglages rapides : masquer l’interface, ou couper tous les sons d’un coup. Un lien « Plus de réglages » en bas mène à la page complète des réglages. Masquer l’interface masque désormais aussi la barre de menu, et le bouton en forme d’œil a disparu de la barre.",
+        "ja": "歯車のボタンは、UIを隠す、またはすべての音を一度に消すための小さなクイック設定パネルを開くようになった。下部の「その他の設定」から、設定ページ全体へ進める。UIを隠すとメニューバーも隠れるようになり、バーにあった目のボタンは廃止した。",
+        "shk": "The gear button now openeth a small panel of Quick Settings: to hide the interface, or to silence every sound at once. A link of More Settings at its foot leadeth unto the full Settings page. To hide the interface now hideth the menu bar also, and the eye button is gone from the bar."
+      },
+      {
+        "en": "The Escape key now hides and reveals the page, just as the eye button does.",
+        "id": "Tombol Escape kini menyembunyikan dan menampilkan kembali halaman, sama seperti tombol mata.",
+        "fr": "La touche Échap masque et révèle désormais la page, comme le bouton en forme d’œil.",
+        "ja": "Escキーでも、目のボタンと同じくページの表示・非表示を切り替えられるようになった。",
+        "shk": "The Escape key now doth hide and reveal the page, even as the eye button doth."
+      }
+    ]
+  },
+  {
+    "volume": 1,
+    "number": 24,
+    "date": "2026-11-24",
+    "headline": {
+      "en": "Achievements, Canon Events and Their Levels",
+      "id": "Pencapaian, Canon Event, dan Levelnya",
+      "fr": "Réussites, Canon Events et leurs niveaux",
+      "ja": "成果、宿命の出来事、そしてそのレベル",
+      "shk": "Achievements, Canon Events and Their Levels"
+    },
+    "items": [
+      {
+        "en": "On the Timeline, the chosen year now stands in the centre as a marker, and its achievements are arranged by month, each bearing its day.",
+        "id": "Di Timeline, tahun yang dipilih kini tampil di tengah sebagai penanda, dan pencapaiannya disusun per bulan, masing-masing dengan tanggalnya.",
+        "fr": "Sur la Chronologie, l’année choisie trône désormais au centre comme repère, et ses réussites sont classées par mois, chacune avec son jour.",
+        "ja": "年表では、選んだ年が目印として中央に大きく掲げられ、その年の成果は月ごとにまとめられ、それぞれに日付が付くようになった。",
+        "shk": "Upon the Timeline, the chosen year now standeth in the midst as a marker, and its achievements are ordered by month, each bearing its day."
+      },
+      {
+        "en": "The Timeline now tells two kinds of entries apart by a tag on the right of each card: Achievements, and Canon Events, the happenings that could not be avoided and had to be faced.",
+        "id": "Timeline kini membedakan dua jenis catatan lewat tag di sisi kanan tiap kartu: Achievement, dan Canon Event, yaitu kejadian yang tak bisa dihindari dan harus dihadapi.",
+        "fr": "La Chronologie distingue désormais deux sortes d’entrées par une étiquette à droite de chaque carte : les Achievements, et les Canon Events, ces événements inévitables qu’il a fallu affronter.",
+        "ja": "年表では、各カードの右側のタグで二種類の記録を区別するようになった。成果（Achievement）と、避けられず向き合うほかなかった出来事（Canon Event）である。",
+        "shk": "The Timeline now doth tell two kinds of entries apart by a tag upon the right of each card: Achievements, and Canon Events, those happenings that could not be shunned and must needs be faced."
+      },
+      {
+        "en": "Every achievement on the Timeline now carries a level, from Greater to Lesser, with a short note on what that level means beneath each card.",
+        "id": "Setiap pencapaian di Timeline kini memiliki level, dari Greater hingga Lesser, dengan keterangan singkat arti levelnya di bawah tiap kartu.",
+        "fr": "Chaque réussite de la Chronologie porte désormais un niveau, de Greater à Lesser, avec une courte note sur sa signification sous chaque carte.",
+        "ja": "年表の各成果にGreaterからLesserまでのレベルが付き、各カードの下にそのレベルの意味を示す短い注記が添えられた。",
+        "shk": "Every achievement upon the Timeline now beareth a level, from Greater unto Lesser, with a short note beneath each card of what that level doth signify."
+      },
+      {
+        "en": "Canon Events now carry levels of their own, from Origin through Encounter, Turning Point and Life Defining to Destiny, each with a short note beneath the card. The level name also appears as a tag on the right of every card.",
+        "id": "Canon Event kini memiliki level tersendiri, dari Asal Mula, Pertemuan, Titik Balik, dan Penentu Hidup hingga Takdir, masing-masing dengan keterangan singkat di bawah kartu. Nama level juga tampil sebagai tag di sisi kanan setiap kartu.",
+        "fr": "Les Canon Events portent désormais leurs propres niveaux, d’Origine à Destin en passant par Rencontre, Tournant et Déterminant, chacun avec une courte note sous la carte. Le nom du niveau figure aussi en étiquette à droite de chaque carte.",
+        "ja": "宿命の出来事（Canon Event）にも独自のレベルが付き、起源、出会い、転換点、人生を決定づけるものを経て宿命に至る。各カードの下に短い注記が添えられる。レベル名は、各カードの右側にタグとしても表示される。",
+        "shk": "Canon Events now bear levels of their own, from Origin through Encounter, Turning Point and Life Defining unto Destiny, each with a short note beneath the card. The name of the level is also shown as a tag upon the right of every card."
+      },
+      {
+        "en": "Clicking a card on the Timeline now opens a scroll where the story behind the Canon Event, Achievement or Plan can be read.",
+        "id": "Mengeklik kartu di Timeline kini membuka gulungan tempat cerita di balik Canon Event, Achievement, atau Planning dapat dibaca.",
+        "fr": "Un clic sur une carte de la Chronologie ouvre désormais un parchemin où se lit l’histoire derrière l’événement, la réussite ou le projet.",
+        "ja": "年表のカードをクリックすると巻物が開き、Canon Event・Achievement・Planningの背後にある物語を読めるようになった。",
+        "shk": "A click upon a card of the Timeline now openeth a scroll wherein the tale behind the Canon Event, Achievement or Plan may be read."
+      }
+    ]
+  },
+  {
+    "volume": 1,
+    "number": 25,
+    "date": "2026-11-24",
+    "headline": {
+      "en": "What Has Been Lived, What Is Yet to Come",
+      "id": "Yang Telah Dijalani, Yang Akan Datang",
+      "fr": "Ce qui a été vécu, ce qui reste à venir",
+      "ja": "生きてきたこと、これから訪れること",
+      "shk": "What Hath Been Lived, What Is Yet to Come"
+    },
+    "items": [
+      {
+        "en": "A countdown now crowns the Timeline, counting in years, months, weeks, days, hours, minutes and seconds the time remaining until 4 November 2067.",
+        "id": "Hitung mundur kini menghiasi bagian atas Timeline, menghitung sisa waktu hingga 4 November 2067 dalam tahun, bulan, minggu, hari, jam, menit, dan detik.",
+        "fr": "Un compte à rebours couronne désormais la Chronologie : il égrène, en années, mois, semaines, jours, heures, minutes et secondes, le temps restant jusqu’au 4 novembre 2067.",
+        "ja": "年表の上部にカウントダウンを設け、2067年11月4日までの残り時間を年・月・週・日・時間・分・秒で刻むようにした。",
+        "shk": "A countdown now crowneth the Timeline, reckoning in years, months, weeks, days, hours, minutes and seconds the time that remaineth until the 4th of November, 2067."
+      },
+      {
+        "en": "The Timeline now divides each year into what has been lived (Canon Events and Achievements) and what is yet to come (Planning), with a quiet divider marking the present between them.",
+        "id": "Timeline kini membagi setiap tahun menjadi yang telah dijalani (Canon Event dan Achievement) dan yang akan datang (Planning), dengan pembatas yang tenang sebagai penanda masa kini di antaranya.",
+        "fr": "La Chronologie répartit désormais chaque année entre ce qui a été vécu (Canon Events et Achievements) et ce qui reste à venir (Planning), un discret séparateur marquant le présent entre les deux.",
+        "ja": "年表は、各年を「これまで生きてきたこと」（Canon EventとAchievement）と「これから訪れること」（Planning）に分け、その間に現在を示す静かな区切りを置くようになった。",
+        "shk": "The Timeline now doth divide each year into what hath been lived (Canon Events and Achievements) and what is yet to come (Planning), with a quiet divider marking the present betwixt them."
+      },
+      {
+        "en": "A calendar now sits beneath the year on the Timeline, showing the months and days of that year in both the Gregorian and Hijri reckoning, with markers for Canon Events, Achievements and Plans. Choosing a marked day carries the Timeline there, and scrolling the Timeline moves the calendar along.",
+        "id": "Kalender kini hadir tepat di bawah tahun pada Timeline, menampilkan bulan dan tanggal tahun itu dalam penanggalan Masehi dan Hijriah, lengkap dengan penanda Canon Event, Achievement, dan Planning. Memilih tanggal yang bertanda membawa Timeline ke sana, dan menggulir Timeline menggerakkan kalender.",
+        "fr": "Un calendrier se place désormais sous l’année dans la Chronologie : il présente les mois et les jours de cette année en dates grégoriennes et hégiriennes, avec des repères pour les Canon Events, les Achievements et les Plans. Choisir un jour marqué y conduit la Chronologie, et faire défiler la Chronologie entraîne le calendrier.",
+        "ja": "年表の年の真下にカレンダーを設け、その年の月と日をグレゴリオ暦とヒジュラ暦の両方で示し、Canon Event・Achievement・Planningの印を付けた。印のある日を選ぶと年表がそこへ移り、年表をスクロールするとカレンダーも追従する。",
+        "shk": "A calendar now sitteth beneath the year upon the Timeline, shewing the months and days of that year in both the Gregorian and the Hijri reckoning, with marks for Canon Events, Achievements and Plans. To choose a marked day doth carry the Timeline thither, and to scroll the Timeline doth move the calendar along."
+      },
+      {
+        "en": "Beneath the Timeline’s legend sit two small folding lists: Planning, showing what lies ahead within a year, a month and a week, and Event, showing what has passed within the same spans. Each date is given in both the Gregorian and Hijri reckoning.",
+        "id": "Di bawah legenda Timeline kini ada dua daftar lipat kecil: Planning, yang menampilkan apa yang menanti dalam setahun, sebulan, dan seminggu ke depan, serta Event, yang menampilkan apa yang telah terlewati dalam rentang yang sama. Setiap tanggal tercantum dalam penanggalan Masehi dan Hijriah.",
+        "fr": "Sous la légende de la Chronologie se trouvent deux petites listes repliables : Planning, ce qui se profile dans l’année, le mois et la semaine à venir, et Event, ce qui s’est écoulé dans les mêmes intervalles. Chaque date figure en calendrier grégorien et hégirien.",
+        "ja": "年表の凡例の下に、折りたたみ式の小さな一覧を二つ置いた。Planningは1年・1か月・1週間以内にこれから控えること、Eventは同じ期間内に過ぎ去ったことを示す。各日付はグレゴリオ暦とヒジュラ暦の両方で記す。",
+        "shk": "Beneath the legend of the Timeline sit two small folding lists: Planning, shewing what lieth ahead within a year, a month and a week, and Event, shewing what hath passed within the same spans. Each date is given in both the Gregorian and the Hijri reckoning."
+      }
+    ]
   }
 ]

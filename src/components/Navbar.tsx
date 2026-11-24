@@ -20,7 +20,6 @@ const LINKS: { to: string; label: DictKey; end?: boolean }[] = [
   { to: "/", label: "nav.home", end: true },
   { to: "/portfolio", label: "nav.portfolio" },
   { to: "/certificates", label: "nav.certificates" },
-  { to: "/gamma", label: "nav.gamma" },
   { to: "/contact", label: "nav.contact" },
 ];
 
@@ -42,7 +41,7 @@ function NavLinks({ className }: { className: string }) {
 // Mobile : baris 1 logo + bahasa, baris 2 menu — tanpa hamburger, semua langsung terlihat.
 export function Navbar({ masthead }: { masthead: string }) {
   return (
-    <header data-snapshot-skip className="sticky top-0 z-40 bg-moss text-white border-b-4 border-double border-brass">
+    <header data-navbar data-snapshot-skip className="sticky top-0 z-40 bg-moss text-white border-b-4 border-double border-brass">
       {/* Tombol musik menempel di pojok kiri navbar (bukan ikut kontainer menu).
           Layar < 80rem: kontainer diberi padding kiri ekstra supaya logo tidak tertimpa. */}
       <div className="absolute left-3 sm:left-4 top-0 h-14 flex items-center z-10">

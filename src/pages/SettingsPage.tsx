@@ -239,7 +239,7 @@ function Toggle({ label, note, on, onChange }: { label: string; note?: string; o
 function Panel({ title, summary, children }: { title: DictKey; summary: DictKey; children: ReactNode }) {
   return (
     <section>
-      <h2 className="font-display font-black text-[clamp(1.75rem,5vw,2.5rem)] leading-tight">
+      <h2 className="type-panel font-display">
         <T k={title} />
       </h2>
       <div className="rule-thick mt-3" />
@@ -925,7 +925,7 @@ export default function SettingsPage() {
         <p className="kicker">
           <T k="settings.kicker" />
         </p>
-        <h1 className="font-display font-black text-[clamp(2.25rem,10vw,3.75rem)] mt-2">
+        <h1 className="type-page-title font-display mt-2">
           <T k="settings.title" />
         </h1>
         <p className="italic text-olive mt-3">

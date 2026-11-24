@@ -274,7 +274,7 @@ export default function CalendarPage() {
         <p className="kicker">
           <T k="calendar.kicker" />
         </p>
-        <h1 className="font-display font-black text-[clamp(2.25rem,10vw,3.75rem)] mt-2">
+        <h1 className="type-page-title font-display mt-2">
           <T k="calendar.title" />
         </h1>
         <p className="italic text-olive mt-3">
@@ -322,7 +322,7 @@ export default function CalendarPage() {
             ›
           </button>
           <h2
-            className={`ml-2 font-display font-bold leading-tight ${sys.arabic ? "font-arabic text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}`}
+            className={`type-calendar ml-2 font-display ${sys.arabic ? "font-arabic text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}`}
             aria-live="polite"
             dir={sys.arabic ? "rtl" : undefined}
             lang={sys.arabic ? "ar" : undefined}

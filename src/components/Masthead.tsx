@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Link } from "react-router";
 import { L, T } from "@/components/i18n/LangProvider";
 import { LiveClock } from "@/components/LiveClock";
@@ -9,6 +10,9 @@ import { issueLabel, latestIssue } from "@/lib/changelog";
 import { toRoman } from "@/lib/format";
 import { useServerNow, wibYear } from "@/lib/server-time";
 import { DICT, type Localized } from "@/lib/i18n";
+
+// Tombol Publish hanya di mode admin (dev): lazy + dijaga import.meta.env.DEV → terbuang dari bundle online.
+const PublishEar = import.meta.env.DEV ? lazy(() => import("@/components/admin/PublishEar")) : null;
 
 type Props = {
   title: string;
@@ -27,7 +31,7 @@ export function Masthead({ title, motto, location }: Props) {
   const ear = "inline-flex items-center gap-1.5 uppercase tracking-[0.2em] underline-offset-4 decoration-brass hover:underline hover:text-brass";
   return (
     <div className="text-center mb-8">
-      {/* Baris kecil di atas kepala koran: sembunyikan kertas kecil (layar lebar saja) · cetak · Quiller Realm (dev saja).
+      {/* Baris kecil di atas kepala koran: sembunyikan kertas kecil (layar lebar saja) · cetak · Publish (dev saja; halaman Administrator sudah dihapus).
           Tidak ikut difoto (data-snapshot-skip) maupun dicetak. */}
       <div data-snapshot-skip className="print:hidden flex items-center justify-between gap-4 pb-1.5 text-[0.6rem] sm:text-[0.65rem] text-umber">
         <span>
@@ -50,12 +54,11 @@ export function Masthead({ title, motto, location }: Props) {
           {isAdmin && (
             <>
               <span aria-hidden>·</span>
-              <Link to="/admin" className={ear}>
-                <svg aria-hidden viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-                  <path d="M20 4C13 5 8 10 6 18l-2 2M6 18c4-1 7-3 9-6M12 8c2 0 4 1 5 2" />
-                </svg>
-                <T k="nav.quiller" />
-              </Link>
+              {PublishEar && (
+                <Suspense fallback={null}>
+                  <PublishEar className={ear} />
+                </Suspense>
+              )}
             </>
           )}
         </span>
@@ -85,7 +88,7 @@ export function Masthead({ title, motto, location }: Props) {
         </Link>
       </div>
       <div className="rule-double" />
-      <h1 className="font-masthead text-[clamp(2.4rem,12vw,6rem)] leading-none pt-4 sm:pt-6 pb-1 break-words">
+      <h1 className="type-masthead font-masthead pt-4 sm:pt-6 pb-1 break-words">
         {title}
       </h1>
       {/* "— Hall of Fame —" → sorotan pencapaian */}

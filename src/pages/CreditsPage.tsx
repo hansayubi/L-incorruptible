@@ -17,7 +17,7 @@ export default function CreditsPage() {
         <p className="kicker">
           <T k="credits.kicker" />
         </p>
-        <h1 className="font-display font-black text-[clamp(2.25rem,10vw,3.75rem)] mt-2">
+        <h1 className="type-page-title font-display mt-2">
           <T k="credits.title" />
         </h1>
         <p className="italic text-olive mt-3 max-w-2xl mx-auto leading-relaxed">
@@ -48,7 +48,7 @@ export default function CreditsPage() {
       <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
         {credits.sections.map((sec, i) => (
           <section key={i}>
-            <h2 className="font-display font-black text-2xl leading-tight">
+            <h2 className="type-heading-lg-black font-display">
               <L v={sec.heading} />
             </h2>
             <div className="rule-thick mt-2 mb-3" />

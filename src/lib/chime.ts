@@ -4,6 +4,7 @@
 // Gaya, nada, tempo, gema & volume bel/detik mengikuti pengaturan pengunjung (src/lib/sound-settings.ts, halaman /settings).
 // Browser hanya mengizinkan suara setelah pengunjung berinteraksi (klik/ketik) → AudioContext dibuat
 // & di-resume pada interaksi pertama (unlockAudio). Tanpa interaksi, bunyi dilewati diam-diam.
+import { isMuteAll, muteAll } from "./mute-store";
 import { getSoundSettings, type BellStyle, type TickStyle } from "./sound-settings";
 
 let ctx: AudioContext | null = null;
@@ -16,6 +17,22 @@ function getCtx(): AudioContext | null {
     ctx = new AC();
   }
   return ctx;
+}
+
+// MASTER OUT: semua suara Web Audio berujung di sini (bukan langsung ke c.destination) supaya "Mute every sound" cukup mematikan satu gain.
+let master: GainNode | null = null;
+export function masterOut(c: AudioContext): AudioNode {
+  if (!master || master.context !== c) {
+    master = c.createGain();
+    master.gain.value = isMuteAll() ? 0 : 1;
+    master.connect(c.destination);
+  }
+  return master;
+}
+if (typeof window !== "undefined") {
+  muteAll.subscribe(() => {
+    if (master) master.gain.setTargetAtTime(isMuteAll() ? 0 : 1, master.context.currentTime, 0.02);
+  });
 }
 
 let limiter: DynamicsCompressorNode | null = null;
@@ -32,7 +49,7 @@ function bus(c: AudioContext): AudioNode {
     limiter.ratio.value = 20;
     limiter.attack.value = 0.002;
     limiter.release.value = 0.12;
-    limiter.connect(c.destination);
+    limiter.connect(masterOut(c));
   }
   return limiter;
 }
@@ -304,7 +321,7 @@ export function ding(kind: "break" | "focus" = "focus") {
   if (!c || c.state !== "running") return;
   const out = c.createGain();
   out.gain.value = 0.22;
-  out.connect(c.destination);
+  out.connect(masterOut(c));
   const t = c.currentTime + 0.05;
   const notes = kind === "break" ? [987.77, 783.99, 659.25] : [659.25, 987.77];
   notes.forEach((f, i) => struck(c, out, BELL, f, t + i * 0.5, 2.6, 0.6));
