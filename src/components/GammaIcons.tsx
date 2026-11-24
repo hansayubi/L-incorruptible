@@ -74,12 +74,59 @@ function IntertwinedFates() {
   );
 }
 
+function Incubator() {
+  // kubah kaca di atas alas, di dalamnya telur yang retak, gelombang hangat di bawahnya
+  return (
+    <g {...common}>
+      <path d="M44 132 V70 C44 40 62 28 80 28 C98 28 116 40 116 70 V132" />
+      <path d="M72 28 V20 H88 V28" />
+      <path d="M36 132 H124 M30 140 H130" />
+      <ellipse cx="80" cy="98" rx="20" ry="26" />
+      <path d="M62 92 l8 -8 l8 10 l8 -10 l8 8" />
+      <path d="M58 150 q6 -6 12 0 t12 0 t12 0" strokeOpacity={0.6} />
+    </g>
+  );
+}
+
+function LedgerBook() {
+  // buku besar terbuka: halaman bergaris di kiri, kolom angka dan sekeping koin di kanan
+  return (
+    <g {...common}>
+      <path d="M80 44 C64 34 40 34 24 40 V124 C40 118 64 118 80 128 C96 118 120 118 136 124 V40 C120 34 96 34 80 44 Z" />
+      <path d="M80 44 V128" />
+      <path d="M36 62 H68 M36 76 H68 M36 90 H68 M36 104 H58" />
+      <path d="M92 62 H124 M92 76 H124 M92 90 H112" />
+      <circle cx="114" cy="106" r="9" />
+      <path d="M114 101 V111" />
+    </g>
+  );
+}
+
+function RevenueFlow() {
+  // tiga aliran bergelombang menuju satu arah, dengan koin terbawa arus
+  return (
+    <g {...common}>
+      <path d="M16 56 C40 40 56 72 80 56 S120 40 144 56" />
+      <path d="M16 86 C40 70 56 102 80 86 S120 70 144 86" />
+      <path d="M16 116 C40 100 56 132 80 116 S120 100 144 116" />
+      <path d="M134 46 l10 10 l-10 10 M134 76 l10 10 l-10 10 M134 106 l10 10 l-10 10" />
+      <circle cx="48" cy="60" r="5" />
+      <circle cx="102" cy="90" r="5" />
+      <circle cx="64" cy="120" r="5" />
+      <circle cx="120" cy="52" r="5" />
+    </g>
+  );
+}
+
 const ICONS: Record<string, () => React.JSX.Element> = {
   "mind-palace": MindPalace,
   forge: Forge,
   "momentary-record": MomentaryRecord,
   sanctuary: Sanctuary,
   "intertwined-fates": IntertwinedFates,
+  incubator: Incubator,
+  "ledger-book": LedgerBook,
+  "revenue-flow": RevenueFlow,
 };
 
 export function GammaIcon({ name, className = "" }: { name: string; className?: string }) {

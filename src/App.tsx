@@ -37,6 +37,8 @@ const GammaItemPage = import.meta.env.DEV ? lazy(() => import("@/pages/GammaItem
 const MindPalacePage = import.meta.env.DEV ? lazy(() => import("@/pages/MindPalacePage")) : null;
 // Transisi masuk Mind Palace (hologram otak): dipasang di luar rute supaya bertahan saat halaman berganti. Dev saja.
 const MindTransitionLayer = import.meta.env.DEV ? lazy(() => import("@/components/MindTransitionLayer")) : null;
+// Transisi The Vanishing Hourglass → /timeline (jam pasir 3D yang lenyap jadi partikel). Dev saja.
+const HourglassTransitionLayer = import.meta.env.DEV ? lazy(() => import("@/components/HourglassTransitionLayer")) : null;
 
 export function App() {
   const profile = getProfile();
@@ -53,6 +55,11 @@ export function App() {
       {MindTransitionLayer && (
         <Suspense fallback={null}>
           <MindTransitionLayer />
+        </Suspense>
+      )}
+      {HourglassTransitionLayer && (
+        <Suspense fallback={null}>
+          <HourglassTransitionLayer />
         </Suspense>
       )}
     </>
