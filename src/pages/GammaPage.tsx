@@ -4,7 +4,7 @@ import { GammaIcon } from "@/components/GammaIcons";
 import { L, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { useMusic } from "@/components/music/music-context";
-import { gammaBlocks, gammaHeading, type GammaItem } from "@/lib/gamma";
+import { useGamma, type GammaItem } from "@/lib/gamma";
 import { pick } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
 
@@ -34,6 +34,7 @@ function ItemCard({ item, alt }: { item: GammaItem; alt: string }) {
 
 export default function GammaPage() {
   usePageTitle("Gamma");
+  const data = useGamma();
   const { lang } = useLang();
   const music = useMusic();
   // nilai terbaru untuk efek sekali-jalan di bawah (tanpa memicu ulang efek)
@@ -70,9 +71,9 @@ export default function GammaPage() {
       </header>
 
       {/* Things I Deeply Care About */}
-      <h2 className="type-section font-display text-center"><L v={gammaHeading()} /></h2>
+      <h2 className="type-section font-display text-center">{data && <L v={data.heading} />}</h2>
 
-      {gammaBlocks().map((b) => (
+      {(data?.blocks ?? []).map((b) => (
         <section key={b.fn} className="mt-12">
           <div className="text-center">
             <p className="kicker tracking-[0.3em]">

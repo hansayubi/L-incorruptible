@@ -2,19 +2,20 @@ import { Link, useParams } from "react-router";
 import { GammaIcon } from "@/components/GammaIcons";
 import { L, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
-import { getGammaItem } from "@/lib/gamma";
+import { findGammaItem, useGamma } from "@/lib/gamma";
 import { pick } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
 import NotFoundPage from "@/pages/NotFoundPage";
 
-// Halaman satu item Gamma (/gamma/<slug>): The Mind Palace, The Forge, The Momentary Record, The Sanctuary, The Intertwined Fates.
-// SEMENTARA kosong: kicker fungsi (mis. "Te · Profit"), nama, keterangan, ilustrasi SVG, keterangan "sedang disiapkan".
-// Isinya ditulis pemilik nanti — JANGAN dikarang. Data: content/gamma.json.
+// Halaman satu item Gamma (/gamma/<slug>) — PRIVAT, hanya mode admin (dev). Data: private/gamma.json (lewat API dev).
+// SEMENTARA kosong: kicker fungsi, nama, keterangan, ilustrasi SVG, keterangan "sedang disiapkan". JANGAN dikarang.
 export default function GammaItemPage() {
   const { slug = "" } = useParams();
-  const found = getGammaItem(slug);
+  const data = useGamma();
+  const found = data ? findGammaItem(data, slug) : undefined;
   const { lang } = useLang();
   usePageTitle(found ? pick(found.item.name, "en") : undefined);
+  if (!data) return null;
   if (!found) return <NotFoundPage />;
   const { item, block } = found;
   return (

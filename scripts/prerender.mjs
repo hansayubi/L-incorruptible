@@ -13,7 +13,6 @@ const ssrDir = path.join(root, "dist-ssr");
 const ROUTES = [
   { url: "/", file: "index.html" },
   { url: "/timeline", file: "timeline/index.html" },
-  { url: "/gamma", file: "gamma/index.html" },
   { url: "/contact", file: "contact/index.html" },
   { url: "/changelog", file: "changelog/index.html" },
   { url: "/calendar", file: "calendar/index.html" },
@@ -24,11 +23,6 @@ const ROUTES = [
   { url: "/alayyubi", file: "alayyubi/index.html" },
   { url: "/certificates", file: "certificates/index.html" },
   { url: "/hall-of-fame", file: "hall-of-fame/index.html" },
-  // halaman item Gamma (/gamma/<slug>): item tanpa `to` di content/gamma.json
-  ...JSON.parse(await readFile(path.join(root, "content/gamma.json"), "utf-8"))
-    .blocks.flatMap((b) => b.items)
-    .filter((i) => !i.to)
-    .map((i) => ({ url: `/gamma/${i.slug}`, file: `gamma/${i.slug}/index.html` })),
   // halaman hobi: satu per entri di content/hobbies.json
   ...JSON.parse(await readFile(path.join(root, "content/hobbies.json"), "utf-8")).map((h) => ({
     url: `/hobbies/${h.slug}`,

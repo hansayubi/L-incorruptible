@@ -1174,33 +1174,5 @@
         "shk": "Beneath the legend of the Timeline sit two small folding lists: Planning, shewing what lieth ahead within a year, a month and a week, and Event, shewing what hath passed within the same spans. Each date is given in both the Gregorian and the Hijri reckoning."
       }
     ]
-  },
-  {
-    "volume": 1,
-    "number": 26,
-    "date": "2026-11-24",
-    "headline": {
-      "en": "Things I Deeply Care About",
-      "id": "Hal-Hal yang Sungguh Saya Pedulikan",
-      "fr": "Ce qui me tient profondément à cœur",
-      "ja": "心から大切にしているもの",
-      "shk": "The Things I Hold Most Dear"
-    },
-    "items": [
-      {
-        "en": "The Gamma page now sets out the things held most dear, in four parts after the Gamma values: Te (Profit), Ni (Time), Se (Force) and Fi (Relation). Each part carries its own cards: The Mind Palace, The Forge, The Vanishing Hourglass, The Momentary Record, The Sanctuary and The Intertwined Fates.",
-        "id": "Halaman Gamma kini memuat hal-hal yang paling dipedulikan, terbagi dalam empat bagian menurut nilai Gamma: Te (Keuntungan), Ni (Waktu), Se (Kekuatan), dan Fi (Hubungan). Setiap bagian memiliki kartunya sendiri: Istana Pikiran, Bengkel Tempa, Jam Pasir yang Menghilang, Catatan Sesaat, Tempat Suci, dan Takdir yang Berjalin.",
-        "fr": "La page Gamma présente désormais ce qui tient le plus à cœur, en quatre parties selon les valeurs Gamma : Te (Profit), Ni (Temps), Se (Force) et Fi (Relation). Chaque partie a ses cartes : le Palais de la Mémoire, la Forge, le Sablier qui s’efface, le Registre des instants, le Sanctuaire et les Destins entrelacés.",
-        "ja": "Gammaのページに、最も大切にしているものを、Gammaの価値に沿ってTe（利益）・Ni（時間）・Se（力）・Fi（関係）の四部に分けて掲げた。各部には記憶の宮殿、鍛冶場、消えゆく砂時計、刹那の記録、聖域、絡み合う運命のカードがある。",
-        "shk": "The Gamma page now setteth forth the things held most dear, in four parts after the Gamma values: Te (Profit), Ni (Time), Se (Force) and Fi (Relation). Each part beareth its own cards: The Palace of the Mind, The Forge, The Vanishing Hourglass, The Record of Moments, The Sanctuary and The Intertwined Fates."
-      },
-      {
-        "en": "Each card opens a page of its own, which is still being prepared; The Vanishing Hourglass leads on to the Timeline.",
-        "id": "Setiap kartu membuka halamannya sendiri, yang masih disiapkan; Jam Pasir yang Menghilang menuju Timeline.",
-        "fr": "Chaque carte ouvre sa propre page, encore en préparation ; le Sablier qui s’efface mène à la Chronologie.",
-        "ja": "各カードはそれぞれのページを開く（いずれも準備中）。消えゆく砂時計は年表へと通じる。",
-        "shk": "Each card openeth a page of its own, yet in preparation; The Vanishing Hourglass leadeth on unto the Timeline."
-      }
-    ]
   }
 ]

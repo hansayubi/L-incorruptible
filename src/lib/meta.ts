@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { getBook, getSurah, getArticle, getHobby, getLearningPage, getPortfolio, getProfile } from "./content";
-import { getGammaItem } from "./gamma";
 import { DEFAULT_LANG, pick } from "./i18n";
 
 // Nama website di tab browser: "Alias · Masthead" (mis. "Hans Ayyubi · L'Incorruptible").
@@ -22,7 +21,6 @@ export function siteDescription(): string {
 const TITLES: Record<string, string | undefined> = {
   "/": undefined,
   "/timeline": "The Vanishing Hourglass",
-  "/gamma": "Gamma",
   "/contact": "Contact",
   "/changelog": "Edition Notes",
   "/calendar": "Calendar",
@@ -37,8 +35,6 @@ const TITLES: Record<string, string | undefined> = {
 };
 
 export function titleForPath(pathname: string): string {
-  const gItem = pathname.startsWith("/gamma/") ? getGammaItem(pathname.slice("/gamma/".length)) : undefined;
-  if (gItem) return pageTitle(pick(gItem.item.name, DEFAULT_LANG));
   const book = pathname.startsWith("/books/") ? getBook(pathname.slice("/books/".length)) : undefined;
   if (book) return pageTitle(pick(book.entry.title, DEFAULT_LANG));
   const surah = pathname.startsWith("/quran/") ? getSurah(pathname.slice("/quran/".length)) : undefined;

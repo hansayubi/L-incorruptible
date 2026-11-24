@@ -22,8 +22,6 @@ import CalendarPage from "@/pages/CalendarPage";
 import ChangelogPage from "@/pages/ChangelogPage";
 import ContactPage from "@/pages/ContactPage";
 import CreditsPage from "@/pages/CreditsPage";
-import GammaPage from "@/pages/GammaPage";
-import GammaItemPage from "@/pages/GammaItemPage";
 import TimelinePage from "@/pages/TimelinePage";
 import HabitsPage from "@/pages/HabitsPage";
 import HobbyPage, { CertificatesPage, HallOfFamePage, FamilyPage, GroupPage, LearningPage, PortfolioPage } from "@/pages/HobbyPage";
@@ -32,6 +30,9 @@ import NotFoundPage from "@/pages/NotFoundPage";
 import SettingsPage from "@/pages/SettingsPage";
 
 const FinancePage = import.meta.env.DEV ? lazy(() => import("@/pages/FinancePage")) : null;
+// Gamma = privat (dev saja): di website online route-nya tidak ada.
+const GammaPage = import.meta.env.DEV ? lazy(() => import("@/pages/GammaPage")) : null;
+const GammaItemPage = import.meta.env.DEV ? lazy(() => import("@/pages/GammaItemPage")) : null;
 
 export function App() {
   const profile = getProfile();
@@ -56,8 +57,8 @@ export function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/timeline" element={<TimelinePage />} />
-              <Route path="/gamma" element={<GammaPage />} />
-              <Route path="/gamma/:slug" element={<GammaItemPage />} />
+              {GammaPage && <Route path="/gamma" element={<GammaPage />} />}
+              {GammaItemPage && <Route path="/gamma/:slug" element={<GammaItemPage />} />}
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/changelog" element={<ChangelogPage />} />
               <Route path="/calendar" element={<CalendarPage />} />

@@ -69,3 +69,8 @@ export function getFinance(): unknown {
 export function writeFinance(data: unknown) {
   writePrivate("finance.json", data);
 }
+
+// Halaman Gamma (/gamma, mode admin): private/gamma.json = draf nilai-nilai pemilik. Tidak pernah ke git/online.
+export function getGamma(): unknown {
+  return readPrivate<unknown>("gamma.json", { heading: { en: "" }, blocks: [] });
+}

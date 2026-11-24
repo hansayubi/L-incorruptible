@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router";
 import { setBare } from "@/lib/bare-store";
+import { isAdmin } from "@/lib/admin";
 
 // Lama tiap fase transisi (ms). Teks muncul bertahap selama IN + HOLD, lalu halaman berganti di balik layar dan layar memudar (OUT).
 const IN = 450;
@@ -71,6 +72,9 @@ export function GammaHand({ tip, children }: { tip: number; children: ReactNode 
       window.setTimeout(() => setPhase(null), IN + HOLD + OUT),
     ];
   };
+
+  // Online: jarum tetap tampil sebagai bagian jam, tetapi tidak bisa diklik (halaman Gamma privat, hanya dev).
+  if (!isAdmin) return <>{children}</>;
 
   return (
     <>

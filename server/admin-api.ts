@@ -8,7 +8,7 @@ import { LANGS, type Lang, type Localized } from "../src/lib/i18n.ts";
 import type { ActionResult, JournalEntry, TimelineYear } from "../src/lib/types.ts";
 import { assertAdmin, enableAdmin } from "./guard.ts";
 import { authUrl, calendarFeed, calendarStatus, handleCallback } from "./google-calendar.ts";
-import { getFinance, getHabits, getJournal, writeFinance, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
+import { getFinance, getGamma, getHabits, getJournal, writeFinance, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
 import { addEntry, addTimelineEntry, deleteTimelineEntry, updateTimelineEntry, readReadingNotes, writeReadingNotes, writeTimeline } from "./public-content.ts";
 
 // API admin. Hanya terpasang di `vite dev` (apply: "serve"):
@@ -369,6 +369,7 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   if (p === "/timeline" && m === "PUT") return [200, saveTimeline(await readJson(req))];
   const reading = p.match(/^\/reading\/([a-z0-9-]{1,80})$/);
   if (reading && m === "PUT") return [200, saveReading(reading[1], await readJson(req))];
+  if (p === "/gamma" && m === "GET") return [200, getGamma()];
   if (p === "/finance" && m === "GET") return [200, getFinance()];
   if (p === "/finance" && m === "PUT") return [200, saveFinance(await readJson(req))];
   if (p === "/habits" && m === "GET") return [200, getHabits()];

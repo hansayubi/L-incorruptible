@@ -33,6 +33,7 @@ export const adminApi = {
     action<ActionResult>(`/reading/${encodeURIComponent(slug)}`, "PUT", data),
   addEntry: (input: { hobby: string; section: string; title: string; author: string; year?: number; source?: string; sourceLang: string; text: Record<string, string> }) =>
     action<ActionResult & { slug?: string }>("/entry", "POST", input),
+  getGamma: () => call<import("./gamma").GammaData>("/gamma"),
   getFinance: () => call<{ transactions?: unknown[]; balances?: unknown[]; budget?: unknown[] }>("/finance"),
   saveFinance: (data: unknown) => action<ActionResult>("/finance", "PUT", data),
   getHabits: () => call<{ prayer?: unknown; restraint?: unknown }>("/habits"),
