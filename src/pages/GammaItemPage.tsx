@@ -13,6 +13,19 @@ import NotFoundPage from "@/pages/NotFoundPage";
 // Item biasa: kicker fungsi, nama, keterangan (bila ada), ilustrasi SVG, "sedang disiapkan". Item PERANTARA (punya `children`):
 // kartu-kartu anak menggantikan keterangan "sedang disiapkan". Halaman anak: kicker memuat nama induk, tombol kembali ke induk.
 // JANGAN dikarang isinya.
+// Ikon kecil untuk tombol tautan (garis, warna mengikuti teks; gaya sama dengan ikon Mind Palace).
+const LINK_ICONS: Record<string, React.ReactNode> = {
+  "/quran": (
+    <path d="M4 5.5C6.5 4 9.5 4 12 5.5C14.5 4 17.5 4 20 5.5V18.5C17.5 17 14.5 17 12 18.5C9.5 17 6.5 17 4 18.5ZM12 5.5V18.5" />
+  ),
+  "/habits": (
+    <>
+      <rect x="4" y="5" width="16" height="15" rx="2" />
+      <path d="M4 10h16M8.5 3v4M15.5 3v4M9 15.2l2 2 4-4" />
+    </>
+  ),
+};
+
 export default function GammaItemPage() {
   const { slug = "" } = useParams();
   const data = useGamma();
@@ -43,7 +56,12 @@ export default function GammaItemPage() {
         <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3">
           {item.links.map((l) => (
             <li key={l.to}>
-              <Link to={l.to} onClick={l.to === "/quran" ? greetOnce : undefined} className="text-btn" lang={lang}>
+              <Link to={l.to} onClick={l.to === "/quran" ? greetOnce : undefined} className="text-btn inline-flex items-center gap-2" lang={lang}>
+                {LINK_ICONS[l.to] && (
+                  <svg viewBox="0 0 24 24" aria-hidden className="h-[1.1rem] w-[1.1rem] shrink-0" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                    {LINK_ICONS[l.to]}
+                  </svg>
+                )}
                 <L v={l.label} /> ›
               </Link>
             </li>
