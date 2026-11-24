@@ -1,0 +1,136 @@
+{
+  "heading": {
+    "en": "Things I Deeply Care About",
+    "id": "Hal-Hal yang Sungguh Saya Pedulikan",
+    "fr": "Ce qui me tient profondément à cœur",
+    "ja": "心から大切にしているもの",
+    "shk": "The Things I Hold Most Dear"
+  },
+  "blocks": [
+    {
+      "fn": "Te",
+      "meaning": { "en": "Profit", "id": "Keuntungan", "fr": "Profit", "ja": "利益", "shk": "Profit" },
+      "title": {
+        "en": "Things I Do in Everyday Life",
+        "id": "Hal-Hal yang Saya Lakukan Sehari-hari",
+        "fr": "Ce que je fais au quotidien",
+        "ja": "日々の暮らしで行うこと",
+        "shk": "Things I Do in Daily Life"
+      },
+      "items": [
+        {
+          "slug": "mind-palace",
+          "icon": "mind-palace",
+          "name": { "en": "The Mind Palace", "id": "Istana Pikiran", "fr": "Le Palais de la Mémoire", "ja": "記憶の宮殿", "shk": "The Palace of the Mind" },
+          "desc": {
+            "en": "An archive of everything I have learned, discovered, and understood.",
+            "id": "Arsip segala hal yang telah saya pelajari, temukan, dan pahami.",
+            "fr": "Une archive de tout ce que j’ai appris, découvert et compris.",
+            "ja": "学び、見つけ、理解したすべてを収める書庫である。",
+            "shk": "An archive of all that I have learned, discovered, and understood."
+          }
+        },
+        {
+          "slug": "forge",
+          "icon": "forge",
+          "name": { "en": "The Forge", "id": "Bengkel Tempa", "fr": "La Forge", "ja": "鍛冶場", "shk": "The Forge" },
+          "desc": {
+            "en": "A collection of projects I intend to build.",
+            "id": "Kumpulan proyek yang hendak saya bangun.",
+            "fr": "Un recueil des projets que je compte bâtir.",
+            "ja": "これから作り上げたいプロジェクトの集まりである。",
+            "shk": "A gathering of the works I intend to build."
+          }
+        }
+      ]
+    },
+    {
+      "fn": "Ni",
+      "meaning": { "en": "Time", "id": "Waktu", "fr": "Temps", "ja": "時間", "shk": "Time" },
+      "title": {
+        "en": "Things That Show Me Where to Go",
+        "id": "Hal-Hal yang Menunjukkan Arah Saya",
+        "fr": "Ce qui me montre où aller",
+        "ja": "進むべき道を示すもの",
+        "shk": "Things That Show Me Whither to Go"
+      },
+      "items": [
+        {
+          "slug": "vanishing-hourglass",
+          "to": "/timeline",
+          "image": "/img/illustrated-button/vanishing-hourglass.png",
+          "name": { "en": "The Vanishing Hourglass", "id": "Jam Pasir yang Menghilang", "fr": "Le Sablier qui s’efface", "ja": "消えゆく砂時計", "shk": "The Vanishing Hourglass" },
+          "desc": {
+            "en": "A glimpse into the time that may remain, and a quiet reminder to live well.",
+            "id": "Sekilas tentang waktu yang mungkin tersisa, dan pengingat yang lembut untuk hidup dengan baik.",
+            "fr": "Un aperçu du temps qui peut rester, et un doux rappel de bien vivre.",
+            "ja": "残されているかもしれない時間をのぞき見る、そして、よく生きるための静かな備忘である。",
+            "shk": "A glimpse of the time that may remain, and a quiet reminder to live well."
+          }
+        }
+      ]
+    },
+    {
+      "fn": "Se",
+      "meaning": { "en": "Force", "id": "Kekuatan", "fr": "Force", "ja": "力", "shk": "Force" },
+      "title": {
+        "en": "Things I Need to Develop",
+        "id": "Hal-Hal yang Perlu Saya Kembangkan",
+        "fr": "Ce que je dois développer",
+        "ja": "伸ばす必要があるもの",
+        "shk": "Things I Must Needs Develop"
+      },
+      "items": [
+        {
+          "slug": "momentary-record",
+          "icon": "momentary-record",
+          "name": { "en": "The Momentary Record", "id": "Catatan Sesaat", "fr": "Le Registre des instants", "ja": "刹那の記録", "shk": "The Record of Moments" },
+          "desc": {
+            "en": "A record of the moments I have lived firsthand.",
+            "id": "Catatan tentang momen-momen yang saya jalani secara langsung.",
+            "fr": "Le registre des instants que j’ai vécus en personne.",
+            "ja": "自ら直接生きた瞬間の記録である。",
+            "shk": "A record of the moments I have lived with mine own eyes."
+          }
+        }
+      ]
+    },
+    {
+      "fn": "Fi",
+      "meaning": { "en": "Relation", "id": "Hubungan", "fr": "Relation", "ja": "関係", "shk": "Relation" },
+      "title": {
+        "en": "Things I Long for Most",
+        "id": "Hal-Hal yang Paling Saya Dambakan",
+        "fr": "Ce à quoi j’aspire le plus",
+        "ja": "何よりも切望するもの",
+        "shk": "Things I Long for Most"
+      },
+      "items": [
+        {
+          "slug": "sanctuary",
+          "icon": "sanctuary",
+          "name": { "en": "The Sanctuary", "id": "Tempat Suci", "fr": "Le Sanctuaire", "ja": "聖域", "shk": "The Sanctuary" },
+          "desc": {
+            "en": "A record of the personal values I hold deeply.",
+            "id": "Catatan tentang nilai-nilai pribadi yang saya pegang teguh.",
+            "fr": "Le registre des valeurs personnelles qui me tiennent profondément à cœur.",
+            "ja": "深く抱く個人的な価値観の記録である。",
+            "shk": "A record of the private values I hold most deep."
+          }
+        },
+        {
+          "slug": "intertwined-fates",
+          "icon": "intertwined-fates",
+          "name": { "en": "The Intertwined Fates", "id": "Takdir yang Berjalin", "fr": "Les Destins entrelacés", "ja": "絡み合う運命", "shk": "The Intertwined Fates" },
+          "desc": {
+            "en": "A record of the people I met, and what they left within me.",
+            "id": "Catatan tentang orang-orang yang saya temui, dan apa yang mereka tinggalkan dalam diri saya.",
+            "fr": "Le registre des personnes rencontrées, et de ce qu’elles ont laissé en moi.",
+            "ja": "出会った人々と、彼らが私の中に残したものの記録である。",
+            "shk": "A record of the folk I have met, and what they left within me."
+          }
+        }
+      ]
+    }
+  ]
+}

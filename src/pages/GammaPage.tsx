@@ -1,15 +1,37 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router";
-import { T } from "@/components/i18n/LangProvider";
+import { GammaIcon } from "@/components/GammaIcons";
+import { L, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { useMusic } from "@/components/music/music-context";
-import { DICT } from "@/lib/i18n";
+import { gammaBlocks, gammaHeading, type GammaItem } from "@/lib/gamma";
+import { pick } from "@/lib/i18n";
 import { usePageTitle } from "@/lib/meta";
 
 // Halaman "Gamma" (dibuka dari jarum detik jam dinding): nilai hidup pemilik, sejalan dengan nilai kuadra Gamma
-// dalam Socionics (Te · Ni · Se · Fi). Isi nilai ditulis pemilik nanti — JANGAN dikarang. Tombol menuju Timeline (/timeline).
+// dalam Socionics (Te · Ni · Se · Fi). Isi = content/gamma.json (draf pemilik): "Things I Deeply Care About" → empat blok
+// Te (Profit) · Ni (Time) · Se (Force) · Fi (Relation), tiap blok berisi kartu item. Kartu → halaman item /gamma/<slug>
+// (GammaItemPage) atau `to` (The Vanishing Hourglass → /timeline). JANGAN mengarang isi nilai di luar data pemilik.
 // Masuk halaman ini → musik "The Hour of Scattering" otomatis diputar lewat pemutar gramofon global (content/music.json).
 const THEME = "The Hour of Scattering";
+/** Kartu item: ilustrasi (gambar pemilik atau SVG sementara) + nama + keterangan; seluruh kartu = tautan. */
+function ItemCard({ item, alt }: { item: GammaItem; alt: string }) {
+  const to = item.to ?? `/gamma/${item.slug}`;
+  return (
+    <Link to={to} className="group block h-full text-center">
+      <span className="gamma-illus mx-auto block w-40">
+        {item.image ? (
+          <img src={item.image} width={480} height={720} alt={alt} loading="lazy" decoding="async" className="mx-auto block h-60 w-auto" />
+        ) : (
+          <GammaIcon name={item.icon ?? item.slug} className="mx-auto block h-60 w-40 text-brass" />
+        )}
+      </span>
+      <h4 className="type-entry font-display mt-3 group-hover:text-brass"><L v={item.name} /></h4>
+      <p className="mt-1 text-sm italic leading-snug text-olive"><L v={item.desc} /></p>
+    </Link>
+  );
+}
+
 export default function GammaPage() {
   usePageTitle("Gamma");
   const { lang } = useLang();
@@ -47,29 +69,27 @@ export default function GammaPage() {
         <div className="rule-double mt-6" />
       </header>
 
-      <section className="max-w-2xl mx-auto text-center">
-        <p className="italic text-olive"><T k="gamma.soon" /></p>
-      </section>
+      {/* Things I Deeply Care About */}
+      <h2 className="type-section font-display text-center"><L v={gammaHeading()} /></h2>
 
-      <div className="rule-thin mt-12 mb-8 max-w-2xl mx-auto" />
-      <nav className="flex flex-col items-center text-center">
-        {/* ilustrasi tombol (juga mengarah ke /timeline; tautan teks di bawahnya satu-satunya yang bisa difokus keyboard) */}
-        <Link to="/timeline" tabIndex={-1} aria-hidden className="gamma-illus mb-5">
-          <img
-            src="/img/illustrated-button/vanishing-hourglass.png"
-            width={480}
-            height={720}
-            alt={DICT[lang]["timeline.title"]}
-            loading="lazy"
-            decoding="async"
-            className="block w-[min(15rem,62vw)] h-auto"
-          />
-        </Link>
-        <Link to="/timeline" className="text-btn text-sm">
-          <T k="gamma.timeline" />
-        </Link>
-        <p className="mt-2 text-xs italic text-umber"><T k="gamma.timeline.note" /></p>
-      </nav>
+      {gammaBlocks().map((b) => (
+        <section key={b.fn} className="mt-12">
+          <div className="text-center">
+            <p className="kicker tracking-[0.3em]">
+              {b.fn} · <L v={b.meaning} />
+            </p>
+            <h3 className="type-subsection font-display mt-1"><L v={b.title} /></h3>
+            <div className="rule-thin mx-auto mt-3 max-w-xs" />
+          </div>
+          <ul className="mt-6 flex flex-wrap justify-center gap-6">
+            {b.items.map((it) => (
+              <li key={it.slug} className="w-[min(17rem,100%)]">
+                <ItemCard item={it} alt={pick(it.name, lang)} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </article>
   );
 }
