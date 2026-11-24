@@ -13,6 +13,7 @@ const ssrDir = path.join(root, "dist-ssr");
 const ROUTES = [
   { url: "/", file: "index.html" },
   { url: "/timeline", file: "timeline/index.html" },
+  { url: "/gamma", file: "gamma/index.html" },
   { url: "/contact", file: "contact/index.html" },
   { url: "/changelog", file: "changelog/index.html" },
   { url: "/calendar", file: "calendar/index.html" },

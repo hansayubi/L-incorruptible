@@ -251,8 +251,8 @@ html::-webkit-scrollbar {
 /* ── Jam dinding & ornamen latar (src/components/BackgroundClock.tsx) ──
    Warna dari Settings → Grafis → Jam Dinding (bawaan CLOCK_DEFAULTS), opacity 100%, seukuran layar di bawah navbar; tidak menangkap klik. */
 .bg-clock-face {
-  width: min(96vw, calc(230vh - 4.5rem));
-  height: min(96vw, calc(230vh - 4.5rem));
+  width: calc(min(96vw, calc(230vh - 4.5rem)) * var(--clock-scale, 1));
+  height: calc(min(96vw, calc(230vh - 4.5rem)) * var(--clock-scale, 1));
   margin-top: 1.75rem;
   opacity: 1;
 }

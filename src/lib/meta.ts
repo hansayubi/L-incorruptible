@@ -21,6 +21,7 @@ export function siteDescription(): string {
 const TITLES: Record<string, string | undefined> = {
   "/": undefined,
   "/timeline": "Timeline",
+  "/gamma": "Gamma",
   "/contact": "Contact",
   "/changelog": "Edition Notes",
   "/calendar": "Calendar",

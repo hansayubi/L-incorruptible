@@ -21,6 +21,7 @@ import CalendarPage from "@/pages/CalendarPage";
 import ChangelogPage from "@/pages/ChangelogPage";
 import ContactPage from "@/pages/ContactPage";
 import CreditsPage from "@/pages/CreditsPage";
+import GammaPage from "@/pages/GammaPage";
 import HabitsPage from "@/pages/HabitsPage";
 import HobbyPage, { CertificatesPage, HallOfFamePage, FamilyPage, GroupPage, LearningPage, PortfolioPage } from "@/pages/HobbyPage";
 import HomePage from "@/pages/HomePage";
@@ -58,6 +59,7 @@ export function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/timeline" element={<TimelinePage />} />
+              <Route path="/gamma" element={<GammaPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/changelog" element={<ChangelogPage />} />
               <Route path="/calendar" element={<CalendarPage />} />

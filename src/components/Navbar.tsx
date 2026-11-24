@@ -20,6 +20,7 @@ const LINKS: { to: string; label: DictKey; end?: boolean }[] = [
   { to: "/", label: "nav.home", end: true },
   { to: "/portfolio", label: "nav.portfolio" },
   { to: "/certificates", label: "nav.certificates" },
+  { to: "/gamma", label: "nav.gamma" },
   { to: "/contact", label: "nav.contact" },
 ];
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AstroDial } from "@/components/AstroDial";
 import { useBigBenHidden, useBigBenMuted } from "@/lib/bigben-store";
 import { clockTick, ringHour, unlockAudio } from "@/lib/chime";
@@ -9,6 +9,9 @@ import { DialImage } from "@/components/DialImage";
 import { useSolarIndicator } from "@/lib/solar-indicator";
 import { handAngles, useHandMotion } from "@/lib/hand-motion";
 import { dialFillFor, useDialFill, zodiacFillFor } from "@/lib/dial-fill";
+import { useClockSize } from "@/lib/clock-size";
+import { useClockBorder } from "@/lib/clock-border";
+import { useClockOrnament } from "@/lib/clock-ornament";
 import { type GearId, gearTone, useGearSettings } from "@/lib/gear-settings";
 import { useClockFrame, useOrnaments } from "@/lib/display-settings";
 import { useServerNow, wibParts } from "@/lib/server-time";
@@ -102,69 +105,64 @@ function Gear({ teeth, x, y, angle, smooth, sweep, tone }: { teeth: number; x: n
   );
 }
 
-// ── Bingkai ornamen luar (gambar redaksi sendiri, terinspirasi bingkai jam antik bergaya Victoria) ──
-// Pita garis halus + manik-manik di luar cincin menit, dan 6 "jambul" sulur (atas, bawah, 4 diagonal) yang menghadap keluar.
-const R_BAND_IN = 490; // pita garis halus
-const R_BAND_OUT = 506;
-const R_BEADS = 518;
+// ── Bingkai ornamen luar: tema "Thorn & Black Rose" ──
+// Batang tebal melingkari jam (R_STEM) + duri-duri melengkung di tepi luarnya (gambar redaksi sendiri), dan 6 lengkung
+// mawar hitam (0/60/…/300°) dari gambar buatan pemilik: public/img/ornament/thorn-and-rose.png (1600×568, latar transparan;
+// sumber dikecilkan dari 3840×1363). Garis batang mengikuti warna jam.
+const R_STEM = 500; // sumbu batang
+const STEM_W = 16;
 const CREST_ANGLES = [0, 60, 120, 180, 240, 300];
+const THORN = "M-5 -6C-3 -16 2 -24 8 -31C6 -22 6 -14 5 -6Z";
+// Gambar mawar: lebar (satuan jam), rasio 1600:568, dan y tepi BAWAH (+ = ke arah pusat jam; sumbu batang = 0).
+// Ujung-ujung sulur di gambar berada di sudut kiri/kanan bawah → BOTTOM menentukan seberapa dalam ujung menempel ke batang.
+const ROSE_W = 420;
+const ROSE_H = (ROSE_W * 568) / 1600;
+const ROSE_BOTTOM = 46;
 
-/** Setengah jambul (sisi kanan); sisi kiri = cerminannya. Titik (0,0) = tepi pita, y negatif = keluar. */
-function CrestHalf() {
-  const leaf = "M0 0C6 -9 17 -11 25 -7C17 -1 8 2 0 0Z";
+/** Filter pewarna ulang gambar mawar: badan (piksel gelap) → warna mawar, garis terang (kelopak/urat daun) → warna garis. */
+function RoseTint({ rose, petals }: { rose: string; petals: string }) {
   return (
-    <g>
-      {/* sulur C besar yang menggulung ke dalam */}
-      <path d="M0 -14C30 -14 58 -32 76 -60C88 -80 72 -100 57 -90C46 -82 53 -66 65 -70" className="fill-none stroke-current" strokeWidth="4.5" strokeLinecap="round" />
-      {/* sulur rendah menyusuri cincin */}
-      <path d="M14 -4C56 -1 98 -10 132 -30C148 -40 144 -60 128 -56C117 -52 120 -40 129 -42" className="fill-none stroke-current" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M132 -30C150 -22 170 -16 196 -14" className="fill-none stroke-current" strokeWidth="2.5" strokeLinecap="round" />
-      {/* daun-daun */}
-      <path d={leaf} transform="translate(30 -24) rotate(-40)" className="fill-current" />
-      <path d={leaf} transform="translate(52 -46) rotate(-70)" className="fill-current" />
-      <path d={leaf} transform="translate(92 -18) rotate(-20)" className="fill-current" />
-      <path d={leaf} transform="translate(150 -22) rotate(-8) scale(0.8)" className="fill-current" />
-      <path d={leaf} transform="translate(80 -64) rotate(-110) scale(0.8)" className="fill-current" />
-      {/* titik ujung */}
-      <circle cx="198" cy="-14" r="4" className="fill-current" />
-      <circle cx="96" cy="-82" r="3.5" className="fill-current" />
-    </g>
+    <defs>
+      <filter id="thorn-rose-tint" x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
+        <feFlood floodColor={rose} result="roseC" />
+        <feComposite in="roseC" in2="SourceAlpha" operator="in" result="body" />
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.5 0 0 0 -1.1" result="lightRaw" />
+        <feComposite in="lightRaw" in2="SourceAlpha" operator="in" result="light" />
+        <feFlood floodColor={petals} result="petalC" />
+        <feComposite in="petalC" in2="light" operator="in" result="lines" />
+        <feMerge>
+          <feMergeNode in="body" />
+          <feMergeNode in="lines" />
+        </feMerge>
+      </filter>
+    </defs>
   );
 }
 
 function Crest({ angle }: { angle: number }) {
   return (
-    <g transform={`rotate(${angle}) translate(0 ${-R_BAND_OUT})`}>
-      <CrestHalf />
-      <g transform="scale(-1 1)">
-        <CrestHalf />
-      </g>
-      {/* palmet tengah: 5 kelopak mengipas keluar, lalu ujung tombak */}
-      {[-44, -22, 0, 22, 44].map((r) => (
-        <ellipse key={r} cx="0" cy="-48" rx={r === 0 ? 9 : 7} ry={r === 0 ? 30 : 24} transform={`rotate(${r} 0 -20)`} className="fill-current" />
-      ))}
-      <path d="M-26 -16C-14 -26 14 -26 26 -16C14 -20 -14 -20 -26 -16Z" className="fill-current" />
-      <path d="M0 -132L7 -96L0 -84L-7 -96Z" className="fill-current" />
-      <circle cy="-80" r="5" className="fill-current" />
-      <circle cy="-6" r="9" className="fill-paper stroke-current" strokeWidth="3" />
+    <g transform={`rotate(${angle}) translate(0 ${-R_STEM})`}>
+      <image href="/img/ornament/thorn-and-rose.png" x={-ROSE_W / 2} y={ROSE_BOTTOM - ROSE_H} width={ROSE_W} height={ROSE_H} filter="url(#thorn-rose-tint)" />
     </g>
   );
 }
 
-function OuterFrame() {
+function OuterFrame({ rose, petals }: { rose: string; petals: string }) {
+  const thorns = Array.from({ length: 56 }, (_, i) => i * (360 / 56)).filter((a) =>
+    CREST_ANGLES.every((c) => Math.abs(((a - c + 540) % 360) - 180) > 25),
+  );
   return (
     <g>
-      <circle r={R_BAND_IN} fill="none" className="stroke-current" strokeWidth="1.5" />
-      <circle r={R_BAND_OUT} fill="none" className="stroke-current" strokeWidth="3" />
-      {Array.from({ length: 240 }, (_, i) => (
-        <line key={i} x1="0" y1={-R_BAND_IN} x2="0" y2={-R_BAND_OUT + 2} transform={`rotate(${i * 1.5})`} className="stroke-current" strokeWidth="0.9" />
+      <RoseTint rose={rose} petals={petals} />
+      {/* batang tebal melingkari jam */}
+      <circle r={R_STEM} fill="none" className="stroke-current" strokeWidth={STEM_W} />
+      <circle r={R_STEM} fill="none" className="stroke-paper" strokeWidth="2" strokeDasharray="14 9" opacity="0.35" />
+      {/* duri melengkung, bergantian arah */}
+      {thorns.map((a, i) => (
+        <g key={a} transform={`rotate(${a}) translate(0 ${-R_STEM})`}>
+          <path d={THORN} transform={i % 2 ? "scale(-1 1)" : undefined} className="fill-current" />
+        </g>
       ))}
-      {/* manik-manik di antara jambul */}
-      {Array.from({ length: 72 }, (_, i) => i * 5)
-        .filter((a) => CREST_ANGLES.every((c) => Math.abs(((a - c + 540) % 360) - 180) > 17))
-        .map((a) => (
-          <circle key={a} cy={-R_BEADS} r={a % 15 === 0 ? 4.5 : 2.6} transform={`rotate(${a})`} className="fill-current" />
-        ))}
       {CREST_ANGLES.map((a) => (
         <Crest key={a} angle={a} />
       ))}
@@ -201,6 +199,9 @@ export function BackgroundClock() {
   const frame = useClockFrame();
   const gears = useGearSettings();
   const dialFillSettings = useDialFill();
+  const clockSize = useClockSize();
+  const clockBorder = useClockBorder();
+  const ornament = useClockOrnament();
   const sweep = useHandMotion() === "sweep"; // gerak jarum mengalir (suara detak otomatis mati)
   const solarSet = useSolarIndicator();
   const model = useClockModel(); // classic | minimal | arabic (clock-model.ts)
@@ -274,9 +275,12 @@ export function BackgroundClock() {
   return (
     <div data-snapshot-skip aria-hidden className="bg-clock pointer-events-none fixed inset-0 z-0 print:hidden">
       {!hidden && (
-        <svg viewBox="-500 -500 1000 1000" className="text-[var(--clock-face,#605548)] bg-clock-face absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-visible">
+        <svg viewBox="-500 -500 1000 1000" className="text-[var(--clock-face,#605548)] bg-clock-face absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-visible" style={{ "--clock-scale": clockSize.scale } as CSSProperties}>
           {/* bingkai ornamen luar — digambar di luar viewBox (overflow visible) supaya ukuran piringan tidak mengecil */}
-          {frame && <OuterFrame />}
+          {frame && <OuterFrame rose={ornament.rose} petals={ornament.petals} />}
+          {/* garis tepi tebal = border jam (Settings → Jam Dinding → Garis tepi; bawaan warna ornamen) */}
+          <circle r={R_OUT + 4.5} fill="none" stroke={clockBorder.color} strokeWidth="9" />
+
           {model === "astro" ? (
             <AstroDial now={now} p={p} fill={fill} zodiacFill={zodiacFill} sweep={sweep} solarBottom={solarAt("bottom")} solarBetween={solarAt("between")} solarTop={solarAt("top")}>
               {gearsEl}

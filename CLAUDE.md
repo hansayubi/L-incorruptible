@@ -312,7 +312,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   (`GEARS`: 2 terbesar = jam, 2 sedang = menit, 2 kecil = detik; berputar dengan KECEPATAN jarumnya (`HAND_RATE`),
   roda pertama tiap pasang searah & sama sudut dengan jarumnya, roda kedua cermin berlawanan arah; tidak berkait, celah ≥ 6 satuan;
   sudut tak dibatasi 0–360 (dihitung dari saat halaman dibuka), melangkah tiap detik, transisi 0,28 dtk berpantul) di dalam piringan, dari
-  `useServerNow()` + `wibParts()` (WIB). Bingkai luar (`OuterFrame`: pita garis halus 240 garis, manik-manik, 6 jambul sulur `Crest` di 0/60/…/300°, digambar di LUAR viewBox
+  `useServerNow()` + `wibParts()` (WIB). Bingkai luar (`OuterFrame`, tema Thorn & Black Rose: batang tebal R_STEM=500 melingkari jam + duri melengkung, 6 lengkung mawar hitam `Crest` di 0/60/…/300° = GAMBAR PEMILIK `public/img/ornament/thorn-and-rose.png` (1600px; asli 3840px `thorn-and-rose_1.png`, sumber `.clip` di folder yang sama; `ROSE_W`/`ROSE_BOTTOM` mengatur ukuran & posisi); garis tepi berwarna `clock-border.ts` di r≈484, bawaan brass; digambar di LUAR viewBox
   dengan `overflow-visible` → ukuran piringan tetap; ikut warna `--clock-face`). Ornamen sulur di 4 sudut latar (SVG gambar sendiri — JANGAN pakai aset Freepik dll.).
 - Menit 00 (toleransi 5 dtk, sekali per jam) → `ringHour()` (chime.ts). Matikan lonceng: Settings → Bel Jam (checkbox, `bigben-store`
   "muted"). Klik jam WIB di masthead (`LiveClock`) = sembunyikan/tampilkan jam dinding (`bigben-store` "hidden"; ornamen tetap).

@@ -8,6 +8,9 @@ import { setBigBenHidden, setBigBenMuted, useBigBenHidden, useBigBenMuted } from
 import { ensureAudio, previewClockTicks, previewTicks, ringHour, stopBell } from "@/lib/chime";
 import { CLOCK_MODELS, setClockModel, useClockModel } from "@/lib/clock-model";
 import { dialFill, dialFillFor, zodiacFillFor } from "@/lib/dial-fill";
+import { clockSize } from "@/lib/clock-size";
+import { clockBorder, CLOCK_BORDER_DEFAULT } from "@/lib/clock-border";
+import { clockOrnament, ORNAMENT_DEFAULTS } from "@/lib/clock-ornament";
 import { dialImage, removeDialImage, setDialImage, useDialImage, useDialImageSettings } from "@/lib/dial-image";
 import { GEAR_IDS, gearSettings } from "@/lib/gear-settings";
 import { setHandMotion, useHandMotion, type HandMotion } from "@/lib/hand-motion";
@@ -622,6 +625,9 @@ function ClockPanel() {
   const secondClock = useSecondClock();
   const solar = useSolarIndicator();
   const dial = dialFill.use();
+  const clockSizeSet = clockSize.use();
+  const clockBorderSet = clockBorder.use();
+  const ornamentSet = clockOrnament.use();
   const model = useClockModel();
   const effectiveFill = dialFillFor(model, dial);
   const zodiacFill = zodiacFillFor(dial);
@@ -637,6 +643,39 @@ function ClockPanel() {
         <p className="kicker mb-1">{t["settings.motion"]}</p>
         <p className="mb-2 text-xs italic text-umber">{t["settings.motion.note"]}</p>
         <Segmented options={HAND_MOTION_OPTIONS} value={motion} onChange={setHandMotion} />
+      </div>
+      {/* ukuran jam dinding besar: 0–300% */}
+      <div>
+        <Slider label={t["settings.clock.size"]} value={clockSizeSet.scale} min={0} max={3} step={0.01} display={pc(clockSizeSet.scale)} onChange={(scale) => clockSize.set({ scale })} />
+        {clockSizeSet.scale !== 1 && (
+          <button type="button" className="btn mt-2" onClick={clockSize.reset}>
+            {t["settings.clock.size.default"]}
+          </button>
+        )}
+      </div>
+      {/* garis tepi (border) jam: bawaan warna ornamen */}
+      <div>
+        <p className="kicker mb-1.5">{t["settings.clock.border"]}</p>
+        <ClockColorPicker value={clockBorderSet.color} onChange={(color) => clockBorder.set({ color })} />
+        {clockBorderSet.color !== CLOCK_BORDER_DEFAULT && (
+          <button type="button" className="btn mt-2" onClick={clockBorder.reset}>
+            {t["settings.clock.border.default"]}
+          </button>
+        )}
+      </div>
+      {/* warna lengkung mawar & sulur (bingkai ornamen; tampil bila sakelar bingkai nyala) */}
+      <div>
+        <p className="kicker mb-1">{t["settings.clock.rose"]}</p>
+        <p className="mb-2 text-xs italic text-umber">{t["settings.clock.rose.note"]}</p>
+        <p className="kicker mb-1.5">{t["settings.clock.rose.body"]}</p>
+        <ClockColorPicker value={ornamentSet.rose} onChange={(rose) => clockOrnament.set({ rose })} />
+        <p className="kicker mb-1.5 mt-3">{t["settings.clock.rose.petals"]}</p>
+        <ClockColorPicker value={ornamentSet.petals} onChange={(petals) => clockOrnament.set({ petals })} />
+        {(ornamentSet.rose !== ORNAMENT_DEFAULTS.rose || ornamentSet.petals !== ORNAMENT_DEFAULTS.petals) && (
+          <button type="button" className="btn mt-2" onClick={clockOrnament.reset}>
+            {t["settings.clock.rose.default"]}
+          </button>
+        )}
       </div>
       <DialImagePicker />
       {/* isi piringan jam besar: berlaku untuk semua model */}

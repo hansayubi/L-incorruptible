@@ -992,5 +992,33 @@
         "shk": "The front page gaineth a new section, Finance, beneath Pastimes. A summary of the author’s finances shall appear there in due season."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 21,
+    "date": "2026-11-20",
+    "headline": {
+      "en": "A New Page Named Gamma",
+      "id": "Halaman Baru Bernama Gamma",
+      "fr": "Une nouvelle page nommée Gamma",
+      "ja": "新ページ「Gamma」を開設",
+      "shk": "A New Page Called Gamma"
+    },
+    "items": [
+      {
+        "en": "The menu gains a new button, Gamma, leading to a fresh page. Its contents are still in preparation.",
+        "id": "Menu mendapat tombol baru, Gamma, yang menuju halaman baru. Isinya masih dalam persiapan.",
+        "fr": "Le menu s’enrichit d’un bouton, Gamma, menant à une nouvelle page. Son contenu est encore en préparation.",
+        "ja": "メニューに新しいボタン「Gamma」を加え、新ページへ通じるようにした。内容は目下準備中である。",
+        "shk": "The menu gaineth a new button, Gamma, leading unto a fresh page. Its contents are yet in preparation."
+      },
+      {
+        "en": "Settings now offers a slider for the size of the wall clock, from 0% to 300%. The clock also gains a thicker outer border line, its colour adjustable in Settings. The clock’s ornamental frame is renewed in a Thorn & Black Rose theme: a thick thorned stem encircles the dial, set with black roses.",
+        "id": "Pengaturan kini memiliki penggeser untuk ukuran jam dinding, dari 0% hingga 300%. Jam juga mendapat garis tepi luar yang lebih tebal, warnanya dapat diatur di Pengaturan. Bingkai ornamen jam diperbarui bertema Thorn & Black Rose: batang berduri yang tebal melingkari jam, dihiasi mawar hitam.",
+        "fr": "Les réglages offrent désormais un curseur pour la taille de l’horloge murale, de 0 % à 300 %. L’horloge reçoit aussi un liseré extérieur plus épais, dont la couleur se règle dans les réglages. Le cadre ornemental de l’horloge est renouvelé sur le thème Thorn & Black Rose : une épaisse tige épineuse encercle le cadran, ornée de roses noires.",
+        "ja": "設定に壁掛け時計の大きさを0％から300％まで変えるスライダーを加えた。あわせて、時計の外周に太めの縁線を加え、色は設定で変えられる。時計の飾り枠も「Thorn & Black Rose」の意匠に改め、太い棘の茎が文字盤を巡り、黒い薔薇をあしらった。",
+        "shk": "The Settings now offer a slider for the girth of the wall clock, from nought unto three hundred in the hundred. The clock gaineth also a thicker outer rim-line, whose colour may be set in the Settings. The ornamental frame of the clock is made anew in the fashion of Thorn and Black Rose: a thick thorny stem doth gird the dial, set with black roses."
+      }
+    ]
   }
 ]
