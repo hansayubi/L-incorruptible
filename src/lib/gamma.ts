@@ -13,8 +13,7 @@ export type GammaItem = {
   to?: string;
   image?: string;
   icon?: string;
-  children?: GammaItem[];
-  links?: { to: string; label: Localized }[]; // tombol tautan (mis. ke halaman publik) di halaman item
+  children?: GammaItem[]; // halaman perantara; anak boleh punya `to` ke halaman publik
 };
 export type GammaBlock = { fn: string; meaning: Localized; title: Localized; items: GammaItem[] };
 export type GammaData = { heading: Localized; blocks: GammaBlock[] };

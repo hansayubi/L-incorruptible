@@ -25,10 +25,8 @@ const pickText = (v: unknown): string => {
 
 type Base = { id: string; title: string; folder: string; body: string; source: MindSource };
 
-function sourceNotes(): Base[] {
-  const out: Base[] = [];
-
-  // Reading: setiap bab yang sudah dibaca = satu catatan. Judul = "<judul buku> · Bab n", folder = judul buku.
+/** Judul buku di rak Reading (kunci = slug buku). Dipakai Mind Palace & kabar kemajuan. */
+export function readingBookTitles(): Record<string, string> {
   const bookTitles: Record<string, string> = {};
   for (const h of CONTENT("hobbies.json") as { slug: string; sections: { layout: string; entries: { title: unknown }[] }[] }[]) {
     if (h.slug !== "reading") continue;
@@ -41,6 +39,14 @@ function sourceNotes(): Base[] {
       }
     }
   }
+  return bookTitles;
+}
+
+function sourceNotes(): Base[] {
+  const out: Base[] = [];
+
+  // Reading: setiap bab yang sudah dibaca = satu catatan. Judul = "<judul buku> · Bab n", folder = judul buku.
+  const bookTitles = readingBookTitles();
   const notes = readReadingNotes();
   for (const [slug, book] of Object.entries(notes)) {
     const bookTitle = bookTitles[slug] ?? slug;

@@ -332,30 +332,6 @@ html::-webkit-scrollbar {
 .gamma-veil-out {
   animation: gamma-veil-out 0.6s ease both;
 }
-.gamma-veil > .gamma-veil-words {
-  grid-area: 1 / 1;
-}
-.gamma-veil-symbol {
-  position: absolute;
-  inset: 0;
-  overflow: hidden; /* γ raksasa melebihi layar → dipotong, pusat tinta tetap di tengah */
-  user-select: none;
-}
-.gamma-veil-words {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.2em 0.6em;
-  font-size: clamp(2.6rem, 6vw, 4.6rem); /* diperkecil (sebelumnya clamp 6rem–13.5rem) */
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.1;
-}
-.gamma-veil-words > span {
-  opacity: 0;
-  animation: gamma-word-in 0.5s ease forwards;
-}
 @keyframes gamma-veil-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -364,10 +340,7 @@ html::-webkit-scrollbar {
   from { opacity: 1; }
   to { opacity: 0; }
 }
-@keyframes gamma-word-in {
-  from { opacity: 0; transform: translateY(0.4em); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: none; }
-}
+
 .bg-ornaments {
   opacity: 1;
 }
@@ -831,6 +804,10 @@ body {
 .front-margin .margin-narrow {
   right: calc(-1 * var(--margin));
 }
+/* Tab sempit di tepi KIRI (DailyChores.tsx): cermin .margin-narrow. */
+.front-margin .margin-narrow-left {
+  left: calc(-1 * var(--margin));
+}
 /* Margin KIRI (Mind Palace): cermin .margin-wide — menempel ke sisi kiri lembar koran, jarak sama ke tepi layar. */
 .front-margin .margin-left-wide {
   display: none;
@@ -842,7 +819,8 @@ body {
   .front-margin .margin-left-wide {
     display: block;
   }
-  .front-margin .margin-narrow {
+  .front-margin .margin-narrow,
+  .front-margin .margin-narrow-left {
     display: none;
   }
 }
@@ -1013,3 +991,9 @@ body::before {
     opacity: 1;
   }
 }
+
+/* Tombol konfirmasi anggaran warisan: ↻ → ✓ lalu memudar (Finance › Cash Flow) */
+.confirm-btn { color: var(--color-brass); font-size: 1rem; line-height: 1; padding: 0 0.2rem; transition: transform 0.25s ease, color 0.25s ease; }
+.confirm-btn:hover:not(:disabled) { transform: rotate(180deg); }
+.confirm-btn[data-done] { color: var(--color-olive); animation: confirm-done 0.7s ease forwards; }
+@keyframes confirm-done { 0% { transform: scale(0.6) rotate(-90deg); opacity: 1; } 35% { transform: scale(1.35); opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.8); opacity: 0; } }

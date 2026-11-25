@@ -39,12 +39,22 @@ export const adminApi = {
   createMindFolder: (path: string) => action<ActionResult>("/mind-palace/folder", "POST", { path }),
   deleteMindFolder: (path: string) => action<ActionResult>("/mind-palace/folder/delete", "POST", { path }),
   deleteMindNote: (id: string) => action<ActionResult>("/mind-palace/delete", "POST", { id }),
-  getFinance: () => call<{ transactions?: unknown[]; balances?: unknown[]; budget?: unknown[] }>("/finance"),
+  getFinance: () => call<{ transactions?: unknown[]; balances?: unknown[]; budget?: unknown[]; spelling?: unknown[] }>("/finance"),
   saveFinance: (data: unknown) => action<ActionResult>("/finance", "PUT", data),
+  /** Ekspor keuangan → berkas XLSX/PDF dibuat dev server (server/finance-export.ts). */
+  exportFinance: async (format: "xlsx" | "pdf", doc: unknown): Promise<Blob> => {
+    const res = await fetch(BASE + "/finance/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ format, doc }) });
+    if (!res.ok) {
+      const msg = await res.json().then((j: { message?: string }) => j.message).catch(() => undefined);
+      throw new Error(msg ?? `API admin gagal (${res.status}).`);
+    }
+    return res.blob();
+  },
   getHabits: () => call<{ prayer?: unknown; restraint?: unknown }>("/habits"),
   saveHabits: (data: unknown) => action<ActionResult>("/habits", "PUT", data),
-  getQuranProgress: () => call<{ read: Record<string, number[]>; khatam: number; updatedAt: number }>("/quran-progress"),
-  saveQuranProgress: (data: { read: Record<string, number[]>; khatam: number; updatedAt: number }) =>
+  getQuranProgress: () => call<{ read: Record<string, number[]>; khatam: number; updatedAt: number; daily?: Record<string, number> }>("/quran-progress"),
+  getActivity: () => call<{ ts: string; kind: "reading" | "learning" | "writing"; text: string }[]>("/activity"),
+  saveQuranProgress: (data: { read: Record<string, number[]>; khatam: number; updatedAt: number; daily?: Record<string, number> }) =>
     action<ActionResult>("/quran-progress", "PUT", data),
   addTimelineEntry: (input: { year: number; title: Record<string, string>; description: Record<string, string>; date?: string; level?: string; kind?: string }) =>
     action<ActionResult>("/timeline/entry", "POST", input),

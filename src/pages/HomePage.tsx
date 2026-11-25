@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Link } from "react-router";
 import { L, LParagraphs, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
@@ -12,6 +13,9 @@ import { isAdmin } from "@/lib/admin";
 import { StudyDeskButton } from "@/components/study/StudyDesk";
 import { getHobbies, getProfile, getTimeline } from "@/lib/content";
 import { usePageTitle } from "@/lib/meta";
+
+// Daily Chores (margin kiri) memuat data pribadi → hanya mode admin; kodenya terbuang dari build online.
+const DailyChores = import.meta.env.DEV ? lazy(() => import("@/components/DailyChores")) : null;
 
 // Menulis bagian `script` dari nama dengan huruf tulisan tangan.
 function ScriptName({ name, script }: { name: string; script?: string }) {
@@ -43,6 +47,11 @@ export default function HomePage() {
   return (
     <article>
       <LatestPublications />
+      {DailyChores && (
+        <Suspense fallback={null}>
+          <DailyChores />
+        </Suspense>
+      )}
       <Masthead
         title={profile.masthead}
         motto={profile.motto}

@@ -9,6 +9,7 @@ import { DICT, LANG_HTML, pick, type DictKey, type Lang } from "@/lib/i18n";
 import { useServerNow, wibDate } from "@/lib/server-time";
 import { AR_MONTHS, ISLAMIC_EVENTS, arDate, arNum, islamicEventsBetween, nextOccurrence, toHijri } from "@/lib/hijri";
 import { maghrib, wibHm } from "@/lib/prayer";
+import { PaperCard } from "@/components/PaperCard";
 import { PrayerTimesCard } from "@/components/PrayerTimesCard";
 import type { Article } from "@/lib/types";
 import { useCardsHidden } from "@/lib/display-settings";
@@ -33,23 +34,22 @@ const fmt = (iso: string, lang: Lang, opts: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(LANG_HTML[lang], { ...opts, timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
 
 function Card({ kicker, title, titleTo, children }: { kicker: DictKey; title: DictKey; titleTo?: string; children: ReactNode }) {
+  // Kertas berasio A4 (PaperCard.tsx); kepala tetap, isi yang tak muat digulir di dalam kartu.
   return (
-    // Kertas berasio A4 (210 × 297); kepala tetap, isi yang tak muat digulir di dalam kartu.
-    <div className="paper-card aspect-[210/297] flex flex-col border border-ink shadow-[4px_4px_0_rgb(31_30_24_/_0.15)] p-4 sm:p-5">
-      <div className="shrink-0 border-y-[3px] border-double border-ink py-1.5 text-center">
-        <p className="kicker !text-[0.62rem]"><T k={kicker} /></p>
-        <p className="font-display font-black text-xl leading-tight">
-          {titleTo ? (
-            <Link to={titleTo} onClick={titleTo === "/quran" ? greetOnce : undefined} className="no-underline text-ink hover:text-brass hover:underline decoration-1 underline-offset-4">
-              <T k={title} /> <span aria-hidden className="text-brass">›</span>
-            </Link>
-          ) : (
-            <T k={title} />
-          )}
-        </p>
-      </div>
-      <div className="paper-scroll mt-3 min-h-0 flex-1 overflow-y-auto pr-1.5">{children}</div>
-    </div>
+    <PaperCard
+      kicker={<T k={kicker} />}
+      title={
+        titleTo ? (
+          <Link to={titleTo} onClick={titleTo === "/quran" ? greetOnce : undefined} className="no-underline text-ink hover:text-brass hover:underline decoration-1 underline-offset-4">
+            <T k={title} /> <span aria-hidden className="text-brass">›</span>
+          </Link>
+        ) : (
+          <T k={title} />
+        )
+      }
+    >
+      {children}
+    </PaperCard>
   );
 }
 

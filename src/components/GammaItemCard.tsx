@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router";
 import { GammaIcon } from "@/components/GammaIcons";
 import { L } from "@/components/i18n/LangProvider";
+import { greetOnce } from "@/lib/bismillah";
 import { startMindTransition } from "@/lib/mind-transition";
 import { startHourglassTransition } from "@/lib/hourglass-transition";
 import type { GammaItem } from "@/lib/gamma";
@@ -17,7 +18,7 @@ export function GammaItemCard({ item, alt }: { item: GammaItem; alt: string }) {
   return (
     <Link
       to={to}
-      onClick={intro ? (e) => { e.preventDefault(); intro(() => navigate(to)); } : undefined}
+      onClick={intro ? (e) => { e.preventDefault(); intro(() => navigate(to)); } : to === "/quran" ? greetOnce : undefined}
       className="group block h-full text-center"
     >
       <span className="gamma-illus mx-auto block max-w-full">

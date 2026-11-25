@@ -31,6 +31,7 @@ import NotFoundPage from "@/pages/NotFoundPage";
 import SettingsPage from "@/pages/SettingsPage";
 
 const FinancePage = import.meta.env.DEV ? lazy(() => import("@/pages/FinancePage")) : null;
+const FinanceGuidePage = import.meta.env.DEV ? lazy(() => import("@/pages/FinanceGuidePage")) : null;
 // Gamma = privat (dev saja): di website online route-nya tidak ada.
 const GammaPage = import.meta.env.DEV ? lazy(() => import("@/pages/GammaPage")) : null;
 const GammaItemPage = import.meta.env.DEV ? lazy(() => import("@/pages/GammaItemPage")) : null;
@@ -119,6 +120,7 @@ export function App() {
               <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/portfolio/:slug" element={<PortfolioPage />} />
               {FinancePage && <Route path="/finance" element={<FinancePage />} />}
+              {FinanceGuidePage && <Route path="/finance/guide" element={<FinanceGuidePage />} />}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>

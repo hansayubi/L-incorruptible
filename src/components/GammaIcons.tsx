@@ -118,6 +118,34 @@ function RevenueFlow() {
   );
 }
 
+function BookOpen() {
+  // kitab terbuka di atas penyangga bersilang, hiasan rosetta di halaman kiri
+  return (
+    <g {...common}>
+      <path d="M80 50 C64 40 40 40 24 46 V100 C40 94 64 94 80 104 C96 94 120 94 136 100 V46 C120 40 96 40 80 50 Z" />
+      <path d="M80 50 V104" />
+      <circle cx="52" cy="72" r="11" />
+      <circle cx="52" cy="72" r="5" />
+      <path d="M96 62 H124 M96 74 H124 M96 86 H116" />
+      <path d="M50 150 L110 112 M110 150 L50 112" />
+      <path d="M42 152 H118" />
+    </g>
+  );
+}
+
+function CalendarCheck() {
+  // kalender berjilid dengan kotak hari dan tanda centang besar
+  return (
+    <g {...common}>
+      <rect x="28" y="38" width="104" height="96" rx="8" />
+      <path d="M28 64 H132" />
+      <path d="M56 28 V48 M104 28 V48" />
+      <path d="M46 82 h10 M72 82 h10 M98 82 h10 M46 100 h10 M72 100 h10" strokeOpacity={0.55} />
+      <path d="M62 112 l14 14 l32 -34" strokeWidth={4} />
+    </g>
+  );
+}
+
 const ICONS: Record<string, () => React.JSX.Element> = {
   "mind-palace": MindPalace,
   forge: Forge,
@@ -127,6 +155,8 @@ const ICONS: Record<string, () => React.JSX.Element> = {
   incubator: Incubator,
   "ledger-book": LedgerBook,
   "revenue-flow": RevenueFlow,
+  "book-open": BookOpen,
+  "calendar-check": CalendarCheck,
 };
 
 export function GammaIcon({ name, className = "" }: { name: string; className?: string }) {

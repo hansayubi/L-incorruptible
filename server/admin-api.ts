@@ -2,6 +2,7 @@ import { levelOf } from "../src/lib/timeline-levels.ts";
 import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import path from "node:path";
 import { promisify } from "node:util";
 import type { Plugin } from "vite";
 import { LANGS, type Lang, type Localized } from "../src/lib/i18n.ts";
@@ -9,6 +10,8 @@ import type { ActionResult, JournalEntry, TimelineYear } from "../src/lib/types.
 import { assertAdmin, enableAdmin } from "./guard.ts";
 import { authUrl, calendarFeed, calendarStatus, handleCallback } from "./google-calendar.ts";
 import { getFinance, getGamma, getHabits, getJournal, writeFinance, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
+import { ACTIVITY_FILES, getActivity, refreshActivity } from "./activity.ts";
+import { cleanDoc, renderPdf, renderXlsx } from "./finance-export.ts";
 import { createMindFolder, getMindPalace, removeMindFolder, removeMindNote, saveMindNote } from "./mind-palace.ts";
 import { addEntry, addTimelineEntry, deleteTimelineEntry, updateTimelineEntry, readReadingNotes, writeReadingNotes, writeTimeline } from "./public-content.ts";
 
@@ -168,11 +171,13 @@ function saveFinance(raw: unknown): ActionResult {
   const day = /^\d{4}-\d{2}-\d{2}$/;
   const transactions = list
     .map((t) => t as Record<string, unknown>)
-    .filter((t) => t && typeof t.id === "string" && typeof t.date === "string" && day.test(t.date) && (t.type === "in" || t.type === "out") && typeof t.amount === "number" && Number.isFinite(t.amount) && t.amount > 0 && t.amount < 1e13)
+    .filter((t) => t && typeof t.id === "string" && typeof t.date === "string" && day.test(t.date) && (t.type === "in" || t.type === "out" || t.type === "transfer" || t.type === "debt") && typeof t.amount === "number" && Number.isFinite(t.amount) && t.amount > 0 && t.amount < 1e13)
     .map((t) => ({
       id: String(t.id).slice(0, 40),
       date: t.date as string,
-      type: t.type as "in" | "out",
+      type: t.type as "in" | "out" | "transfer" | "debt",
+      ...(typeof t.from === "string" && t.from ? { from: t.from.slice(0, 40) } : {}),
+      ...(typeof t.to === "string" && t.to ? { to: t.to.slice(0, 40) } : {}),
       category: typeof t.category === "string" ? t.category.trim().slice(0, 60) : "",
       amount: Math.round(t.amount as number),
       note: typeof t.note === "string" ? t.note.trim().slice(0, 300) : "",
@@ -185,19 +190,36 @@ function saveFinance(raw: unknown): ActionResult {
           .map((k) => [k, (t[k] as string).trim().slice(0, k === "invoice" ? 500 : 80)]),
       ),
     }));
-  // posisi aset / kewajiban per bulan (nilai akhir bulan)
+  // pos Wealth: baris definisi/perubahan per bulan (lihat BalanceItem di src/lib/finance.ts); kolom opsional = tidak diubah bulan itu
   const rawBal = Array.isArray((raw as { balances?: unknown })?.balances) ? ((raw as { balances: unknown[] }).balances) : [];
   const ymRe = /^\d{4}-\d{2}$/;
   const balances = rawBal
     .map((b) => b as Record<string, unknown>)
-    .filter((b) => b && typeof b.id === "string" && typeof b.ym === "string" && ymRe.test(b.ym) && (b.kind === "asset" || b.kind === "liability") && typeof b.amount === "number" && Number.isFinite(b.amount) && b.amount >= 0 && b.amount < 1e14)
-    .map((b) => ({
-      id: String(b.id).slice(0, 40),
-      ym: b.ym as string,
-      kind: b.kind as "asset" | "liability",
-      name: typeof b.name === "string" ? b.name.trim().slice(0, 80) : "",
-      amount: Math.round(b.amount as number),
-    }));
+    .filter((b) => b && typeof b.id === "string" && typeof b.ym === "string" && ymRe.test(b.ym) && (b.kind === "asset" || b.kind === "liability"))
+    .map((b) => {
+      const kind = b.kind as "asset" | "liability";
+      const GROUPS = kind === "asset" ? ["current", "investment", "noncurrent", "productive", "personal"] : ["debt", "paylater"];
+      // saldo awal hasil rekonsiliasi boleh negatif (saldo akhir − mutasi bulan itu)
+      const money = (k: string, signed = false) => {
+        const v = b[k];
+        return typeof v === "number" && Number.isFinite(v) && Math.abs(v) < 1e14 && (signed || v >= 0) ? { [k]: Math.round(v) } : {};
+      };
+      const text = (k: string) => (typeof b[k] === "string" ? { [k]: (b[k] as string).trim().slice(0, 80) } : {});
+      return {
+        id: String(b.id).slice(0, 40),
+        pid: typeof b.pid === "string" && b.pid ? b.pid.slice(0, 40) : String(b.id).slice(0, 40),
+        ym: b.ym as string,
+        kind,
+        ...(b.removed === true ? { removed: true } : {}),
+        ...(GROUPS.includes(b.group as string) ? { group: b.group as string } : {}),
+        ...text("name"),
+        ...text("sub"),
+        ...text("category"),
+        ...(kind === "asset"
+          ? { ...money("amount", true), ...money("purchase"), ...money("current"), ...money("locked") }
+          : { ...money("total", true), ...money("installment"), ...money("paid", true) }),
+      };
+    });
   // anggaran Monthly Cash Flow (baris per bulan)
   const SECTIONS = ["active", "other", "fixed", "variable", "discretionary"];
   const rawBud = Array.isArray((raw as { budget?: unknown })?.budget) ? ((raw as { budget: unknown[] }).budget) : [];
@@ -213,8 +235,23 @@ function saveFinance(raw: unknown): ActionResult {
       ...(typeof b.due === "string" && day.test(b.due) ? { due: b.due } : {}),
       qty: typeof b.qty === "number" && Number.isFinite(b.qty) && b.qty >= 0 ? Math.min(1e6, b.qty) : 1,
       price: typeof b.price === "number" && Number.isFinite(b.price) && b.price >= 0 ? Math.min(1e13, Math.round(b.price)) : 0,
+      ...(typeof b.key === "string" && b.key ? { key: b.key.slice(0, 40) } : {}),
+      ...(b.removed === true ? { removed: true } : {}),
+      ...(b.removed === true && b.ack === true ? { ack: true } : {}),
     }));
-  writeFinance({ transactions, balances, budget });
+  // Kamus Ejaan (tab Dictionary): ejaan baku + varian
+  const rawSp = Array.isArray((raw as { spelling?: unknown })?.spelling) ? ((raw as { spelling: unknown[] }).spelling) : [];
+  const spelling = rawSp
+    .map((e) => e as Record<string, unknown>)
+    .filter((e) => e && typeof e.id === "string" && typeof e.word === "string")
+    .slice(0, 2000)
+    .map((e) => ({
+      id: String(e.id).slice(0, 40),
+      word: (e.word as string).replace(/\s+/g, " ").trim().slice(0, 80),
+      aliases: (Array.isArray(e.aliases) ? e.aliases : []).filter((a): a is string => typeof a === "string" && !!a.trim()).slice(0, 30).map((a) => a.replace(/\s+/g, " ").trim().slice(0, 80)),
+      ...(typeof e.note === "string" && e.note.trim() ? { note: e.note.trim().slice(0, 200) } : {}),
+    }));
+  writeFinance({ transactions, balances, budget, spelling });
   return { ok: true, message: "Keuangan tersimpan." };
 }
 
@@ -235,7 +272,7 @@ function saveHabits(raw: unknown): ActionResult {
 // Cadangan progres Al-Qur'an → private/quran-progress.json (hanya di laptop; folder proyek ada di OneDrive).
 function saveQuranProgress(raw: unknown): ActionResult {
   assertAdmin();
-  const input = (raw ?? {}) as { read?: unknown; khatam?: unknown; updatedAt?: unknown };
+  const input = (raw ?? {}) as { read?: unknown; khatam?: unknown; updatedAt?: unknown; daily?: unknown };
   const read: Record<string, number[]> = {};
   if (input.read && typeof input.read === "object") {
     for (const [k, v] of Object.entries(input.read)) {
@@ -247,7 +284,14 @@ function saveQuranProgress(raw: unknown): ActionResult {
   }
   const khatam = typeof input.khatam === "number" && input.khatam >= 0 ? Math.floor(input.khatam) : 0;
   const updatedAt = typeof input.updatedAt === "number" ? input.updatedAt : Date.now();
-  writeQuranProgress({ read, khatam, updatedAt });
+  // jumlah ayat dibaca per hari (kunci YYYY-MM-DD), hanya 400 hari terakhir
+  const daily: Record<string, number> = {};
+  if (input.daily && typeof input.daily === "object") {
+    for (const [k, v] of Object.entries(input.daily).sort(([a], [b]) => (a < b ? 1 : -1)).slice(0, 400)) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(k) && typeof v === "number" && Number.isFinite(v) && v > 0) daily[k] = Math.min(6236, Math.floor(v));
+    }
+  }
+  writeQuranProgress({ read, khatam, updatedAt, daily });
   return { ok: true, message: "Progres Al-Qur'an dicadangkan." };
 }
 
@@ -316,13 +360,13 @@ async function publish(root: string): Promise<ActionResult> {
 
 // ---------- HTTP ----------
 
-function readJson(req: IncomingMessage): Promise<unknown> {
+function readJson(req: IncomingMessage, max = MAX_BODY): Promise<unknown> {
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks: Buffer[] = [];
     req.on("data", (c: Buffer) => {
       size += c.length;
-      if (size > MAX_BODY) {
+      if (size > max) {
         reject(new Error("Data terlalu besar."));
         req.destroy();
         return;
@@ -385,6 +429,7 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   if (p === "/timeline/entry/delete" && m === "POST") return [200, removeTimelineEntry(await readJson(req))];
   if (p === "/entry" && m === "POST") return [200, saveEntry(await readJson(req))];
   if (p === "/quran-progress" && m === "GET") return [200, getQuranProgress()];
+  if (p === "/activity" && m === "GET") return [200, getActivity()];
   if (p === "/quran-progress" && m === "PUT") return [200, saveQuranProgress(await readJson(req))];
   if (p === "/journal" && m === "GET") return [200, getJournal()];
   if (p === "/journal" && m === "POST") return [200, saveJournalEntry(await readJson(req))];
@@ -396,6 +441,27 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
     return [200, await calendarFeed(url.searchParams.get("from") ?? "", url.searchParams.get("to") ?? "")];
   }
   return [404, { ok: false, message: "Endpoint tidak ditemukan." }];
+}
+
+// Ekspor keuangan (XLSX/PDF): balasan berupa BERKAS, bukan JSON. Isi lembar disusun klien (src/lib/finance-export.ts).
+async function financeExport(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
+  const url = new URL(req.url ?? "/", "http://localhost");
+  if (req.method !== "POST" || url.pathname.slice(API_PREFIX.length) !== "/finance/export") return false;
+  try {
+    assertAdmin();
+    const body = (await readJson(req, 8_000_000)) as { format?: string; doc?: unknown };
+    const format = body?.format === "pdf" ? "pdf" : body?.format === "xlsx" ? "xlsx" : null;
+    if (!format) throw new Error("Format ekspor tidak dikenal.");
+    const doc = cleanDoc(body.doc);
+    const buf = format === "pdf" ? await renderPdf(doc) : await renderXlsx(doc);
+    res.statusCode = 200;
+    res.setHeader("Content-Type", format === "pdf" ? "application/pdf" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    res.setHeader("Cache-Control", "no-store");
+    res.end(buf);
+  } catch (err) {
+    send(res, 500, { ok: false, message: err instanceof Error ? err.message : String(err) });
+  }
+  return true;
 }
 
 // /google/auth → redirect ke halaman persetujuan Google; /google/callback → simpan token lalu kembali ke /calendar.
@@ -435,6 +501,29 @@ export function adminApi(): Plugin {
       enableAdmin();
       const root = server.config.root;
 
+      // Kabar kemajuan (Daily Chores): catat selisih saat dev server menyala dan setiap kali berkas konten terkait berubah.
+      const watched = ACTIVITY_FILES.map((f) => path.join(root, "content", f));
+      const norm = (p: string) => path.normalize(p).toLowerCase();
+      const watchedSet = new Set(watched.map(norm));
+      server.watcher.add(watched);
+      let activityTimer: ReturnType<typeof setTimeout> | undefined;
+      server.watcher.on("change", (file) => {
+        if (!watchedSet.has(norm(file))) return;
+        clearTimeout(activityTimer);
+        activityTimer = setTimeout(() => {
+          try {
+            refreshActivity();
+          } catch {
+            /* berkas sedang diedit */
+          }
+        }, 600);
+      });
+      try {
+        refreshActivity();
+      } catch {
+        /* abaikan: dicoba lagi saat widget meminta */
+      }
+
       server.middlewares.use(API_PREFIX, async (req, res) => {
         // `use(prefix)` memotong prefix dari req.url — kembalikan agar route() konsisten.
         req.url = API_PREFIX + (req.url ?? "");
@@ -444,6 +533,7 @@ export function adminApi(): Plugin {
         }
         // Login Google Tasks: navigasi biasa (redirect), bukan JSON.
         if (await googleOAuth(req, res)) return;
+        if (await financeExport(req, res)) return;
         try {
           const [status, data] = await route(req, root);
           send(res, status, data);

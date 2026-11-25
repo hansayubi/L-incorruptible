@@ -40,10 +40,10 @@ export function writeJournal(entries: JournalEntry[]) {
 }
 
 // Progres baca Al-Qur'an (cadangan dari localStorage browser). updatedAt = penentu mana yang lebih baru saat sinkron.
-export type QuranProgressFile = { read: Record<string, number[]>; khatam: number; updatedAt: number };
+export type QuranProgressFile = { read: Record<string, number[]>; khatam: number; updatedAt: number; daily?: Record<string, number> };
 
 export function getQuranProgress(): QuranProgressFile {
-  return readPrivate<QuranProgressFile>("quran-progress.json", { read: {}, khatam: 0, updatedAt: 0 });
+  return readPrivate<QuranProgressFile>("quran-progress.json", { read: {}, khatam: 0, updatedAt: 0, daily: {} });
 }
 
 export function writeQuranProgress(data: QuranProgressFile) {
@@ -139,4 +139,16 @@ export function deleteVaultFolder(rel: string) {
   const full = vaultPath(rel);
   if (!full) throw new Error("Jalur folder tidak valid.");
   rmdirSync(full);
+}
+
+// Kabar kemajuan (widget Daily Chores): private/activity.json = { snapshot, events }. Disusun server/activity.ts. Tidak pernah ke git/online.
+export type ActivityEvent = { ts: string; kind: "reading" | "learning" | "writing"; text: string };
+export type ActivityStore = { snapshot: unknown | null; events: ActivityEvent[] };
+
+export function getActivityStore(): ActivityStore {
+  return readPrivate<ActivityStore>("activity.json", { snapshot: null, events: [] });
+}
+
+export function writeActivityStore(data: ActivityStore) {
+  writePrivate("activity.json", data);
 }
