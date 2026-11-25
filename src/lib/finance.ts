@@ -26,7 +26,100 @@ export type FinanceTx = {
   invoice?: string;
   platform?: string;
   bsiAccount?: string;
+  /** BELANJA DENGAN UTANG (type "debt", `from` = pos utang, amount = POKOK). Lihat expenseParts. */
+  credit?: CreditInfo;
+  /** BAYAR UTANG: pecahan pembayaran. amount = pokok + bunga + denda (kas berkurang sebesar itu); sisa utang hanya
+   *  berkurang sebesar `principal`; bunga + denda = pengeluaran "Biaya utang". Tanpa split = seluruh amount pokok (data lama). */
+  split?: PaySplit;
+  /** BAYAR UTANG: id transaksi pembelian yang dicicil (untuk "cicilan ke-x" & jatuh tempo berikutnya). */
+  planTx?: string;
 };
+
+/** konsumtif = pokok dihitung pengeluaran saat belanja · produktif = pokok jadi aset tertaut (bukan pengeluaran) ·
+ *  unclassified = data lama "Belanja Paylater" → dihitung seperti konsumtif sampai diklasifikasikan. */
+export type CreditCls = "consumptive" | "productive" | "unclassified";
+export const CREDIT_CLS: CreditCls[] = ["consumptive", "productive", "unclassified"];
+export type CreditInfo = {
+  source?: string;
+  cls: CreditCls;
+  /** jadwal cicilan (opsional untuk data lama) */
+  tenor?: number;
+  installment?: number;
+  firstDue?: string;
+  /** pos aset tertaut (hanya produktif) */
+  assetPid?: string;
+  /** pos utang dibuat KHUSUS untuk pembelian ini (dihapus bersama transaksinya) */
+  ownLiab?: boolean;
+};
+export type PaySplit = { principal: number; interest: number; fee: number };
+/** Sumber utang bawaan; selain ini boleh diketik sendiri. Bank → golongan Utang, lainnya → Paylater. */
+export const DEBT_SOURCES = ["Bank", "Kredivo", "SPayLater", "GoPayLater"];
+export const DEBT_COST_CAT = "Biaya utang";
+export const UNCATEGORIZED = "Belum dikategorikan";
+
+export const isPurchase = (t: FinanceTx) => t.type === "debt" && !!t.credit;
+export const isDebtPay = (t: FinanceTx) => t.type === "debt" && !t.credit;
+
+/**
+ * SATU-SATUNYA aturan pengeluaran (semua laporan memakai ini → tidak ada hitungan ganda):
+ * out = jumlahnya · belanja utang konsumtif/belum diklasifikasikan = POKOK pada tanggal belanja · belanja produktif = 0 ·
+ * bayar utang = bunga + denda saja (kategori "Biaya utang"; pokoknya sudah dihitung saat belanja) · in/transfer = 0.
+ */
+export function expenseParts(t: FinanceTx): { amount: number; category: string }[] {
+  if (t.type === "out") return [{ amount: t.amount, category: t.category }];
+  if (t.type !== "debt") return [];
+  if (t.credit) return t.credit.cls === "productive" ? [] : [{ amount: t.amount, category: t.category || UNCATEGORIZED }];
+  const cost = (t.split?.interest ?? 0) + (t.split?.fee ?? 0);
+  return cost > 0 ? [{ amount: cost, category: DEBT_COST_CAT }] : [];
+}
+export const expenseOf = (t: FinanceTx) => expenseParts(t).reduce((s, p) => s + p.amount, 0);
+export const incomeOf = (t: FinanceTx) => (t.type === "in" ? t.amount : 0);
+/** jumlah satu jenis ("in" pemasukan / "out" pengeluaran) dari satu transaksi */
+export const flowOf = (t: FinanceTx, type: "in" | "out") => (type === "in" ? incomeOf(t) : expenseOf(t));
+
+/** Bagi `total` rata ke `n` bagian bulat; selisih pembulatan masuk ke bagian TERAKHIR. */
+export function splitEven(total: number, n: number): number[] {
+  if (n < 1) return [];
+  const base = Math.floor(total / n);
+  return Array.from({ length: n }, (_, i) => (i === n - 1 ? total - base * (n - 1) : base));
+}
+/** Tanggal jatuh tempo cicilan ke-k (0 = pertama): tanggal sama tiap bulan; tak ada di bulan itu → hari terakhir bulan. */
+export function dueDate(firstDue: string, k: number): string {
+  const [y, m, d] = firstDue.split("-").map(Number);
+  const t = new Date(Date.UTC(y, m - 1 + k, 1));
+  const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+  return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(Math.min(d, last)).padStart(2, "0")}`;
+}
+/** Hitungan rencana cicilan. `error` = cicilan × tenor < pokok (ditolak). */
+export function creditPlan(principal: number, installment: number, tenor: number) {
+  const totalPay = installment * tenor;
+  const totalInterest = totalPay - principal;
+  const ok = tenor >= 1 && Number.isInteger(tenor) && principal > 0 && installment > 0 && totalInterest >= 0;
+  return {
+    ok,
+    shortfall: totalInterest < 0,
+    totalPay,
+    totalInterest,
+    principalParts: ok ? splitEven(principal, tenor) : [],
+    interestParts: ok ? splitEven(totalInterest, tenor) : [],
+  };
+}
+/** Pembayaran yang tertaut ke satu pembelian (urut tanggal). Pos utang khusus pembelian ini: pembayaran tanpa planTx ke pos itu ikut. */
+export function planPayments(purchase: FinanceTx, txs: FinanceTx[]): FinanceTx[] {
+  const own = purchase.credit?.ownLiab && purchase.from;
+  return txs
+    .filter((t) => isDebtPay(t) && (t.planTx === purchase.id || (!!own && !t.planTx && t.to === purchase.from)))
+    .sort((a, b) => (a.date + (a.ts ?? "")).localeCompare(b.date + (b.ts ?? "")));
+}
+/** Status cicilan satu pembelian: x dari n, cicilan berikutnya (pokok/bunga sesuai jadwal) & jatuh temponya. */
+export function planStatus(purchase: FinanceTx, txs: FinanceTx[]) {
+  const c = purchase.credit;
+  const paid = planPayments(purchase, txs).length;
+  if (!c?.tenor || !c.installment || !c.firstDue) return { paid, tenor: undefined, next: null as null | { k: number; principal: number; interest: number; due: string } };
+  const p = creditPlan(purchase.amount, c.installment, c.tenor);
+  const next = p.ok && paid < c.tenor ? { k: paid, principal: p.principalParts[paid], interest: p.interestParts[paid], due: dueDate(c.firstDue, paid) } : null;
+  return { paid, tenor: c.tenor, next };
+}
 
 /**
  * CATATAN POS WEALTH (disimpan di private/finance.json `balances`). Satu pos = satu `pid` tetap lintas bulan.
@@ -82,7 +175,12 @@ export type Position = {
 
 /** Data lama: pengeluaran yang menyentuh pos kewajiban (belanja paylater / bayar utang) → jenis "debt". */
 export function normalizeTxs(txs: FinanceTx[], liabPids: Set<string>): FinanceTx[] {
-  return txs.map((t) => (t.type === "out" && ((t.from && liabPids.has(t.from)) || (t.to && liabPids.has(t.to))) ? { ...t, type: "debt" } : t));
+  return txs.map((t0) => {
+    const t: FinanceTx = t0.type === "out" && ((t0.from && liabPids.has(t0.from)) || (t0.to && liabPids.has(t0.to))) ? { ...t0, type: "debt" } : t0;
+    // belanja paylater lama (sumber = utang, tujuan bukan utang) → klasifikasi "Belum diklasifikasikan" (hanya MENAMBAH field)
+    if (t.type === "debt" && !t.credit && t.from && liabPids.has(t.from) && !(t.to && liabPids.has(t.to))) return { ...t, credit: { cls: "unclassified" } };
+    return t;
+  });
 }
 
 /** Golongan aset (urutan tampil) — mengikuti sheet Wealth System pemilik; "Aset Tetap" digabung ke Tidak Lancar. */
@@ -147,7 +245,8 @@ export function wealthSeries(items: BalanceItem[], txs: FinanceTx[], fromYm: str
     };
     for (const t of txBy.get(m) ?? []) {
       move(t.from, -1, t.amount);
-      move(t.to, 1, t.amount);
+      // bayar utang berpecahan: kas turun sebesar total, utang hanya berkurang sebesar POKOK
+      move(t.to, 1, t.split ? t.split.principal : t.amount);
     }
     if (m >= fromYm) {
       out.set(
@@ -178,8 +277,8 @@ export function yearlyTotals(txs: FinanceTx[]): { year: string; income: number; 
   for (const t of txs) {
     const y = t.date.slice(0, 4);
     const r = by.get(y) ?? { income: 0, expense: 0 };
-    if (t.type === "in") r.income += t.amount;
-    else if (t.type === "out") r.expense += t.amount;
+    r.income += incomeOf(t);
+    r.expense += expenseOf(t);
     by.set(y, r);
   }
   return [...by.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([year, r]) => ({ year, ...r }));
@@ -189,13 +288,13 @@ export function yearlyTotals(txs: FinanceTx[]): { year: string; income: number; 
 export function monthlyTotals(txs: FinanceTx[], year: number, type: "in" | "out"): number[] {
   const out = Array<number>(12).fill(0);
   const y = String(year);
-  for (const t of txs) if (t.type === type && t.date.startsWith(y)) out[Number(t.date.slice(5, 7)) - 1] += t.amount;
+  for (const t of txs) if (t.date.startsWith(y)) out[Number(t.date.slice(5, 7)) - 1] += flowOf(t, type);
   return out;
 }
 
 /** Total satu jenis transaksi pada bulan "YYYY-MM". */
 export function monthTotal(txs: FinanceTx[], ym: string, type: "in" | "out"): number {
-  return txs.reduce((s, t) => (t.type === type && t.date.startsWith(ym) ? s + t.amount : s), 0);
+  return txs.reduce((s, t) => (t.date.startsWith(ym) ? s + flowOf(t, type) : s), 0);
 }
 
 /**
@@ -211,7 +310,7 @@ export function monthlyChange(values: number[], prevDecember: number): number[] 
 
 /** Saldo akumulatif per bulan (neraca saldo): saldo awal, masuk, keluar, saldo akhir. Saldo awal Januari = selisih semua transaksi sebelum tahun itu. */
 export function balanceSheet(txs: FinanceTx[], year: number) {
-  const before = txs.reduce((s, t) => (t.date >= `${year}-01-01` ? s : t.type === "in" ? s + t.amount : t.type === "out" ? s - t.amount : s), 0);
+  const before = txs.reduce((s, t) => (t.date >= `${year}-01-01` ? s : s + incomeOf(t) - expenseOf(t)), 0);
   const inc = monthlyTotals(txs, year, "in");
   const exp = monthlyTotals(txs, year, "out");
   let open = before;
@@ -343,14 +442,17 @@ export function allocateActuals(lines: BudgetLine[], txs: FinanceTx[], ym: strin
   const sp = makeSpeller(dict);
   const mine = lines.filter((l) => l.ym === ym);
   for (const t of txs) {
-    if (!t.date.startsWith(ym) || (t.type !== "in" && t.type !== "out")) continue;
-    const type = t.type;
-    const cands = mine.filter((l) => cfType(l.section) === type && l.item.trim() && sp.key(l.item) === sp.key(t.category));
+    if (!t.date.startsWith(ym)) continue;
+    // bagian yang dihitung: pemasukan, atau tiap bagian pengeluaran dari expenseParts (belanja utang, biaya utang)
+    const parts = t.type === "in" ? [{ type: "in" as const, amount: t.amount, category: t.category }] : expenseParts(t).map((p) => ({ type: "out" as const, ...p }));
     const note = looseKey(t.note);
-    const bySub = cands.find((l) => l.sub.trim() && sp.variants(l.sub).some((v) => note.includes(v)));
-    const line = bySub ?? cands.find((l) => !l.sub.trim()) ?? null;
-    if (line) actual.set(line.id, (actual.get(line.id) ?? 0) + t.amount);
-    else unbudgeted[type] += t.amount;
+    for (const { type, amount, category } of parts) {
+      const cands = mine.filter((l) => cfType(l.section) === type && l.item.trim() && sp.key(l.item) === sp.key(category));
+      const bySub = cands.find((l) => l.sub.trim() && sp.variants(l.sub).some((v) => note.includes(v)));
+      const line = bySub ?? cands.find((l) => !l.sub.trim()) ?? null;
+      if (line) actual.set(line.id, (actual.get(line.id) ?? 0) + amount);
+      else unbudgeted[type] += amount;
+    }
   }
   return { actual, unbudgeted };
 }

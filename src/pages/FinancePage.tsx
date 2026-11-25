@@ -4,10 +4,12 @@ import { ExportDialog, type ExportChoice } from "@/components/finance/ExportDial
 import { FinanceChart } from "@/components/finance/FinanceChart";
 import { GroupAllButtons, GroupToggle } from "@/components/finance/RowGroups";
 import { groupRows, useOpenGroups } from "@/lib/finance-groups";
+import { addPurchase, deleteTx as deleteFrom, editDropsAsset, editPurchase, failed, makePayment, purchaseLocked, type CreditError, type Result as BooksResult } from "@/lib/finance-credit";
 import { MonthlyCharts } from "@/components/finance/MonthlyCharts";
 import { useLang } from "@/components/i18n/lang-context";
 import { adminApi } from "@/lib/admin-api";
 import { allocateActuals, applySpelling, budgetAt, budgetConfirm, budgetGhost, budgetPatch, budgetRemove, looseKey, makeSpeller, spellingUses, normalizeTxs, parseDecimal, parseRupiah, ASSET_GROUPS, groupOf, isCashGroup, LIABILITY_GROUPS, usableOf, type AssetGroup, type BalanceGroup, type BudgetLine, type CfSection, type LiabilityGroup, type SpellEntry, type SpellField, type SpellUse } from "@/lib/finance";
+import { creditPlan, DEBT_SOURCES, dueDate, expenseOf, expenseParts, incomeOf, isDebtPay, isPurchase, planPayments, planStatus, type CreditCls } from "@/lib/finance";
 import { balanceSheet, monthlyChange, monthlyTotals, monthTotal, monthlyWealth, shiftYm, wealthSeries, type BalanceItem, type FinanceTx, type Position } from "@/lib/finance";
 import { buildFinanceExport, EXPORT_TABS, monthRange, toCsvFile, toMarkdownFile, type ExportDoc, type ExportTab } from "@/lib/finance-export";
 import { DICT, LANG_HTML, type DictKey } from "@/lib/i18n";
@@ -66,14 +68,14 @@ const G_DESC: Record<BalanceGroup, DictKey> = {
 /** Label satu pos: "Item · Sub-item" (mis. "PC · Monitor LG"). */
 const posLabel = (b: { name?: string; sub?: string }) => (b.sub ? `${b.name || "—"} · ${b.sub}` : b.name || "—");
 
-/** Jenis transaksi di form Buku Kas (4 tombol). pay = bayar utang · out dengan sumber paylater = belanja paylater;
- *  keduanya disimpan sebagai type "debt" (hanya mengubah utang, tidak dihitung sebagai pengeluaran). credit = label tampilan saja. */
+/** Jenis transaksi di form Buku Kas (5 tombol). credit = BELANJA DENGAN UTANG · pay = bayar utang; keduanya disimpan sebagai
+ *  type "debt". Pengeluarannya dihitung lewat expenseParts (finance.ts): konsumtif = pokok saat belanja, bayar utang = bunga + denda. */
 type TxKind = "out" | "in" | "pay" | "transfer" | "credit";
-const TX_KINDS: TxKind[] = ["out", "in", "pay", "transfer"];
+const TX_KINDS: TxKind[] = ["out", "in", "credit", "pay", "transfer"];
 const KIND_LABEL: Record<TxKind, DictKey> = { out: "fin.out", in: "fin.in", pay: "fin.k.pay", transfer: "fin.k.transfer", credit: "fin.k.credit" };
-/** Jenis tampilan sebuah transaksi; `liab` = pid kewajiban (untuk membedakan bayar utang & belanja paylater). */
-const kindOf = (x: FinanceTx, liab: Set<string>): TxKind =>
-  x.type === "transfer" ? "transfer" : x.type === "in" ? "in" : x.type === "debt" ? (x.to && liab.has(x.to) ? "pay" : "credit") : "out";
+/** Jenis tampilan sebuah transaksi (data lama sudah dirapikan normalizeTxs: belanja utang selalu punya `credit`). */
+const kindOf = (x: FinanceTx): TxKind =>
+  x.type === "transfer" ? "transfer" : x.type === "in" ? "in" : x.type === "debt" ? (x.credit ? "credit" : "pay") : "out";
 
 /** Nama bagian Monthly Cash Flow (kamus). */
 const SEC_LABEL: Record<CfSection, DictKey> = { active: "fin.cf.active", other: "fin.cf.other", fixed: "fin.cf.fixed", variable: "fin.cf.variable", discretionary: "fin.cf.discretionary" };
@@ -98,7 +100,11 @@ function saveBlob(blob: Blob, name: string) {
 
 function sumBy(txs: FinanceTx[], type: "in" | "out", none: string) {
   const by = new Map<string, number>();
-  for (const t of txs) if (t.type === type) by.set(t.category || none, (by.get(t.category || none) ?? 0) + t.amount);
+  for (const t of txs) {
+    // pengeluaran per kategori lewat expenseParts (belanja dengan utang konsumtif, biaya utang)
+    const parts = type === "in" ? (t.type === "in" ? [{ amount: t.amount, category: t.category }] : []) : expenseParts(t);
+    for (const p of parts) by.set(p.category || none, (by.get(p.category || none) ?? 0) + p.amount);
+  }
   return [...by.entries()].sort((a, b) => b[1] - a[1]);
 }
 
@@ -217,13 +223,23 @@ export default function FinancePage() {
   const [confirming, setConfirming] = useState<string[]>([]); // baris warisan yang sedang beranimasi ✓ sebelum disimpan
   const [delKey, setDelKey] = useState<string | null>(null); // baris anggaran yang menunggu konfirmasi hapus
   const grp = useOpenGroups(); // grup baris ber-Item sama (tertutup bawaan); kunci = "<tabel>|<kunci grup>"
+  const [editId, setEditId] = useState<string | null>(null); // pembelian dengan utang yang sedang diedit (panel)
+  const [draft, setDraft] = useState({ cls: "" as CreditCls, source: "", category: "", note: "", amount: "", installment: "", tenor: "", firstDue: "", assetGroup: "productive" as AssetGroup });
+  const [onlyUnclassified, setOnlyUnclassified] = useState(false); // filter Jurnal
+  const [notice, setNotice] = useState(""); // pesan penolakan (hapus/edit)
   const [spelling, setSpelling] = useState<SpellEntry[]>([]); // Kamus Ejaan
   const [dictForm, setDictForm] = useState({ word: "", aliases: "", note: "", q: "" });
   const [dictMsg, setDictMsg] = useState("");
   const [status, setStatus] = useState<"loading" | "ok" | "error">("loading");
   const [ym, setYm] = useState<string | null>(null); // bulan buku kas "YYYY-MM"
   const [exportOpen, setExportOpen] = useState(false);
-  const [form, setForm] = useState({ date: "", kind: "out" as TxKind, from: "", to: "", category: "", amount: "", note: "", qty: "1", invoice: "", platform: "" });
+  const [form, setForm] = useState({
+    date: "", kind: "out" as TxKind, from: "", to: "", category: "", amount: "", note: "", qty: "1", invoice: "", platform: "",
+    // belanja dengan utang
+    source: "", cls: "" as CreditCls | "", installment: "", tenor: "", firstDue: "", assetGroup: "productive" as AssetGroup,
+    // bayar utang
+    principal: "", interest: "", fee: "", planTx: "",
+  });
 
   // muat dari berkas di laptop
   useEffect(() => {
@@ -293,7 +309,6 @@ export default function FinancePage() {
   const lastYm = [month, thisMonth, `${yr}-12`, formYm].sort().at(-1)!;
   const series = wealthSeries(balances, all, "0000-00", lastYm);
   const posAt = (m: string): Position[] => series.get(m) ?? [];
-  const liabPids = new Set(balances.filter((b) => b.kind === "liability").map((b) => b.pid));
   /** nama terakhir tiap pos (untuk transaksi lama yang posnya sudah ditutup) */
   const pidName = new Map<string, string>();
   for (const b of [...balances].sort((a, c) => a.ym.localeCompare(c.ym))) if (b.name !== undefined || b.sub !== undefined) pidName.set(b.pid, posLabel({ name: b.name ?? "", sub: b.sub }));
@@ -303,7 +318,7 @@ export default function FinancePage() {
   const inMonth = all.filter((x) => x.date.startsWith(month)).sort((a, b) => b.date.localeCompare(a.date));
   const inc = monthTotal(all, month, "in");
   const out = monthTotal(all, month, "out");
-  const balance = all.reduce((s, x) => s + (x.type === "in" ? x.amount : x.type === "out" ? -x.amount : 0), 0);
+  const balance = all.reduce((s, x) => s + incomeOf(x) - expenseOf(x), 0);
   // saldo kas sebenarnya = aset lancar di Wealth System pada akhir bulan terpilih (null = belum ada pos bulan itu)
   const cashPos = posAt(month).filter((p) => p.kind === "asset" && p.group === "current");
   const cashNow = cashPos.length ? cashPos.reduce((s, p) => s + p.amount, 0) : null;
@@ -312,20 +327,69 @@ export default function FinancePage() {
   const posById = new Map(formPos.map((p) => [p.pid, p]));
   const assetsOpt = formPos.filter((p) => p.kind === "asset");
   const liabOpt = formPos.filter((p) => p.kind === "liability");
-  const fromOpts = form.kind === "in" ? [] : form.kind === "out" ? [...assetsOpt, ...liabOpt] : assetsOpt;
-  const toOpts = form.kind === "out" ? [] : form.kind === "pay" ? liabOpt : assetsOpt;
+  // Pengeluaran HANYA dari aset (belanja memakai utang = jenis "Belanja dengan utang", supaya tidak tumpang-tindih)
+  const fromOpts = form.kind === "in" || form.kind === "credit" ? [] : assetsOpt;
+  const toOpts = form.kind === "out" || form.kind === "credit" ? [] : form.kind === "pay" ? liabOpt : assetsOpt;
   const needBoth = form.kind === "pay" || form.kind === "transfer";
   // Pemasukan/pengeluaran WAJIB memilih pos bila bulan itu sudah punya pos Wealth (pencatatan berantai) — supaya
   // saldo Wealth tidak diam-diam berbeda dari Buku Kas. Bulan tanpa pos (rekap lama) tetap boleh tanpa pos.
   const missingPos = formPos.length > 0 && ((form.kind === "in" && !form.to) || (form.kind === "out" && !form.from));
-  const formAmount = parseRupiah(form.amount);
+  // ── belanja dengan utang: hitungan rencana cicilan (ditampilkan sebelum disimpan) ──
+  const cPrincipal = parseRupiah(form.amount);
+  const cInstallment = parseRupiah(form.installment);
+  const cTenor = Number(form.tenor);
+  const cPlan = creditPlan(cPrincipal, cInstallment, cTenor);
+  const creditOk =
+    !!form.source.trim() && (form.cls === "consumptive" || form.cls === "productive") && (form.cls !== "consumptive" || !!speller.canon(form.category)) && cPlan.ok && !!form.firstDue;
+  // ── bayar utang: pokok + bunga + denda; cicilan berikutnya terisi otomatis dari jadwal pembelian ──
   const payTarget = form.kind === "pay" ? posById.get(form.to) : undefined;
-  const overpay = !!payTarget && formAmount > payTarget.amount;
-  const formOk = !missingPos && !overpay && (!needBoth || (!!form.from && !!form.to && form.from !== form.to));
+  const plansFor = (pid: string) => all.filter((x) => isPurchase(x) && x.from === pid && x.credit?.tenor && x.credit.installment && x.credit.firstDue);
+  const payPlans = form.kind === "pay" && form.to ? plansFor(form.to) : [];
+  const pPrincipal = parseRupiah(form.principal);
+  const pInterest = parseRupiah(form.interest);
+  const pFee = parseRupiah(form.fee);
+  const formAmount = form.kind === "pay" ? pPrincipal + pInterest + pFee : form.kind === "credit" ? cPrincipal : parseRupiah(form.amount);
+  /** isi pokok & bunga cicilan berikutnya (pokok dibatasi sisa pokok) */
+  const autofill = (to: string, planId: string) => {
+    const plan = all.find((x) => x.id === planId);
+    const st = plan ? planStatus(plan, all) : null;
+    const rest = posById.get(to)?.amount ?? 0;
+    return st?.next
+      ? { principal: String(Math.min(st.next.principal, rest)), interest: String(st.next.interest) }
+      : { principal: "", interest: "" };
+  };
+  const pickPayTarget = (to: string) => {
+    const plans = plansFor(to);
+    const planTx = plans.length === 1 ? plans[0].id : "";
+    setForm({ ...form, to, planTx, fee: "", ...autofill(to, planTx) });
+  };
+  const overpay = !!payTarget && pPrincipal > payTarget.amount;
+  const formOk =
+    form.kind === "credit"
+      ? creditOk
+      : !missingPos && !overpay && (form.kind !== "pay" || formAmount > 0) && (!needBoth || (!!form.from && !!form.to && form.from !== form.to));
   const add = () => {
     const amount = formAmount;
     const date = form.date || todayIso;
     if (!amount || !formOk) return;
+    const id = crypto.randomUUID().slice(0, 12);
+    const ts = new Date(now!).toISOString(); // Timestamp = waktu pencatatan (now pasti ada: halaman baru tampil setelah jam siap)
+    const opt = (v: string) => (v.trim() ? v.trim() : undefined);
+    const qty = parseDecimal(form.qty);
+    const base = { id, ts, date, note: form.note.trim(), qty: Number.isFinite(qty) && qty > 0 ? qty : 1, invoice: opt(form.invoice), platform: opt(form.platform) };
+    if (form.kind === "credit") {
+      const r = addPurchase(
+        { txs: all, balances },
+        {
+          id, ts, date, source: form.source, cls: form.cls, category: speller.canon(form.category), note: form.note, principal: cPrincipal,
+          installment: cInstallment, tenor: cTenor, firstDue: form.firstDue, assetGroup: form.assetGroup, extra: { qty: base.qty, invoice: base.invoice, platform: base.platform },
+        },
+        newPid,
+      );
+      if (!applyBooks(r)) return;
+      setForm({ ...form, amount: "", note: "", qty: "1", invoice: "", installment: "", tenor: "", firstDue: "", category: "" });
+      return;
+    }
     const from = form.kind === "in" ? undefined : form.from || undefined;
     const to = form.kind === "out" ? undefined : form.to || undefined;
     // kolom jurnal (Rekening Transaksi / Kantong Jago / Rekening BSI) diisi dari pos kas yang dipakai
@@ -333,30 +397,14 @@ export default function FinancePage() {
     const isJago = !!cash && /jago/i.test(cash.name);
     const isBsi = !!cash && /^bsi$/i.test(cash.name.trim());
     const category = speller.canon(form.category) || (form.kind === "pay" ? posById.get(to ?? "")?.name ?? "" : form.kind === "transfer" ? "Transfer" : "");
-    const qty = parseDecimal(form.qty);
-    const opt = (v: string) => (v.trim() ? v.trim() : undefined);
-    setTxs([
-      ...all,
-      {
-        id: crypto.randomUUID().slice(0, 12),
-        ts: new Date(now!).toISOString(), // Timestamp = waktu pencatatan (now pasti ada: halaman baru tampil setelah jam siap)
-        date,
-        // bayar utang & belanja paylater (sumber = kewajiban) = pergerakan utang, bukan pengeluaran
-        type: form.kind === "in" ? "in" : form.kind === "transfer" ? "transfer" : form.kind === "pay" || (from && liabPids.has(from)) ? "debt" : "out",
-        from,
-        to,
-        category,
-        amount,
-        note: form.note.trim(),
-        qty: Number.isFinite(qty) && qty > 0 ? qty : 1,
-        account: cash ? opt(cash.name) : undefined,
-        jagoPocket: isJago ? opt(cash.sub) : undefined,
-        invoice: opt(form.invoice),
-        platform: opt(form.platform),
-        bsiAccount: isBsi ? opt(cash.sub) : undefined,
-      },
-    ]);
-    setForm({ ...form, amount: "", note: "", qty: "1", invoice: "" });
+    const journal = { qty: base.qty, invoice: base.invoice, platform: base.platform, account: cash ? opt(cash.name) : undefined, jagoPocket: isJago ? opt(cash.sub) : undefined, bsiAccount: isBsi ? opt(cash.sub) : undefined };
+    const tx: FinanceTx =
+      form.kind === "pay"
+        ? // bayar utang: pokok mengurangi utang; bunga + denda = pengeluaran "Biaya utang"
+          makePayment({ id, ts, date, from: from!, to: to!, principal: pPrincipal, interest: pInterest, fee: pFee, planTx: form.planTx || undefined, category, note: base.note, extra: journal })
+        : { ...base, ...journal, type: form.kind === "in" ? "in" : form.kind === "transfer" ? "transfer" : "out", from, to, category, amount };
+    setTxs([...all, tx]);
+    setForm({ ...form, amount: "", note: "", qty: "1", invoice: "", principal: "", interest: "", fee: "", planTx: "", to: form.kind === "pay" ? "" : form.to });
   };
   /** Ekspor (popover di atas tab): CSV dibuat di browser, XLSX/PDF oleh dev server. PDF berbahasa Jepang → label Inggris
    *  (font PDF tidak punya aksara Jepang; sama dengan aturan CV). */
@@ -379,7 +427,7 @@ export default function FinancePage() {
       t: tt,
       monthName: (m) => mName.format(ymDate(m)),
       money: (n) => money.format(n),
-      kindLabel: (x) => tt[KIND_LABEL[kindOf(x, liabPids)]],
+      kindLabel: (x) => tt[KIND_LABEL[kindOf(x)]],
       flowText,
       stamp: stampWib,
       groupLabel: (g) => tt[G_LABEL[g]],
@@ -1037,6 +1085,24 @@ export default function FinancePage() {
         </div>
       );
     };
+    const txUpTo = all.filter((x) => x.date <= `${month}-31`);
+    /** kolom Sumber · Klasifikasi · Tenor · Cicilan ke-x dari n · Jatuh tempo berikutnya untuk satu pos utang */
+    const planCells = (pid: string) => {
+      const ps = txUpTo.filter((x) => isPurchase(x) && x.from === pid);
+      if (ps.length !== 1) {
+        const v = ps.length > 1 ? t["fin.w.multi"].replace("{n}", String(ps.length)) : "—";
+        return [v, "—", "—", "—", "—"];
+      }
+      const c = ps[0].credit!;
+      const st = planStatus(ps[0], txUpTo);
+      return [
+        c.source || "—",
+        t[`fin.c.cls.${c.cls}`],
+        c.tenor ? String(c.tenor) : "—",
+        st.tenor ? `${st.paid} / ${st.tenor}` : "—",
+        st.next ? st.next.due : st.tenor ? t["fin.w.settled"] : "—",
+      ];
+    };
     const liabTable = (g: LiabilityGroup) => {
       const rows = inGroup(g);
       const tot = (f: (b: Position) => number) => rows.reduce((s, b) => s + f(b), 0);
@@ -1044,7 +1110,7 @@ export default function FinancePage() {
         <div key={g} className="mt-6">
           {groupHead(g, sum(rows), "text-red-800")}
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[64rem] text-sm tabular-nums">
+            <table className="w-full min-w-[88rem] text-sm tabular-nums">
               <thead>
                 <tr className="bg-fog/30 text-left text-xs uppercase tracking-[0.08em]">
                   <th className={`${th} w-8`}>{t["fin.cf.no"]}</th>
@@ -1056,11 +1122,16 @@ export default function FinancePage() {
                   <th className={`${th} text-right`}>{t["fin.w.flow"]}</th>
                   <th className={`${th} text-right`}>{t["fin.w.remaining"]}</th>
                   <th className={th}>{t["fin.w.status"]}</th>
+                  <th className={th}>{t["fin.c.source"]}</th>
+                  <th className={th}>{t["fin.c.cls"]}</th>
+                  <th className={`${th} text-right`}>{t["fin.w.tenor"]}</th>
+                  <th className={`${th} text-right`}>{t["fin.w.progress"]}</th>
+                  <th className={th}>{t["fin.w.nextDue"]}</th>
                   <th className="w-6" />
                 </tr>
               </thead>
               <tbody>
-                {grouped(rows, `wl:${g}`, 2, 10, (rs) => {
+                {grouped(rows, `wl:${g}`, 2, 15, (rs) => {
                   const s = (f: (b: Position) => number) => rs.reduce((x, b) => x + f(b), 0);
                   const rem = s((b) => b.amount);
                   return (
@@ -1070,7 +1141,7 @@ export default function FinancePage() {
                       <td className="px-2 text-right font-bold">{fmt.money.format(s((b) => b.paid))}</td>
                       <td className="px-2 text-right font-bold">{signed(s((b) => b.flow))}</td>
                       <td className="px-2 text-right font-bold text-red-800">{fmt.money.format(rem)}</td>
-                      <td colSpan={2} />
+                      <td colSpan={7} />
                     </>
                   );
                 }, (b, i, child) => (
@@ -1089,6 +1160,9 @@ export default function FinancePage() {
                     <td className={`px-2 py-1 text-xs uppercase tracking-[0.08em] ${b.total > 0 && b.amount === 0 ? "text-olive" : "text-umber"}`}>
                       {b.total === 0 ? "—" : t[b.amount === 0 ? "fin.w.settled" : "fin.w.ongoing"]}
                     </td>
+                    {planCells(b.pid).map((v, k) => (
+                      <td key={k} className={`px-2 py-1 text-xs ${k === 2 || k === 3 ? "text-right" : ""} ${v === "—" ? "text-umber" : ""}`}>{v}</td>
+                    ))}
                     <td className="px-1 py-1 text-right">{delBtn(b)}</td>
                   </tr>
                 ))}
@@ -1102,7 +1176,7 @@ export default function FinancePage() {
                   <td className="px-2 text-right">{fmt.money.format(tot((b) => b.paid))}</td>
                   <td className="px-2 text-right">{signed(tot((b) => b.flow))}</td>
                   <td className="px-2 text-right text-red-800">{fmt.money.format(tot((b) => b.amount))}</td>
-                  <td colSpan={2} />
+                  <td colSpan={7} />
                 </tr>
               </tbody>
             </table>
@@ -1155,7 +1229,9 @@ export default function FinancePage() {
   /** JURNAL TRANSAKSI — FORMAT PEMILIK: ringkasan In · Out · Variance, lalu tabel 12 kolom (Timestamp … Rekening BSI) untuk bulan terpilih.
    *  Data masuk dari tab Ledger (form catat). */
   const journalView = () => {
-    const rows = [...inMonth].sort((a, b) => a.date.localeCompare(b.date) || (a.ts ?? "").localeCompare(b.ts ?? "") || a.id.localeCompare(b.id));
+    const unclassified = all.filter((x) => isPurchase(x) && x.credit!.cls === "unclassified");
+    // filter "Belum diklasifikasikan" = SEMUA bulan (supaya tidak ada yang terlewat)
+    const rows = [...(onlyUnclassified ? unclassified : inMonth)].sort((a, b) => a.date.localeCompare(b.date) || (a.ts ?? "").localeCompare(b.ts ?? "") || a.id.localeCompare(b.id));
     const dmy = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
     const stamp = stampWib;
     const money2 = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1170,6 +1246,12 @@ export default function FinancePage() {
               <p className={`mt-1 font-display text-lg font-black ${tone}`}>{money2.format(v)}</p>
             </div>
           ))}
+        </div>
+        <div className="mb-2 flex flex-wrap items-center justify-end gap-3 text-sm">
+          <label className="flex cursor-pointer items-center gap-2">
+            <input type="checkbox" checked={onlyUnclassified} onChange={(e) => setOnlyUnclassified(e.target.checked)} />
+            {t["fin.j.unclassified"]} ({unclassified.length})
+          </label>
         </div>
         <div className="overflow-x-auto border border-ink">
           <table className="w-full min-w-[72rem] text-sm tabular-nums">
@@ -1189,7 +1271,11 @@ export default function FinancePage() {
                   <td className={`whitespace-nowrap px-2 py-1.5 text-right font-bold ${x.type === "in" ? "text-olive" : x.type === "out" ? "text-red-800" : "text-umber"}`}>{money2.format(x.amount)}</td>
                   <td className="px-2 py-1.5">{x.category || "—"}</td>
                   <td className="px-2 py-1.5 text-umber">{x.note || "—"}</td>
-                  <td className="whitespace-nowrap px-2 py-1.5">{t[KIND_LABEL[kindOf(x, liabPids)]]}</td>
+                  <td className="px-2 py-1.5">
+                    <span className="whitespace-nowrap">{t[KIND_LABEL[kindOf(x)]]}</span>
+                    {isPurchase(x) && <button type="button" className="text-btn !py-0 ml-2" onClick={() => openEdit(x)}>{t["fin.j.edit"]}</button>}
+                    {debtDetail(x) && <span className="block text-xs italic text-umber">{debtDetail(x)}</span>}
+                  </td>
                   <td className="px-2 py-1.5">{x.account || "—"}</td>
                   <td className="px-2 py-1.5">{x.jagoPocket || "—"}</td>
                   <td className="px-2 py-1.5">{x.invoice ? <a href={x.invoice} target="_blank" rel="noreferrer" className="underline decoration-brass/50 hover:text-brass">↗</a> : "—"}</td>
@@ -1398,6 +1484,123 @@ export default function FinancePage() {
       </>
     );
   };
+  const newPid = () => crypto.randomUUID().slice(0, 12);
+  const ERR_KEY: Record<CreditError, DictKey> = {
+    short: "fin.c.errShort", needCat: "fin.c.needCat", needAmount: "fin.e.needAmount", needSource: "fin.c.needSource", needCls: "fin.c.needCls",
+    needPlan: "fin.c.needPlan", delBlocked: "fin.e.delBlocked", assetUsed: "fin.e.assetUsed", notFound: "fin.e.notFound",
+  };
+  /** terapkan hasil operasi buku (finance-credit.ts); gagal → pesan penolakan, kembalikan false */
+  const applyBooks = (r: BooksResult) => {
+    if (failed(r)) {
+      setNotice(t[ERR_KEY[r.error]]);
+      return false;
+    }
+    if (r.balances !== balances) setBalances(r.balances);
+    if (r.txs !== all) setTxs(r.txs);
+    setNotice("");
+    return true;
+  };
+  /** rincian utang sebuah transaksi (Buku Kas & Jurnal): pembelian = sumber · klasifikasi · tenor; bayar = pokok · bunga · denda · cicilan ke-x */
+  const debtDetail = (x: FinanceTx): string => {
+    if (isPurchase(x)) {
+      const c = x.credit!;
+      return [c.source || "—", t[`fin.c.cls.${c.cls}`], c.tenor ? t["fin.c.tenorShort"].replace("{n}", String(c.tenor)) : ""].filter(Boolean).join(" · ");
+    }
+    if (!isDebtPay(x)) return "";
+    const sp = x.split ?? { principal: x.amount, interest: 0, fee: 0 };
+    const plan = all.find((y) => isPurchase(y) && planPayments(y, all).some((p) => p.id === x.id));
+    const k = plan ? planPayments(plan, all).findIndex((p) => p.id === x.id) + 1 : 0;
+    return [
+      `${t["fin.p.principal"]} ${fmt.money.format(sp.principal)}`,
+      sp.interest ? `${t["fin.p.interest"]} ${fmt.money.format(sp.interest)}` : "",
+      sp.fee ? `${t["fin.p.fee"]} ${fmt.money.format(sp.fee)}` : "",
+      plan?.credit?.tenor ? t["fin.w.progressOf"].replace("{x}", String(k)).replace("{n}", String(plan.credit.tenor)) : "",
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  };
+  /** Hapus transaksi (aturan di deleteTx, finance-credit.ts): pembelian yang sudah dicicil ditolak; bayar utang boleh. */
+  const deleteTx = (x: FinanceTx) => applyBooks(deleteFrom({ txs: all, balances }, x.id));
+  const openEdit = (x: FinanceTx) => {
+    const c = x.credit!;
+    const ag = balances.find((b) => b.pid === c.assetPid && b.group)?.group;
+    setDraft({
+      cls: c.cls, source: c.source ?? "", category: x.category, note: x.note, amount: String(x.amount),
+      installment: c.installment ? String(c.installment) : "", tenor: c.tenor ? String(c.tenor) : "", firstDue: c.firstDue ?? "",
+      assetGroup: ag && (ASSET_GROUPS as readonly string[]).includes(ag) ? (ag as AssetGroup) : "productive",
+    });
+    setNotice("");
+    setEditId(x.id);
+  };
+  /** Simpan panel edit pembelian (aturan di editPurchase, finance-credit.ts). Keluar dari produktif = konfirmasi dulu (aset tertaut dihapus). */
+  const saveEdit = () => {
+    if (!editId) return;
+    const books = { txs: all, balances };
+    if (editDropsAsset(books, editId, draft.cls) && !window.confirm(t["fin.e.dropAsset"])) return;
+    const r = editPurchase(
+      books,
+      editId,
+      {
+        cls: draft.cls, source: draft.source, category: speller.canon(draft.category), note: draft.note, amount: parseRupiah(draft.amount),
+        installment: parseRupiah(draft.installment) || undefined, tenor: Number(draft.tenor) || undefined, firstDue: draft.firstDue || undefined, assetGroup: draft.assetGroup,
+      },
+      newPid,
+    );
+    if (applyBooks(r)) setEditId(null);
+  };
+  const editPanel = () => {
+    const x = editId ? all.find((y) => y.id === editId) : undefined;
+    if (!x || !x.credit) return null;
+    const locked = purchaseLocked({ txs: all, balances }, x.id);
+    const p = creditPlan(locked ? x.amount : parseRupiah(draft.amount), parseRupiah(draft.installment), Number(draft.tenor));
+    const fieldE = "w-full border border-ink bg-paper px-2 py-1 text-sm disabled:opacity-50";
+    const lab = "block text-xs uppercase tracking-[0.1em] text-umber";
+    const clsOpts: CreditCls[] = x.credit.cls === "unclassified" ? ["unclassified", "consumptive", "productive"] : ["consumptive", "productive"];
+    return (
+      <div className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/40 p-4" role="dialog" aria-modal="true" onClick={() => setEditId(null)}>
+        <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto border-2 border-ink bg-paper p-5" onClick={(e) => e.stopPropagation()}>
+          <h3 className="type-title-md font-display">{t["fin.e.title"]}</h3>
+          <p className="mt-1 text-xs text-umber">{x.date} · {fmt.money.format(x.amount)}</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <span className={lab}>{t["fin.c.cls"]}</span>
+              <div className={`grid border border-ink ${clsOpts.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+                {clsOpts.map((c) => (
+                  <button key={c} type="button" onClick={() => setDraft({ ...draft, cls: c })} className={`py-1.5 text-sm ${draft.cls === c ? "bg-brass text-paper" : "hover:bg-fog/40"}`}>{t[`fin.c.cls.${c}`]}</button>
+                ))}
+              </div>
+            </div>
+            {draft.cls === "productive" && (
+              <div className="sm:col-span-2">
+                <label className={lab} htmlFor="e-ag">{t["fin.c.assetGroup"]}</label>
+                <select id="e-ag" className={fieldE} value={draft.assetGroup} onChange={(e) => setDraft({ ...draft, assetGroup: e.target.value as AssetGroup })}>
+                  {ASSET_GROUPS.map((g) => <option key={g} value={g}>{t[G_LABEL[g]]}</option>)}
+                </select>
+              </div>
+            )}
+            <div><label className={lab} htmlFor="e-src">{t["fin.c.source"]}</label><input id="e-src" list="debt-sources-e" className={fieldE} maxLength={40} value={draft.source} onChange={(e) => setDraft({ ...draft, source: e.target.value })} /><datalist id="debt-sources-e">{DEBT_SOURCES.map((c) => <option key={c} value={c} />)}</datalist></div>
+            <div><label className={lab} htmlFor="e-cat">{t["fin.category"]}</label><input id="e-cat" list="cats" className={fieldE} value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value })} /></div>
+            <div className="sm:col-span-2"><label className={lab} htmlFor="e-note">{t["fin.c.item"]}</label><input id="e-note" className={fieldE} maxLength={300} value={draft.note} onChange={(e) => setDraft({ ...draft, note: e.target.value })} /></div>
+            {locked && <p className="sm:col-span-2 border border-gold bg-gold/10 px-2 py-1 text-xs">{t["fin.e.locked"]}</p>}
+            <div><label className={lab} htmlFor="e-amt">{t["fin.c.principal"]}</label><input id="e-amt" disabled={locked} inputMode="numeric" className={fieldE} value={draft.amount} onChange={(e) => setDraft({ ...draft, amount: e.target.value })} /></div>
+            <div><label className={lab} htmlFor="e-inst">{t["fin.c.installment"]}</label><input id="e-inst" disabled={locked} inputMode="numeric" className={fieldE} value={draft.installment} onChange={(e) => setDraft({ ...draft, installment: e.target.value })} /></div>
+            <div><label className={lab} htmlFor="e-ten">{t["fin.c.tenor"]}</label><input id="e-ten" disabled={locked} type="number" min={1} step={1} className={fieldE} value={draft.tenor} onChange={(e) => setDraft({ ...draft, tenor: e.target.value })} /></div>
+            <div><label className={lab} htmlFor="e-fd">{t["fin.c.firstDue"]}</label><input id="e-fd" disabled={locked} type="date" className={fieldE} value={draft.firstDue} onChange={(e) => setDraft({ ...draft, firstDue: e.target.value })} /></div>
+            {draft.installment && draft.tenor && (
+              <p className={`sm:col-span-2 text-xs tabular-nums ${p.shortfall ? "font-bold text-red-800" : "text-umber"}`}>
+                {p.shortfall ? t["fin.c.errShort"] : `${t["fin.c.totalPay"]} ${fmt.money.format(p.totalPay)} · ${t["fin.c.totalInterest"]} ${fmt.money.format(p.totalInterest)}`}
+              </p>
+            )}
+            <p className="sm:col-span-2 text-xs italic text-umber">{t["fin.e.laterNote"]}</p>
+          </div>
+          <div className="mt-4 flex justify-end gap-6">
+            <button type="button" className="text-btn text-btn-muted" onClick={() => setEditId(null)}>{t["fin.e.cancel"]}</button>
+            <button type="button" className="text-btn" onClick={saveEdit}>{t["fin.e.save"]}</button>
+          </div>
+        </div>
+      </div>
+    );
+  };
   /** satu baris Buku Kas; `child` = anggota grup Kategori sama (diberi lekuk) */
   const txRow = (x: FinanceTx, child: boolean) => (
     <tr key={x.id} className="border-t border-fog">
@@ -1405,10 +1608,11 @@ export default function FinancePage() {
       <td className={`px-2 ${child ? "pl-5" : ""}`}>{x.category || "—"}</td>
       <td className="px-2 text-umber">
         {x.note}
-        {flowText(x) && <span className="block text-xs italic">{t[KIND_LABEL[kindOf(x, liabPids)]]}: {flowText(x)}</span>}
+        {flowText(x) && <span className="block text-xs italic">{t[KIND_LABEL[kindOf(x)]]}: {flowText(x)}</span>}
+        {debtDetail(x) && <span className="block text-xs italic">{debtDetail(x)}</span>}
       </td>
       <td className={`px-2 text-right tabular-nums font-bold ${x.type === "in" ? "text-olive" : x.type === "out" ? "text-red-800" : "text-umber"}`}>{x.type === "in" ? "+" : x.type === "out" ? "−" : "⇄ "}{fmt.money.format(x.amount)}</td>
-      <td className="px-2 text-right"><button type="button" aria-label={t["fin.delete"]} className="text-umber hover:text-red-800" onClick={() => setTxs(all.filter((y) => y.id !== x.id))}>×</button></td>
+      <td className="px-2 text-right"><button type="button" aria-label={t["fin.delete"]} className="text-umber hover:text-red-800" onClick={() => deleteTx(x)}>×</button></td>
     </tr>
   );
   return (
@@ -1546,6 +1750,13 @@ export default function FinancePage() {
         </>
       )}
 
+      {notice && (
+        <p role="alert" className="mb-4 flex items-baseline justify-between gap-3 border border-red-800 bg-red-800/5 px-3 py-1.5 text-sm text-red-800">
+          <span>{notice}</span>
+          <button type="button" aria-label={t["fin.e.cancel"]} onClick={() => setNotice("")}>×</button>
+        </p>
+      )}
+      {editPanel()}
       {tab === "cashflow" && cashflowView()}
       {tab === "wealth" && wealthView()}
       {tab === "journal" && journalView()}
@@ -1573,13 +1784,13 @@ export default function FinancePage() {
               <div className="sm:col-span-2"><label className={label} htmlFor="f-date">{t["fin.date"]}</label><input id="f-date" type="date" className={field} value={form.date || todayIso} onChange={(e) => setForm({ ...form, date: e.target.value })} /></div>
               <div className="sm:col-span-4">
                 <span className={label}>{t["fin.type"]}</span>
-                <div className="grid grid-cols-2 border border-ink sm:grid-cols-4">
+                <div className="grid grid-cols-2 border border-ink sm:grid-cols-5">
                   {TX_KINDS.map((k) => (
-                    <button key={k} type="button" onClick={() => setForm({ ...form, kind: k, from: k === "in" ? "" : form.from, to: k === "out" ? "" : form.kind === k ? form.to : "" })} className={`py-1.5 text-sm ${form.kind === k ? (k === "in" ? "bg-olive text-paper" : k === "out" ? "bg-red-900 text-paper" : "bg-brass text-paper") : "hover:bg-fog/40"}`}>{t[KIND_LABEL[k]]}</button>
+                    <button key={k} type="button" onClick={() => setForm({ ...form, kind: k, from: k === "in" || k === "credit" ? "" : form.from, to: k === "out" || k === "credit" ? "" : form.kind === k ? form.to : "", planTx: "", principal: "", interest: "", fee: "" })} className={`py-1.5 text-sm ${form.kind === k ? (k === "in" ? "bg-olive text-paper" : k === "out" || k === "credit" ? "bg-red-900 text-paper" : "bg-brass text-paper") : "hover:bg-fog/40"}`}>{t[KIND_LABEL[k]]}</button>
                   ))}
                 </div>
               </div>
-              {form.kind !== "in" && (
+              {form.kind !== "in" && form.kind !== "credit" && (
                 <div className="sm:col-span-3">
                   <label className={label} htmlFor="f-from">{t["fin.from"]}</label>
                   <select id="f-from" className={field} value={form.from} onChange={(e) => setForm({ ...form, from: e.target.value })}>
@@ -1595,10 +1806,10 @@ export default function FinancePage() {
                   </select>
                 </div>
               )}
-              {form.kind !== "out" && (
+              {form.kind !== "out" && form.kind !== "credit" && (
                 <div className="sm:col-span-3">
                   <label className={label} htmlFor="f-to">{t["fin.to"]}</label>
-                  <select id="f-to" className={field} value={form.to} onChange={(e) => setForm({ ...form, to: e.target.value })}>
+                  <select id="f-to" className={field} value={form.to} onChange={(e) => (form.kind === "pay" ? pickPayTarget(e.target.value) : setForm({ ...form, to: e.target.value }))}>
                     <option value="">{t["fin.pickPos"]}</option>
                     {(["asset", "liability"] as const).map((k) => {
                       const list = toOpts.filter((p) => p.kind === k);
@@ -1611,16 +1822,90 @@ export default function FinancePage() {
                   </select>
                 </div>
               )}
+              {form.kind === "credit" && (
+                <>
+                  <div className="sm:col-span-2">
+                    <label className={label} htmlFor="f-src">{t["fin.c.source"]}</label>
+                    <input id="f-src" list="debt-sources" className={field} maxLength={40} value={form.source} onChange={(e) => setForm({ ...form, source: e.target.value })} placeholder={t["fin.c.sourceHint"]} />
+                    <datalist id="debt-sources">{DEBT_SOURCES.map((c) => <option key={c} value={c} />)}</datalist>
+                  </div>
+                  <div className="sm:col-span-4">
+                    <span className={label}>{t["fin.c.cls"]}</span>
+                    <div className="grid grid-cols-2 border border-ink">
+                      {(["consumptive", "productive"] as const).map((c) => (
+                        <button key={c} type="button" onClick={() => setForm({ ...form, cls: c })} className={`py-1.5 text-sm ${form.cls === c ? "bg-brass text-paper" : "hover:bg-fog/40"}`}>{t[`fin.c.cls.${c}`]}</button>
+                      ))}
+                    </div>
+                  </div>
+                  {form.cls === "productive" && (
+                    <div className="sm:col-span-6">
+                      <label className={label} htmlFor="f-ag">{t["fin.c.assetGroup"]}</label>
+                      <select id="f-ag" className={field} value={form.assetGroup} onChange={(e) => setForm({ ...form, assetGroup: e.target.value as AssetGroup })}>
+                        {ASSET_GROUPS.map((g) => <option key={g} value={g}>{t[G_LABEL[g]]}</option>)}
+                      </select>
+                    </div>
+                  )}
+                  <div className="sm:col-span-2"><label className={label} htmlFor="f-inst">{t["fin.c.installment"]}</label><input id="f-inst" inputMode="numeric" className={field} value={form.installment} onChange={(e) => setForm({ ...form, installment: e.target.value })} /></div>
+                  <div className="sm:col-span-2"><label className={label} htmlFor="f-ten">{t["fin.c.tenor"]}</label><input id="f-ten" type="number" min={1} step={1} className={field} value={form.tenor} onChange={(e) => setForm({ ...form, tenor: e.target.value })} /></div>
+                  <div className="sm:col-span-2"><label className={label} htmlFor="f-fd">{t["fin.c.firstDue"]}</label><input id="f-fd" type="date" className={field} value={form.firstDue} onChange={(e) => setForm({ ...form, firstDue: e.target.value })} /></div>
+                  {/* pratinjau hitungan sebelum disimpan */}
+                  {cPrincipal > 0 && cInstallment > 0 && cTenor >= 1 && (
+                    <div className="sm:col-span-6 border border-fog bg-fog/20 p-2 text-xs tabular-nums">
+                      <p>
+                        {t["fin.c.totalPay"]}: <b>{fmt.money.format(cPlan.totalPay)}</b> · {t["fin.c.totalInterest"]}: <b className={cPlan.shortfall ? "text-red-800" : ""}>{fmt.money.format(cPlan.totalInterest)}</b>
+                        {cPlan.ok && <> · {t["fin.c.interestMonth"]}: <b>{fmt.money.format(cPlan.interestParts[0])}</b></>}
+                      </p>
+                      {cPlan.ok && form.firstDue && (
+                        <p className="mt-1 text-umber">
+                          {t["fin.c.schedule"]}: {cPlan.principalParts.map((pp, i) => `${dueDate(form.firstDue, i)} (${fmt.money.format(pp + cPlan.interestParts[i])})`).join(" · ")}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+              {form.kind === "pay" && form.to && (
+                <>
+                  {payPlans.length > 1 && (
+                    <div className="sm:col-span-6">
+                      <label className={label} htmlFor="f-plan">{t["fin.p.plan"]}</label>
+                      <select id="f-plan" className={field} value={form.planTx} onChange={(e) => setForm({ ...form, planTx: e.target.value, ...autofill(form.to, e.target.value) })}>
+                        <option value="">{t["fin.p.noPlan"]}</option>
+                        {payPlans.map((p) => <option key={p.id} value={p.id}>{p.date} · {p.note || p.category || p.credit?.source} · {fmt.money.format(p.amount)}</option>)}
+                      </select>
+                    </div>
+                  )}
+                  {(() => {
+                    const plan = all.find((x) => x.id === form.planTx);
+                    const st = plan ? planStatus(plan, all) : null;
+                    return st?.tenor ? (
+                      <p className="sm:col-span-6 -mb-1 text-xs text-umber">
+                        {st.next ? t["fin.p.next"].replace("{x}", String(st.next.k + 1)).replace("{n}", String(st.tenor)).replace("{d}", st.next.due) : t["fin.p.done"]}
+                      </p>
+                    ) : null;
+                  })()}
+                  <div className="sm:col-span-2"><label className={label} htmlFor="f-pp">{t["fin.p.principal"]}</label><input id="f-pp" inputMode="numeric" className={field} value={form.principal} onChange={(e) => setForm({ ...form, principal: e.target.value })} /></div>
+                  <div className="sm:col-span-2"><label className={label} htmlFor="f-pi">{t["fin.p.interest"]}</label><input id="f-pi" inputMode="numeric" className={field} value={form.interest} onChange={(e) => setForm({ ...form, interest: e.target.value })} /></div>
+                  <div className="sm:col-span-2"><label className={label} htmlFor="f-pf">{t["fin.p.fee"]}</label><input id="f-pf" inputMode="numeric" className={field} value={form.fee} onChange={(e) => setForm({ ...form, fee: e.target.value })} /></div>
+                  <p className="sm:col-span-6 -mt-1 text-xs tabular-nums">{t["fin.p.total"]}: <b>{fmt.money.format(formAmount)}</b></p>
+                </>
+              )}
               <p className="sm:col-span-6 -mt-1 text-xs italic text-umber">{t[`fin.k.hint.${form.kind}` as DictKey]}</p>
-              {(missingPos || overpay) && (
+              {form.kind !== "credit" && (missingPos || overpay) && (
                 <p role="alert" className="sm:col-span-6 -mt-2 text-xs font-bold text-red-800">
                   {missingPos ? t["fin.k.needPos"] : t["fin.k.overpay"].replace("{d}", fmt.money.format(payTarget!.amount))}
                 </p>
               )}
+              {form.kind === "credit" && cPlan.shortfall && cTenor >= 1 && cInstallment > 0 && (
+                <p role="alert" className="sm:col-span-6 -mt-2 text-xs font-bold text-red-800">{t["fin.c.errShort"]}</p>
+              )}
+              {form.kind === "credit" && form.cls === "consumptive" && !speller.canon(form.category) && (
+                <p role="alert" className="sm:col-span-6 -mt-2 text-xs font-bold text-red-800">{t["fin.c.needCat"]}</p>
+              )}
               <div className="sm:col-span-2"><label className={label} htmlFor="f-cat">{t["fin.category"]}</label><input id="f-cat" list="cats" className={field} value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} /></div>
-              <div className="sm:col-span-2"><label className={label} htmlFor="f-amt">{t["fin.amount"]}</label><input id="f-amt" inputMode="numeric" className={field} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} placeholder="50000" /></div>
+              {form.kind !== "pay" && <div className="sm:col-span-2"><label className={label} htmlFor="f-amt">{t[form.kind === "credit" ? "fin.c.principal" : "fin.amount"]}</label><input id="f-amt" inputMode="numeric" className={field} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} placeholder="50000" /></div>}
               <div className="sm:col-span-2"><label className={label} htmlFor="f-qty">{t["fin.qty"]}</label><input id="f-qty" inputMode="decimal" className={field} value={form.qty} onChange={(e) => setForm({ ...form, qty: e.target.value })} /></div>
-              <div className="sm:col-span-6"><label className={label} htmlFor="f-note">{t["fin.otherNote"]}</label><input id="f-note" className={field} maxLength={300} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} /></div>
+              <div className="sm:col-span-6"><label className={label} htmlFor="f-note">{t[form.kind === "credit" ? "fin.c.item" : "fin.otherNote"]}</label><input id="f-note" className={field} maxLength={300} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} /></div>
               <div className="sm:col-span-2"><label className={label} htmlFor="f-plat">{t["fin.platform"]}</label><input id="f-plat" list="plats" className={field} maxLength={80} value={form.platform} onChange={(e) => setForm({ ...form, platform: e.target.value })} /><datalist id="plats">{opts("platform", []).map((c) => <option key={c} value={c} />)}</datalist></div>
               <div className="sm:col-span-3"><label className={label} htmlFor="f-inv">{t["fin.invoice"]}</label><input id="f-inv" type="url" placeholder="https://…" className={field} maxLength={500} value={form.invoice} onChange={(e) => setForm({ ...form, invoice: e.target.value })} /></div>
               <div className="sm:col-span-1 flex items-end"><button type="submit" disabled={!formOk} className="btn btn-brass w-full disabled:opacity-40">{t["fin.save"]}</button></div>
@@ -1642,7 +1927,7 @@ export default function FinancePage() {
                     const gs = groupRows(inMonth, (x) => x.category ?? "");
                     const gk = (k: string) => `lg:${month}|${k}`;
                     const multi = gs.filter((x) => !x.solo).map((x) => gk(x.key));
-                    const net = (x: FinanceTx) => (x.type === "in" ? x.amount : x.type === "out" ? -x.amount : 0);
+                    const net = (x: FinanceTx) => incomeOf(x) - expenseOf(x);
                     return (
                       <>
                         {multi.length > 0 && (

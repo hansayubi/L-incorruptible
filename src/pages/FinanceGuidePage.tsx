@@ -166,6 +166,45 @@ const SECTIONS: { title: Loc; body: Loc[] }[] = [
         ja: "差異がプラスの支出は予算超過（赤）、差異がプラスの収入は目標超過（良好）を意味する。",
         shk: "An expense with a positive Variance hath outrun the budget (red); an income with a positive Variance hath surpassed its mark (well done).",
       },
+      {
+        en: "Consumptive purchases on credit count under their category in the purchase month; instalment interest and penalties count under the Item “Biaya utang”. Add a budget line with that Item if you want to plan for them.",
+        id: "Belanja konsumtif dengan utang masuk ke kategorinya di bulan belanja; bunga dan denda cicilan masuk ke Item “Biaya utang”. Tambahkan baris anggaran dengan Item itu bila ingin merencanakannya.",
+        fr: "Les achats de consommation à crédit comptent dans leur catégorie le mois de l’achat ; intérêts et pénalités d’échéance comptent sous l’Item « Biaya utang ». Ajoutez une ligne budgétaire avec cet Item pour les prévoir.",
+        ja: "借入による消費的購入は購入月にそのカテゴリで計上され、返済の利息と延滞金は項目「Biaya utang」で計上される。計画したい場合は、その項目の予算行を追加すること。",
+        shk: "Spent purchases upon credit count under their category in the month of purchase; the interest and penalties of instalments count under the Item “Biaya utang”. Add a budget line of that Item if thou wouldst plan for them.",
+      },
+    ],
+  },
+  {
+    title: {
+      en: "Buying on credit and paying debts",
+      id: "Belanja dengan utang dan bayar utang",
+      fr: "Achat à crédit et remboursement",
+      ja: "借入による購入と返済",
+      shk: "Buying upon credit and paying debts",
+    },
+    body: [
+      {
+        en: "“Buy on credit” records a purchase paid by a bank or paylater. It makes its own debt item in Wealth (Bank → Debts, others → Paylater) and never moves cash. Consumptive: the principal is an expense on the purchase date. Productive: the principal becomes a linked asset instead, and is not an expense.",
+        id: "“Belanja dengan utang” mencatat pembelian yang dibayar bank atau paylater. Setiap pembelian membuat pos utang sendiri di Wealth (Bank → Utang, lainnya → Paylater) dan tidak pernah mengubah kas. Konsumtif: pokok menjadi pengeluaran pada tanggal belanja. Produktif: pokok menjadi aset tertaut, bukan pengeluaran.",
+        fr: "« Achat à crédit » enregistre un achat payé par une banque ou un paiement différé. Il crée sa propre dette dans Wealth (Banque → Dettes, autres → Paylater) et ne touche jamais la trésorerie. Consommation : le principal est une dépense à la date d’achat. Productif : il devient un actif lié, pas une dépense.",
+        ja: "「借入で購入」は銀行や後払いで支払った購入を記録する。購入ごとに Wealth に専用の借入項目を作り（銀行 → 借入、その他 → 後払い）、現金は動かない。消費的：元本は購入日の支出になる。生産的：元本は紐づく資産となり、支出にはならない。",
+        shk: "“Buy upon credit” setteth down a purchase paid by a bank or paylater. Each maketh its own debt in Wealth (Bank → Debts, others → Paylater) and never stirreth thy purse. Spent: the principal is an outlay on the day of purchase. Productive: it becometh a linked holding, no outlay.",
+      },
+      {
+        en: "“Pay debt” fills the next instalment’s principal and interest from the schedule (both editable), plus an optional penalty/admin fee. Cash falls by the total; only the principal lowers the debt; interest and penalty are an expense (“Biaya utang”). The principal is never counted as an expense twice.",
+        id: "“Bayar utang” mengisi pokok dan bunga cicilan berikutnya dari jadwal (keduanya bisa diedit), ditambah Denda/biaya admin opsional. Kas berkurang sebesar total; hanya pokok yang mengurangi utang; bunga dan denda menjadi pengeluaran (“Biaya utang”). Pokok tidak pernah dihitung sebagai pengeluaran dua kali.",
+        fr: "« Rembourser » remplit le principal et les intérêts de la prochaine échéance d’après l’échéancier (modifiables), plus une pénalité/frais facultatifs. La trésorerie baisse du total ; seul le principal réduit la dette ; intérêts et pénalité sont une dépense (« Biaya utang »). Le principal n’est jamais compté deux fois.",
+        ja: "「返済」は予定表から次回の元本と利息を自動入力し（どちらも編集可）、任意で延滞金・手数料を加える。現金は合計額だけ減り、借入を減らすのは元本だけで、利息と延滞金は支出（「Biaya utang」）となる。元本が二重に支出として数えられることはない。",
+        shk: "“Pay a debt” filleth the next instalment’s principal and interest from the schedule (both may be amended), with a penalty or fee if need be. Thy purse falleth by the whole; the principal alone lesseneth the debt; interest and penalty are an outlay (“Biaya utang”). The principal is never counted twice.",
+      },
+      {
+        en: "In the Journal, “Edit” on a purchase changes its classification, source, category and description. Once an instalment is paid, principal, instalment, tenor and first instalment date are locked. A purchase with paid instalments cannot be deleted; deleting a payment is allowed and the remaining debt, instalment count and next due date recompute.",
+        id: "Di Jurnal, tombol “Ubah” pada pembelian mengganti klasifikasi, sumber, kategori, dan keterangan. Setelah ada cicilan dibayar, pokok, cicilan, tenor, dan tanggal cicilan pertama dikunci. Pembelian yang sudah dicicil tidak bisa dihapus; menghapus pembayaran boleh, dan sisa utang, cicilan ke-x, serta jatuh tempo berikutnya dihitung ulang.",
+        fr: "Dans le Journal, « Modifier » sur un achat change sa classification, sa source, sa catégorie et sa description. Dès qu’une échéance est payée, principal, mensualité, durée et date de première échéance sont verrouillés. Un achat déjà remboursé en partie ne peut être supprimé ; supprimer un paiement est permis et le reste dû, le numéro d’échéance et la prochaine date se recalculent.",
+        ja: "仕訳帳で購入の「編集」を押すと、区分・借入元・カテゴリ・備考を変更できる。返済が一度でもあれば、元本・返済額・期間・初回返済日は固定される。返済済みの購入は削除できないが、返済の削除はでき、残高・返済回・次回期日は再計算される。",
+        shk: "In the Journal, “Amend” upon a purchase changeth its kind, source, category and description. Once an instalment is paid, principal, instalment, term and first day are locked. A purchase with instalments paid may not be struck; a payment may be, and the debt remaining, the count and the next day due are reckoned anew.",
+      },
     ],
   },
 ];

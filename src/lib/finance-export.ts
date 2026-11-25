@@ -4,7 +4,7 @@
 //   XLSX → server/finance-export.ts (exceljs; satu worksheet per lembar),
 //   PDF  → server/finance-export.ts (pdfkit; tabel per lembar, A4 mendatar).
 // Angka dikirim MENTAH (Rupiah bulat, persen = pecahan, tanggal = "YYYY-MM-DD"); format tampilan diurus tiap format.
-import { allocateActuals, budgetAt, CF_SECTIONS, isCashGroup, monthTotal, usableOf, wealthSeries, type BalanceGroup, type BalanceItem, type BudgetLine, type CfSection, type FinanceTx, type SpellEntry } from "./finance";
+import { allocateActuals, budgetAt, CF_SECTIONS, expenseOf, expenseParts, incomeOf, isCashGroup, isDebtPay, isPurchase, monthTotal, usableOf, wealthSeries, type BalanceGroup, type BalanceItem, type BudgetLine, type CfSection, type FinanceTx, type SpellEntry } from "./finance";
 import type { DICT, Lang } from "./i18n";
 
 export const EXPORT_TABS = ["dashboard", "cashflow", "wealth", "journal", "ledger"] as const;
@@ -76,7 +76,7 @@ export function buildFinanceExport(x: ExportInput): ExportSheet[] {
         const out = monthTotal(txs, m, "out");
         const pIn = monthTotal(txs, prev, "in");
         const pOut = monthTotal(txs, prev, "out");
-        const opening = txs.reduce((s, tx) => (tx.date < `${m}-01` ? s + (tx.type === "in" ? tx.amount : tx.type === "out" ? -tx.amount : 0) : s), 0);
+        const opening = txs.reduce((s, tx) => (tx.date < `${m}-01` ? s + incomeOf(tx) - expenseOf(tx) : s), 0);
         const pos = series.get(m) ?? [];
         const A = pos.filter((p) => p.kind === "asset").reduce((s, p) => s + p.amount, 0);
         const L = pos.filter((p) => p.kind === "liability").reduce((s, p) => s + p.amount, 0);
@@ -203,8 +203,8 @@ export function buildFinanceExport(x: ExportInput): ExportSheet[] {
     }
 
     if (tab === "journal") {
-      const inc = periodTxs.reduce((s, tx) => (tx.type === "in" ? s + tx.amount : s), 0);
-      const out = periodTxs.reduce((s, tx) => (tx.type === "out" ? s + tx.amount : s), 0);
+      const inc = periodTxs.reduce((s, tx) => s + incomeOf(tx), 0);
+      const out = periodTxs.reduce((s, tx) => s + expenseOf(tx), 0);
       sheets.push({
         name: t["fin.tab.journal"],
         title: t["fin.tab.journal"],
@@ -212,10 +212,14 @@ export function buildFinanceExport(x: ExportInput): ExportSheet[] {
         columns: [
           col(t["fin.j.timestamp"]), col(t["fin.date"], "date"), col(t["fin.qty"], "number"), col(t["fin.amountRow"], "money"), col(t["fin.category"]), col(t["fin.otherNote"]),
           col(t["fin.type"]), col(t["fin.account"]), col(t["fin.jagoPocket"]), col(t["fin.invoiceCol"]), col(t["fin.platform"]), col(t["fin.bsi"]),
+          // belanja dengan utang & bayar utang (kolom tambahan)
+          col(t["fin.c.source"]), col(t["fin.c.cls"]), col(t["fin.c.tenor"], "number"), col(t["fin.p.principal"], "money"), col(t["fin.p.interest"], "money"), col(t["fin.p.fee"], "money"),
         ],
         rows: periodTxs.map((tx) => [
           x.stamp(tx.ts), tx.date, tx.qty ?? 1, tx.amount, tx.category, tx.note, x.kindLabel(tx),
           tx.account ?? "", tx.jagoPocket ?? "", tx.invoice ?? "", tx.platform ?? "", tx.bsiAccount ?? "",
+          isPurchase(tx) ? tx.credit!.source ?? "" : "", isPurchase(tx) ? t[`fin.c.cls.${tx.credit!.cls}`] : "", isPurchase(tx) ? tx.credit!.tenor ?? null : null,
+          isPurchase(tx) ? tx.amount : isDebtPay(tx) ? tx.split?.principal ?? tx.amount : null, isDebtPay(tx) ? tx.split?.interest ?? 0 : null, isDebtPay(tx) ? tx.split?.fee ?? 0 : null,
         ]),
       });
     }
@@ -223,7 +227,7 @@ export function buildFinanceExport(x: ExportInput): ExportSheet[] {
     if (tab === "ledger") {
       const rows = periodTxs.map((tx) => [
         tx.date, x.kindLabel(tx), tx.category, tx.note, x.flowText(tx),
-        tx.type === "in" ? tx.amount : null, tx.type === "out" ? tx.amount : null, tx.type === "in" || tx.type === "out" ? null : tx.amount,
+        incomeOf(tx) || null, expenseOf(tx) || null, tx.type === "in" || tx.type === "out" ? null : tx.amount,
       ] as ExportCell[]);
       sheets.push({
         name: t["fin.tab.ledger"],
@@ -238,7 +242,7 @@ export function buildFinanceExport(x: ExportInput): ExportSheet[] {
       const byCat: ExportCell[][] = [];
       for (const type of ["in", "out"] as const) {
         const by = new Map<string, number>();
-        for (const tx of periodTxs) if (tx.type === type) by.set(tx.category || t["fin.noCat"], (by.get(tx.category || t["fin.noCat"]) ?? 0) + tx.amount);
+        for (const tx of periodTxs) for (const p of type === "in" ? (tx.type === "in" ? [{ amount: tx.amount, category: tx.category }] : []) : expenseParts(tx)) by.set(p.category || t["fin.noCat"], (by.get(p.category || t["fin.noCat"]) ?? 0) + p.amount);
         const total = [...by.values()].reduce((s, v) => s + v, 0);
         for (const [c, v] of [...by.entries()].sort((a, b) => b[1] - a[1])) byCat.push([t[type === "in" ? "fin.in" : "fin.out"], c, v, total ? v / total : 0]);
       }

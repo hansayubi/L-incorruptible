@@ -9,6 +9,7 @@ import { LANGS, type Lang, type Localized } from "../src/lib/i18n.ts";
 import type { ActionResult, JournalEntry, TimelineYear } from "../src/lib/types.ts";
 import { assertAdmin, enableAdmin } from "./guard.ts";
 import { authUrl, calendarFeed, calendarStatus, handleCallback } from "./google-calendar.ts";
+import { cleanFinance } from "./finance-clean.ts";
 import { getFinance, getGamma, getHabits, getJournal, writeFinance, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
 import { ACTIVITY_FILES, getActivity, refreshActivity } from "./activity.ts";
 import { cleanDoc, renderPdf, renderXlsx } from "./finance-export.ts";
@@ -167,91 +168,7 @@ function saveEntry(raw: unknown): ActionResult & { slug?: string } {
 // Keuangan pribadi → private/finance.json (privat, hanya di laptop). Setiap transaksi divalidasi & dirapikan.
 function saveFinance(raw: unknown): ActionResult {
   assertAdmin();
-  const list = Array.isArray((raw as { transactions?: unknown })?.transactions) ? ((raw as { transactions: unknown[] }).transactions) : [];
-  const day = /^\d{4}-\d{2}-\d{2}$/;
-  const transactions = list
-    .map((t) => t as Record<string, unknown>)
-    .filter((t) => t && typeof t.id === "string" && typeof t.date === "string" && day.test(t.date) && (t.type === "in" || t.type === "out" || t.type === "transfer" || t.type === "debt") && typeof t.amount === "number" && Number.isFinite(t.amount) && t.amount > 0 && t.amount < 1e13)
-    .map((t) => ({
-      id: String(t.id).slice(0, 40),
-      date: t.date as string,
-      type: t.type as "in" | "out" | "transfer" | "debt",
-      ...(typeof t.from === "string" && t.from ? { from: t.from.slice(0, 40) } : {}),
-      ...(typeof t.to === "string" && t.to ? { to: t.to.slice(0, 40) } : {}),
-      category: typeof t.category === "string" ? t.category.trim().slice(0, 60) : "",
-      amount: Math.round(t.amount as number),
-      note: typeof t.note === "string" ? t.note.trim().slice(0, 300) : "",
-      // kolom format jurnal (opsional)
-      ...(typeof t.ts === "string" && !Number.isNaN(Date.parse(t.ts)) ? { ts: t.ts } : {}),
-      ...(typeof t.qty === "number" && Number.isFinite(t.qty) && t.qty > 0 ? { qty: Math.min(1e6, t.qty) } : {}),
-      ...Object.fromEntries(
-        (["account", "jagoPocket", "invoice", "platform", "bsiAccount"] as const)
-          .filter((k) => typeof t[k] === "string" && (t[k] as string).trim())
-          .map((k) => [k, (t[k] as string).trim().slice(0, k === "invoice" ? 500 : 80)]),
-      ),
-    }));
-  // pos Wealth: baris definisi/perubahan per bulan (lihat BalanceItem di src/lib/finance.ts); kolom opsional = tidak diubah bulan itu
-  const rawBal = Array.isArray((raw as { balances?: unknown })?.balances) ? ((raw as { balances: unknown[] }).balances) : [];
-  const ymRe = /^\d{4}-\d{2}$/;
-  const balances = rawBal
-    .map((b) => b as Record<string, unknown>)
-    .filter((b) => b && typeof b.id === "string" && typeof b.ym === "string" && ymRe.test(b.ym) && (b.kind === "asset" || b.kind === "liability"))
-    .map((b) => {
-      const kind = b.kind as "asset" | "liability";
-      const GROUPS = kind === "asset" ? ["current", "investment", "noncurrent", "productive", "personal"] : ["debt", "paylater"];
-      // saldo awal hasil rekonsiliasi boleh negatif (saldo akhir − mutasi bulan itu)
-      const money = (k: string, signed = false) => {
-        const v = b[k];
-        return typeof v === "number" && Number.isFinite(v) && Math.abs(v) < 1e14 && (signed || v >= 0) ? { [k]: Math.round(v) } : {};
-      };
-      const text = (k: string) => (typeof b[k] === "string" ? { [k]: (b[k] as string).trim().slice(0, 80) } : {});
-      return {
-        id: String(b.id).slice(0, 40),
-        pid: typeof b.pid === "string" && b.pid ? b.pid.slice(0, 40) : String(b.id).slice(0, 40),
-        ym: b.ym as string,
-        kind,
-        ...(b.removed === true ? { removed: true } : {}),
-        ...(GROUPS.includes(b.group as string) ? { group: b.group as string } : {}),
-        ...text("name"),
-        ...text("sub"),
-        ...text("category"),
-        ...(kind === "asset"
-          ? { ...money("amount", true), ...money("purchase"), ...money("current"), ...money("locked") }
-          : { ...money("total", true), ...money("installment"), ...money("paid", true) }),
-      };
-    });
-  // anggaran Monthly Cash Flow (baris per bulan)
-  const SECTIONS = ["active", "other", "fixed", "variable", "discretionary"];
-  const rawBud = Array.isArray((raw as { budget?: unknown })?.budget) ? ((raw as { budget: unknown[] }).budget) : [];
-  const budget = rawBud
-    .map((b) => b as Record<string, unknown>)
-    .filter((b) => b && typeof b.id === "string" && typeof b.ym === "string" && ymRe.test(b.ym) && SECTIONS.includes(b.section as string))
-    .map((b) => ({
-      id: String(b.id).slice(0, 40),
-      ym: b.ym as string,
-      section: b.section as string,
-      item: typeof b.item === "string" ? b.item.trim().slice(0, 80) : "",
-      sub: typeof b.sub === "string" ? b.sub.trim().slice(0, 80) : "",
-      ...(typeof b.due === "string" && day.test(b.due) ? { due: b.due } : {}),
-      qty: typeof b.qty === "number" && Number.isFinite(b.qty) && b.qty >= 0 ? Math.min(1e6, b.qty) : 1,
-      price: typeof b.price === "number" && Number.isFinite(b.price) && b.price >= 0 ? Math.min(1e13, Math.round(b.price)) : 0,
-      ...(typeof b.key === "string" && b.key ? { key: b.key.slice(0, 40) } : {}),
-      ...(b.removed === true ? { removed: true } : {}),
-      ...(b.removed === true && b.ack === true ? { ack: true } : {}),
-    }));
-  // Kamus Ejaan (tab Dictionary): ejaan baku + varian
-  const rawSp = Array.isArray((raw as { spelling?: unknown })?.spelling) ? ((raw as { spelling: unknown[] }).spelling) : [];
-  const spelling = rawSp
-    .map((e) => e as Record<string, unknown>)
-    .filter((e) => e && typeof e.id === "string" && typeof e.word === "string")
-    .slice(0, 2000)
-    .map((e) => ({
-      id: String(e.id).slice(0, 40),
-      word: (e.word as string).replace(/\s+/g, " ").trim().slice(0, 80),
-      aliases: (Array.isArray(e.aliases) ? e.aliases : []).filter((a): a is string => typeof a === "string" && !!a.trim()).slice(0, 30).map((a) => a.replace(/\s+/g, " ").trim().slice(0, 80)),
-      ...(typeof e.note === "string" && e.note.trim() ? { note: e.note.trim().slice(0, 200) } : {}),
-    }));
-  writeFinance({ transactions, balances, budget, spelling });
+  writeFinance(cleanFinance(raw));
   return { ok: true, message: "Keuangan tersimpan." };
 }
 
