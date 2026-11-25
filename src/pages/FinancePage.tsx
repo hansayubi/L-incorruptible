@@ -2,6 +2,8 @@ import { Fragment, useEffect, useMemo, useState, useSyncExternalStore, type Reac
 import { Link, useNavigate } from "react-router";
 import { ExportDialog, type ExportChoice } from "@/components/finance/ExportDialog";
 import { FinanceChart } from "@/components/finance/FinanceChart";
+import { GroupAllButtons, GroupToggle } from "@/components/finance/RowGroups";
+import { groupRows, useOpenGroups } from "@/lib/finance-groups";
 import { MonthlyCharts } from "@/components/finance/MonthlyCharts";
 import { useLang } from "@/components/i18n/lang-context";
 import { adminApi } from "@/lib/admin-api";
@@ -214,6 +216,7 @@ export default function FinancePage() {
   const [budget, setBudget] = useState<BudgetLine[]>([]); // anggaran Monthly Cash Flow (berantai: lihat budgetAt)
   const [confirming, setConfirming] = useState<string[]>([]); // baris warisan yang sedang beranimasi ✓ sebelum disimpan
   const [delKey, setDelKey] = useState<string | null>(null); // baris anggaran yang menunggu konfirmasi hapus
+  const grp = useOpenGroups(); // grup baris ber-Item sama (tertutup bawaan); kunci = "<tabel>|<kunci grup>"
   const [spelling, setSpelling] = useState<SpellEntry[]>([]); // Kamus Ejaan
   const [dictForm, setDictForm] = useState({ word: "", aliases: "", note: "", q: "" });
   const [dictMsg, setDictMsg] = useState("");
@@ -493,9 +496,13 @@ export default function FinancePage() {
         const names = [...new Set(Array.from({ length: 12 }, (_, i) => inG(i).map(posLabel)).flat())].sort((x, y) => x.localeCompare(y));
         const cell = (name: string, i: number) => inG(i).filter((p) => posLabel(p) === name).reduce((s, p) => s + p.amount, 0);
         const sub = Array.from({ length: 12 }, (_, i) => inG(i).reduce((s, p) => s + p.amount, 0));
-        return { g, names, cell, sub };
+        const itemOf = new Map<string, string>(); // label "Item · Sub-item" → nama Item (untuk pengelompokan)
+        for (let i = 0; i < 12; i++) for (const p of inG(i)) itemOf.set(posLabel(p), p.name ?? "");
+        const gs = groupRows(names, (n) => itemOf.get(n) ?? "");
+        return { g, names, cell, sub, gs };
       })
       .filter((x) => x.names.length > 0);
+    const dsKeys = blocks.flatMap((b) => b.gs.filter((x) => !x.solo).map((x) => `ds:${kind}:${b.g}|${x.key}`));
     const hasRows = blocks.length > 0;
     const tone = kind === "asset" ? "text-olive" : "text-red-800";
     return (
@@ -521,20 +528,38 @@ export default function FinancePage() {
                   <td colSpan={13} className="px-2 py-4 text-center italic text-umber/70">{t["fin.noBalancesYear"]}</td>
                 </tr>
               )}
-              {blocks.map(({ g, names, cell, sub }) => (
+              {dsKeys.length > 0 && (
+                <tr><td colSpan={13} className="px-2 py-1 text-right"><GroupAllButtons keys={dsKeys} openAll={grp.openAll} closeAll={grp.closeAll} openLabel={t["fin.grp.open"]} closeLabel={t["fin.grp.close"]} /></td></tr>
+              )}
+              {blocks.map(({ g, cell, sub, gs }) => (
                 <Fragment key={g}>
                   <tr className="border-t-2 border-ink bg-fog/30">
                     <th colSpan={13} className="px-2 py-1.5 text-left text-xs uppercase tracking-[0.12em] text-brass">{t[G_LABEL[g]]}</th>
                   </tr>
-                  {names.map((n) => (
-                    <tr key={n} className="border-t border-fog">
-                      <th className="px-2 py-1.5 pl-5 text-left font-normal">{n}</th>
-                      {values.map((_, i) => {
-                        const v = cell(n, i);
-                        return <td key={i} className="px-2 py-1.5 text-right">{v ? fmt.money.format(v) : "—"}</td>;
-                      })}
-                    </tr>
-                  ))}
+                  {gs.map((gr) => {
+                    const rowOf = (n: string, child: boolean) => (
+                      <tr key={n} className="border-t border-fog">
+                        <th className={`px-2 py-1.5 text-left font-normal ${child ? "pl-9" : "pl-5"}`}>{n}</th>
+                        {values.map((_, i) => {
+                          const v = cell(n, i);
+                          return <td key={i} className="px-2 py-1.5 text-right">{v ? fmt.money.format(v) : "—"}</td>;
+                        })}
+                      </tr>
+                    );
+                    if (gr.solo) return rowOf(gr.rows[0], false);
+                    const k = `ds:${kind}:${g}|${gr.key}`;
+                    const open = grp.isOpen(k);
+                    return [
+                      <tr key={k} className="border-t border-fog bg-fog/20">
+                        <th className="px-2 py-1.5 pl-5 text-left"><GroupToggle open={open} onToggle={() => grp.toggle(k)} label={gr.label} count={gr.rows.length} /></th>
+                        {values.map((_, i) => {
+                          const v = gr.rows.reduce((s, n) => s + cell(n, i), 0);
+                          return <td key={i} className="px-2 py-1.5 text-right font-bold">{v ? fmt.money.format(v) : "—"}</td>;
+                        })}
+                      </tr>,
+                      ...(open ? gr.rows.map((n) => rowOf(n, true)) : []),
+                    ];
+                  })}
                   <tr className="border-t border-umber/40">
                     <th className="px-2 py-1.5 pl-5 text-left text-xs italic text-umber">{t["fin.cf.subtotal"]}</th>
                     {sub.map((v, i) => (
@@ -631,6 +656,26 @@ export default function FinancePage() {
     const cell = "w-full min-w-0 border-0 border-b border-fog bg-transparent px-1 py-0.5 focus:border-brass focus:outline-none";
     const inc2 = tot(["active", "other"], "in");
     const exp2 = tot(["fixed", "variable", "discretionary"], "out");
+    /** satu baris anggaran yang bisa diedit; `child` = anggota grup Item sama (diberi lekuk) */
+    const lineRow = (l: (typeof lines)[number], n: number, child: boolean, type: "in" | "out") => {
+      const a = actual.get(l.id) ?? 0;
+      return (
+        <tr key={l.id} className={`border-t border-fog ${l.from ? "bg-gold/10" : ""}`}>
+          <td className="px-2 py-1 text-umber">{n}</td>
+          <td className={`px-1 ${child ? "pl-5" : ""}`}><input className={cell} list="cats" value={l.item} onChange={(e) => setLine(l.id, { item: e.target.value })} onBlur={(e) => speller.canon(e.target.value) !== l.item && setLine(l.id, { item: speller.canon(e.target.value) })} /></td>
+          <td className="px-1"><input className={cell} list="dict-words" value={l.sub} onChange={(e) => setLine(l.id, { sub: e.target.value })} onBlur={(e) => speller.canon(e.target.value) !== l.sub && setLine(l.id, { sub: speller.canon(e.target.value) })} /></td>
+          <td className="px-1"><input type="date" className={cell} value={l.due ?? ""} onChange={(e) => setLine(l.id, { due: e.target.value || undefined })} /></td>
+          <td className="px-1"><DecimalInput className={cell + " text-right"} value={l.qty} onChange={(x) => setLine(l.id, { qty: x })} /></td>
+          <td className="px-1"><MoneyInput className={cell + " text-right tabular-nums"} value={l.price} onChange={(x) => setLine(l.id, { price: x })} /></td>
+          <td className="px-2 text-right">{fmt.money.format(T(l))}</td>
+          <td className="px-2 text-right">{fmt.money.format(a)}</td>
+          <td className={`px-2 text-right ${vTone(a - T(l), type)}`}>{fmt.money.format(a - T(l))}</td>
+          <td className="whitespace-nowrap px-1 text-right">{l.from && (
+            <button type="button" className="confirm-btn mr-1" data-done={confirming.includes(l.id) || undefined} disabled={confirming.includes(l.id)} aria-label={t["fin.cf.confirmOne"]} title={t["fin.cf.confirmOne"].replace("{m}", l.from)} onClick={() => confirmKeys([l.id])}>{confirming.includes(l.id) ? "✓" : "↻"}</button>
+          )}<button type="button" aria-label={t["fin.delete"]} className="text-umber hover:text-red-800" onClick={() => setDelKey(l.id)}>×</button></td>
+        </tr>
+      );
+    };
     return (
       <>
         {/* ringkasan: Projected · Actual · Variance */}
@@ -751,25 +796,37 @@ export default function FinancePage() {
                         </tr>
                       </thead>
                       <tbody>
-                        {y.ls.map((l, i) => {
-                          const a = actual.get(l.id) ?? 0;
+                        {(() => {
+                          const gs = groupRows(y.ls, (l) => l.item);
+                          const idx = new Map(y.ls.map((l, i) => [l.id, i + 1]));
+                          const gk = (k: string) => `cf:${s}|${k}`;
+                          const multi = gs.filter((x) => !x.solo).map((x) => gk(x.key));
                           return (
-                            <tr key={l.id} className={`border-t border-fog ${l.from ? "bg-gold/10" : ""}`}>
-                              <td className="px-2 py-1 text-umber">{i + 1}</td>
-                              <td className="px-1"><input className={cell} list="cats" value={l.item} onChange={(e) => setLine(l.id, { item: e.target.value })} onBlur={(e) => speller.canon(e.target.value) !== l.item && setLine(l.id, { item: speller.canon(e.target.value) })} /></td>
-                              <td className="px-1"><input className={cell} list="dict-words" value={l.sub} onChange={(e) => setLine(l.id, { sub: e.target.value })} onBlur={(e) => speller.canon(e.target.value) !== l.sub && setLine(l.id, { sub: speller.canon(e.target.value) })} /></td>
-                              <td className="px-1"><input type="date" className={cell} value={l.due ?? ""} onChange={(e) => setLine(l.id, { due: e.target.value || undefined })} /></td>
-                              <td className="px-1"><DecimalInput className={cell + " text-right"} value={l.qty} onChange={(n) => setLine(l.id, { qty: n })} /></td>
-                              <td className="px-1"><MoneyInput className={cell + " text-right tabular-nums"} value={l.price} onChange={(n) => setLine(l.id, { price: n })} /></td>
-                              <td className="px-2 text-right">{fmt.money.format(T(l))}</td>
-                              <td className="px-2 text-right">{fmt.money.format(a)}</td>
-                              <td className={`px-2 text-right ${vTone(a - T(l), g.type)}`}>{fmt.money.format(a - T(l))}</td>
-                              <td className="whitespace-nowrap px-1 text-right">{l.from && (
-                                <button type="button" className="confirm-btn mr-1" data-done={confirming.includes(l.id) || undefined} disabled={confirming.includes(l.id)} aria-label={t["fin.cf.confirmOne"]} title={t["fin.cf.confirmOne"].replace("{m}", l.from)} onClick={() => confirmKeys([l.id])}>{confirming.includes(l.id) ? "✓" : "↻"}</button>
-                              )}<button type="button" aria-label={t["fin.delete"]} className="text-umber hover:text-red-800" onClick={() => setDelKey(l.id)}>×</button></td>
-                            </tr>
+                            <>
+                              {multi.length > 0 && (
+                                <tr><td colSpan={10} className="px-2 py-1 text-right"><GroupAllButtons keys={multi} openAll={grp.openAll} closeAll={grp.closeAll} openLabel={t["fin.grp.open"]} closeLabel={t["fin.grp.close"]} /></td></tr>
+                              )}
+                              {gs.map((gr) => {
+                                if (gr.solo) return gr.rows.map((l) => lineRow(l, idx.get(l.id)!, false, g.type));
+                                const open = grp.isOpen(gk(gr.key));
+                                const gp = gr.rows.reduce((x, l) => x + T(l), 0);
+                                const ga = gr.rows.reduce((x, l) => x + (actual.get(l.id) ?? 0), 0);
+                                return [
+                                  <tr key={gk(gr.key)} className={`border-t border-fog bg-fog/20 ${gr.rows.some((l) => l.from) ? "bg-gold/10" : ""}`}>
+                                    <td className="px-2 py-1 text-umber" />
+                                    <td colSpan={3} className="px-2 py-1"><GroupToggle open={open} onToggle={() => grp.toggle(gk(gr.key))} label={gr.label} count={gr.rows.length} /></td>
+                                    <td colSpan={2} />
+                                    <td className="px-2 text-right font-bold">{fmt.money.format(gp)}</td>
+                                    <td className="px-2 text-right font-bold">{fmt.money.format(ga)}</td>
+                                    <td className={`px-2 text-right font-bold ${vTone(ga - gp, g.type)}`}>{fmt.money.format(ga - gp)}</td>
+                                    <td />
+                                  </tr>,
+                                  ...(open ? gr.rows.map((l) => lineRow(l, idx.get(l.id)!, true, g.type)) : []),
+                                ];
+                              })}
+                            </>
                           );
-                        })}
+                        })()}
                         <tr className="border-t-2 border-ink font-bold">
                           <td colSpan={6} className="px-2 py-1.5">
                             <button type="button" className="text-btn !py-0 font-normal" onClick={() => addLine(s)}>{t["fin.cf.addRow"]}</button>
@@ -840,6 +897,35 @@ export default function FinancePage() {
     const delBtn = (p: Position) => (
       <button type="button" aria-label={t["fin.delete"]} className="text-umber hover:text-red-800" onClick={() => removePos(p)}>×</button>
     );
+    /** baris pos dengan nama (Item) sama dikelompokkan: induk ▸/▾ + jumlah, anak = baris yang bisa diedit (tertutup bawaan) */
+    const grouped = (
+      rows: Position[], tbl: string, span: number, nCols: number,
+      sums: (rs: Position[]) => ReactNode, row: (b: Position, n: number, child: boolean) => ReactNode,
+    ) => {
+      const gs = groupRows(rows, (b) => b.name ?? "");
+      const idx = new Map(rows.map((b, i) => [b.pid, i + 1]));
+      const gk = (k: string) => `${tbl}|${k}`;
+      const multi = gs.filter((x) => !x.solo).map((x) => gk(x.key));
+      return (
+        <>
+          {multi.length > 0 && (
+            <tr><td colSpan={nCols} className="px-2 py-1 text-right"><GroupAllButtons keys={multi} openAll={grp.openAll} closeAll={grp.closeAll} openLabel={t["fin.grp.open"]} closeLabel={t["fin.grp.close"]} /></td></tr>
+          )}
+          {gs.map((gr) => {
+            if (gr.solo) return gr.rows.map((b) => row(b, idx.get(b.pid)!, false));
+            const open = grp.isOpen(gk(gr.key));
+            return [
+              <tr key={gk(gr.key)} className="border-t border-fog bg-fog/20 align-top">
+                <td className="px-2 py-1" />
+                <td colSpan={span} className="px-2 py-1"><GroupToggle open={open} onToggle={() => grp.toggle(gk(gr.key))} label={gr.label} count={gr.rows.length} /></td>
+                {sums(gr.rows)}
+              </tr>,
+              ...(open ? gr.rows.map((b) => row(b, idx.get(b.pid)!, true)) : []),
+            ];
+          })}
+        </>
+      );
+    };
     const assetTable = (g: AssetGroup) => {
       const rows = inGroup(g);
       const cash = isCashGroup(g);
@@ -874,10 +960,29 @@ export default function FinancePage() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((b, i) => (
+                {grouped(rows, `wa:${g}`, 3, cash ? 10 : 8, (rs) => {
+                  const s = (f: (b: Position) => number) => rs.reduce((x, b) => x + f(b), 0);
+                  return cash ? (
+                    <>
+                      <td className="px-2 text-right font-bold">{fmt.money.format(s((b) => b.opening))}</td>
+                      <td className="px-2 text-right font-bold">{signed(s((b) => b.flow))}</td>
+                      <td className="px-2 text-right font-bold">{fmt.money.format(s((b) => b.amount))}</td>
+                      <td className="px-2 text-right font-bold">{fmt.money.format(s((b) => b.locked ?? 0))}</td>
+                      <td className="px-2 text-right font-bold">{fmt.money.format(s(usableOf))}</td>
+                      <td />
+                    </>
+                  ) : (
+                    <>
+                      <td className="px-2 text-right font-bold">{fmt.money.format(s((b) => b.purchase ?? 0))}</td>
+                      <td className="px-2 text-right font-bold">{fmt.money.format(s((b) => b.current ?? 0))}</td>
+                      <td className="px-2 text-right font-bold">{fmt.money.format(s((b) => b.amount))}</td>
+                      <td />
+                    </>
+                  );
+                }, (b, i, child) => (
                   <tr key={b.pid} className="border-t border-fog align-top">
-                    <td className="px-2 py-1 text-umber">{i + 1}</td>
-                    <td className="px-1">{textIn(b.name, (s) => patchPos(b, { name: s }), "w-names")}</td>
+                    <td className="px-2 py-1 text-umber">{i}</td>
+                    <td className={`px-1 ${child ? "pl-5" : ""}`}>{textIn(b.name, (s) => patchPos(b, { name: s }), "w-names")}</td>
                     <td className="px-1">{textIn(b.sub, (s) => patchPos(b, { sub: s }))}</td>
                     <td className="px-1">{textIn(b.category, (s) => patchPos(b, { category: s }), "w-cats")}</td>
                     {cash ? (
@@ -955,10 +1060,23 @@ export default function FinancePage() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((b, i) => (
+                {grouped(rows, `wl:${g}`, 2, 10, (rs) => {
+                  const s = (f: (b: Position) => number) => rs.reduce((x, b) => x + f(b), 0);
+                  const rem = s((b) => b.amount);
+                  return (
+                    <>
+                      <td className="px-2 text-right font-bold">{fmt.money.format(s((b) => b.total))}</td>
+                      <td className="px-2 text-right font-bold">{fmt.money.format(s((b) => b.installment ?? 0))}</td>
+                      <td className="px-2 text-right font-bold">{fmt.money.format(s((b) => b.paid))}</td>
+                      <td className="px-2 text-right font-bold">{signed(s((b) => b.flow))}</td>
+                      <td className="px-2 text-right font-bold text-red-800">{fmt.money.format(rem)}</td>
+                      <td colSpan={2} />
+                    </>
+                  );
+                }, (b, i, child) => (
                   <tr key={b.pid} className="border-t border-fog align-top">
-                    <td className="px-2 py-1 text-umber">{i + 1}</td>
-                    <td className="px-1">{textIn(b.name, (s) => patchPos(b, { name: s }), "w-names")}</td>
+                    <td className="px-2 py-1 text-umber">{i}</td>
+                    <td className={`px-1 ${child ? "pl-5" : ""}`}>{textIn(b.name, (s) => patchPos(b, { name: s }), "w-names")}</td>
                     <td className="px-1">{textIn(b.sub, (s) => patchPos(b, { sub: s }))}</td>
                     <td className="px-1">{moneyIn(b.total, (n) => patchPos(b, { total: n - b.totalFlow }))}</td>
                     <td className="px-1">{moneyIn(b.installment, (n) => patchPos(b, { installment: n }), true)}</td>
@@ -1280,6 +1398,19 @@ export default function FinancePage() {
       </>
     );
   };
+  /** satu baris Buku Kas; `child` = anggota grup Kategori sama (diberi lekuk) */
+  const txRow = (x: FinanceTx, child: boolean) => (
+    <tr key={x.id} className="border-t border-fog">
+      <td className="px-2 py-1.5 whitespace-nowrap tabular-nums">{x.date}</td>
+      <td className={`px-2 ${child ? "pl-5" : ""}`}>{x.category || "—"}</td>
+      <td className="px-2 text-umber">
+        {x.note}
+        {flowText(x) && <span className="block text-xs italic">{t[KIND_LABEL[kindOf(x, liabPids)]]}: {flowText(x)}</span>}
+      </td>
+      <td className={`px-2 text-right tabular-nums font-bold ${x.type === "in" ? "text-olive" : x.type === "out" ? "text-red-800" : "text-umber"}`}>{x.type === "in" ? "+" : x.type === "out" ? "−" : "⇄ "}{fmt.money.format(x.amount)}</td>
+      <td className="px-2 text-right"><button type="button" aria-label={t["fin.delete"]} className="text-umber hover:text-red-800" onClick={() => setTxs(all.filter((y) => y.id !== x.id))}>×</button></td>
+    </tr>
+  );
   return (
     <article>
       <p className="mb-4 text-left">
@@ -1507,18 +1638,32 @@ export default function FinancePage() {
                 <thead><tr className="bg-fog/30 text-left"><th className="px-2 py-1.5">{t["fin.date"]}</th><th className="px-2">{t["fin.category"]}</th><th className="px-2">{t["fin.note"]}</th><th className="px-2 text-right">{t["fin.amountRow"]}</th><th /></tr></thead>
                 <tbody>
                   {inMonth.length === 0 && <tr><td colSpan={5} className="px-2 py-8 text-center italic text-umber/70">{t["fin.noTx"]}</td></tr>}
-                  {inMonth.map((x) => (
-                    <tr key={x.id} className="border-t border-fog">
-                      <td className="px-2 py-1.5 whitespace-nowrap tabular-nums">{x.date}</td>
-                      <td className="px-2">{x.category || "—"}</td>
-                      <td className="px-2 text-umber">
-                        {x.note}
-                        {flowText(x) && <span className="block text-xs italic">{t[KIND_LABEL[kindOf(x, liabPids)]]}: {flowText(x)}</span>}
-                      </td>
-                      <td className={`px-2 text-right tabular-nums font-bold ${x.type === "in" ? "text-olive" : x.type === "out" ? "text-red-800" : "text-umber"}`}>{x.type === "in" ? "+" : x.type === "out" ? "−" : "⇄ "}{fmt.money.format(x.amount)}</td>
-                      <td className="px-2 text-right"><button type="button" aria-label={t["fin.delete"]} className="text-umber hover:text-red-800" onClick={() => setTxs(all.filter((y) => y.id !== x.id))}>×</button></td>
-                    </tr>
-                  ))}
+                  {(() => {
+                    const gs = groupRows(inMonth, (x) => x.category ?? "");
+                    const gk = (k: string) => `lg:${month}|${k}`;
+                    const multi = gs.filter((x) => !x.solo).map((x) => gk(x.key));
+                    const net = (x: FinanceTx) => (x.type === "in" ? x.amount : x.type === "out" ? -x.amount : 0);
+                    return (
+                      <>
+                        {multi.length > 0 && (
+                          <tr><td colSpan={5} className="px-2 py-1 text-right"><GroupAllButtons keys={multi} openAll={grp.openAll} closeAll={grp.closeAll} openLabel={t["fin.grp.open"]} closeLabel={t["fin.grp.close"]} /></td></tr>
+                        )}
+                        {gs.map((gr) => {
+                          if (gr.solo) return gr.rows.map((x) => txRow(x, false));
+                          const open = grp.isOpen(gk(gr.key));
+                          const sum = gr.rows.reduce((s, x) => s + net(x), 0);
+                          return [
+                            <tr key={gk(gr.key)} className="border-t border-fog bg-fog/20">
+                              <td colSpan={3} className="px-2 py-1.5"><GroupToggle open={open} onToggle={() => grp.toggle(gk(gr.key))} label={gr.label} count={gr.rows.length} /></td>
+                              <td className={`px-2 text-right tabular-nums font-bold ${sum > 0 ? "text-olive" : sum < 0 ? "text-red-800" : "text-umber"}`}>{sum > 0 ? "+" : sum < 0 ? "−" : ""}{fmt.money.format(Math.abs(sum))}</td>
+                              <td />
+                            </tr>,
+                            ...(open ? gr.rows.map((x) => txRow(x, true)) : []),
+                          ];
+                        })}
+                      </>
+                    );
+                  })()}
                 </tbody>
               </table>
             </div>
