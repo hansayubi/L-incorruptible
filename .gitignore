@@ -48,3 +48,4 @@ yarn-error.log*
 
 # Peluncur 1-klik hasil kompilasi (dibuat ulang dengan tools/launcher/build.ps1)
 /L'Incorruptible.exe
+/L'Incorruptible (Edge).exe

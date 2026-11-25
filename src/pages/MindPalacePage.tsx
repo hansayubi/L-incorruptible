@@ -1,4 +1,11 @@
-import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+// Font khusus halaman ini (privat → hanya masuk bundle dev, lihat .mind-fonts di globals.css)
+import "@fontsource/montserrat/600.css";
+import "@fontsource/montserrat/700.css";
+import "@fontsource/google-sans/400.css";
+import "@fontsource/google-sans/400-italic.css";
+import "@fontsource/google-sans/500.css";
+import "@fontsource/google-sans/700.css";
+import { useEffect, useMemo, useState, type HTMLAttributes, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { adminApi } from "@/lib/admin-api";
 import { usePageTitle } from "@/lib/meta";
@@ -6,16 +13,18 @@ import { startGammaVeil } from "@/lib/gamma-veil";
 import type { MindNote, MindSource } from "@/lib/mind-palace";
 import { MindGraph } from "@/components/MindGraph";
 import { MindBrain } from "@/components/MindBrain";
+import { MindMarkdown } from "@/components/MindMarkdown";
+import { MindEditor } from "@/components/MindEditorMenu";
 import {
-  IconBrain,
   IconCaret,
   IconCollapseAll,
   IconExpandAll,
   IconFolder,
   IconFolderPlus,
   IconGraph,
-  IconMoon,
-  IconSun,
+  IconEye,
+  IconGear,
+  IconClose,
   IconNotePlus,
   IconPanelLeft,
   IconPanelRight,
@@ -37,42 +46,11 @@ const SECTIONS: { source: MindSource; label: string }[] = [
 ];
 const SECTION_LABEL = Object.fromEntries(SECTIONS.map((s) => [s.source, s.label])) as Record<MindSource, string>;
 const GRAPH = "__graph__"; // tab khusus: peta tautan 2D
-const BRAIN = "__brain__"; // tab khusus: peta otak 3D (hologram)
-const isSpecial = (id: string | null) => id === GRAPH || id === BRAIN;
-const LINK = /(\[\[[^\]\n]+\]\])/g;
+const isSpecial = (id: string | null) => id === GRAPH;
 const UI_KEY = "mind-palace-ui"; // folder terbuka + arah urutan + panel (disimpan di browser)
 
 type Pane = { tabs: string[]; active: string | null };
 type Editor = { pane: number; id: string | null; draft: { title: string; body: string; folder: string } };
-
-/** Isi catatan: paragraf, judul (# ), daftar (- ), dan tautan [[judul]] yang bisa diklik (data-link = id tujuan). */
-function Body({ text, resolve }: { text: string; resolve: (title: string) => string | undefined }) {
-  return (
-    <>
-      {text.split("\n").map((line, i) => {
-        if (!line.trim()) return <div key={i} className="h-3" />;
-        const isHead = line.startsWith("# ");
-        const isItem = line.startsWith("- ");
-        const content = isHead || isItem ? line.slice(2) : line;
-        const parts = content.split(LINK).map((part, j) => {
-          if (!part.startsWith("[[")) return <Fragment key={j}>{part}</Fragment>;
-          const title = part.slice(2, -2).trim();
-          const id = resolve(title);
-          return id ? (
-            <button key={j} type="button" className="text-brass underline decoration-dotted" data-link={id}>
-              {title}
-            </button>
-          ) : (
-            <span key={j} className="italic text-umber">[[{title}]]</span>
-          );
-        });
-        if (isHead) return <h3 key={i} className="type-subsection mt-4 font-display">{parts}</h3>;
-        if (isItem) return <p key={i} className="-indent-3 pl-5 leading-relaxed">• {parts}</p>;
-        return <p key={i} className="leading-relaxed">{parts}</p>;
-      })}
-    </>
-  );
-}
 
 /** Tombol toolbar berbentuk ikon (title + aria-label = tooltip). */
 function Tool({ label, onClick, active, children }: { label: string; onClick: () => void; active?: boolean; children: ReactNode }) {
@@ -83,8 +61,8 @@ function Tool({ label, onClick, active, children }: { label: string; onClick: ()
       aria-label={label}
       aria-pressed={active}
       onClick={onClick}
-      className={`grid h-8 w-8 shrink-0 place-items-center border transition-colors hover:border-brass/60 hover:text-ink ${
-        active ? "border-brass/60 text-ink" : "border-transparent text-brass"
+      className={`grid h-8 w-8 shrink-0 place-items-center border transition-all hover:border-brass/60 hover:text-ink ${
+        active ? "border-brass/70 text-ink shadow-[0_0_10px_rgba(242,199,92,0.45)]" : "border-transparent text-brass"
       }`}
     >
       {children}
@@ -124,7 +102,8 @@ function collectKeys(section: MindSource, node: TreeNode, acc: string[]) {
   }
 }
 
-type Ui = { open: string[]; asc: boolean; left: boolean; right: boolean; dark: boolean };
+type FontTheme = "scifi" | "classic";
+type Ui = { open: string[]; asc: boolean; left: boolean; right: boolean; font: FontTheme };
 function loadUi(): Ui {
   try {
     const v = JSON.parse(localStorage.getItem(UI_KEY) ?? "{}") as Partial<Ui>;
@@ -133,11 +112,69 @@ function loadUi(): Ui {
       asc: v.asc !== false,
       left: v.left !== false,
       right: v.right !== false,
-      dark: v.dark === true,
+      font: v.font === "classic" ? "classic" : "scifi",
     };
   } catch {
-    return { open: [], asc: true, left: true, right: true, dark: false };
+    return { open: [], asc: true, left: true, right: true, font: "scifi" };
   }
+}
+
+/** Kartu pane: tetap dipasang sebentar saat ditutup supaya animasi keluar (HUD menutup) sempat berjalan.
+ *  (Dulu menyimpan `children` terakhir lewat setState saat render → render ganda di setiap ketikan; dibuang.) */
+function PaneCard({ show, solid, children, ...rest }: { show: boolean; solid?: boolean; children: ReactNode } & HTMLAttributes<HTMLElement>) {
+  const [mounted, setMounted] = useState(show);
+  if (show && !mounted) setMounted(true);
+  useEffect(() => {
+    if (show) return;
+    const t = window.setTimeout(() => setMounted(false), 260);
+    return () => window.clearTimeout(t);
+  }, [show]);
+  if (!show && !mounted) return <section className="min-h-0 min-w-0 flex-1" />;
+  const { className = "", ...other } = rest;
+  return (
+    <section {...other} className={`${className} neural-panel hud-card pointer-events-auto ${solid ? "hud-solid" : ""} ${show ? "" : "hud-leaving"}`}>
+      {children}
+    </section>
+  );
+}
+
+/** Popover pengaturan Mind Palace (roda gigi): tema font. */
+function SettingsMenu({ font, setFont, onClose }: { font: FontTheme; setFont: (f: FontTheme) => void; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopImmediatePropagation();
+      onClose();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!(e.target as HTMLElement).closest("[data-mind-settings]")) onClose();
+    };
+    window.addEventListener("keydown", onKey, true);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [onClose]);
+  const opts: { id: FontTheme; name: string; sub: string; sample: string }[] = [
+    { id: "scifi", name: "Sci-fi", sub: "Sans Serif · Montserrat + Google Sans", sample: "'Montserrat', system-ui, sans-serif" },
+    { id: "classic", name: "Classic", sub: "Serif · Playfair + Old Standard TT", sample: "'Playfair Display', serif" },
+  ];
+  return (
+    <div role="dialog" aria-label="Pengaturan" className="neural-panel hud-pop mind-settings pointer-events-auto absolute right-0 top-full z-30 mt-3 text-left">
+      <p className="kicker">Font · Tema</p>
+      <div role="radiogroup" className="mt-2 space-y-2">
+        {opts.map((o) => (
+          <button key={o.id} type="button" role="radio" aria-checked={font === o.id} onClick={() => setFont(o.id)} className="mind-opt">
+            <span className="text-lg leading-tight" style={{ fontFamily: o.sample }}>
+              {o.name} — The Mind Palace
+            </span>
+            <span className="text-xs text-umber">{o.sub}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default function MindPalacePage() {
@@ -157,7 +194,9 @@ export default function MindPalacePage() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [openSet, setOpenSet] = useState<Set<string>>(() => new Set(ui0.open));
   const [asc, setAsc] = useState(ui0.asc);
-  const [dark, setDark] = useState(ui0.dark);
+  const [uiHidden, setUiHidden] = useState(false); // sembunyikan semua kartu → otak 3D penuh
+  const [font, setFont] = useState<FontTheme>(ui0.font);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const navigate = useNavigate();
   // drag tab: sumber yang sedang diseret + zona jatuh yang sedang disorot
   const [dragging, setDragging] = useState<{ from: number; id: string } | null>(null);
@@ -175,8 +214,14 @@ export default function MindPalacePage() {
     load();
   }, []);
   useEffect(() => {
-    localStorage.setItem(UI_KEY, JSON.stringify({ open: [...openSet], asc, left: leftOpen, right: rightOpen, dark }));
-  }, [openSet, asc, leftOpen, rightOpen, dark]);
+    localStorage.setItem(UI_KEY, JSON.stringify({ open: [...openSet], asc, left: leftOpen, right: rightOpen, font }));
+  }, [openSet, asc, leftOpen, rightOpen, font]);
+  useEffect(() => {
+    if (!uiHidden) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setUiHidden(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [uiHidden]);
 
   const byId = useMemo(() => new Map((notes ?? []).map((n) => [n.id, n])), [notes]);
   const byTitle = useMemo(() => {
@@ -186,7 +231,7 @@ export default function MindPalacePage() {
   }, [notes]);
   const resolve = (title: string) => byTitle.get(title.trim().toLowerCase());
   const label = (n: MindNote) => (n.source === "reading" && n.folder ? n.title.replace(`${n.folder} · `, "") : n.title);
-  const tabLabel = (id: string) => (id === GRAPH ? "Peta tautan" : id === BRAIN ? "Peta otak 3D" : byId.get(id)?.title ?? "(terhapus)");
+  const tabLabel = (id: string) => (id === GRAPH ? "Peta tautan" : byId.get(id)?.title ?? "(terhapus)");
 
   // Pane yang difokus: sumber untuk panel kanan & tombol "Catatan baru".
   const focusPane = panes[focus] ?? panes[0];
@@ -239,7 +284,6 @@ export default function MindPalacePage() {
     setFocus(1);
   };
   const toggleGraph = () => openIn(focus, GRAPH);
-  const openBrain = () => openIn(focus, BRAIN);
 
   /** Pindahkan tab `id` dari pane `from` ke pane `target`, atau buat split baru di sisi kiri/kanan (hanya bila belum split). */
   const moveTab = (from: number, id: string, target: number | "left" | "right") => {
@@ -397,9 +441,10 @@ export default function MindPalacePage() {
             <button
               type="button"
               onClick={() => openNote(n.id)}
-              className={`block w-full truncate py-0.5 text-left text-sm hover:text-brass ${focusPane.active === n.id ? "font-semibold text-brass" : ""}`}
+              className={`flex w-full items-center gap-2 py-0.5 text-left text-sm hover:text-brass ${focusPane.active === n.id ? "font-semibold text-brass" : ""}`}
             >
-              {label(n)}
+              <span className="neural-dot" data-active={focusPane.active === n.id ? "" : undefined} />
+              <span className="truncate">{label(n)}</span>
             </button>
           </div>
         ))}
@@ -410,7 +455,7 @@ export default function MindPalacePage() {
   // --- panel kiri ---
   const leftPanel = (
     <>
-      <div className="flex flex-wrap items-center gap-0.5">
+      <div className="hud-row flex flex-wrap items-center gap-0.5" style={{ "--i": 0 } as React.CSSProperties}>
         <Tool label="Cari catatan" active={searchOpen} onClick={toggleSearch}>
           <IconSearch />
         </Tool>
@@ -429,9 +474,11 @@ export default function MindPalacePage() {
         <Tool label="Peta tautan 2D (tab)" active={focusPane.active === GRAPH} onClick={toggleGraph}>
           <IconGraph />
         </Tool>
-        <Tool label="Peta otak 3D (tab)" active={focusPane.active === BRAIN} onClick={openBrain}>
-          <IconBrain />
-        </Tool>
+        <span className="ml-auto">
+          <Tool label="Ciutkan panel kiri" onClick={() => setLeftOpen(false)}>
+            <IconPanelLeft open />
+          </Tool>
+        </span>
       </div>
       {searchOpen && (
         <input
@@ -455,7 +502,7 @@ export default function MindPalacePage() {
         if (!sectionNotes.length && (s.source !== "manual" || filter)) return null;
         const tree = buildTree(sectionNotes, s.source === "manual" && !filter ? folders : []);
         return (
-          <div key={s.source} className="mt-4">
+          <div key={s.source} className="hud-row mt-4" style={{ "--i": SECTIONS.indexOf(s) + 1 } as React.CSSProperties}>
             <p className="kicker">{s.label}</p>
             <div className="mt-1">{renderTree(s.source, tree, 0)}</div>
           </div>
@@ -470,9 +517,12 @@ export default function MindPalacePage() {
     const note = p.active && !isSpecial(p.active) ? byId.get(p.active) : undefined;
     const isFocus = focus === i;
     const onEditor = editor && editor.pane === i;
+    const hasCard = !!(onEditor || p.active === GRAPH || note);
     return (
-      <section
+      <PaneCard
         key={i}
+        show={hasCard || p.tabs.length > 0}
+        solid={!!onEditor}
         onMouseDown={() => setFocus(i)}
         onDragOver={(e) => {
           if (!dragging) return;
@@ -492,9 +542,7 @@ export default function MindPalacePage() {
           const zone = drop?.pane === i ? drop.zone : "center";
           moveTab(d.from, d.id, zone === "center" ? i : zone);
         }}
-        className={`relative flex min-h-0 min-w-0 flex-1 flex-col ${split && i === 0 ? "border-r border-brass/40" : ""} ${
-          split && isFocus ? "shadow-[inset_0_2px_0_var(--color-brass)]" : ""
-        }`}
+        className={`relative flex min-h-0 min-w-0 flex-1 flex-col ${split && isFocus ? "!border-brass/70" : ""}`}
       >
         {/* Sorotan zona jatuh saat tab diseret */}
         {drop?.pane === i && (
@@ -506,7 +554,7 @@ export default function MindPalacePage() {
           />
         )}
         {/* Bilah tab pane */}
-        <div className="flex min-h-9 shrink-0 items-stretch overflow-x-auto border-b border-brass/40 bg-paper/70">
+        <div className="flex min-h-9 shrink-0 items-stretch overflow-x-auto border-b border-brass/25">
           {p.tabs.map((t) => (
             <div
               key={t}
@@ -520,8 +568,9 @@ export default function MindPalacePage() {
                 setDragging(null);
                 setDrop(null);
               }}
-              className={`group flex max-w-[14rem] shrink-0 cursor-grab items-center gap-2 border-r border-brass/30 px-3 text-sm active:cursor-grabbing ${
-                p.active === t ? "bg-paper text-ink" : "text-umber hover:text-ink"
+              data-active={p.active === t ? "" : undefined}
+              className={`neural-tab group flex max-w-[14rem] shrink-0 cursor-grab items-center gap-2 px-3 text-sm active:cursor-grabbing ${
+                p.active === t ? "text-ink" : "text-umber hover:text-ink"
               }`}
             >
               <button type="button" onClick={() => setPanes((ps) => ps.map((x, j) => (j === i ? { ...x, active: t } : x)))} className="truncate py-1.5 text-left">
@@ -561,11 +610,11 @@ export default function MindPalacePage() {
                     ))}
                 </select>
               </label>
-              <textarea
+              <MindEditor
                 value={editor.draft.body}
-                onChange={(e) => setEditor({ ...editor, draft: { ...editor.draft, body: e.target.value } })}
+                onValueChange={(v) => setEditor({ ...editor, draft: { ...editor.draft, body: v } })}
                 rows={22}
-                placeholder="Tulis di sini. Tautkan catatan lain dengan [[judul]]. Awali baris dengan # untuk judul, - untuk daftar."
+                placeholder="Tulis di sini. Klik kanan untuk mengatur format (title, heading, quote, tabel, math, kode…). Tautkan catatan lain dengan [[judul]]."
                 className="w-full border border-brass/60 bg-transparent p-3 font-mono text-sm outline-none"
               />
               <div className="flex gap-4">
@@ -573,16 +622,13 @@ export default function MindPalacePage() {
                 <button type="button" onClick={() => setEditor(null)} className="text-btn text-btn-muted">Batal</button>
               </div>
             </div>
-          ) : p.active === BRAIN ? (
-            <div className="h-full min-h-[24rem] border border-brass/40">
-              {notes && <MindBrain notes={notes} selectedId={focusNote?.id ?? null} onOpen={(id) => openIn(i, id)} />}
-            </div>
           ) : p.active === GRAPH ? (
             <div className="mx-auto max-w-4xl">
-              {notes && <MindGraph notes={notes} selectedId={null} onOpen={(id) => openIn(i, id)} dark={dark} />}
+              {notes && <MindGraph notes={notes} selectedId={null} onOpen={(id) => openIn(i, id)} dark />}
             </div>
           ) : note ? (
             <div
+              key={note.id}
               className="mx-auto max-w-3xl"
               onClick={(e) => {
                 const id = (e.target as HTMLElement).closest("[data-link]")?.getAttribute("data-link");
@@ -590,7 +636,7 @@ export default function MindPalacePage() {
               }}
             >
               <div className="flex items-baseline justify-between gap-4">
-                <h2 className="type-section font-display">{note.title}</h2>
+                <h2 className="type-section font-display min-w-0"><span className="hud-type">{note.title}</span></h2>
                 {note.source === "manual" && (
                   <div className="flex shrink-0 gap-4">
                     <button type="button" onClick={() => startEdit(i, note)} className="text-btn">Ubah</button>
@@ -603,77 +649,107 @@ export default function MindPalacePage() {
                 {note.folder ? ` · ${note.folder}` : ""}
               </p>
               <div className="rule-thin mb-4 mt-3" />
-              {note.body ? <Body text={note.body} resolve={resolve} /> : <p className="italic text-umber">Belum ada isi.</p>}
+              {note.body ? <div className="hud-lines"><MindMarkdown text={note.body} resolve={resolve} /></div> : <p className="italic text-umber">Belum ada isi.</p>}
             </div>
           ) : (
-            <p className="italic text-umber">Pilih catatan di panel kiri, atau buka tab baru.</p>
+            <p className="mind-hint pointer-events-none m-auto text-sm italic text-umber">Pilih catatan di panel kiri.</p>
           )}
         </div>
-      </section>
+      </PaneCard>
     );
   };
 
   return (
-    <div className={`fixed inset-0 z-[90] flex flex-col bg-paper text-ink ${dark ? "mind-dark" : ""}`}>
+    <div className={`mind-dark ${font === "scifi" ? "mind-fonts" : ""} fixed inset-0 z-[90] overflow-hidden bg-[#0b0a07] text-ink`} style={{ top: "var(--tb, 0px)" }}>
+      {/* Latar: otak 3D layar penuh (bisa ditarik/zoom/diklik di ruang di antara kartu) */}
+      <div className="absolute inset-0 z-0">{notes && <MindBrain ambient inset={{ left: !uiHidden && leftOpen ? 300 : 0, right: !uiHidden && rightOpen ? 300 : 0 }} labelFont={font === "scifi" ? "'Google Sans', system-ui, sans-serif" : "'Old Standard TT', Georgia, serif"} notes={notes} selectedId={focusNote?.id ?? null} onOpen={openNote} />}</div>
+      {uiHidden && (
+        <button
+          type="button"
+          onClick={() => setUiHidden(false)}
+          className="neural-panel hud-pop absolute right-3 top-3 z-20 grid h-9 w-9 place-items-center text-brass"
+          title="Tampilkan UI (Esc)"
+          aria-label="Tampilkan UI"
+        >
+          <IconEye off />
+        </button>
+      )}
+      <div data-hidden={uiHidden ? "" : undefined} className="hud-root pointer-events-none absolute inset-0 z-10 flex flex-col gap-3 p-3">
       {/* Bilah atas: label di pojok kiri atas + kontrol panel */}
-      <header className="flex shrink-0 items-center justify-between gap-3 border-b border-brass/40 px-3 py-1.5">
+      <header style={{ "--i": 0 } as React.CSSProperties} className="neural-panel hud-item pointer-events-auto relative z-20 flex shrink-0 items-center justify-between gap-3 px-4 py-1.5">
         <div className="flex min-w-0 items-baseline gap-3">
-          <span className="font-display text-lg">The Mind Palace</span>
-          <button
-            type="button"
-            onClick={() => startGammaVeil(() => (window.history.length > 1 ? navigate(-1) : navigate("/")))}
-            className="text-xs uppercase tracking-[0.2em] text-umber hover:text-brass"
-          >
-            ← Kembali
-          </button>
+          <span className={font === "scifi" ? "mind-masthead" : "font-display text-lg"}>The Mind Palace</span>
           {msg && <span className="truncate text-sm text-brass">{msg}</span>}
         </div>
         <div className="flex items-center gap-0.5">
-          <Tool label={dark ? "Mode terang" : "Mode gelap"} active={dark} onClick={() => setDark((v) => !v)}>
-            {dark ? <IconSun /> : <IconMoon />}
-          </Tool>
-          <Tool label={leftOpen ? "Sembunyikan panel kiri" : "Tampilkan panel kiri"} active={leftOpen} onClick={() => setLeftOpen((v) => !v)}>
-            <IconPanelLeft open={leftOpen} />
+          <div className="relative" data-mind-settings>
+            <Tool label="Pengaturan" active={settingsOpen} onClick={() => setSettingsOpen((v) => !v)}>
+              <IconGear />
+            </Tool>
+            {settingsOpen && <SettingsMenu font={font} setFont={setFont} onClose={() => setSettingsOpen(false)} />}
+          </div>
+          <Tool label="Sembunyikan UI (lihat otak penuh, Esc untuk kembali)" onClick={() => { setSettingsOpen(false); setUiHidden(true); }}>
+            <IconEye off={false} />
           </Tool>
           <Tool label={split ? "Gabung pane" : "Pisah pane"} active={split} onClick={doSplit}>
             <IconSplit on={split} />
           </Tool>
-          <Tool label={rightOpen ? "Sembunyikan panel kanan" : "Tampilkan panel kanan"} active={rightOpen} onClick={() => setRightOpen((v) => !v)}>
-            <IconPanelRight open={rightOpen} />
+          <Tool label="Tutup (kembali)" onClick={() => startGammaVeil(() => (window.history.length > 1 ? navigate(-1) : navigate("/")))}>
+            <IconClose />
           </Tool>
         </div>
       </header>
 
       {notes === null ? (
-        <p className="p-6 italic text-umber">Memuat…</p>
+        <p className="mind-hint p-6 italic text-umber">Memuat…</p>
       ) : (
-        <div className="flex min-h-0 flex-1">
+        <div className="relative flex min-h-0 flex-1 gap-3">
+          {/* Pegangan buka panel (muncul saat panel diciutkan) */}
+          {!leftOpen && (
+            <span className="hud-item pointer-events-auto absolute left-0 top-0 z-10">
+              <span className="neural-panel block"><Tool label="Buka panel kiri" onClick={() => setLeftOpen(true)}><IconPanelLeft open={false} /></Tool></span>
+            </span>
+          )}
+          {!rightOpen && (
+            <span className="hud-item pointer-events-auto absolute right-0 top-0 z-10">
+              <span className="neural-panel block"><Tool label="Buka panel kanan" onClick={() => setRightOpen(true)}><IconPanelRight open={false} /></Tool></span>
+            </span>
+          )}
           {/* Panel kiri */}
           <aside
-            className={`min-h-0 shrink-0 overflow-hidden border-r border-brass/40 transition-[width] duration-300 ease-out ${
-              leftOpen ? "w-72" : "w-0 border-r-0"
+            style={{ "--i": 1 } as React.CSSProperties}
+            className={`neural-panel hud-item pointer-events-auto relative min-h-0 shrink-0 overflow-hidden transition-[width,margin,opacity] duration-300 ease-out ${
+              leftOpen ? "w-72" : "-mr-3 w-0 border-0 opacity-0"
             }`}
           >
-            <div className="h-full w-72 overflow-y-auto p-3">{leftPanel}</div>
+            {leftOpen && <i key="sweep" className="hud-sweep" />}
+            <div data-open={leftOpen ? "" : undefined} className="hud-content h-full w-72 overflow-y-auto p-3">{leftPanel}</div>
           </aside>
 
           {/* Area utama: pane (1 atau 2) */}
-          <main className="flex min-h-0 min-w-0 flex-1">{split ? [0, 1].map(renderPane) : renderPane(0)}</main>
+          <main className={`pointer-events-none flex min-h-0 min-w-0 flex-1 gap-3 ${leftOpen ? "" : "pl-11"} ${rightOpen ? "" : "pr-11"}`}>{split ? [0, 1].map(renderPane) : renderPane(0)}</main>
 
           {/* Panel kanan: tautan & backlink untuk catatan aktif di pane fokus */}
           <aside
-            className={`min-h-0 shrink-0 overflow-hidden border-l border-brass/40 transition-[width] duration-300 ease-out ${
-              rightOpen ? "w-64" : "w-0 border-l-0"
+            style={{ "--i": 3 } as React.CSSProperties}
+            className={`neural-panel hud-item pointer-events-auto relative min-h-0 shrink-0 overflow-hidden transition-[width,margin,opacity] duration-300 ease-out ${
+              rightOpen ? "w-72" : "-ml-3 w-0 border-0 opacity-0"
             }`}
           >
-            <div className="h-full w-64 overflow-y-auto p-4 text-sm">
+            {rightOpen && <i key="sweep" className="hud-sweep" />}
+            <div data-open={rightOpen ? "" : undefined} data-side="right" className="hud-content h-full w-72 overflow-y-auto p-4 text-sm">
+              <div className="mb-2 flex">
+                <Tool label="Ciutkan panel kanan" onClick={() => setRightOpen(false)}>
+                  <IconPanelRight open />
+                </Tool>
+              </div>
               {focusNote ? (
                 <>
-                  <p className="kicker">Tertaut dari</p>
+                  <p className="kicker hud-row" style={{ "--i": 0 } as React.CSSProperties}>Tertaut dari</p>
                   <ul className="mt-1 space-y-1">
                     {focusNote.backlinks.length ? (
                       focusNote.backlinks.map((id) => (
-                        <li key={id}>
+                        <li key={id} className="hud-row">
                           <button type="button" onClick={() => openNote(id)} className="text-left hover:text-brass">{byId.get(id)?.title}</button>
                         </li>
                       ))
@@ -681,11 +757,11 @@ export default function MindPalacePage() {
                       <li className="italic text-umber">—</li>
                     )}
                   </ul>
-                  <p className="kicker mt-5">Menautkan ke</p>
+                  <p className="kicker hud-row mt-5" style={{ "--i": 3 } as React.CSSProperties}>Menautkan ke</p>
                   <ul className="mt-1 space-y-1">
                     {focusNote.links.length ? (
                       focusNote.links.map((id) => (
-                        <li key={id}>
+                        <li key={id} className="hud-row">
                           <button type="button" onClick={() => openNote(id)} className="text-left hover:text-brass">{byId.get(id)?.title}</button>
                         </li>
                       ))
@@ -701,6 +777,7 @@ export default function MindPalacePage() {
           </aside>
         </div>
       )}
+      </div>
     </div>
   );
 }

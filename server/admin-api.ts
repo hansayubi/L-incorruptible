@@ -10,7 +10,8 @@ import type { ActionResult, JournalEntry, TimelineYear } from "../src/lib/types.
 import { assertAdmin, enableAdmin } from "./guard.ts";
 import { authUrl, calendarFeed, calendarStatus, handleCallback } from "./google-calendar.ts";
 import { cleanFinance } from "./finance-clean.ts";
-import { getFinance, getGamma, getHabits, getJournal, writeFinance, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
+import { deleteBrowserFile, getBrowserFile, getBrowserState, putBrowserFile, putBrowserLocal } from "./browser-state.ts";
+import { financeRev, getFinance, getGamma, getHabits, getJournal, writeFinance, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
 import { ACTIVITY_FILES, getActivity, refreshActivity } from "./activity.ts";
 import { cleanDoc, renderPdf, renderXlsx } from "./finance-export.ts";
 import { createMindFolder, getMindPalace, removeMindFolder, removeMindNote, saveMindNote } from "./mind-palace.ts";
@@ -166,10 +167,16 @@ function saveEntry(raw: unknown): ActionResult & { slug?: string } {
 }
 
 // Keuangan pribadi → private/finance.json (privat, hanya di laptop). Setiap transaksi divalidasi & dirapikan.
-function saveFinance(raw: unknown): ActionResult {
+// PENGAMAN TIMPA: klien mengirim `baseRev` (versi berkas saat dimuat). Bila berkas sudah berubah sejak itu (diedit dari luar /
+// tab lain), simpan DITOLAK (stale) supaya data lama tidak menimpa data baru. Tanpa baseRev = ditolak juga.
+function saveFinance(raw: unknown): ActionResult & { rev?: string; stale?: boolean } {
   assertAdmin();
+  const base = (raw as { baseRev?: unknown } | null)?.baseRev;
+  if (typeof base !== "string" || base !== financeRev()) {
+    return { ok: false, stale: true, message: "Berkas keuangan sudah berubah sejak halaman ini dimuat. Muat ulang halaman supaya data terbaru tidak tertimpa." };
+  }
   writeFinance(cleanFinance(raw));
-  return { ok: true, message: "Keuangan tersimpan." };
+  return { ok: true, message: "Keuangan tersimpan.", rev: financeRev() };
 }
 
 // Habit Tracker → private/habit-tracker.json (privat, hanya di laptop). Struktur divalidasi longgar; klien merapikan lagi saat memuat.
@@ -337,7 +344,7 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   if (p === "/mind-palace/folder" && m === "POST") return [200, createMindFolder((await readJson(req)) as { path: string })];
   if (p === "/mind-palace/folder/delete" && m === "POST") return [200, removeMindFolder((await readJson(req)) as { path: string })];
   if (p === "/mind-palace/delete" && m === "POST") return [200, removeMindNote(((await readJson(req)) as { id: string }).id)];
-  if (p === "/finance" && m === "GET") return [200, getFinance()];
+  if (p === "/finance" && m === "GET") return [200, { ...(getFinance() as object), rev: financeRev() }];
   if (p === "/finance" && m === "PUT") return [200, saveFinance(await readJson(req))];
   if (p === "/habits" && m === "GET") return [200, getHabits()];
   if (p === "/habits" && m === "PUT") return [200, saveHabits(await readJson(req))];
@@ -345,6 +352,13 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   if (p === "/timeline/entry/update" && m === "POST") return [200, editTimelineEntry(await readJson(req))];
   if (p === "/timeline/entry/delete" && m === "POST") return [200, removeTimelineEntry(await readJson(req))];
   if (p === "/entry" && m === "POST") return [200, saveEntry(await readJson(req))];
+  // Pengaturan browser dibagi antara Edge & Electron (src/lib/state-sync.ts)
+  if (p === "/browser-state" && m === "GET") return [200, getBrowserState()];
+  if (p === "/browser-state" && m === "PUT") return [200, putBrowserLocal(await readJson(req, 8_000_000))];
+  const bf = p.match(/^\/browser-state\/file\/([\w-]{1,40})$/);
+  if (bf && m === "GET") return [200, getBrowserFile(bf[1])];
+  if (bf && m === "PUT") return [200, putBrowserFile(bf[1], await readJson(req, 30_000_000))];
+  if (bf && m === "DELETE") return [200, deleteBrowserFile(bf[1])];
   if (p === "/quran-progress" && m === "GET") return [200, getQuranProgress()];
   if (p === "/activity" && m === "GET") return [200, getActivity()];
   if (p === "/quran-progress" && m === "PUT") return [200, saveQuranProgress(await readJson(req))];

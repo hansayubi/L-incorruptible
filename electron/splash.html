@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src file:; script-src 'unsafe-inline'; img-src data:" />
+<title>L'Incorruptible</title>
+<style>
+  @font-face { font-family: "Unifraktur"; src: url("../node_modules/@fontsource/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair"; font-style: italic; src: url("../node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2") format("woff2"); }
+  @font-face { font-family: "OldStd"; src: url("../node_modules/@fontsource/old-standard-tt/files/old-standard-tt-latin-400-normal.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; -webkit-user-select: none; user-select: none; cursor: default; }
+  body { background: #f5eedc; color: #1f1e18; font-family: "OldStd", Georgia, serif; -webkit-app-region: drag; animation: in 0.45s ease both; transition: opacity 0.3s ease; }
+  body.out { opacity: 0; }
+  @keyframes in { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+  /* tekstur kertas tua */
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(119, 87, 53, 0.22) 100%),
+                radial-gradient(circle at 18% 22%, rgba(119, 87, 53, 0.08) 0, transparent 22%),
+                radial-gradient(circle at 82% 78%, rgba(119, 87, 53, 0.07) 0, transparent 26%); }
+  .frame { position: absolute; inset: 14px; border: 1px solid #775735; }
+  .frame::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(119, 87, 53, 0.55); }
+  .corner { position: absolute; width: 22px; height: 22px; border: 0 solid #775735; }
+  .tl { top: -1px; left: -1px; border-top-width: 3px; border-left-width: 3px; }
+  .tr { top: -1px; right: -1px; border-top-width: 3px; border-right-width: 3px; }
+  .bl { bottom: -1px; left: -1px; border-bottom-width: 3px; border-left-width: 3px; }
+  .br { bottom: -1px; right: -1px; border-bottom-width: 3px; border-right-width: 3px; }
+  main { position: absolute; inset: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 30px; text-align: center; }
+  .kicker { font-size: 10.5px; letter-spacing: 0.42em; text-transform: uppercase; color: #775735; animation: rise 0.8s 0.1s ease both; }
+  h1 { margin-top: 10px; font-family: "Unifraktur", "Old English Text MT", serif; font-weight: 400; font-size: 66px; line-height: 1; letter-spacing: 0.01em; animation: rise 0.9s 0.2s ease both; text-shadow: 0 1px 0 rgba(255,255,255,0.5); }
+  .rule { width: 78%; margin: 14px 0 10px; border-top: 3px double #1f1e18; animation: grow 0.9s 0.35s ease both; transform-origin: center; }
+  .motto { font-family: "Playfair", Georgia, serif; font-style: italic; font-size: 13.5px; color: #39372a; animation: rise 0.9s 0.45s ease both; }
+  .meta { display: flex; justify-content: space-between; width: 78%; margin-top: 16px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #544b3d; animation: rise 0.9s 0.55s ease both; }
+  .status { position: absolute; left: 30px; right: 30px; bottom: 34px; font-family: "Playfair", Georgia, serif; font-style: italic; font-size: 12.5px; color: #544b3d; text-align: left; -webkit-app-region: no-drag; }
+  .status .dots::after { content: ""; animation: dots 1.4s steps(4) infinite; }
+  .bar { position: absolute; left: 30px; right: 30px; bottom: 24px; height: 3px; background: rgba(119, 87, 53, 0.22); overflow: hidden; }
+  .bar i { position: absolute; inset: 0 auto 0 0; width: 0%; background: #775735; transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .bar i::after { content: ""; position: absolute; top: 0; bottom: 0; width: 70px; right: 0; background: linear-gradient(90deg, transparent, rgba(255, 244, 205, 0.85), transparent); animation: shine 1.6s ease-in-out infinite; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes grow { from { transform: scaleX(0); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes shine { from { transform: translateX(-90px); } to { transform: translateX(40px); } }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+  <div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
+  <main>
+    <p class="kicker">Online Edition · Indonesia</p>
+    <h1>L’Incorruptible</h1>
+    <div class="rule"></div>
+    <p class="motto">“A quiet press for an unhurried mind.”</p>
+    <div class="meta"><span id="edition"></span><span id="year"></span></div>
+  </main>
+  <p class="status"><span id="text">Memulai</span><span class="dots"></span></p>
+  <div class="bar"><i id="fill"></i></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById("edition").textContent = q.get("edition") || "";
+  document.getElementById("year").textContent = "© " + (q.get("year") || new Date().getFullYear());
+  const text = document.getElementById("text");
+  const fill = document.getElementById("fill");
+  window.splash?.onStatus(({ text: t, progress }) => {
+    text.textContent = String(t).replace(/…$/, "");
+    if (typeof progress === "number") fill.style.width = Math.round(progress * 100) + "%";
+  });
+  window.splash?.onFade(() => document.body.classList.add("out"));
+</script>
+</body>
+</html>

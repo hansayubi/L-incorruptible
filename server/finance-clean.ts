@@ -118,5 +118,12 @@ export function cleanFinance(raw: unknown) {
       aliases: (Array.isArray(e.aliases) ? e.aliases : []).filter((a): a is string => typeof a === "string" && !!a.trim()).slice(0, 30).map((a) => a.replace(/\s+/g, " ").trim().slice(0, 80)),
       ...(typeof e.note === "string" && e.note.trim() ? { note: e.note.trim().slice(0, 200) } : {}),
     }));
-  return { transactions, balances, budget, spelling };
+  // tagihan utang berjadwal (Cash Flow → Debt payments)
+  const rawDue = Array.isArray((raw as { dues?: unknown })?.dues) ? ((raw as { dues: unknown[] }).dues) : [];
+  const dues = rawDue
+    .map((d) => d as Record<string, unknown>)
+    .filter((d) => d && typeof d.id === "string" && typeof d.pid === "string" && d.pid && typeof d.due === "string" && day.test(d.due) && typeof d.amount === "number" && Number.isFinite(d.amount) && d.amount >= 0 && d.amount < 1e13)
+    .slice(0, 5000)
+    .map((d) => ({ id: String(d.id).slice(0, 40), pid: String(d.pid).slice(0, 40), due: d.due as string, amount: Math.round(d.amount as number) }));
+  return { transactions, balances, budget, spelling, dues };
 }

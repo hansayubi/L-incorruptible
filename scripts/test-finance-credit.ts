@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { cleanFinance } from "../server/finance-clean.ts";
 import { addPurchase, deleteTx, editPurchase, failed, makePayment, type Books, type Result } from "../src/lib/finance-credit.ts";
-import { allocateActuals, dueDate, expenseOf, expenseParts, normalizeTxs, planStatus, splitEven, wealthSeries, type BalanceItem, type FinanceTx } from "../src/lib/finance.ts";
+import { allocateActuals, dueDate, dueStatus, expenseOf, expenseParts, normalizeTxs, planStatus, splitEven, wealthSeries, type BalanceItem, type FinanceTx } from "../src/lib/finance.ts";
 
 let pass = 0;
 let fail = 0;
@@ -227,6 +227,25 @@ console.log("\n# Uji 7 — Simpan & muat ulang (cleanFinance = validasi saveFina
   eq("from/to utuh", [get(txs, "laptop").from, get(txs, "laptop").to, get(txs, "pay1").from, get(txs, "pay1").to], [get(withFee.txs, "laptop").from, get(withFee.txs, "laptop").to, "bca", get(withFee.txs, "laptop").from]);
   eq("pos Wealth utuh", loaded.balances, withFee.balances);
   eq("hasil hitungan sama setelah dimuat", snap({ txs, balances: loaded.balances }, "2026-12").nw, snap(withFee, "2026-12").nw);
+}
+
+// ── Uji 8 — Tagihan utang berjadwal (Cash Flow → Debt payments) ──
+console.log("\n# Uji 8 — Tagihan utang berjadwal");
+{
+  const dues = [
+    { id: "a", pid: "kdv", due: "2026-11-05", amount: 100 },
+    { id: "b", pid: "kdv", due: "2026-11-12", amount: 200 },
+    { id: "c", pid: "kdv", due: "2026-11-25", amount: 300 },
+  ];
+  const pay = (id: string, date: string, principal: number): FinanceTx => ({ id, date, type: "debt", to: "kdv", from: "bca", category: "", amount: principal, note: "", split: { principal, interest: 0, fee: 0 } });
+  const st = (txs: FinanceTx[], today: string) => dueStatus(dues, txs, "2026-11", today).map((x) => `${x.due.id}:${x.state}:${x.paid}`);
+  eq("tanpa pembayaran: lewat hari ini = overdue, sisanya open", st([], "2026-11-20"), ["a:overdue:0", "b:overdue:0", "c:open:0"]);
+  eq("bayar 150: tagihan awal lunas, kedua sebagian (FIFO)", st([pay("p1", "2026-11-06", 150)], "2026-11-20"), ["a:paid:100", "b:partial:50", "c:open:0"]);
+  eq("bayar 600: semua lunas", st([pay("p1", "2026-11-06", 600)], "2026-11-20"), ["a:paid:100", "b:paid:200", "c:paid:300"]);
+  eq("tagihan baru Rp0 belum dianggap lunas", dueStatus([{ id: "z", pid: "kdv", due: "2026-11-30", amount: 0 }], [], "2026-11", "2026-11-20").map((x) => x.state), ["open"]);
+  eq("tanpa today (prerender): tidak ada overdue", st([], ""), ["a:open:0", "b:open:0", "c:open:0"]);
+  const cleaned = cleanFinance({ transactions: [], dues: [...dues, { id: "x", pid: "kdv", due: "bukan-tanggal", amount: 5 }, { id: "y", pid: "kdv", due: "2026-11-30", amount: -1 }] });
+  eq("validasi simpan: hanya tagihan sah yang lolos", (cleaned as { dues: unknown[] }).dues, dues);
 }
 
 console.log(`\n${pass} lulus, ${fail} gagal`);

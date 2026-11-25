@@ -124,14 +124,25 @@ export const IconBrain = () => (
   </Svg>
 );
 
-export const IconMoon = () => (
+/** Sembunyikan UI (lihat otak penuh): mata, dicoret saat UI disembunyikan. */
+export const IconEye = ({ off }: { off: boolean }) => (
   <Svg>
-    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+    <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+    <circle cx="12" cy="12" r="2.8" />
+    {off && <path d="M4 4l16 16" />}
   </Svg>
 );
-export const IconSun = () => (
+
+export const IconGear = () => (
   <Svg>
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+    <circle cx="12" cy="12" r="3" />
+    <path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9" />
+    <circle cx="12" cy="12" r="6.6" />
+  </Svg>
+);
+
+export const IconClose = () => (
+  <Svg>
+    <path d="M6 6l12 12M18 6L6 18" />
   </Svg>
 );

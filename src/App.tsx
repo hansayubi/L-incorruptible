@@ -9,6 +9,7 @@ import { SecondClock } from "@/components/SecondClock";
 import { BackgroundImage, Vignette } from "@/components/BackgroundLayers";
 import { BareGear } from "@/components/QuickSettings";
 import { GammaVeilLayer } from "@/components/GammaVeil";
+import { DesktopTitleBar } from "@/components/DesktopTitleBar";
 import { PageScrollbar } from "@/components/PageScrollbar";
 import { getProfile } from "@/lib/content";
 import { useApplyAccess } from "@/lib/access-settings";
@@ -52,6 +53,7 @@ export function App() {
   // Lapisan transisi di luar rute: loading Gamma (semua mode) + transisi hologram Mind Palace (dev).
   const transition = (
     <>
+      <DesktopTitleBar />
       <GammaVeilLayer />
       {MindTransitionLayer && (
         <Suspense fallback={null}>

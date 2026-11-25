@@ -79,10 +79,13 @@ export function createImageStore(key: string, maxSide: number) {
       const stored = await shrink(file, maxSide);
       await tx("readwrite", (s) => s.put(stored, key));
       show(stored);
+      // mode admin: teruskan ke server agar Edge & Electron memakai gambar yang sama
+      if (import.meta.env.DEV) void import("./state-sync").then((m) => m.pushImage(key, stored));
     },
     async remove(): Promise<void> {
       await tx("readwrite", (s) => s.delete(key));
       show(null);
+      if (import.meta.env.DEV) void import("./state-sync").then((m) => m.removeImage(key));
     },
     use: (): StoredImage | null =>
       useSyncExternalStore(

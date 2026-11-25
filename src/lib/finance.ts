@@ -457,6 +457,28 @@ export function allocateActuals(lines: BudgetLine[], txs: FinanceTx[], ym: strin
   return { actual, unbudgeted };
 }
 
+// ── TAGIHAN UTANG BERJADWAL (Cash Flow → "Debt payments") ──
+// Tagihan per pos utang (mis. detail paylater Kredivo): tanggal jatuh tempo + jumlah. Muncul OTOMATIS di Cash Flow bulan yang memuat
+// tanggalnya. BUKAN pengeluaran (pokok utang sudah/akan dihitung di tempat lain — lihat expenseParts), jadi tidak masuk total Expenses.
+export type DebtDue = { id: string; pid: string; due: string; amount: number };
+export type DueState = "paid" | "partial" | "open" | "overdue";
+/** Status tiap tagihan: pokok yang sudah dibayar ke pos itu (transaksi Bayar utang, s.d. akhir bulan ym) dialokasikan ke tagihan
+ *  berurutan tanggal (yang paling awal lunas dulu). overdue = belum lunas & lewat `today` (YYYY-MM-DD, kosong = tidak dinilai). */
+export function dueStatus(dues: DebtDue[], txs: FinanceTx[], ym: string, today: string): { due: DebtDue; paid: number; state: DueState }[] {
+  const out: { due: DebtDue; paid: number; state: DueState }[] = [];
+  for (const pid of new Set(dues.map((d) => d.pid))) {
+    let pool = txs
+      .filter((t) => t.type === "debt" && !t.credit && t.to === pid && t.date <= `${ym}-31`)
+      .reduce((s, t) => s + (t.split ? t.split.principal : t.amount), 0);
+    for (const d of dues.filter((x) => x.pid === pid).sort((a, b) => a.due.localeCompare(b.due) || a.id.localeCompare(b.id))) {
+      const paid = Math.min(pool, d.amount);
+      pool -= paid;
+      out.push({ due: d, paid, state: d.amount > 0 && paid >= d.amount ? "paid" : paid > 0 ? "partial" : today && d.due < today ? "overdue" : "open" });
+    }
+  }
+  return out;
+}
+
 // ── KAMUS EJAAN (tab Dictionary) ──
 // Daftar ejaan BAKU untuk Item, Sub-item, Kategori, dan nama pos. Dua tulisan dianggap SAMA bila kuncinya sama: huruf kecil,
 // tanpa tanda baca/spasi/tanda hubung/diakritik ("Self-care" = "selfcare" = "Self care"); `aliases` = varian lain yang juga

@@ -39,8 +39,8 @@ export const adminApi = {
   createMindFolder: (path: string) => action<ActionResult>("/mind-palace/folder", "POST", { path }),
   deleteMindFolder: (path: string) => action<ActionResult>("/mind-palace/folder/delete", "POST", { path }),
   deleteMindNote: (id: string) => action<ActionResult>("/mind-palace/delete", "POST", { id }),
-  getFinance: () => call<{ transactions?: unknown[]; balances?: unknown[]; budget?: unknown[]; spelling?: unknown[] }>("/finance"),
-  saveFinance: (data: unknown) => action<ActionResult>("/finance", "PUT", data),
+  getFinance: () => call<{ transactions?: unknown[]; balances?: unknown[]; budget?: unknown[]; spelling?: unknown[]; dues?: unknown[]; rev?: string }>("/finance"),
+  saveFinance: (data: unknown) => action<ActionResult & { rev?: string; stale?: boolean }>("/finance", "PUT", data),
   /** Ekspor keuangan → berkas XLSX/PDF dibuat dev server (server/finance-export.ts). */
   exportFinance: async (format: "xlsx" | "pdf", doc: unknown): Promise<Blob> => {
     const res = await fetch(BASE + "/finance/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ format, doc }) });
