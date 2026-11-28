@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { getBook, getSurah, getArticle, getHobby, getLearningPage, getPortfolio, getProfile } from "./content";
 import { DEFAULT_LANG, pick } from "./i18n";
 
-// Nama website di tab browser: "Alias · Masthead" (mis. "Hans Ayyubi · L'Incorruptible").
+// Nama website di tab browser: "Alias · Masthead" (mis. "Hans Ayubi · L'Incorruptible").
 export function siteTitle(): string {
   const { aliases, name, masthead } = getProfile();
   return `${aliases[0] ?? name} · ${masthead}`;

@@ -1244,5 +1244,26 @@
         "shk": "The house of enterprise is now styled “AYUBI Group”, its page abiding at /ayubi-group."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 29,
+    "date": "2026-11-28",
+    "headline": {
+      "en": "A Spelling Corrected",
+      "id": "Ejaan Dibetulkan",
+      "fr": "Une orthographe corrigée",
+      "ja": "綴りの訂正",
+      "shk": "A Spelling Mended"
+    },
+    "items": [
+      {
+        "en": "The alias in the browser tab now reads “Hans Ayubi”.",
+        "id": "Alias pada tab peramban kini tertulis “Hans Ayubi”.",
+        "fr": "L’alias dans l’onglet du navigateur s’écrit désormais « Hans Ayubi ».",
+        "ja": "ブラウザのタブに表示される別名を「Hans Ayubi」と改めた。",
+        "shk": "The alias upon the browser tab now readeth “Hans Ayubi”."
+      }
+    ]
   }
 ]
