@@ -114,7 +114,7 @@ export function cvContactLine(lang: CvLang, variant: CvVariant): string[] {
 
 const slug = (s: string) => s.trim().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
 
-/** Nama file PDF, mis. "Nurhanif-Shiddiq-Agustian-Alayyubi-CV-HR-Analytics-EN.pdf". */
+/** Nama file PDF, mis. "Nurhanif-Shiddiq-Agustian-Ayubinata-CV-HR-Analytics-EN.pdf". */
 export function cvFileName(variant: CvVariant, lang: CvLang): string {
   return `${slug(cv.name)}-CV-${slug(pick(variant.label, "en"))}-${lang.toUpperCase()}.pdf`;
 }

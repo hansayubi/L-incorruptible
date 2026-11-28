@@ -7,8 +7,8 @@
     "ja": "学び、つくり、成長しつづける者の手記。",
     "shk": "The notes of one who learneth, buildeth, and groweth."
   },
-  "name": "Nurhanif Shiddiq Agustian Alayyubi",
-  "nameScript": "Alayyubi",
+  "name": "Nurhanif Shiddiq Agustian Ayubinata",
+  "nameScript": "Ayubinata",
   "since": 2026,
   "timeline": {
     "start": 2002,
@@ -243,13 +243,13 @@
             "shk": "Commerce"
           },
           "note": {
-            "en": "Building ventures, as with Alayyubi Group.",
-            "id": "Membangun usaha, seperti Alayyubi Group.",
-            "fr": "Bâtir des entreprises, comme Alayyubi Group.",
-            "ja": "事業を築く。Alayyubi Groupもその一つだ。",
-            "shk": "The raising of ventures, as Alayyubi Group."
+            "en": "Building ventures, as with AYUBI Group.",
+            "id": "Membangun usaha, seperti AYUBI Group.",
+            "fr": "Bâtir des entreprises, comme AYUBI Group.",
+            "ja": "事業を築く。AYUBI Groupもその一つだ。",
+            "shk": "The raising of ventures, as AYUBI Group."
           },
-          "to": "/alayyubi-group"
+          "to": "/ayubi-group"
         }
       ]
     },
@@ -667,8 +667,8 @@
             },
             "items": [
               {
-                "title": "Alayyubi's Heir",
-                "to": "/alayyubi",
+                "title": "Ayubinata's Heir",
+                "to": "/ayubinata",
                 "tagline": {
                   "en": "Living out the family's vision and mission, and preparing the generation that will carry the name.",
                   "id": "Menjalankan visi dan misi keluarga, serta menyiapkan generasi yang akan menyandang nama ini.",
@@ -689,8 +689,8 @@
           "ja": "商業プロジェクト",
           "shk": "Works for Commerce"
         },
-        "org": "Alayyubi Group",
-        "orgTo": "/alayyubi-group",
+        "org": "AYUBI Group",
+        "orgTo": "/ayubi-group",
         "groups": [
           {
             "title": {

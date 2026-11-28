@@ -173,11 +173,11 @@
         "shk": "The Interests & Fascinations and the Studies Now in Hand are writ anew, each field with a brief note."
       },
       {
-        "en": "Projects in Progress is now split into Personal Projects (creative writing & worldbuilding) and Commercial Projects under Alayyubi Group (ALYBE, Art Flows ON); new Education History and Work Experience sections in the same style. Click any entry to read about it.",
-        "id": "Proyek yang Sedang Berjalan kini dibagi menjadi Proyek Pribadi (penulisan kreatif & pembangunan dunia) dan Proyek Komersial di bawah Alayyubi Group (ALYBE, Art Flows ON); ditambah bagian Riwayat Pendidikan dan Pengalaman Kerja dengan gaya yang sama. Klik entri mana pun untuk membaca penjelasannya.",
-        "fr": "Projets en cours se divise désormais en Projets personnels (écriture créative & création d'univers) et Projets commerciaux d'Alayyubi Group (ALYBE, Art Flows ON) ; nouvelles rubriques Parcours scolaire et Expérience professionnelle dans le même style. Cliquez sur une entrée pour en lire la présentation.",
-        "ja": "「進行中のプロジェクト」を「個人プロジェクト」（創作と世界観づくり）とAlayyubi Groupの「商業プロジェクト」（ALYBE、Art Flows ON）に分け、同じ体裁の「学歴」「職歴」欄を新設した。各項目をクリックすると説明が開く。",
-        "shk": "The Works in Hand are now parted into Works of Mine Own Hand (creative writing & the building of worlds) and Works for Commerce under Alayyubi Group (ALYBE, Art Flows ON); and new columns, A Record of Schooling and Labours & Employments, after the same fashion. Touch any entry to read thereof."
+        "en": "Projects in Progress is now split into Personal Projects (creative writing & worldbuilding) and Commercial Projects under AYUBI Group (ALYBE, Art Flows ON); new Education History and Work Experience sections in the same style. Click any entry to read about it.",
+        "id": "Proyek yang Sedang Berjalan kini dibagi menjadi Proyek Pribadi (penulisan kreatif & pembangunan dunia) dan Proyek Komersial di bawah AYUBI Group (ALYBE, Art Flows ON); ditambah bagian Riwayat Pendidikan dan Pengalaman Kerja dengan gaya yang sama. Klik entri mana pun untuk membaca penjelasannya.",
+        "fr": "Projets en cours se divise désormais en Projets personnels (écriture créative & création d'univers) et Projets commerciaux d'AYUBI Group (ALYBE, Art Flows ON) ; nouvelles rubriques Parcours scolaire et Expérience professionnelle dans le même style. Cliquez sur une entrée pour en lire la présentation.",
+        "ja": "「進行中のプロジェクト」を「個人プロジェクト」（創作と世界観づくり）とAYUBI Groupの「商業プロジェクト」（ALYBE、Art Flows ON）に分け、同じ体裁の「学歴」「職歴」欄を新設した。各項目をクリックすると説明が開く。",
+        "shk": "The Works in Hand are now parted into Works of Mine Own Hand (creative writing & the building of worlds) and Works for Commerce under AYUBI Group (ALYBE, Art Flows ON); and new columns, A Record of Schooling and Labours & Employments, after the same fashion. Touch any entry to read thereof."
       },
       {
         "en": "Each hobby now has its own page, every section introduced by a short overview: Reading (a bookshelf with covers and authors, the Periodicals Room for journals, and a Character Study of personality typologies), Writing (novels and journal), Photography (a gallery to come), and Listening to Music (favourite songs to come).",
@@ -277,47 +277,47 @@
     "number": 6,
     "date": "2026-11-18",
     "headline": {
-      "en": "The House and the Name of Alayyubi",
-      "id": "Rumah dan Nama Alayyubi",
-      "fr": "La maison et le nom d'Alayyubi",
-      "ja": "Alayyubiの家と名",
-      "shk": "The House and the Name of Alayyubi"
+      "en": "The House and the Name of Ayubinata",
+      "id": "Rumah dan Nama Ayubinata",
+      "fr": "La maison et le nom d'Ayubinata",
+      "ja": "Ayubinataの家と名",
+      "shk": "The House and the Name of Ayubinata"
     },
     "items": [
       {
-        "en": "“Alayyubi Group” beside Commercial Projects now leads to a page of its own, introducing the group and the ventures it runs.",
-        "id": "Tulisan “Alayyubi Group” di samping Proyek Komersial kini menuju halaman khusus yang memperkenalkan grup dan usaha-usaha di bawahnya.",
-        "fr": "« Alayyubi Group », à côté des Projets commerciaux, mène désormais à une page dédiée qui présente le groupe et ses entreprises.",
-        "ja": "「商業プロジェクト」の横の「Alayyubi Group」から、グループとその事業を紹介する専用ページへ移れるようにした。",
-        "shk": "“Alayyubi Group”, beside the Works for Commerce, now leadeth to a page of its own, setting forth the house and the ventures it keepeth."
+        "en": "“AYUBI Group” beside Commercial Projects now leads to a page of its own, introducing the group and the ventures it runs.",
+        "id": "Tulisan “AYUBI Group” di samping Proyek Komersial kini menuju halaman khusus yang memperkenalkan grup dan usaha-usaha di bawahnya.",
+        "fr": "« AYUBI Group », à côté des Projets commerciaux, mène désormais à une page dédiée qui présente le groupe et ses entreprises.",
+        "ja": "「商業プロジェクト」の横の「AYUBI Group」から、グループとその事業を紹介する専用ページへ移れるようにした。",
+        "shk": "“AYUBI Group”, beside the Works for Commerce, now leadeth to a page of its own, setting forth the house and the ventures it keepeth."
       },
       {
-        "en": "“Alayyubi” in the byline now opens a page on the family name: its origins in Saladin and the Prophet Ayyub, the vision and mission it carries, and the family's works: the name itself, handed down to descendants, and Alayyubi Group as one of its amal usaha.",
-        "id": "Tulisan “Alayyubi” pada baris penulis kini membuka halaman tentang nama marga itu: asal-usulnya dari Salahuddin Al-Ayyubi dan Nabi Ayyub, visi dan misi yang diembannya, serta karya keluarga: nama marga itu sendiri yang diwariskan kepada keturunan, dan Alayyubi Group sebagai salah satu amal usahanya.",
-        "fr": "« Alayyubi » dans la signature ouvre désormais une page consacrée à ce nom de famille : ses origines, de Saladin au prophète Ayyoub, la vision et la mission qu'il porte, et les œuvres de la famille : le nom lui-même, transmis aux descendants, et Alayyubi Group, l'une de ses amal usaha.",
-        "ja": "署名欄の「Alayyubi」から、この家名を紹介するページへ移れるようにした。サラーフッディーンと預言者アイユーブに由来すること、この名が担うビジョンと使命、そして一族の営み（子孫へ受け継ぐ家名と、アマル・ウサハの一つであるAlayyubi Group）を記している。",
-        "shk": "“Alayyubi” in the byline now openeth a page upon the family name: its springs in Saladin and the Prophet Ayyub, the vision and purpose it beareth, and the works of the house: the name itself, handed down unto descendants, and Alayyubi Group as one of its amal usaha."
+        "en": "“Ayubinata” in the byline now opens a page on the family name: its origins in Saladin and the Prophet Ayyub, the vision and mission it carries, and the family's works: the name itself, handed down to descendants, and AYUBI Group as one of its amal usaha.",
+        "id": "Tulisan “Ayubinata” pada baris penulis kini membuka halaman tentang nama marga itu: asal-usulnya dari Salahuddin Al-Ayyubi dan Nabi Ayyub, visi dan misi yang diembannya, serta karya keluarga: nama marga itu sendiri yang diwariskan kepada keturunan, dan AYUBI Group sebagai salah satu amal usahanya.",
+        "fr": "« Ayubinata » dans la signature ouvre désormais une page consacrée à ce nom de famille : ses origines, de Saladin au prophète Ayyoub, la vision et la mission qu'il porte, et les œuvres de la famille : le nom lui-même, transmis aux descendants, et AYUBI Group, l'une de ses amal usaha.",
+        "ja": "署名欄の「Ayubinata」から、この家名を紹介するページへ移れるようにした。サラーフッディーンと預言者アイユーブに由来すること、この名が担うビジョンと使命、そして一族の営み（子孫へ受け継ぐ家名と、アマル・ウサハの一つであるAYUBI Group）を記している。",
+        "shk": "“Ayubinata” in the byline now openeth a page upon the family name: its springs in Saladin and the Prophet Ayyub, the vision and purpose it beareth, and the works of the house: the name itself, handed down unto descendants, and AYUBI Group as one of its amal usaha."
       },
       {
-        "en": "Personal Projects gains a Family & Legacy column with “Alayyubi's Heir”: living out the family's vision and mission.",
-        "id": "Proyek Pribadi mendapat kolom Keluarga & Warisan dengan “Alayyubi's Heir”: menjalankan visi dan misi keluarga.",
-        "fr": "Les Projets personnels s'enrichissent d'une rubrique Famille & héritage avec « Alayyubi's Heir » : vivre la vision et la mission de la famille.",
-        "ja": "「個人プロジェクト」に「家族と継承」欄を設け、「Alayyubi's Heir」（一族のビジョンと使命を生きること）を加えた。",
-        "shk": "The Works of Mine Own Hand gain a column of Family & Inheritance, with “Alayyubi's Heir”: the living out of the house's vision and purpose."
+        "en": "Personal Projects gains a Family & Legacy column with “Ayubinata's Heir”: living out the family's vision and mission.",
+        "id": "Proyek Pribadi mendapat kolom Keluarga & Warisan dengan “Ayubinata's Heir”: menjalankan visi dan misi keluarga.",
+        "fr": "Les Projets personnels s'enrichissent d'une rubrique Famille & héritage avec « Ayubinata's Heir » : vivre la vision et la mission de la famille.",
+        "ja": "「個人プロジェクト」に「家族と継承」欄を設け、「Ayubinata's Heir」（一族のビジョンと使命を生きること）を加えた。",
+        "shk": "The Works of Mine Own Hand gain a column of Family & Inheritance, with “Ayubinata's Heir”: the living out of the house's vision and purpose."
       },
       {
-        "en": "The Alayyubi emblem now crowns the family-name page, with an editor's reading of each of its elements.",
-        "id": "Lambang Alayyubi kini menghiasi halaman nama marga, disertai tafsiran redaksi atas setiap unsurnya.",
-        "fr": "L'emblème des Alayyubi couronne désormais la page du nom de famille, avec une lecture de chacun de ses éléments par la rédaction.",
-        "ja": "家名のページにAlayyubiの紋章を掲げ、各要素についての編集部の読み解きを添えた。",
-        "shk": "The Arms of Alayyubi now crown the page of the family name, with a reading of each part by the printer's hand."
+        "en": "The Ayubinata emblem now crowns the family-name page, with an editor's reading of each of its elements.",
+        "id": "Lambang Ayubinata kini menghiasi halaman nama marga, disertai tafsiran redaksi atas setiap unsurnya.",
+        "fr": "L'emblème des Ayubinata couronne désormais la page du nom de famille, avec une lecture de chacun de ses éléments par la rédaction.",
+        "ja": "家名のページにAyubinataの紋章を掲げ、各要素についての編集部の読み解きを添えた。",
+        "shk": "The Arms of Ayubinata now crown the page of the family name, with a reading of each part by the printer's hand."
       },
       {
-        "en": "The family-name page now shows the Alayyubi family tree: the founder's mother, the founder and head of the house, a place kept for the Lady of the House, and the heirs to come.",
-        "id": "Halaman nama marga kini menampilkan silsilah keluarga Alayyubi: ibunda pendiri, sang pendiri sekaligus kepala keluarga, tempat bagi Nyonya Rumah Alayyubi, dan keturunan yang akan datang.",
-        "fr": "La page du nom de famille présente désormais l'arbre généalogique des Alayyubi : la mère de Hans, Hans, à l'origine du nom et chef de la maison, une place réservée à la Dame de la maison, et les héritiers à venir.",
-        "ja": "家名のページにAlayyubi家の家系図を載せた。創始者の母、創始者にして当主、奥方のための席、そしてこれから生まれる継承者。",
-        "shk": "The page of the family name now showeth the tree of the house of Alayyubi: the founder's mother, the founder and head of the house, a place kept for the Lady of the House, and the heirs yet to come."
+        "en": "The family-name page now shows the Ayubinata family tree: the founder's mother, the founder and head of the house, a place kept for the Lady of the House, and the heirs to come.",
+        "id": "Halaman nama marga kini menampilkan silsilah keluarga Ayubinata: ibunda pendiri, sang pendiri sekaligus kepala keluarga, tempat bagi Nyonya Rumah Ayubinata, dan keturunan yang akan datang.",
+        "fr": "La page du nom de famille présente désormais l'arbre généalogique des Ayubinata : la mère de Hans, Hans, à l'origine du nom et chef de la maison, une place réservée à la Dame de la maison, et les héritiers à venir.",
+        "ja": "家名のページにAyubinata家の家系図を載せた。創始者の母、創始者にして当主、奥方のための席、そしてこれから生まれる継承者。",
+        "shk": "The page of the family name now showeth the tree of the house of Ayubinata: the founder's mother, the founder and head of the house, a place kept for the Lady of the House, and the heirs yet to come."
       },
       {
         "en": "A new Settings page, linked in the footer, lets each reader tune the sounds: the clock bell (pendulum clock, tower bell or music box, with pitch, tempo, ring length and volume) and the Pomodoro ticking. Big Ben now chimes like a pendulum clock by default.",
@@ -509,11 +509,11 @@
     },
     "items": [
       {
-        "en": "A Reading Room joins the Reading page, beginning with Saladin from Encyclopædia Britannica. Each article now opens to an editor’s summary, clearly marked as another author’s work, and a folded-page button beside it leads to the full article. The socionics articles follow the same pattern. The same biography is linked from Origins on the Alayyubi page.",
-        "id": "Ruang Baca hadir di halaman Membaca, dimulai dengan artikel Saladin dari Encyclopædia Britannica. Setiap artikel kini terbuka ke ringkasan redaksi yang ditandai jelas sebagai karya penulis lain, dan tombol kertas terlipat di sampingnya mengantar ke artikel penuh. Artikel-artikel socionics mengikuti pola yang sama. Biografi yang sama juga ditautkan dari bagian Asal-Usul di halaman Alayyubi.",
-        "fr": "Une salle de lecture rejoint la page Lecture, à commencer par Saladin, de l’Encyclopædia Britannica. Chaque article s’ouvre désormais sur un résumé de la rédaction, clairement signalé comme l’œuvre d’un autre auteur, et un bouton en forme de page pliée mène à l’article complet. Les articles de socionique suivent le même modèle. La même biographie est liée depuis la rubrique Origines de la page Alayyubi.",
+        "en": "A Reading Room joins the Reading page, beginning with Saladin from Encyclopædia Britannica. Each article now opens to an editor’s summary, clearly marked as another author’s work, and a folded-page button beside it leads to the full article. The socionics articles follow the same pattern. The same biography is linked from Origins on the Ayubinata page.",
+        "id": "Ruang Baca hadir di halaman Membaca, dimulai dengan artikel Saladin dari Encyclopædia Britannica. Setiap artikel kini terbuka ke ringkasan redaksi yang ditandai jelas sebagai karya penulis lain, dan tombol kertas terlipat di sampingnya mengantar ke artikel penuh. Artikel-artikel socionics mengikuti pola yang sama. Biografi yang sama juga ditautkan dari bagian Asal-Usul di halaman Ayubinata.",
+        "fr": "Une salle de lecture rejoint la page Lecture, à commencer par Saladin, de l’Encyclopædia Britannica. Chaque article s’ouvre désormais sur un résumé de la rédaction, clairement signalé comme l’œuvre d’un autre auteur, et un bouton en forme de page pliée mène à l’article complet. Les articles de socionique suivent le même modèle. La même biographie est liée depuis la rubrique Origines de la page Ayubinata.",
         "ja": "「読書」ページに閲覧室を設け、ブリタニカ百科事典の「サラディン」から始めた。各記事を開くと他の著者の作品であることを明記した編集部の要約が現れ、横の折れた紙のボタンから全文へ進める。ソシオニクスの記事も同じ形式にした。同じ伝記はアライユービのページの「由来」からもリンクしている。",
-        "shk": "A Reading Room joineth the page of Reading, beginning with Saladin out of the Encyclopædia Britannica. Each article now openeth upon the editor’s summary, plainly marked as another’s work, and a button like a folded page beside it leadeth to the article entire. The articles upon socionics follow the same pattern. The selfsame life is linked from Origins upon the page of Alayyubi."
+        "shk": "A Reading Room joineth the page of Reading, beginning with Saladin out of the Encyclopædia Britannica. Each article now openeth upon the editor’s summary, plainly marked as another’s work, and a button like a folded page beside it leadeth to the article entire. The articles upon socionics follow the same pattern. The selfsame life is linked from Origins upon the page of Ayubinata."
       },
       {
         "en": "In The Character Study, ENTJ now opens to a summary and leads to a full-length case study, “Why Hans Can Be Typed as ENTJ”, a sceptical N=1 inquiry with its tables and references, in all five languages.",
@@ -1214,6 +1214,34 @@
         "fr": "Le menu d’engrenage comporte désormais un interrupteur de lecture automatique. Désactivé, la basmala de la page du Coran ne se lance plus seule ; le bouton la fait toujours jouer.",
         "ja": "歯車メニューに「自動再生」の切り替えが加わった。オフにすると、コーランのページのバスマラは自ら鳴らなくなる。再生ボタンは従来どおり使える。",
         "shk": "The gear-menu now holdeth an Autoplay switch. Turned off, the basmalah upon the Qur’an’s page shall sound no more of its own accord; the play-button still serveth thee."
+      }
+    ]
+  },
+  {
+    "volume": 1,
+    "number": 28,
+    "date": "2026-11-28",
+    "headline": {
+      "en": "A Family Name Revised",
+      "id": "Nama Marga Diperbarui",
+      "fr": "Un nom de famille révisé",
+      "ja": "家名の改め",
+      "shk": "The Family Name Amended"
+    },
+    "items": [
+      {
+        "en": "The family name throughout the paper, the family page and its address now reads “Ayubinata”.",
+        "id": "Nama marga di seluruh surat kabar, halaman keluarga, dan alamatnya kini tertulis “Ayubinata”.",
+        "fr": "Le nom de famille, dans tout le journal, sur la page de la famille et dans son adresse, s’écrit désormais « Ayubinata ».",
+        "ja": "紙面全体、家名のページ、およびそのアドレスにおける家名は、「Ayubinata」と改められた。",
+        "shk": "The family name, throughout the paper, upon the family page and in its address, now readeth “Ayubinata”."
+      },
+      {
+        "en": "The business arm is now styled “AYUBI Group”, with its page at /ayubi-group.",
+        "id": "Usaha keluarga kini bernama “AYUBI Group”, dengan halaman di /ayubi-group.",
+        "fr": "La branche d’affaires s’appelle désormais « AYUBI Group », avec sa page à /ayubi-group.",
+        "ja": "事業部門は「AYUBI Group」と改称され、そのページは /ayubi-group に置かれた。",
+        "shk": "The house of enterprise is now styled “AYUBI Group”, its page abiding at /ayubi-group."
       }
     ]
   }

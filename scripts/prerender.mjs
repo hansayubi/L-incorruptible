@@ -19,8 +19,8 @@ const ROUTES = [
   { url: "/settings", file: "settings/index.html" },
   { url: "/credits", file: "credits/index.html" },
   { url: "/habits", file: "habits/index.html" },
-  { url: "/alayyubi-group", file: "alayyubi-group/index.html" },
-  { url: "/alayyubi", file: "alayyubi/index.html" },
+  { url: "/ayubi-group", file: "ayubi-group/index.html" },
+  { url: "/ayubinata", file: "ayubinata/index.html" },
   { url: "/certificates", file: "certificates/index.html" },
   { url: "/hall-of-fame", file: "hall-of-fame/index.html" },
   // halaman hobi: satu per entri di content/hobbies.json

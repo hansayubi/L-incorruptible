@@ -1,5 +1,5 @@
-import groupJson from "../../content/alayyubi-group.json";
-import familyJson from "../../content/alayyubi.json";
+import groupJson from "../../content/ayubi-group.json";
+import familyJson from "../../content/ayubinata.json";
 import profileJson from "../../content/profile.json";
 import hobbiesJson from "../../content/hobbies.json";
 import learningJson from "../../content/learning.json";
@@ -116,7 +116,7 @@ export function getLearningPage(slug: string | undefined): Hobby | undefined {
   return learning.find((h) => h.slug === slug);
 }
 
-// Halaman Alayyubi Group (/alayyubi-group): content/alayyubi-group.json (struktur sama dengan halaman hobi).
+// Halaman AYUBI Group (/ayubi-group): content/ayubi-group.json (struktur sama dengan halaman hobi).
 // Bagian bertanda `fromProfile` diisi otomatis dari proyek komersial milik grup di profile.json,
 // jadi usaha baru cukup ditambahkan di "Commercial Projects" halaman depan.
 function venturesOf(org: string): HobbyEntry[] {
@@ -136,7 +136,7 @@ export function getGroupPage(): Hobby {
   };
 }
 
-// Halaman marga Alayyubi (/alayyubi): content/alayyubi.json (struktur sama dengan halaman hobi).
+// Halaman marga Ayubinata (/ayubinata): content/ayubinata.json (struktur sama dengan halaman hobi).
 const familyPage = familyJson as unknown as Hobby;
 
 export function getFamilyPage(): Hobby {

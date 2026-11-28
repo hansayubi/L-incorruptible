@@ -1,0 +1,70 @@
+{
+  "slug": "ayubi-group",
+  "title": "AYUBI Group",
+  "intro": {
+    "en": "The house behind Hans's commercial ventures.",
+    "id": "Rumah bagi usaha-usaha komersial Hans.",
+    "fr": "La maison qui porte les projets commerciaux de Hans.",
+    "ja": "ハンスの商業プロジェクトを束ねる母体。",
+    "shk": "The house wherein Hans's ventures of trade are kept."
+  },
+  "sections": [
+    {
+      "heading": {
+        "en": "About the Group",
+        "id": "Tentang Grup",
+        "fr": "À propos du groupe",
+        "ja": "グループについて",
+        "shk": "Of the House Itself"
+      },
+      "summary": {
+        "en": "AYUBI Group is one of the amal usaha of the Ayubinata family: an enterprise run as a good work, and the umbrella under which every one of Hans's commercial projects is run, from handcrafted fashion to art and illustration. A fuller account of its story, aims and structure is forthcoming.",
+        "id": "AYUBI Group adalah salah satu amal usaha keluarga Ayubinata, sekaligus payung bagi seluruh proyek komersial Hans, dari fesyen jahitan tangan hingga seni dan ilustrasi. Uraian lengkap tentang kisah, tujuan, dan strukturnya akan menyusul.",
+        "fr": "AYUBI Group est l'une des amal usaha de la famille Ayubinata, une entreprise menée comme une œuvre de bien, et la structure qui chapeaute tous les projets commerciaux de Hans, de la mode cousue main à l'art et à l'illustration. Un récit plus complet de son histoire, de ses buts et de son organisation suivra.",
+        "ja": "AYUBI GroupはAyubinata家の「アマル・ウサハ」（善行として営む事業）の一つであり、手縫いのファッションからアート・イラストまで、ハンスのあらゆる商業プロジェクトを束ねる母体である。その歩み、目的、組織についての詳しい紹介は追って掲載する。",
+        "shk": "AYUBI Group is one of the amal usaha of the house of Ayubinata, an enterprise kept as a good work, and the roof beneath which all of Hans's ventures of trade are kept, from garments sewn by hand unto art and illustration. A fuller telling of its story, its aims, and its ordering shall follow anon."
+      },
+      "layout": "list",
+      "entries": [
+        {
+          "title": {
+            "en": "The Ayubinata Family",
+            "id": "Keluarga Ayubinata",
+            "fr": "La famille Ayubinata",
+            "ja": "Ayubinata家",
+            "shk": "The House of Ayubinata"
+          },
+          "note": {
+            "en": "The family name behind the group.",
+            "id": "Nama marga di balik grup ini.",
+            "fr": "Le nom de famille derrière le groupe.",
+            "ja": "グループの背後にある家名。",
+            "shk": "The family name behind the house of trade."
+          },
+          "to": "/ayubinata"
+        }
+      ],
+      "placeholders": 0
+    },
+    {
+      "heading": {
+        "en": "The Ventures",
+        "id": "Usaha-Usaha",
+        "fr": "Les entreprises",
+        "ja": "事業",
+        "shk": "The Ventures"
+      },
+      "summary": {
+        "en": "The projects run under AYUBI Group. Click a venture to read about it.",
+        "id": "Proyek-proyek yang berjalan di bawah AYUBI Group. Klik sebuah usaha untuk membaca penjelasannya.",
+        "fr": "Les projets menés au sein d'AYUBI Group. Cliquez sur une entreprise pour en lire la présentation.",
+        "ja": "AYUBI Groupのもとで進む事業。各事業をクリックすると説明が開く。",
+        "shk": "The works carried on beneath AYUBI Group. Touch a venture to read thereof."
+      },
+      "layout": "list",
+      "expandable": true,
+      "fromProfile": "AYUBI Group",
+      "entries": []
+    }
+  ]
+}

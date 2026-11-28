@@ -42,7 +42,7 @@ function EntryHead({ e }: { e: HobbyEntry }) {
     <div className="flex-1 min-w-0">
       <p className="font-display font-bold text-lg sm:text-xl leading-snug group-open:text-brass">
         {e.to ? (
-          // entri dengan tautan (mis. Alayyubi Group → /alayyubi-group)
+          // entri dengan tautan (mis. AYUBI Group → /ayubi-group)
           <Link to={e.to} className="underline decoration-brass/40 decoration-1 underline-offset-4 hover:text-brass hover:decoration-brass">
             <L v={e.title} />
             <span aria-hidden className="ml-1 text-brass">›</span>
@@ -666,12 +666,12 @@ export function LearningPage() {
   );
 }
 
-/** /alayyubi-group — halaman khusus Alayyubi Group (content/alayyubi-group.json + usaha dari profile.json). */
+/** /ayubi-group — halaman khusus AYUBI Group (content/ayubi-group.json + usaha dari profile.json). */
 export function GroupPage() {
   return <TopicPage page={getGroupPage()} all={[]} base="" kicker="group.kicker" others="hobby.others" />;
 }
 
-/** /alayyubi — halaman nama marga Alayyubi (content/alayyubi.json). */
+/** /ayubinata — halaman nama marga Ayubinata (content/ayubinata.json). */
 export function FamilyPage() {
   return <TopicPage page={getFamilyPage()} all={[]} base="" kicker="family.kicker" others="hobby.others" />;
 }

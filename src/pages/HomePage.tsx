@@ -25,9 +25,9 @@ function ScriptName({ name, script }: { name: string; script?: string }) {
   return (
     <>
       {name.slice(0, at)}
-      {/* nama marga (tulisan tangan) → halaman /alayyubi */}
+      {/* nama marga (tulisan tangan) → halaman /ayubinata */}
       <Link
-        to="/alayyubi"
+        to="/ayubinata"
         title={DICT[lang]["family.visit"]}
         className="font-script font-normal text-[1.5em] leading-none align-[-0.12em] text-brass px-0.5 underline decoration-brass/40 decoration-1 underline-offset-[0.15em] hover:text-ink hover:decoration-ink"
       >

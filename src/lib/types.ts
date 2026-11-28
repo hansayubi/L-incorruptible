@@ -51,24 +51,24 @@ export type Dispatch = {
 
 export type ProjectSection = {
   title: Localized;
-  /** Pemilik/induk semua entri di judul ini, tampil di samping judul: "Commercial Projects · Alayyubi Group". */
+  /** Pemilik/induk semua entri di judul ini, tampil di samping judul: "Commercial Projects · AYUBI Group". */
   org?: Localized;
-  /** Tautan untuk nama `org` (mis. "/alayyubi-group" → halaman khusus grup). */
+  /** Tautan untuk nama `org` (mis. "/ayubi-group" → halaman khusus grup). */
   orgTo?: string;
   groups: ProjectGroup[];
 };
 
 export type ProjectGroup = {
-  /** Nama kategori / subjudul, mis. "Art & Illustration" atau "Alayyubi Group". Kosong = tanpa subjudul. */
+  /** Nama kategori / subjudul, mis. "Art & Illustration" atau "AYUBI Group". Kosong = tanpa subjudul. */
   title?: Localized;
   items: Project[];
 };
 
 export type Project = {
   title: Localized;
-  /** Judul jadi tautan ke halaman lain (mis. "/alayyubi"). */
+  /** Judul jadi tautan ke halaman lain (mis. "/ayubinata"). */
   to?: string;
-  /** Induk/organisasi (opsional), tampil kecil di atas judul: "Alayyubi Group ›". */
+  /** Induk/organisasi (opsional), tampil kecil di atas judul: "AYUBI Group ›". */
   org?: Localized;
   /** Keterangan singkat di bawah judul (selalu tampil), mis. "Novel". */
   tagline?: Localized;
@@ -85,7 +85,7 @@ export type Hobby = {
   intro: Localized;
   /** Satu atau lebih bagian, mis. "The Bookshelf" lalu "Typology". */
   sections: HobbySection[];
-  /** Lambang di atas judul halaman (mis. lambang keluarga Alayyubi). */
+  /** Lambang di atas judul halaman (mis. lambang keluarga Ayubinata). */
   emblem?: { src: string; caption: Localized };
 };
 
@@ -130,7 +130,7 @@ export type HobbyEntry = {
   src?: string;
   /** Progress bar diambil dari penyimpanan browser, bukan dari `chaptersRead` (kini hanya "quran": src/lib/quran-progress.ts). */
   live?: "quran";
-  /** Judul jadi tautan ke halaman lain (mis. "/alayyubi-group"). */
+  /** Judul jadi tautan ke halaman lain (mis. "/ayubi-group"). */
   to?: string;
   /** Tautan ke situs luar (dibuka di tab baru), mis. portofolio seni. */
   href?: string;

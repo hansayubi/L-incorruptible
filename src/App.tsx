@@ -111,8 +111,8 @@ export function App() {
               <Route path="/habits" element={<HabitsPage />} />
               <Route path="/hobbies/:slug" element={<HobbyPage />} />
               <Route path="/learning/:slug" element={<LearningPage />} />
-              <Route path="/alayyubi-group" element={<GroupPage />} />
-              <Route path="/alayyubi" element={<FamilyPage />} />
+              <Route path="/ayubi-group" element={<GroupPage />} />
+              <Route path="/ayubinata" element={<FamilyPage />} />
               <Route path="/certificates" element={<CertificatesPage />} />
               <Route path="/hall-of-fame" element={<HallOfFamePage />} />
               <Route path="/articles/:slug" element={<ArticlePage />} />

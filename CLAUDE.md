@@ -82,7 +82,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - Komponen `src/components/Dispatch.tsx`; data di content/profile.json: `projects`, `education`, `experience`, masing-masing
   `{ kicker, updated, sections: [{ title, org?, groups: [{ title?, items: [{ title, org?, tagline?, body?, points? }] }] }] }`.
   Tiap blok: kicker + "Terakhir diperbarui" + judul besar (h2) per `section` (Personal/Commercial Projects setara).
-  `section.org` = pemilik semua entri, tampil di samping judul ("Commercial Projects · Alayyubi Group" — semua proyek komersial milik Alayyubi Group).
+  `section.org` = pemilik semua entri, tampil di samping judul ("Commercial Projects · AYUBI Group" — semua proyek komersial milik AYUBI Group).
   `group.title` = subjudul kecil (mis. "Handcrafted Fashion"), kosong = tanpa subjudul.
   Tiap entri = baris `<details>` yang bisa diklik (gaya Catatan Edisi); nomor Romawi dimulai ulang per section.
   `org` = induk kecil di atas judul; `tagline` = keterangan singkat di bawah judul (selalu tampil);
@@ -178,33 +178,33 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   Topik yang dipelajari di MSIB dicentang di Learning Path Full Stack (HTML, CSS, JS, Git, GitHub, React, Tailwind, Node.js +
   topik tambahan Bootstrap, React Router/Hooks/Axios, MySQL, Express.js); checkpoint BELUM dicentang.
 
-## Halaman Alayyubi Group (`/alayyubi-group`)
-- Dibuka dari "Alayyubi Group ›" di judul Commercial Projects (`section.orgTo` di profile.json → Link di Dispatch.tsx).
-- Data `content/alayyubi-group.json` (struktur Hobby), halaman `GroupPage` di HobbyPage.tsx (kerangka TopicPage, kicker "The Business Desk").
-  Bagian dengan `fromProfile: "Alayyubi Group"` diisi otomatis dari proyek komersial grup di profile.json (`getGroupPage()`, content.ts)
+## Halaman AYUBI Group (`/ayubi-group`)
+- Dibuka dari "AYUBI Group ›" di judul Commercial Projects (`section.orgTo` di profile.json → Link di Dispatch.tsx).
+- Data `content/ayubi-group.json` (struktur Hobby), halaman `GroupPage` di HobbyPage.tsx (kerangka TopicPage, kicker "The Business Desk").
+  Bagian dengan `fromProfile: "AYUBI Group"` diisi otomatis dari proyek komersial grup di profile.json (`getGroupPage()`, content.ts)
   → usaha baru cukup ditambah di Commercial Projects. "About the Group" = ringkasan; profil lengkap grup belum ditulis user
   (JANGAN mengarang sejarah/visi grup).
 
-## Halaman marga Alayyubi (`/alayyubi`)
-- Dibuka dari "Alayyubi" (tulisan tangan, `nameScript`) di baris "By …" halaman depan (`ScriptName` di HomePage.tsx, kini `<Link>`).
-- Data `content/alayyubi.json`, halaman `FamilyPage` (HobbyPage.tsx, kicker "The Family Name"). Isi dari user: marga diinisiasi
+## Halaman marga Ayubinata (`/ayubinata`)
+- Dibuka dari "Ayubinata" (tulisan tangan, `nameScript`) di baris "By …" halaman depan (`ScriptName` di HomePage.tsx, kini `<Link>`).
+- Data `content/ayubinata.json`, halaman `FamilyPage` (HobbyPage.tsx, kicker "The Family Name"). Isi dari user: marga diinisiasi
   sendiri oleh Hans (bukan warisan); terinspirasi Salahuddin Al-Ayyubi (Dinasti Ayyubiyah, dinamai dari ayahnya Najmuddin Ayyub)
   dan nilai-nilai kisah Nabi Ayyub; visi = bagian dari pembaharu dunia Islam, misi = dampak positif bagi kemajuan umat.
   Tegaskan PENGHORMATAN, bukan klaim keturunan.
   Origins → entri Saladin punya `read` (tombol kertas → Britannica) + `links` (Britannica, ringkasan di Reading Room).
-- Lambang keluarga: `public/img/alayyubi-emblem.png` (900px, dipotong dari file asli user 5767px; kaligrafi Kufi persegi,
+- Lambang keluarga: `public/img/ayubinata-emblem.png` (900px, dipotong dari file asli user 5767px; kaligrafi Kufi persegi,
   teratai 8 kelopak, deretan buku). Bagian "The Emblem" (setelah "The Name") = TAFSIRAN REDAKSI per unsur
   (Kufi persegi, bintang 8 sudut/Rub el Hizb, teratai 8 kelopak ↔ kesabaran Nabi Ayyub, lingkaran ganda, buku ↔ Iqra', warna),
   ditandai sebagai satu penafsiran. Bunyi kaligrafi Kufi BELUM diketahui — jangan ditebak; tanyakan user. Tampil di bawah kicker "The Family Name", di atas judul, lewat `emblem: { src, caption }` pada data halaman (TopicPage).
 - Bagian "Family Members" (setelah The Emblem) = SILSILAH (`layout: tree`, `TreeLayout` di HobbyPage.tsx, garis via CSS `.ftree`):
-  Siti Walimah (Alayyubi) [id walimah] → Nurhanif Shiddiq Agustian Alayyubi [id hans, `highlight` = pendiri, tautan ke /] →
-  "Heirs to come" [`pending`, bingkai putus-putus]. Istri [id wife, `spouse: hans`, `pending`, belum ada/nama belum diisi]: "Lady of the House of Alayyubi" + `body`
+  Siti Walimah (Ayubinata) [id walimah] → Nurhanif Shiddiq Agustian Ayubinata [id hans, `highlight` = pendiri, tautan ke /] →
+  "Heirs to come" [`pending`, bingkai putus-putus]. Istri [id wife, `spouse: hans`, `pending`, belum ada/nama belum diisi]: "Lady of the House of Ayubinata" + `body`
   "Awaited, in God's good time." (`body` tampil miring kecil di kotak). Ibu = "Mother of the founder" (BUKAN Matriarch —
   kepala keluarga adalah Hans: "Founder & Head of the House"). Pasangan tampil di
   kanan simpulnya (sm+) atau di bawahnya (mobile), disambung garis ganda; tidak ikut alur induk→anak. Anggota baru = entri dengan `id` + `parent` (id orang tua); saudara
   sekandung = beberapa entri dengan parent yang sama → otomatis bercabang.
-- Bagian "The Family's Works" (karya/produk keluarga): (1) nama marga yang diwariskan ke keturunan, (2) Alayyubi Group sebagai
-  salah satu AMAL USAHA keluarga (tautan `to`). Halaman grup menautkan balik ke /alayyubi. Entri hobi/halaman mendukung `to` (judul jadi Link).
+- Bagian "The Family's Works" (karya/produk keluarga): (1) nama marga yang diwariskan ke keturunan, (2) AYUBI Group sebagai
+  salah satu AMAL USAHA keluarga (tautan `to`). Halaman grup menautkan balik ke /ayubinata. Entri hobi/halaman mendukung `to` (judul jadi Link).
 
 ## Halaman belajar (`/learning/:slug`) = Learning Path
 - Kolom halaman depan "Learning Path" (dulu Currently Learning; kunci `home.learning.lead/word/tail`, kata `word` = tombol Meja Belajar).

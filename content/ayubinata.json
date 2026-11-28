@@ -1,6 +1,6 @@
 {
-  "slug": "alayyubi",
-  "title": "Alayyubi",
+  "slug": "ayubinata",
+  "title": "Ayubinata",
   "intro": {
     "en": "A family name, founded by Hans as a compass for life.",
     "id": "Sebuah nama marga, didirikan Hans sebagai kompas hidup.",
@@ -9,13 +9,13 @@
     "shk": "A family name, founded by Hans to be a compass for life."
   },
   "emblem": {
-    "src": "/img/alayyubi-emblem.png",
+    "src": "/img/ayubinata-emblem.png",
     "caption": {
-      "en": "The Alayyubi emblem",
-      "id": "Lambang Alayyubi",
-      "fr": "L'emblème des Alayyubi",
-      "ja": "Alayyubiの紋章",
-      "shk": "The Arms of Alayyubi"
+      "en": "The Ayubinata emblem",
+      "id": "Lambang Ayubinata",
+      "fr": "L'emblème des Ayubinata",
+      "ja": "Ayubinataの紋章",
+      "shk": "The Arms of Ayubinata"
     }
   },
   "sections": [
@@ -28,11 +28,11 @@
         "shk": "Of the Name"
       },
       "summary": {
-        "en": "Alayyubi is a family name initiated by Hans himself. It was not inherited but chosen: a name meant to give direction, vision and mission to Hans's own life and to the family that will carry it.",
-        "id": "Alayyubi adalah nama marga yang diinisiasi langsung oleh Hans. Nama ini tidak diwariskan, melainkan dipilih: sebuah nama yang dimaksudkan menjadi arah, visi, dan misi bagi hidup Hans sendiri dan bagi keluarga yang kelak menyandangnya.",
-        "fr": "Alayyubi est un nom de famille fondé par Hans lui-même. Il n'a pas été hérité mais choisi : un nom destiné à donner une direction, une vision et une mission à la vie de Hans et à la famille qui le portera.",
-        "ja": "Alayyubiはハンス自身が創始した家名である。受け継いだのではなく選んだ名であり、ハンス自身の人生と、この名を継ぐ家族に方向・ビジョン・使命を与えるためのものだ。",
-        "shk": "Alayyubi is a family name begun by Hans himself. 'Twas not inherited but chosen: a name to lend direction, vision, and purpose unto Hans's own life, and unto the family that shall bear it."
+        "en": "Ayubinata is a family name initiated by Hans himself. It was not inherited but chosen: a name meant to give direction, vision and mission to Hans's own life and to the family that will carry it.",
+        "id": "Ayubinata adalah nama marga yang diinisiasi langsung oleh Hans. Nama ini tidak diwariskan, melainkan dipilih: sebuah nama yang dimaksudkan menjadi arah, visi, dan misi bagi hidup Hans sendiri dan bagi keluarga yang kelak menyandangnya.",
+        "fr": "Ayubinata est un nom de famille fondé par Hans lui-même. Il n'a pas été hérité mais choisi : un nom destiné à donner une direction, une vision et une mission à la vie de Hans et à la famille qui le portera.",
+        "ja": "Ayubinataはハンス自身が創始した家名である。受け継いだのではなく選んだ名であり、ハンス自身の人生と、この名を継ぐ家族に方向・ビジョン・使命を与えるためのものだ。",
+        "shk": "Ayubinata is a family name begun by Hans himself. 'Twas not inherited but chosen: a name to lend direction, vision, and purpose unto Hans's own life, and unto the family that shall bear it."
       },
       "layout": "list",
       "entries": [],
@@ -205,16 +205,16 @@
         "shk": "Members of the House"
       },
       "summary": {
-        "en": "The family tree of those who carry the Alayyubi name, beginning with its founder.",
-        "id": "Silsilah mereka yang menyandang nama Alayyubi, berawal dari pendirinya.",
-        "fr": "L'arbre généalogique de celles et ceux qui portent le nom Alayyubi, à partir de son fondateur.",
-        "ja": "Alayyubiの名を担う人々の家系図。創始者から始まる。",
-        "shk": "The family tree of those that bear the name of Alayyubi, beginning with its founder."
+        "en": "The family tree of those who carry the Ayubinata name, beginning with its founder.",
+        "id": "Silsilah mereka yang menyandang nama Ayubinata, berawal dari pendirinya.",
+        "fr": "L'arbre généalogique de celles et ceux qui portent le nom Ayubinata, à partir de son fondateur.",
+        "ja": "Ayubinataの名を担う人々の家系図。創始者から始まる。",
+        "shk": "The family tree of those that bear the name of Ayubinata, beginning with its founder."
       },
       "layout": "tree",
       "entries": [
         {
-          "title": "Siti Walimah (Alayyubi)",
+          "title": "Siti Walimah (Ayubinata)",
           "note": {
             "en": "Mother of the founder",
             "id": "Ibunda pendiri",
@@ -225,7 +225,7 @@
           "id": "walimah"
         },
         {
-          "title": "Nurhanif Shiddiq Agustian Alayyubi",
+          "title": "Nurhanif Shiddiq Agustian Ayubinata",
           "to": "/",
           "note": {
             "en": "Founder & Head of the House",
@@ -243,11 +243,11 @@
           "spouse": "hans",
           "pending": true,
           "title": {
-            "en": "Lady of the House of Alayyubi",
-            "id": "Nyonya Rumah Alayyubi",
-            "fr": "Dame de la maison Alayyubi",
-            "ja": "Alayyubi家の奥方",
-            "shk": "Lady of the House of Alayyubi"
+            "en": "Lady of the House of Ayubinata",
+            "id": "Nyonya Rumah Ayubinata",
+            "fr": "Dame de la maison Ayubinata",
+            "ja": "Ayubinata家の奥方",
+            "shk": "Lady of the House of Ayubinata"
           },
           "note": {
             "en": "Wife of the founder",
@@ -319,11 +319,11 @@
             "shk": "Founder of the Ayyubid dynasty"
           },
           "body": {
-            "en": "Hans has long been deeply fascinated by Saladin, the sultan who founded the Ayyubid dynasty, a house named after his father, Najm ad-Din Ayyub. The name Alayyubi, “of the Ayyubids”, borrows the name of that dynasty, as a tribute rather than a claim of descent.",
-            "id": "Sejak lama Hans sangat terobsesi pada Salahuddin Al-Ayyubi, sultan pendiri Dinasti Ayyubiyah, wangsa yang dinamai dari ayahnya, Najmuddin Ayyub. Nama Alayyubi, “dari keluarga Ayyubiyah”, meminjam nama dinasti itu, sebagai penghormatan, bukan klaim keturunan.",
-            "fr": "Hans est depuis longtemps profondément fasciné par Saladin, le sultan qui fonda la dynastie ayyoubide, maison nommée d'après son père, Najm ad-Din Ayyoub. Le nom Alayyubi, « des Ayyoubides », emprunte le nom de cette dynastie, en hommage et non comme une revendication de descendance.",
-            "ja": "ハンスは長年、アイユーブ朝を開いたスルタン、サラーフッディーンに深く心を惹かれてきた。アイユーブ朝はその父ナジュムッディーン・アイユーブの名にちなむ。Alayyubi（「アイユーブ家の」）という名はこの王朝の名を借りたもので、血筋を名乗るものではなく敬意の表れである。",
-            "shk": "Hans hath long been most deeply taken with Saladin, the sultan who founded the Ayyubid dynasty, a house named for his father, Najm ad-Din Ayyub. The name Alayyubi, “of the Ayyubids”, doth borrow the name of that dynasty, as a tribute and no claim of descent."
+            "en": "Hans has long been deeply fascinated by Saladin, the sultan who founded the Ayyubid dynasty, a house named after his father, Najm ad-Din Ayyub. The name Ayubinata, “of the Ayyubids”, borrows the name of that dynasty, as a tribute rather than a claim of descent.",
+            "id": "Sejak lama Hans sangat terobsesi pada Salahuddin Al-Ayyubi, sultan pendiri Dinasti Ayyubiyah, wangsa yang dinamai dari ayahnya, Najmuddin Ayyub. Nama Ayubinata, “dari keluarga Ayyubiyah”, meminjam nama dinasti itu, sebagai penghormatan, bukan klaim keturunan.",
+            "fr": "Hans est depuis longtemps profondément fasciné par Saladin, le sultan qui fonda la dynastie ayyoubide, maison nommée d'après son père, Najm ad-Din Ayyoub. Le nom Ayubinata, « des Ayyoubides », emprunte le nom de cette dynastie, en hommage et non comme une revendication de descendance.",
+            "ja": "ハンスは長年、アイユーブ朝を開いたスルタン、サラーフッディーンに深く心を惹かれてきた。アイユーブ朝はその父ナジュムッディーン・アイユーブの名にちなむ。Ayubinata（「アイユーブ家の」）という名はこの王朝の名を借りたもので、血筋を名乗るものではなく敬意の表れである。",
+            "shk": "Hans hath long been most deeply taken with Saladin, the sultan who founded the Ayyubid dynasty, a house named for his father, Najm ad-Din Ayyub. The name Ayubinata, “of the Ayyubids”, doth borrow the name of that dynasty, as a tribute and no claim of descent."
           },
           "read": "https://www.britannica.com/biography/Saladin",
           "links": [
@@ -441,11 +441,11 @@
         "shk": "The Works of the House"
       },
       "summary": {
-        "en": "What the Alayyubi family establishes and hands on to those who come after.",
-        "id": "Apa yang didirikan keluarga Alayyubi dan diwariskan kepada generasi sesudahnya.",
-        "fr": "Ce que la famille Alayyubi fonde et transmet à ceux qui viendront après.",
-        "ja": "Alayyubi家が築き、後に続く者へ受け渡していくもの。",
-        "shk": "That which the house of Alayyubi doth establish and hand on to those that come after."
+        "en": "What the Ayubinata family establishes and hands on to those who come after.",
+        "id": "Apa yang didirikan keluarga Ayubinata dan diwariskan kepada generasi sesudahnya.",
+        "fr": "Ce que la famille Ayubinata fonde et transmet à ceux qui viendront après.",
+        "ja": "Ayubinata家が築き、後に続く者へ受け渡していくもの。",
+        "shk": "That which the house of Ayubinata doth establish and hand on to those that come after."
       },
       "layout": "list",
       "entries": [
@@ -466,8 +466,8 @@
           }
         },
         {
-          "title": "Alayyubi Group",
-          "to": "/alayyubi-group",
+          "title": "AYUBI Group",
+          "to": "/ayubi-group",
           "note": {
             "en": "One of the family's amal usaha: an enterprise run as a good work, and the house behind Hans's commercial ventures.",
             "id": "Salah satu amal usaha keluarga, sekaligus rumah bagi usaha-usaha komersial Hans.",

@@ -139,7 +139,7 @@ export function Dispatch({ data }: { data: DispatchData }) {
               <span className="font-normal italic text-brass text-[0.5em] align-middle whitespace-nowrap">
                 {" · "}
                 {sec.orgTo ? (
-                  // nama grup → halaman khususnya (mis. /alayyubi-group)
+                  // nama grup → halaman khususnya (mis. /ayubi-group)
                   <Link
                     to={sec.orgTo}
                     title={DICT[lang]["group.visit"]}
