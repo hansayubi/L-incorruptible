@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import cvJson from "../../content/cv.json";
 import { pick, type Lang, type Localized } from "./i18n";
 import type { SocialPlatform } from "./social-icons";
@@ -120,7 +121,7 @@ export function cvFileName(variant: CvVariant, lang: CvLang): string {
 }
 
 /** URL PDF yang bisa diunduh (dibuat saat build; saat dev dilayani langsung oleh Vite). */
-export const cvUrl = (variant: CvVariant, lang: CvLang) => `/cv/${cvFileName(variant, lang)}`;
+export const cvUrl = (variant: CvVariant, lang: CvLang) => asset(`/cv/${cvFileName(variant, lang)}`);
 
 /** Semua kombinasi versi × bahasa yang dibuatkan PDF-nya (hanya versi yang sudah siap). */
 export function cvFiles(): { variant: CvVariant; lang: CvLang; file: string }[] {

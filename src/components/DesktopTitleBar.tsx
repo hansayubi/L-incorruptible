@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { Link } from "@/components/SiteLink";
@@ -82,7 +83,7 @@ export function DesktopTitleBar() {
       className={`desktop-titlebar print:hidden ${dark ? "mind-dark" : ""}`}
     >
       <Link to="/" className="desktop-tb-brand" title="Beranda">
-        <img src="/favicon.ico" alt="" width={16} height={16} />
+        <img src={asset("/favicon.ico")} alt="" width={16} height={16} />
         <span className="font-masthead">L’Incorruptible</span>
       </Link>
       <span className="desktop-tb-title">{title}</span>

@@ -1,4 +1,5 @@
 import "./state-sync-boot";
+import { ROUTER_BASE } from "@/lib/asset";
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
@@ -27,7 +28,7 @@ import "./styles/globals.css";
 const container = document.getElementById("root")!;
 const app = (
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={ROUTER_BASE}>
       <App />
     </BrowserRouter>
   </StrictMode>

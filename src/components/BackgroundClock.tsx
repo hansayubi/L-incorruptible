@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AstroDial } from "@/components/AstroDial";
 import { useBigBenHidden, useBigBenMuted } from "@/lib/bigben-store";
@@ -143,7 +144,7 @@ function RoseTint({ rose, petals }: { rose: string; petals: string }) {
 function Crest({ angle }: { angle: number }) {
   return (
     <g transform={`rotate(${angle}) translate(0 ${-R_STEM})`}>
-      <image href="/img/ornament/thorn-and-rose.png" x={-ROSE_W / 2} y={ROSE_BOTTOM - ROSE_H} width={ROSE_W} height={ROSE_H} filter="url(#thorn-rose-tint)" />
+      <image href={asset("/img/ornament/thorn-and-rose.png")} x={-ROSE_W / 2} y={ROSE_BOTTOM - ROSE_H} width={ROSE_W} height={ROSE_H} filter="url(#thorn-rose-tint)" />
     </g>
   );
 }

@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router";
 import { App } from "./App";
+import { ROUTER_BASE } from "./lib/asset";
 import { siteDescription, titleForPath } from "./lib/meta";
 
 // Untuk prerender: PDF CV ditulis ke dist/cv/.
@@ -13,7 +14,7 @@ export { isOpenPath } from "./lib/launch"; // prerender: hanya rute yang terbuka
 export function render(url: string) {
   const html = renderToString(
     <StrictMode>
-      <StaticRouter location={url}>
+      <StaticRouter location={ROUTER_BASE === "/" ? url : ROUTER_BASE + url} basename={ROUTER_BASE}>
         <App />
       </StaticRouter>
     </StrictMode>,

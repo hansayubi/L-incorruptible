@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router";
 import { Link } from "@/components/SiteLink";
@@ -209,7 +210,7 @@ function SurahView({ surah }: { surah: Surah }) {
 
   useEffect(() => {
     let live = true;
-    fetch(`/quran/${surah.n}.json`)
+    fetch(asset(`/quran/${surah.n}.json`))
       .then((r) => (r.ok ? (r.json() as Promise<SurahText>) : Promise.reject(new Error(String(r.status)))))
       .then((d) => live && setText(d))
       .catch(() => live && setFailed(true));

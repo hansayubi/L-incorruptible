@@ -41,6 +41,10 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - Membuka fitur: tambahkan rutenya ke `OPEN_ROUTES`; membuka semua: build dengan `VITE_FULL_SITE=1`. Tanyakan user dulu.
 
 ## Build & prerender
+- BASE PATH (GitHub Pages, repo `hansayubi/l-incorruptible`): build & `vite preview` memakai `base: "/l-incorruptible/"` (`vite.config.ts`);
+  dev tetap "/". Router `basename = ROUTER_BASE` (`src/lib/asset.ts`; main.tsx & entry-server). Alamat berkas `public/` di KODE WAJIB
+  lewat `asset("/img/…")`; "/img/…" & "/music/…" di `content/*.json` diberi awalan otomatis (plugin `contentAssetBase`). Tautan antarhalaman cukup `Link`.
+  Cek hasil build di `http://localhost:411/l-incorruptible/` (bukan akar).
 - `npm run build` = `tsc` → `vite build` (client) → `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs`.
 - Prerender menulis `dist/index.html`, `dist/timeline/index.html`, `dist/gamma/index.html`, `dist/contact/index.html`, `dist/changelog/index.html`, `dist/calendar/index.html`, halaman hobi & belajar, `dist/404.html` (daftar di `ROUTES`),
   mengisi `<title>`/description dari `src/lib/meta.ts`. Client lalu `hydrateRoot` (`src/main.tsx`).
