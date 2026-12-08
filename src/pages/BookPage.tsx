@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router";
+import { useParams } from "react-router";
+import { Link } from "@/components/SiteLink";
 import { L, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { isAdmin } from "@/lib/admin";

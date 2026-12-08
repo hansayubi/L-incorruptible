@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router";
+import { Link, Locked, NavLink } from "@/components/SiteLink";
 import { T } from "@/components/i18n/LangProvider";
 import { LangSwitcher } from "@/components/i18n/LangSwitcher";
 import { MusicButton } from "@/components/music/MusicButton";
@@ -45,12 +45,12 @@ export function Navbar({ masthead }: { masthead: string }) {
       {/* Tombol musik menempel di pojok kiri navbar (bukan ikut kontainer menu).
           Layar < 80rem: kontainer diberi padding kiri ekstra supaya logo tidak tertimpa. */}
       <div className="absolute left-3 sm:left-4 top-0 h-14 flex items-center z-10">
-        <MusicButton />
+        <Locked><MusicButton /></Locked>
       </div>
       {/* Mata & roda gigi menempel di pojok PALING KANAN navbar (cermin tombol musik di kiri).
           Layar < 80rem: kontainer diberi padding kanan ekstra supaya bahasa tidak tertimpa. */}
       <div className="absolute right-3 sm:right-4 top-0 h-14 flex items-center z-10">
-        <NavIcons />
+        <Locked><NavIcons /></Locked>
       </div>
       <nav className="max-w-6xl mx-auto pl-16 pr-[5.5rem] sm:pl-[4.5rem] sm:pr-24 min-[80rem]:px-6">
         <div className="h-14 flex items-center justify-between gap-3">
@@ -59,7 +59,7 @@ export function Navbar({ masthead }: { masthead: string }) {
           </Link>
           <div className="flex items-center gap-6">
             <NavLinks className="hidden sm:flex items-center gap-6 text-xs uppercase tracking-[0.2em]" />
-            <LangSwitcher />
+            <Locked><LangSwitcher /></Locked>
           </div>
         </div>
         {/* Baris menu mobile: melebar penuh (menembus padding kiri-kanan kontainer) supaya 4 menu muat */}

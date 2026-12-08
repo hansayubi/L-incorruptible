@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Link } from "react-router";
+import { Link, Locked } from "@/components/SiteLink";
 import { L, LParagraphs, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { DICT } from "@/lib/i18n";
@@ -127,9 +127,11 @@ export default function HomePage() {
             heading={
               <>
                 <T k="home.learning.lead" />
-                <StudyDeskButton>
-                  <T k="home.learning.word" />
-                </StudyDeskButton>
+                <Locked>
+                  <StudyDeskButton>
+                    <T k="home.learning.word" />
+                  </StudyDeskButton>
+                </Locked>
                 <T k="home.learning.tail" />
               </>
             }

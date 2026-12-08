@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Link } from "@/components/SiteLink";
 import { L, T } from "@/components/i18n/LangProvider";
 import type { DictKey, Localized } from "@/lib/i18n";
 import { learningProgress } from "@/lib/content";

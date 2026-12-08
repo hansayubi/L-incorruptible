@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Route, Routes, useLocation } from "react-router";
+import { LIMITED } from "@/lib/launch";
 import { Footer } from "@/components/Footer";
 import { LangProvider } from "@/components/i18n/LangProvider";
 import { MusicProvider } from "@/components/music/MusicProvider";
@@ -97,28 +98,33 @@ export function App() {
           <Suspense fallback={<p className="italic text-umber">Memuat…</p>}>
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route path="/timeline" element={<TimelinePage />} />
-              {GammaPage && <Route path="/gamma" element={<GammaPage />} />}
-              {MindPalacePage && <Route path="/gamma/mind-palace" element={<MindPalacePage />} />}
-              {GammaItemPage && <Route path="/gamma/:slug" element={<GammaItemPage />} />}
               <Route path="/contact" element={<ContactPage />} />
-              <Route path="/changelog" element={<ChangelogPage />} />
-              <Route path="/calendar" element={<CalendarPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-              <Route path="/credits" element={<CreditsPage />} />
-              <Route path="/habits" element={<HabitsPage />} />
-              <Route path="/hobbies/:slug" element={<HobbyPage />} />
-              <Route path="/learning/:slug" element={<LearningPage />} />
-              <Route path="/ayubi-group" element={<GroupPage />} />
-              <Route path="/ayubinata" element={<FamilyPage />} />
               <Route path="/certificates" element={<CertificatesPage />} />
-              <Route path="/hall-of-fame" element={<HallOfFamePage />} />
-              <Route path="/articles/:slug" element={<ArticlePage />} />
-              <Route path="/books/:slug" element={<BookPage />} />
-              <Route path="/quran" element={<QuranPage />} />
-              <Route path="/quran/:n" element={<QuranPage />} />
               <Route path="/portfolio" element={<PortfolioPage />} />
               <Route path="/portfolio/:slug" element={<PortfolioPage />} />
+              {/* fitur lain: tidak dibuka di website online selama MODE PELUNCURAN TERBATAS (src/lib/launch.ts) → 404 */}
+              {!LIMITED && (
+                <>
+                  <Route path="/timeline" element={<TimelinePage />} />
+                  {GammaPage && <Route path="/gamma" element={<GammaPage />} />}
+                  {MindPalacePage && <Route path="/gamma/mind-palace" element={<MindPalacePage />} />}
+                  {GammaItemPage && <Route path="/gamma/:slug" element={<GammaItemPage />} />}
+                  <Route path="/changelog" element={<ChangelogPage />} />
+                  <Route path="/calendar" element={<CalendarPage />} />
+                  <Route path="/settings" element={<SettingsPage />} />
+                  <Route path="/credits" element={<CreditsPage />} />
+                  <Route path="/habits" element={<HabitsPage />} />
+                  <Route path="/hobbies/:slug" element={<HobbyPage />} />
+                  <Route path="/learning/:slug" element={<LearningPage />} />
+                  <Route path="/ayubi-group" element={<GroupPage />} />
+                  <Route path="/ayubinata" element={<FamilyPage />} />
+                  <Route path="/hall-of-fame" element={<HallOfFamePage />} />
+                  <Route path="/articles/:slug" element={<ArticlePage />} />
+                  <Route path="/books/:slug" element={<BookPage />} />
+                  <Route path="/quran" element={<QuranPage />} />
+                  <Route path="/quran/:n" element={<QuranPage />} />
+                </>
+              )}
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>

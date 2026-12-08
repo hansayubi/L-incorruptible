@@ -31,6 +31,15 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - Tombol Publish (`PublishEar`, baris kecil masthead, dev saja; `publish()` di `server/admin-api.ts`) = `git add content` + commit + push.
 - Setelah build, cek `dist/` tidak mengandung teks admin (mis. "Tambah pencapaian", "/api/admin").
 
+## ⚠ MODE PELUNCURAN TERBATAS (online) — 8 Des 2026, permintaan user (Catatan Edisi No. 31)
+- Website ONLINE hanya membuka: Home · Portfolio · Certificates · Contact, bahasa EN. Mode dev (laptop) TIDAK terbatas.
+- Sakelar: `LIMITED` di `src/lib/launch.ts` (`!DEV && VITE_FULL_SITE !== "1"`), daftar `OPEN_ROUTES`, `isOpenPath()`.
+  Rute lain dibungkus `{!LIMITED && …}` di `App.tsx` (→ 404) dan tidak di-prerender (`isOpenPath` diekspor dari entry-server ke prerender.mjs).
+- Tautan: SEMUA `Link`/`NavLink` di kode publik di-import dari `@/components/SiteLink` (BUKAN react-router) → tujuan tertutup = teks redup
+  `.site-off` (globals.css) bertooltip `launch.soon`. Tombol fitur lain dibungkus `<Locked>` (redup + `inert`): musik, mata & roda gigi,
+  bahasa, sembunyikan kertas, cetak, jam WIB, Meja Belajar. Tautan/tombol baru di halaman publik WAJIB lewat SiteLink/Locked.
+- Membuka fitur: tambahkan rutenya ke `OPEN_ROUTES`; membuka semua: build dengan `VITE_FULL_SITE=1`. Tanyakan user dulu.
+
 ## Build & prerender
 - `npm run build` = `tsc` → `vite build` (client) → `vite build --ssr src/entry-server.tsx` → `scripts/prerender.mjs`.
 - Prerender menulis `dist/index.html`, `dist/timeline/index.html`, `dist/gamma/index.html`, `dist/contact/index.html`, `dist/changelog/index.html`, `dist/calendar/index.html`, halaman hobi & belajar, `dist/404.html` (daftar di `ROUTES`),

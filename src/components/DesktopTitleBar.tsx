@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { useLocation } from "react-router";
+import { Link } from "@/components/SiteLink";
 import { getDesktop, type DesktopBridge } from "@/lib/desktop";
 
 // Bilah judul jendela aplikasi desktop (ala Photoshop/Adobe). Tombol minimize/maximize/close tetap NATIVE (titleBarOverlay,

@@ -1293,5 +1293,26 @@
         "shk": "The summary of Planning and Event beneath the timeline’s legend is withdrawn; plans and events yet abide in each year’s record and upon its calendar."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 31,
+    "date": "2026-12-08",
+    "headline": {
+      "en": "A Leaner Edition Goes to Press",
+      "id": "Edisi Ramping Naik Cetak",
+      "fr": "Une édition allégée part sous presse",
+      "ja": "簡素版、印刷へ",
+      "shk": "A Leaner Edition Goeth to Press"
+    },
+    "items": [
+      {
+        "en": "For the present the paper opens only its principal pages: Home, Portfolio, Certificates and Contact, in English. Its other sections and controls remain in print but are not yet open; they shall return in due course.",
+        "id": "Untuk sementara, surat kabar ini hanya membuka halaman utamanya: Beranda, Portofolio, Sertifikat, dan Kontak, dalam bahasa Inggris. Rubrik dan tombol lainnya tetap tercetak, tetapi belum dibuka; semuanya akan kembali pada waktunya.",
+        "fr": "Pour l’heure, le journal n’ouvre que ses pages principales : Accueil, Portfolio, Certificats et Contact, en anglais. Ses autres rubriques et commandes restent imprimées mais ne sont pas encore ouvertes ; elles reviendront en temps voulu.",
+        "ja": "当面、本紙は主要な紙面のみを公開する。ホーム、ポートフォリオ、証明書、連絡先であり、言語は英語のみである。その他の欄と操作は紙面に残るが、まだ開かれていない。いずれ順次再開する。",
+        "shk": "For the nonce the paper openeth but its principal pages: Home, Portfolio, Certificates and Contact, in the English tongue. Its other sections and devices remain in print yet are not open; they shall return in good time."
+      }
+    ]
   }
 ]

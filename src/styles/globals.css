@@ -1241,3 +1241,18 @@ html[data-desktop-fs] .desktop-titlebar { display: none; }
 .desktop-tb-btn { -webkit-app-region: no-drag; color: var(--color-brass); font-size: 1rem; line-height: 1; padding: 0.2rem 0.5rem; }
 .desktop-tb-btn:hover { color: var(--color-ink); }
 @media print { .desktop-titlebar { display: none; } html[data-desktop] body { padding-top: 0; } }
+
+/* MODE PELUNCURAN TERBATAS (src/lib/launch.ts, SiteLink.tsx): tautan/tombol fitur yang belum dibuka — redup, tidak bisa diklik.
+   Di luar @layer + !important supaya menang atas utilitas hover (hover:underline, hover:text-brass) milik elemen aslinya. */
+.site-off {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+.site-off,
+.site-off:hover,
+.site-off * {
+  text-decoration: none !important;
+}
+.site-off:hover {
+  color: inherit !important;
+}

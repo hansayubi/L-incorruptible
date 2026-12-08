@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "@/components/SiteLink";
 import { L, LParagraphs, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { toRoman } from "@/lib/format";

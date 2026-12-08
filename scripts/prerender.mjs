@@ -67,11 +67,12 @@ const escapeHtml = (s) =>
   s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
 const template = await readFile(path.join(dist, "index.html"), "utf-8");
-const { render, renderCvPdf, cvFiles } = await import(
+const { render, renderCvPdf, cvFiles, isOpenPath } = await import(
   pathToFileURL(path.join(ssrDir, "entry-server.js")).href
 );
 
-for (const { url, file } of ROUTES) {
+// MODE PELUNCURAN TERBATAS (src/lib/launch.ts): halaman fitur yang belum dibuka tidak dibangun (404 online). 404.html tetap dibuat.
+for (const { url, file } of ROUTES.filter((r) => r.url === "/404" || isOpenPath(r.url))) {
   const { html, title, description } = render(url);
   const head = `<title>${escapeHtml(title)}</title>\n    <meta name="description" content="${escapeHtml(description)}" />`;
   const page = template.replace("<!--app-head-->", head).replace("<!--app-html-->", html);

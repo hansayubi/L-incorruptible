@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "@/components/SiteLink";
 import { T } from "@/components/i18n/LangProvider";
 
 // Footer = satu baris hak cipta saja; diklik → halaman Kredit (/credits).

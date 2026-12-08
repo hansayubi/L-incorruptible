@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link } from "@/components/SiteLink";
 import { useLang } from "@/components/i18n/lang-context";
 import { setBare, useBare } from "@/lib/bare-store";
 import { DICT, type DictKey } from "@/lib/i18n";

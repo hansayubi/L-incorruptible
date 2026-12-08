@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Link } from "react-router";
+import { Link, Locked } from "@/components/SiteLink";
 import { L, T } from "@/components/i18n/LangProvider";
 import { LiveClock } from "@/components/LiveClock";
 import { PrintButton } from "@/components/PrintButton";
@@ -35,6 +35,7 @@ export function Masthead({ title, motto, location }: Props) {
           Tidak ikut difoto (data-snapshot-skip) maupun dicetak. */}
       <div data-snapshot-skip className="print:hidden flex items-center justify-between gap-4 pb-1.5 text-[0.6rem] sm:text-[0.65rem] text-umber">
         <span>
+          <Locked>
           <button
             type="button"
             onClick={() => setCardsHidden(!papersHidden)}
@@ -48,9 +49,10 @@ export function Masthead({ title, motto, location }: Props) {
             </svg>
             {DICT[lang][papersHidden ? "masthead.showPapers" : "masthead.hidePapers"]}
           </button>
+          </Locked>
         </span>
         <span className="flex items-center gap-3">
-          <PrintButton ear />
+          <Locked><PrintButton ear /></Locked>
           {isAdmin && (
             <>
               <span aria-hidden>·</span>
@@ -76,7 +78,7 @@ export function Masthead({ title, motto, location }: Props) {
           <span>Vol. I</span>
         )}
         <span className="hidden sm:inline">
-          <T k="masthead.edition" /> · <L v={location} /> · <LiveClock />
+          <T k="masthead.edition" /> · <L v={location} /> · <Locked><LiveClock /></Locked>
         </span>
         {/* "Anno MMXXVI" → kalender (The Almanac) */}
         <Link

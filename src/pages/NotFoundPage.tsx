@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "@/components/SiteLink";
 import { T } from "@/components/i18n/LangProvider";
 import { usePageTitle } from "@/lib/meta";
 
