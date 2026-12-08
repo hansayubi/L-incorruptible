@@ -1,3 +1,4 @@
+import type { Localized } from "./i18n";
 import type { ActionResult, CalendarFeed, CalendarStatus, JournalEntry, TimelineYear } from "./types";
 
 // Pemanggil API admin di dev server (server/admin-api.ts).
@@ -39,17 +40,8 @@ export const adminApi = {
   createMindFolder: (path: string) => action<ActionResult>("/mind-palace/folder", "POST", { path }),
   deleteMindFolder: (path: string) => action<ActionResult>("/mind-palace/folder/delete", "POST", { path }),
   deleteMindNote: (id: string) => action<ActionResult>("/mind-palace/delete", "POST", { id }),
-  getFinance: () => call<{ transactions?: unknown[]; balances?: unknown[]; budget?: unknown[]; spelling?: unknown[]; dues?: unknown[]; rev?: string }>("/finance"),
-  saveFinance: (data: unknown) => action<ActionResult & { rev?: string; stale?: boolean }>("/finance", "PUT", data),
-  /** Ekspor keuangan → berkas XLSX/PDF dibuat dev server (server/finance-export.ts). */
-  exportFinance: async (format: "xlsx" | "pdf", doc: unknown): Promise<Blob> => {
-    const res = await fetch(BASE + "/finance/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ format, doc }) });
-    if (!res.ok) {
-      const msg = await res.json().then((j: { message?: string }) => j.message).catch(() => undefined);
-      throw new Error(msg ?? `API admin gagal (${res.status}).`);
-    }
-    return res.blob();
-  },
+  /** Buka aplikasi desktop lewat shortcut yang terdaftar di server/launch.ts (mis. "monetea"). */
+  launchApp: (app: string) => action<ActionResult>("/launch", "POST", { app }),
   getHabits: () => call<{ prayer?: unknown; restraint?: unknown }>("/habits"),
   saveHabits: (data: unknown) => action<ActionResult>("/habits", "PUT", data),
   getQuranProgress: () => call<{ read: Record<string, number[]>; khatam: number; updatedAt: number; daily?: Record<string, number> }>("/quran-progress"),
@@ -58,7 +50,7 @@ export const adminApi = {
     action<ActionResult>("/quran-progress", "PUT", data),
   addTimelineEntry: (input: { year: number; title: Record<string, string>; description: Record<string, string>; date?: string; level?: string; kind?: string }) =>
     action<ActionResult>("/timeline/entry", "POST", input),
-  updateTimelineEntry: (input: { year: number; index: number; title: Record<string, string>; description: Record<string, string>; date?: string; level?: string; kind?: string }) =>
+  updateTimelineEntry: (input: { year: number; index: number; title: Localized; description: Localized; date?: string; level?: string; kind?: string }) =>
     action<ActionResult>("/timeline/entry/update", "POST", input),
   deleteTimelineEntry: (input: { year: number; index: number }) => action<ActionResult>("/timeline/entry/delete", "POST", input),
   publish: () => action<ActionResult>("/publish", "POST"),

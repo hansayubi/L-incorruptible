@@ -113,8 +113,8 @@ export default function AchievementScroll({ year, index, initial, onClose }: Pro
                   <option key={k.id} value={k.id}>{pick(k.name, siteLang)}</option>
                 ))}
               </select>
-              {kind === "canon" && (
-                <p className="mt-1 text-xs italic text-umber">{t["tl.kind.canonNote"]}</p>
+              {(kind === "canon" || kind === "volitional") && (
+                <p className="mt-1 text-xs italic text-umber">{t[kind === "canon" ? "tl.kind.canonNote" : "tl.kind.volitionalNote"]}</p>
               )}
             </div>
             <div className="min-w-[10rem] flex-1">

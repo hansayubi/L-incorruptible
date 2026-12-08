@@ -11,6 +11,8 @@ export type GammaItem = {
   name: Localized;
   desc?: Localized;
   to?: string;
+  /** Buka aplikasi desktop alih-alih halaman: nama aplikasi terdaftar di server/launch.ts (mis. "monetea"). */
+  launch?: string;
   image?: string;
   icon?: string;
   children?: GammaItem[]; // halaman perantara; anak boleh punya `to` ke halaman publik
@@ -32,8 +34,8 @@ export function useGamma(): GammaData | null {
 export function findGammaItem(data: GammaData, slug: string): { item: GammaItem; block: GammaBlock; parent?: GammaItem } | undefined {
   for (const block of data.blocks) {
     for (const item of block.items) {
-      if (item.slug === slug && !item.to) return { item, block };
-      const child = item.children?.find((c) => c.slug === slug && !c.to);
+      if (item.slug === slug && !item.to && !item.launch) return { item, block };
+      const child = item.children?.find((c) => c.slug === slug && !c.to && !c.launch);
       if (child) return { item: child, block, parent: item };
     }
   }

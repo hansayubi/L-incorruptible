@@ -11,6 +11,8 @@ const AddAchievementButton = import.meta.env.DEV ? lazy(() => import("@/componen
 // Ikon pena di kartu → pop-up gulungan untuk edit (nama, deskripsi, tanggal) / hapus — juga mode admin saja.
 // Klik kartu (semua pengunjung) → pop-up LIHAT (EntryScroll): cerita/deskripsi di balik catatan.
 const AchievementScroll = import.meta.env.DEV ? lazy(() => import("@/components/admin/AchievementScroll")) : null;
+// Tombol ✓ di kartu Planning → "Tandai terlaksana": Planning → Volitional Event (pilih tanggal terlaksana) — mode admin saja.
+const FulfillScroll = import.meta.env.DEV ? lazy(() => import("@/components/admin/FulfillScroll")) : null;
 
 export default function TimelinePage() {
   usePageTitle("The Vanishing Hourglass");
@@ -18,7 +20,9 @@ export default function TimelinePage() {
   const { timeline: settings } = getProfile();
   const [editing, setEditing] = useState<{ year: number; index: number } | null>(null);
   const [viewing, setViewing] = useState<{ year: number; index: number } | null>(null);
+  const [fulfilling, setFulfilling] = useState<{ year: number; index: number } | null>(null);
   const viewEntry = viewing ? timeline.find((y) => y.year === viewing.year)?.entries[viewing.index] : undefined;
+  const fulfillEntry = fulfilling ? timeline.find((y) => y.year === fulfilling.year)?.entries[fulfilling.index] : undefined;
   const editEntry = editing ? timeline.find((y) => y.year === editing.year)?.entries[editing.index] : undefined;
 
   return (
@@ -49,6 +53,7 @@ export default function TimelinePage() {
         }
         onView={(year, index) => setViewing({ year, index })}
         onEdit={AchievementScroll ? (year, index) => setEditing({ year, index }) : undefined}
+        onFulfill={FulfillScroll ? (year, index) => setFulfilling({ year, index }) : undefined}
       />
 
       {viewing && viewEntry && <EntryScroll key={`${viewing.year}-${viewing.index}`} entry={viewEntry} onClose={() => setViewing(null)} />}
@@ -61,6 +66,17 @@ export default function TimelinePage() {
             index={editing.index}
             initial={editEntry}
             onClose={() => setEditing(null)}
+          />
+        </Suspense>
+      )}
+      {FulfillScroll && fulfilling && fulfillEntry && (
+        <Suspense fallback={null}>
+          <FulfillScroll
+            key={`${fulfilling.year}-${fulfilling.index}`}
+            year={fulfilling.year}
+            index={fulfilling.index}
+            entry={fulfillEntry}
+            onClose={() => setFulfilling(null)}
           />
         </Suspense>
       )}

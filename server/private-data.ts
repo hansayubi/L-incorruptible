@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { JournalEntry, TimelineYear } from "../src/lib/types.ts";
@@ -60,22 +59,6 @@ export function getHabits(): unknown {
 
 export function writeHabits(data: unknown) {
   writePrivate("habit-tracker.json", data);
-}
-
-// Keuangan pribadi (/finance, mode admin): private/finance.json = { transactions: [...] }. Tidak pernah ke git/online.
-export function getFinance(): unknown {
-  return readPrivate<unknown>("finance.json", { transactions: [] });
-}
-
-export function writeFinance(data: unknown) {
-  writePrivate("finance.json", data);
-}
-
-/** Sidik isi berkas finance.json saat ini — penanda versi untuk mencegah tab lama menimpa perubahan dari luar. */
-export function financeRev(): string {
-  assertAdmin();
-  const full = path.join(PRIVATE_DIR, "finance.json");
-  return existsSync(full) ? createHash("sha1").update(readFileSync(full)).digest("hex") : "";
 }
 
 // Halaman Gamma (/gamma, mode admin): private/gamma.json = draf nilai-nilai pemilik. Tidak pernah ke git/online.

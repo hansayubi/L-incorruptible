@@ -1141,12 +1141,6 @@ html[data-reduce-motion] .neural-panel::before, html[data-reduce-motion] .neural
   }
 }
 
-/* Tombol konfirmasi anggaran warisan: ↻ → ✓ lalu memudar (Finance › Cash Flow) */
-.confirm-btn { color: var(--color-brass); font-size: 1rem; line-height: 1; padding: 0 0.2rem; transition: transform 0.25s ease, color 0.25s ease; }
-.confirm-btn:hover:not(:disabled) { transform: rotate(180deg); }
-.confirm-btn[data-done] { color: var(--color-olive); animation: confirm-done 0.7s ease forwards; }
-@keyframes confirm-done { 0% { transform: scale(0.6) rotate(-90deg); opacity: 1; } 35% { transform: scale(1.35); opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.8); opacity: 0; } }
-
 /* ===== Animasi HUD sci-fi Mind Palace (sembunyi/tampil UI, collapse/expand panel, buka/tutup catatan) ===== */
 .mind-fonts, .mind-dark { --hud-t: 0.38s; }
 .hud-item { animation: hud-open var(--hud-t) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(var(--i, 0) * 60ms); }

@@ -122,54 +122,49 @@ export const CANON_LEVELS = [
 export type CanonLevelId = (typeof CANON_LEVELS)[number]["id"];
 export const DEFAULT_CANON_LEVEL: CanonLevelId = "origin";
 
-// JENIS catatan timeline: achievement (pencapaian, punya level) atau canon event (peristiwa yang tak terelakkan & harus dihadapi;
-// level sendiri: CANON_LEVELS). Tampil sebagai tag di sisi kanan kartu (Timeline.tsx). Tanpa `kind` = achievement.
-// planning = rencana/tujuan ke depan (BELUM terjadi; bagian "What Is Yet to Come"); memakai skala LEVELS seperti achievement (level yang dituju).
-// `tagline` = keterangan singkat jenis, tampil di kepala bagian timeline.
+// JENIS catatan timeline — empat dimensi (rumusan pemilik): Canon Event = what life imposes · Volitional Event = what I choose ·
+// Achievement = what I accomplish · Planning = what I intend. Tanpa `kind` = achievement.
+// canon punya skala level SENDIRI (CANON_LEVELS); volitional, achievement & planning memakai LEVELS (level Planning terbawa saat terlaksana).
+// planning = rencana ke depan (BELUM terjadi; bagian "What Is Yet to Come"). Planning yang TERLAKSANA → volitional
+// (tombol "Tandai terlaksana" di kartu, mode admin; FulfillScroll.tsx). Tampil sebagai tag di sisi kanan kartu (Timeline.tsx).
+// `tagline` = keterangan singkat jenis, tampil di kepala bagian timeline. `tag` = kelas tag jenis (kartu, pop-up, kepala bagian).
 export const KINDS = [
   {
     id: "canon",
     name: { en: "Canon Event", id: "Peristiwa Niscaya", fr: "Événement inéluctable", ja: "宿命の出来事", shk: "Event Fore-ordained" },
-    tagline: {
-      en: "The moments that have shaped the journey.",
-      id: "Momen-momen yang membentuk perjalanan.",
-      fr: "Les moments qui ont façonné le parcours.",
-      ja: "歩みを形づくってきた瞬間である。",
-      shk: "The moments that have shaped the journey.",
-    },
+    tagline: { en: "What life imposes.", id: "Yang ditetapkan kehidupan.", fr: "Ce que la vie impose.", ja: "人生が課すもの。", shk: "What life imposeth." },
+    tag: "border-ink bg-ink text-paper",
+  },
+  {
+    id: "volitional",
+    name: { en: "Volitional Event", id: "Peristiwa Pilihan", fr: "Événement choisi", ja: "選択の出来事", shk: "Volitional Event" },
+    tagline: { en: "What I choose.", id: "Yang saya pilih.", fr: "Ce que je choisis.", ja: "自ら選ぶもの。", shk: "What I do choose." },
+    tag: "border-ink text-ink",
   },
   {
     id: "achievement",
     name: { en: "Achievement", id: "Pencapaian", fr: "Réussite", ja: "成果", shk: "Achievement" },
-    tagline: {
-      en: "The milestones already accomplished.",
-      id: "Tonggak-tonggak yang sudah tercapai.",
-      fr: "Les jalons déjà accomplis.",
-      ja: "すでに成し遂げた節目である。",
-      shk: "The milestones already accomplished.",
-    },
+    tagline: { en: "What I accomplish.", id: "Yang saya capai.", fr: "Ce que j’accomplis.", ja: "成し遂げるもの。", shk: "What I accomplish." },
+    tag: "border-brass text-brass",
   },
   {
     id: "planning",
     name: { en: "Planning", id: "Perencanaan", fr: "Planification", ja: "計画", shk: "Planning" },
-    tagline: {
-      en: "The moments and milestones yet to come.",
-      id: "Momen dan tonggak yang akan datang.",
-      fr: "Les moments et les jalons à venir.",
-      ja: "これから訪れる瞬間と節目である。",
-      shk: "The moments and milestones yet to come.",
-    },
+    tagline: { en: "What I intend.", id: "Yang saya niatkan.", fr: "Ce que je projette.", ja: "志すもの。", shk: "What I intend." },
+    tag: "border-dashed border-brass text-brass",
   },
-] as const satisfies readonly { id: string; name: Localized; tagline: Localized }[];
+] as const satisfies readonly { id: string; name: Localized; tagline: Localized; tag: string }[];
 /** Catatan rencana (belum terjadi) — bagian "What Is Yet to Come". */
 export const isPlanning = (e: { kind?: string }) => e.kind === "planning";
 export type KindId = (typeof KINDS)[number]["id"];
-export const kindOf = (v: unknown): (typeof KINDS)[number] => KINDS.find((k) => k.id === v) ?? KINDS[1]; // tanpa jenis = achievement
+export const kindOf = (v: unknown): (typeof KINDS)[number] => KINDS.find((k) => k.id === v) ?? KINDS.find((k) => k.id === "achievement")!; // tanpa jenis = achievement
+/** Nilai `kind` yang sah untuk disimpan (server); tak dikenal → achievement. */
+export const cleanKind = (v: unknown): KindId => kindOf(v).id;
 
 export type LevelId = (typeof LEVELS)[number]["id"];
 export const DEFAULT_LEVEL: LevelId = "lesser";
 
-/** Skala level menurut jenis catatan (achievement → LEVELS, canon → CANON_LEVELS). */
+/** Skala level menurut jenis catatan (canon → CANON_LEVELS; volitional, achievement, planning → LEVELS). */
 export const levelsFor = (kind: unknown): readonly { id: string; name: Localized; description: Localized }[] =>
   kind === "canon" ? CANON_LEVELS : LEVELS;
 export const defaultLevelFor = (kind: unknown): string => (kind === "canon" ? DEFAULT_CANON_LEVEL : DEFAULT_LEVEL);

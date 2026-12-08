@@ -1265,5 +1265,33 @@
         "shk": "The alias upon the browser tab now readeth “Hans Ayubi”."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 30,
+    "date": "2026-12-08",
+    "headline": {
+      "en": "The Timeline in Four Dimensions",
+      "id": "Lini Masa Kini Berdimensi Empat",
+      "fr": "La frise en quatre dimensions",
+      "ja": "四つの次元の年表",
+      "shk": "The Timeline in Four Dimensions"
+    },
+    "items": [
+      {
+        "en": "A fourth kind of record joins the timeline: the Volitional Event, what one chooses, beside the Canon Event (what life imposes), the Achievement (what one accomplishes) and Planning (what one intends). Plans carried out are entered henceforth as Volitional Events under “What Has Been Lived”, and the calendar marks them with a diamond.",
+        "id": "Jenis catatan keempat hadir di lini masa: Peristiwa Pilihan, yakni apa yang dipilih, di samping Peristiwa Niscaya (yang ditetapkan kehidupan), Pencapaian (yang dicapai), dan Perencanaan (yang diniatkan). Rencana yang terlaksana selanjutnya dicatat sebagai Peristiwa Pilihan pada bagian “Yang Telah Dijalani”, dan kalender menandainya dengan belah ketupat.",
+        "fr": "Un quatrième genre d’entrée rejoint la frise : l’Événement choisi, ce que l’on choisit, aux côtés de l’Événement inéluctable (ce que la vie impose), de la Réussite (ce que l’on accomplit) et de la Planification (ce que l’on projette). Les projets menés à bien sont désormais inscrits comme Événements choisis dans « Ce qui a été vécu », et le calendrier les signale d’un losange.",
+        "ja": "年表に四つ目の記録の種類「選択の出来事」が加わった。自ら選んだことを記すもので、「宿命の出来事」（人生が課すもの）、「成果」（成し遂げるもの）、「計画」（志すもの）と並ぶ。実行された計画は今後「選択の出来事」として「これまで生きてきたこと」に記され、暦では菱形で示される。",
+        "shk": "A fourth manner of record joineth the timeline: the Volitional Event, that which one doth choose, beside the Event Fore-ordained (what life imposeth), the Achievement (what one accomplisheth) and Planning (what one intendeth). Purposes carried out are henceforth entered as Volitional Events under “What Hath Been Lived”, and the calendar marketh them with a lozenge."
+      },
+      {
+        "en": "The Planning and Event summary beneath the timeline legend has been withdrawn; plans and events remain in each year’s record and on its calendar.",
+        "id": "Ringkasan Perencanaan dan Peristiwa di bawah legenda lini masa ditiadakan; rencana dan peristiwa tetap tercatat pada catatan tiap tahun dan kalendernya.",
+        "fr": "Le résumé Planification et Événement sous la légende de la frise a été retiré ; projets et événements demeurent dans le registre de chaque année et sur son calendrier.",
+        "ja": "年表の凡例の下にあった「計画」と「出来事」の要約を廃した。計画と出来事は各年の記録とその暦に引き続き載っている。",
+        "shk": "The summary of Planning and Event beneath the timeline’s legend is withdrawn; plans and events yet abide in each year’s record and upon its calendar."
+      }
+    ]
   }
 ]

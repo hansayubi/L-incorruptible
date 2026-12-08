@@ -446,6 +446,26 @@
         "date": "2026-11-04",
         "kind": "canon",
         "level": "encounter"
+      },
+      {
+        "title": {
+          "id": "Gw mulai Project HATI"
+        },
+        "description": {
+          "id": "Ini Project Psikometri. Gw mau bikin model psikometri gw sendiri."
+        },
+        "date": "2026-12-06",
+        "kind": "volitional",
+        "level": "lesser"
+      },
+      {
+        "title": {
+          "id": "Pengerjaan Project HATI dimulai: Perapihan Planning & Pembuatan Bank Soal"
+        },
+        "description": {},
+        "date": "2026-12-08",
+        "kind": "volitional",
+        "level": "lesser"
       }
     ]
   }

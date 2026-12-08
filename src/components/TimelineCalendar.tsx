@@ -4,20 +4,19 @@ import { useLang } from "@/components/i18n/lang-context";
 import { toHijri } from "@/lib/hijri";
 import { hijriFull, hijriName } from "@/lib/hijri-label";
 import { DICT, LANG_HTML } from "@/lib/i18n";
-import { KINDS, kindOf, levelOf, levelsFor } from "@/lib/timeline-levels";
+import { KINDS, kindOf, levelOf, levelsFor, type KindId } from "@/lib/timeline-levels";
 import type { TimelineEntry } from "@/lib/types";
 
 // Kalender navigasi timeline, TEPAT di bawah tahun: Tahun (state `selected` milik YearTimeline — tidak ada state tahun ganda) →
 // 12 bulan tahun itu → (bulan terpilih) grid tanggal → timeline di bawahnya. Dua arah: memilih bulan/tanggal menggulir catatan
 // (YearTimeline.jumpToMonth/jumpToDay); menggulir catatan memperbarui bulan aktif di sini.
 // Setiap tanggal bergelar ganda: Masehi + Hijriah (toHijri di hijri.ts = Umm al-Qura + penetapan resmi Indonesia).
-// Marker memakai data & level yang sudah ada: Canon Event (bulat hitam) · Achievement (bulat brass) · Planning (cincin putus-putus);
+// Marker memakai data & level yang sudah ada: Canon Event (bulat hitam) · Volitional Event (belah ketupat moss) · Achievement (bulat brass) · Planning (cincin putus-putus);
 // UKURAN titik mengikuti level tertinggi kategori itu pada tanggal/bulan tersebut (bobot 1–5 dari urutan level di timeline-levels.ts).
 
-type KindId = "canon" | "achievement" | "planning";
 type Mark = Partial<Record<KindId, { n: number; w: number }>>;
 
-/** Bobot level 1–5: achievement/planning → Greater = 5 … Lesser = 1 · canon → Origin = 1 … Destiny = 5 (urutan tingkat di timeline-levels.ts). */
+/** Bobot level 1–5: volitional/achievement/planning → Greater = 5 … Lesser = 1 · canon → Origin = 1 … Destiny = 5 (urutan tingkat di timeline-levels.ts). */
 function weight(e: TimelineEntry): number {
   const list = levelsFor(e.kind);
   const i = list.findIndex((l) => l.id === levelOf(e.level, e.kind).id);
@@ -25,27 +24,29 @@ function weight(e: TimelineEntry): number {
 }
 
 function addMark(m: Mark, e: TimelineEntry) {
-  const k = kindOf(e.kind).id as KindId;
+  const k = kindOf(e.kind).id;
   const cur = m[k];
   const w = weight(e);
   m[k] = { n: (cur?.n ?? 0) + 1, w: Math.max(cur?.w ?? 0, w) };
 }
 
-const DOT = {
-  canon: "bg-ink",
-  achievement: "bg-brass",
-  planning: "border border-dashed border-brass bg-paper",
-} as const;
+// bentuk + warna marker per jenis (belah ketupat = kotak diputar 45° dan sedikit diperkecil supaya seimbang dengan bulatan)
+const DOT: Record<KindId, string> = {
+  canon: "rounded-full bg-ink",
+  volitional: "rotate-45 scale-[0.85] bg-moss",
+  achievement: "rounded-full bg-brass",
+  planning: "rounded-full border border-dashed border-brass bg-paper",
+};
 
 function Dots({ mark, big = false }: { mark: Mark | undefined; big?: boolean }) {
   if (!mark) return <span className="h-3" />;
   return (
     <span className="flex h-3 items-center justify-center gap-0.5">
-      {(["canon", "achievement", "planning"] as const).map((k) => {
+      {KINDS.map(({ id: k }) => {
         const m = mark[k];
         if (!m) return null;
         const px = (big ? 6 : 5) + m.w * (big ? 1.4 : 1.2);
-        return <span key={k} aria-hidden className={`inline-block rounded-full ${DOT[k]}`} style={{ width: px, height: px }} />;
+        return <span key={k} aria-hidden className={`inline-block ${DOT[k]}`} style={{ width: px, height: px }} />;
       })}
     </span>
   );
@@ -190,7 +191,7 @@ export function TimelineCalendar({
       <ul className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[0.65rem] text-umber">
         {KINDS.map((k) => (
           <li key={k.id} className="flex items-center gap-1.5">
-            <span aria-hidden className={`inline-block size-2.5 rounded-full ${DOT[k.id]}`} />
+            <span aria-hidden className={`inline-block size-2.5 ${DOT[k.id]}`} />
             <L v={k.name} />
           </li>
         ))}

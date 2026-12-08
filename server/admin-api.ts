@@ -1,4 +1,4 @@
-import { levelOf } from "../src/lib/timeline-levels.ts";
+import { cleanKind, levelOf } from "../src/lib/timeline-levels.ts";
 import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -9,11 +9,10 @@ import { LANGS, type Lang, type Localized } from "../src/lib/i18n.ts";
 import type { ActionResult, JournalEntry, TimelineYear } from "../src/lib/types.ts";
 import { assertAdmin, enableAdmin } from "./guard.ts";
 import { authUrl, calendarFeed, calendarStatus, handleCallback } from "./google-calendar.ts";
-import { cleanFinance } from "./finance-clean.ts";
 import { deleteBrowserFile, getBrowserFile, getBrowserState, putBrowserFile, putBrowserLocal } from "./browser-state.ts";
-import { financeRev, getFinance, getGamma, getHabits, getJournal, writeFinance, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
+import { getGamma, getHabits, getJournal, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
 import { ACTIVITY_FILES, getActivity, refreshActivity } from "./activity.ts";
-import { cleanDoc, renderPdf, renderXlsx } from "./finance-export.ts";
+import { launchApp } from "./launch.ts";
 import { createMindFolder, getMindPalace, removeMindFolder, removeMindNote, saveMindNote } from "./mind-palace.ts";
 import { addEntry, addTimelineEntry, deleteTimelineEntry, updateTimelineEntry, readReadingNotes, writeReadingNotes, writeTimeline } from "./public-content.ts";
 
@@ -58,7 +57,7 @@ function cleanTimeline(input: unknown): TimelineYear[] {
               title: cleanLocalized(entry?.title, 200),
               description: cleanLocalized(entry?.description, 2000),
               ...(typeof entry?.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.date) ? { date: entry.date } : {}),
-              kind: entry?.kind === "canon" ? ("canon" as const) : entry?.kind === "planning" ? ("planning" as const) : ("achievement" as const),
+              kind: cleanKind(entry?.kind),
               level: levelOf(entry?.level, entry?.kind).id,
             };
           })
@@ -93,7 +92,7 @@ function cleanEntry(i: Record<string, unknown>) {
   const title = cleanLocalized(i.title, 200);
   if (isEmpty(title)) throw new Error("Judul pencapaian wajib diisi.");
   const date = cleanDate(i.date);
-  const kind = i.kind === "canon" ? ("canon" as const) : i.kind === "planning" ? ("planning" as const) : ("achievement" as const);
+  const kind = cleanKind(i.kind);
   const level = levelOf(i.level, kind).id; // belum diisi / tak dikenal → default jenisnya (Lesser / Origin)
   return { title, description: cleanLocalized(i.description, 2000), ...(date ? { date } : {}), kind, level };
 }
@@ -164,19 +163,6 @@ function saveEntry(raw: unknown): ActionResult & { slug?: string } {
   if (i.text && typeof i.text === "object") for (const l of LANGS) text[l] = str((i.text as Record<string, unknown>)[l], 400_000);
   const slug = addEntry({ hobby: str(i.hobby, 40), section: str(i.section, 200), title, author, year, source: str(i.source, 500), sourceLang, text });
   return { ok: true, message: "Entri tersimpan. Klik Publish (di Quiller Realm) agar tampil online.", slug };
-}
-
-// Keuangan pribadi → private/finance.json (privat, hanya di laptop). Setiap transaksi divalidasi & dirapikan.
-// PENGAMAN TIMPA: klien mengirim `baseRev` (versi berkas saat dimuat). Bila berkas sudah berubah sejak itu (diedit dari luar /
-// tab lain), simpan DITOLAK (stale) supaya data lama tidak menimpa data baru. Tanpa baseRev = ditolak juga.
-function saveFinance(raw: unknown): ActionResult & { rev?: string; stale?: boolean } {
-  assertAdmin();
-  const base = (raw as { baseRev?: unknown } | null)?.baseRev;
-  if (typeof base !== "string" || base !== financeRev()) {
-    return { ok: false, stale: true, message: "Berkas keuangan sudah berubah sejak halaman ini dimuat. Muat ulang halaman supaya data terbaru tidak tertimpa." };
-  }
-  writeFinance(cleanFinance(raw));
-  return { ok: true, message: "Keuangan tersimpan.", rev: financeRev() };
 }
 
 // Habit Tracker → private/habit-tracker.json (privat, hanya di laptop). Struktur divalidasi longgar; klien merapikan lagi saat memuat.
@@ -344,8 +330,7 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   if (p === "/mind-palace/folder" && m === "POST") return [200, createMindFolder((await readJson(req)) as { path: string })];
   if (p === "/mind-palace/folder/delete" && m === "POST") return [200, removeMindFolder((await readJson(req)) as { path: string })];
   if (p === "/mind-palace/delete" && m === "POST") return [200, removeMindNote(((await readJson(req)) as { id: string }).id)];
-  if (p === "/finance" && m === "GET") return [200, { ...(getFinance() as object), rev: financeRev() }];
-  if (p === "/finance" && m === "PUT") return [200, saveFinance(await readJson(req))];
+  if (p === "/launch" && m === "POST") return [200, launchApp(await readJson(req))];
   if (p === "/habits" && m === "GET") return [200, getHabits()];
   if (p === "/habits" && m === "PUT") return [200, saveHabits(await readJson(req))];
   if (p === "/timeline/entry" && m === "POST") return [200, saveTimelineEntry(await readJson(req))];
@@ -372,27 +357,6 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
     return [200, await calendarFeed(url.searchParams.get("from") ?? "", url.searchParams.get("to") ?? "")];
   }
   return [404, { ok: false, message: "Endpoint tidak ditemukan." }];
-}
-
-// Ekspor keuangan (XLSX/PDF): balasan berupa BERKAS, bukan JSON. Isi lembar disusun klien (src/lib/finance-export.ts).
-async function financeExport(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
-  const url = new URL(req.url ?? "/", "http://localhost");
-  if (req.method !== "POST" || url.pathname.slice(API_PREFIX.length) !== "/finance/export") return false;
-  try {
-    assertAdmin();
-    const body = (await readJson(req, 8_000_000)) as { format?: string; doc?: unknown };
-    const format = body?.format === "pdf" ? "pdf" : body?.format === "xlsx" ? "xlsx" : null;
-    if (!format) throw new Error("Format ekspor tidak dikenal.");
-    const doc = cleanDoc(body.doc);
-    const buf = format === "pdf" ? await renderPdf(doc) : await renderXlsx(doc);
-    res.statusCode = 200;
-    res.setHeader("Content-Type", format === "pdf" ? "application/pdf" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-    res.setHeader("Cache-Control", "no-store");
-    res.end(buf);
-  } catch (err) {
-    send(res, 500, { ok: false, message: err instanceof Error ? err.message : String(err) });
-  }
-  return true;
 }
 
 // /google/auth → redirect ke halaman persetujuan Google; /google/callback → simpan token lalu kembali ke /calendar.
@@ -464,7 +428,6 @@ export function adminApi(): Plugin {
         }
         // Login Google Tasks: navigasi biasa (redirect), bukan JSON.
         if (await googleOAuth(req, res)) return;
-        if (await financeExport(req, res)) return;
         try {
           const [status, data] = await route(req, root);
           send(res, status, data);

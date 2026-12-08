@@ -6,9 +6,10 @@ import type { TimelineEntry, TimelineYear } from "@/lib/types";
 
 // Catatan per tahun: TAHUN besar di tengah, lalu catatan dikelompokkan per BULAN (dari `date` YYYY-MM-DD; urut tanggal),
 // tiap baris diawali angka tanggalnya. Entri tanpa tanggal di kelompok terakhir ("tanpa tanggal").
-// `only` memilih bagian: "lived" = Canon Event + Achievement (sudah dijalani) · "planning" = rencana ke depan (garis putus-putus, titik kosong).
+// `only` memilih bagian: "lived" = Canon Event + Volitional Event + Achievement (sudah dijalani) · "planning" = rencana ke depan (garis putus-putus, titik kosong).
 // Di bagian bawah tiap kartu tampil keterangan LEVEL (src/lib/timeline-levels.ts): canon → CANON_LEVELS, lainnya → LEVELS.
 // KLIK kartu (semua pengunjung) → onView: pop-up LIHAT berisi cerita/deskripsi di baliknya (EntryScroll). Deskripsi TIDAK ditampilkan di kartu.
+// onFulfill (mode admin, kartu Planning saja) → tombol ✓ "Tandai terlaksana" (FulfillScroll: Planning → Volitional Event).
 // onEdit (mode admin saja) → ikon pena + kertas di kanan tag, membuka pop-up edit. `index` = posisi ASLI di y.entries (filter tidak menggeser indeks).
 
 type Item = { e: TimelineEntry; index: number };
@@ -43,18 +44,30 @@ function EditIcon() {
   );
 }
 
+/** Ikon "terlaksana": centang tinta di dalam lingkaran. */
+function FulfillIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="size-5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M8 12.3l2.7 2.7L16.2 9.3" />
+    </svg>
+  );
+}
+
 export function Timeline({
   years,
   only = "lived",
   showYear = true,
   onView,
   onEdit,
+  onFulfill,
 }: {
   years: TimelineYear[];
   only?: "lived" | "planning";
   showYear?: boolean;
   onView?: (year: number, index: number) => void;
   onEdit?: (year: number, index: number) => void;
+  onFulfill?: (year: number, index: number) => void;
 }) {
   const { lang } = useLang();
   const planned = only === "planning";
@@ -90,7 +103,7 @@ export function Timeline({
                   </h4>
                   <ol className={`relative ml-3 sm:ml-6 border-l-2 ${planned ? "border-dashed border-brass" : "border-ink"}`}>
                     {g.items.map(({ e, index }) => {
-                      const canon = kindOf(e.kind).id === "canon";
+                      const kind = kindOf(e.kind);
                       const level = levelOf(e.level, e.kind);
                       return (
                         <li key={index} data-tl-date={e.date} className="relative scroll-mt-24 pl-6 sm:pl-8 pb-5 last:pb-1">
@@ -137,17 +150,27 @@ export function Timeline({
                             {/* di kanan: Tag (jenis di atas, level di bawah) | tombol edit (admin) */}
                             <div className="flex shrink-0 items-start gap-2">
                               <span className="mt-1 flex flex-col items-end gap-1 text-[0.6rem] font-normal uppercase tracking-[0.14em] leading-none">
-                                <span
-                                  className={`border px-1.5 py-0.5 ${
-                                    canon ? "border-ink bg-ink text-paper" : planned ? "border-dashed border-brass text-brass" : "border-brass text-brass"
-                                  }`}
-                                >
-                                  <L v={kindOf(e.kind).name} />
+                                <span className={`border px-1.5 py-0.5 ${kind.tag}`}>
+                                  <L v={kind.name} />
                                 </span>
                                 <span className="border border-umber/50 px-1.5 py-0.5 text-umber">
                                   <L v={level.name} />
                                 </span>
                               </span>
+                              {onFulfill && planned && (
+                                <button
+                                  type="button"
+                                  title={DICT[lang]["tl.fulfill"]}
+                                  aria-label={DICT[lang]["tl.fulfill"]}
+                                  className="mt-0.5 grid size-8 place-items-center rounded-full text-brass transition-colors hover:bg-brass/15 hover:text-ink focus-visible:bg-brass/15"
+                                  onClick={(ev) => {
+                                    ev.stopPropagation();
+                                    onFulfill(y.year, index);
+                                  }}
+                                >
+                                  <FulfillIcon />
+                                </button>
+                              )}
                               {onEdit && (
                                 <button
                                   type="button"

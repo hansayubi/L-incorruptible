@@ -4,10 +4,9 @@ import { useLang } from "@/components/i18n/lang-context";
 import { DICT } from "@/lib/i18n";
 import { Timeline } from "@/components/Timeline";
 import { TimelineCalendar } from "@/components/TimelineCalendar";
-import { TimelineGlance } from "@/components/TimelineGlance";
 import { L } from "@/components/i18n/LangProvider";
 import type { DictKey } from "@/lib/i18n";
-import { KINDS, isPlanning } from "@/lib/timeline-levels";
+import { KINDS, isPlanning, type KindId } from "@/lib/timeline-levels";
 import type { TimelineYear } from "@/lib/types";
 
 // Timeline horizontal interaktif: satu titik per tahun di sepanjang garis.
@@ -46,12 +45,13 @@ type Props = {
   start: number;
   end: number;
   years: TimelineYear[];
-  /** Rencana privat (hanya mode admin). null = tidak ditampilkan. */
   /** Isi pojok kanan di atas catatan tahun terpilih (mode admin: tombol tambah pencapaian). */
   addSlot?: (year: number) => ReactNode;
   onView?: (year: number, index: number) => void;
   /** Mode admin: ikon pena di kanan tag → edit/hapus. */
   onEdit?: (year: number, index: number) => void;
+  /** Mode admin: tombol "Tandai terlaksana" di kartu Planning → jadi Volitional Event. */
+  onFulfill?: (year: number, index: number) => void;
   /** Tahun lahir → diberi bendera. */
   birthYear?: number;
   /** Tahun dengan pencapaian sebanyak ini atau lebih → titiknya jadi bintang kuning. */
@@ -65,7 +65,7 @@ const noSubscribe = () => () => {};
 const currentYear = () => new Date().getFullYear();
 const noYearOnServer = () => null;
 
-export function YearTimeline({ start, end, years, birthYear, starMin, addSlot, onView, onEdit }: Props) {
+export function YearTimeline({ start, end, years, birthYear, starMin, addSlot, onView, onEdit, onFulfill }: Props) {
   const all = useMemo(() => Array.from({ length: end - start + 1 }, (_, i) => start + i), [start, end]);
   const n = all.length;
   const byYear = useMemo(() => new Map(years.map((y) => [y.year, y])), [years]);
@@ -217,9 +217,6 @@ export function YearTimeline({ start, end, years, birthYear, starMin, addSlot, o
         </li>
       </ul>
 
-      {/* Ringkasan lipat tepat di bawah legenda: Planning (ke depan) · Event (ke belakang) */}
-      <TimelineGlance years={years} onView={onView} />
-
       <div className="overflow-x-auto overflow-y-hidden -mx-4 px-4 sm:mx-0 sm:px-0">
         <div className="min-w-[760px] px-6">
           <div
@@ -360,8 +357,8 @@ export function YearTimeline({ start, end, years, birthYear, starMin, addSlot, o
         <TimelineCalendar year={selected} entries={record?.entries ?? []} month={calMonth} day={calDay} onMonth={jumpToMonth} onDay={jumpToDay} />
         <Divider className="my-10" />
 
-        {/* ATAS: yang sudah dijalani (Canon Event · Achievement) */}
-        <PartHead title="tl.lived" tagline="tl.past" kinds={["canon", "achievement"]} />
+        {/* ATAS: yang sudah dijalani (Canon Event · Volitional Event · Achievement) */}
+        <PartHead title="tl.lived" tagline="tl.past" kinds={["canon", "volitional", "achievement"]} />
         {has(selected) && record ? (
           <Timeline years={[record]} only="lived" showYear={false} onView={onView} onEdit={onEdit} />
         ) : (
@@ -374,7 +371,7 @@ export function YearTimeline({ start, end, years, birthYear, starMin, addSlot, o
         {/* BAWAH: yang akan datang (Planning) */}
         <PartHead title="tl.future" tagline="tl.futureLine" kinds={["planning"]} />
         {hasPlan(selected) && record ? (
-          <Timeline years={[record]} only="planning" showYear={false} onView={onView} onEdit={onEdit} />
+          <Timeline years={[record]} only="planning" showYear={false} onView={onView} onEdit={onEdit} onFulfill={onFulfill} />
         ) : (
           <p className="text-center italic text-umber"><T k="tl.noplans" /></p>
         )}
@@ -446,7 +443,7 @@ function Divider({ className = "", caption }: { className?: string; caption?: Di
 }
 
 /** Kepala satu bagian: judul + baris waktu (Past / Future) + keterangan tiap jenis catatan di bagian itu. */
-function PartHead({ title, tagline, kinds }: { title: DictKey; tagline: DictKey; kinds: ("canon" | "achievement" | "planning")[] }) {
+function PartHead({ title, tagline, kinds }: { title: DictKey; tagline: DictKey; kinds: KindId[] }) {
   return (
     <div className="mb-8 text-center">
       <p className="kicker tracking-[0.3em]"><T k={title} /></p>
@@ -456,11 +453,7 @@ function PartHead({ title, tagline, kinds }: { title: DictKey; tagline: DictKey;
           const k = KINDS.find((x) => x.id === id)!;
           return (
             <li key={id} className="flex items-center gap-2">
-              <span
-                className={`border px-1.5 py-0.5 text-[0.6rem] uppercase tracking-[0.14em] leading-none ${
-                  id === "canon" ? "border-ink bg-ink text-paper" : id === "planning" ? "border-dashed border-brass text-brass" : "border-brass text-brass"
-                }`}
-              >
+              <span className={`border px-1.5 py-0.5 text-[0.6rem] uppercase tracking-[0.14em] leading-none ${k.tag}`}>
                 <L v={k.name} />
               </span>
               <em><L v={k.tagline} /></em>
